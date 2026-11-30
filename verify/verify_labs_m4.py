@@ -53,6 +53,9 @@ JS = r"""
 const fs = require('fs');
 global.LABS = {KIT:{T:s=>s, M:s=>s, F:(v,d=3)=>String(v), GH:()=>v=>v, transport(){}, runbar:()=>''}};
 global.PLOT = {COL:{dec:{}}};
+/* The laboratories that take a finger drag register a touch guard on the
+   document as they load, so a stub is needed before the file is evaluated. */
+global.document = {addEventListener(){}};
 eval(fs.readFileSync(process.argv[1], 'utf8'));
 const G = LABS.G.core, V = LABS.V.core, W = LABS.W.core, U = LABS.U.core;
 const out = { Q:{}, V:[], sets:{}, W:{}, U:{} };
@@ -68,6 +71,19 @@ const out = { Q:{}, V:[], sets:{}, W:{}, U:{} };
 });
 ['qpsk','psk8','pam4','five','qam16'].forEach(k => { out.W[k] = { c1:W.counts(k,1), c25:W.counts(k,25) }; });
 out.W.MARKS = W.MARKS; out.W.PER = W.PER;
+/* The three noise models of Laboratory G, each stream at unit variance, from
+   a generator written here rather than the laboratory's own, so the samples
+   are not tied to its seeds. The shape is judged in Python. */
+const NOISE_N = 120000;
+function mul32(seed){ let a=seed>>>0; return function(){
+  a=(a+0x6D2B79F5)>>>0; let t=Math.imul(a^(a>>>15),1|a);
+  t=(t+Math.imul(t^(t>>>7),61|t))^t; return ((t^(t>>>14))>>>0)/4294967296; }; }
+out.G = { mix:G.mix, noise:{} };
+['gauss','laplace','mix'].forEach((k, i) => {
+  const nz = G.noiseStream(k, mul32(90210 + 7*i)), v = new Array(NOISE_N);
+  for(let t=0;t<NOISE_N;t++) v[t] = nz();
+  out.G.noise[k] = v;
+});
 ['carrier','halves'].forEach(k => {
   const c = U.cells(k), kap = U.kappa(k);
   out.U[k] = { kappa:kap, ss:c.map(cc=>cc.reduce((s,v)=>s+v*v,0)), cross:c[0].reduce((s,v,i)=>s+v*c[1][i],0) };
@@ -238,6 +254,96 @@ wrong = float((np.linalg.norm(R[:, None] - np.array(js["sets"]["qpsk"]["pts"])[N
 a = math.sqrt(2) / math.sqrt(2 * N0)
 p = 2 * Qs(a) - Qs(a) ** 2
 check("U QPSK at 6 dB: wrong-decision rate of 20000 sends against 2Q - Q^2", wrong, p, 5 * math.sqrt(p * (1 - p) / 20000))
+
+# ------------------------------------------- Laboratory G, the three noise models
+# Every stream must carry unit variance, because the laboratory scales all three
+# by the same sigma and sets their error counts side by side. A sampled variance
+# is a weak test on a heavy tail, so the tolerance comes from the sampling
+# distribution of the estimator, sd = sigma^2 sqrt((kappa - 1)/n), with each
+# model's kurtosis written out here. The distribution function at six points is
+# the test that pins both the scale and the shape.
+MIX = js["G"]["mix"]
+ME, MK, MV = MIX["e"], MIX["K"], MIX["v"]
+check("G impulsive: v^2 [(1-e) + e K] = 1, the scale that holds the variance at one",
+      MV ** 2 * ((1 - ME) + ME * MK), 1.0, 1e-12)
+check("G impulsive: e = 0.01 as the card states", ME, 0.01, 1e-12)
+check("G impulsive: K = 100 as the card states", MK, 100.0, 1e-12)
+check("G impulsive: the card's v^2 = N0/3.98 means v^2 = 1/1.99 at unit variance",
+      MV ** 2, 1 / 1.99, 1e-12)
+
+LB = 1 / math.sqrt(2)          # Laplace scale at unit variance, Var = 2 b^2
+CDF = {
+    "gauss":   lambda x: 0.5 * special.erfc(-np.asarray(x) / math.sqrt(2)),
+    "laplace": lambda x: np.where(np.asarray(x) < 0, 0.5 * np.exp(np.asarray(x) / LB),
+                                  1 - 0.5 * np.exp(-np.asarray(x) / LB)),
+    "mix":     lambda x: ((1 - ME) * 0.5 * special.erfc(-np.asarray(x) / (MV * math.sqrt(2)))
+                          + ME * 0.5 * special.erfc(-np.asarray(x) / (MV * math.sqrt(MK) * math.sqrt(2)))),
+}
+KURT = {"gauss": 3.0, "laplace": 6.0,
+        "mix": 3 * ((1 - ME) + ME * MK ** 2) / ((1 - ME) + ME * MK) ** 2}
+NOISE = {k: np.array(v) for k, v in js["G"]["noise"].items()}
+n = len(NOISE["gauss"])
+truth(f"G: each noise stream delivered {n} samples", all(len(v) == n for v in NOISE.values()))
+for k in ["gauss", "laplace", "mix"]:
+    v = NOISE[k]
+    check(f"G {k}: sample mean is zero", float(v.mean()), 0.0, 5 / math.sqrt(n))
+    check(f"G {k}: sample variance is one (kurtosis {KURT[k]:.3g}, so a wide tolerance)",
+          float(v.var()), 1.0, 5 * math.sqrt((KURT[k] - 1) / n))
+    for x in [-3.0, -1.5, -0.5, 0.5, 1.5, 3.0]:
+        pw = float(CDF[k](x))
+        check(f"G {k}: F({x:+.1f}) against the closed form", float((v <= x).mean()), pw,
+              5 * math.sqrt(pw * (1 - pw) / n))
+    # The laboratory draws the two coordinates of one observation as
+    # consecutive samples, so independence is tested on disjoint pairs. Zero
+    # correlation does not test it: a stream that handed both coordinates the
+    # same wide component is uncorrelated and dependent, and such a version of
+    # the sampler passes a correlation check untouched. The test that fails it
+    # is the joint tail frequency against the product of the marginals, which
+    # that version raises from 0.0018 to about 0.008 on the impulsive model.
+    a, b2 = v[0::2], v[1::2]
+    npair = len(a)
+    check(f"G {k}: consecutive draws are uncorrelated",
+          float(np.corrcoef(a, b2)[0, 1]), 0.0, 5 / math.sqrt(npair))
+    pm = float((np.abs(v) > 1.5).mean())
+    joint = float(((np.abs(a) > 1.5) & (np.abs(b2) > 1.5)).mean())
+    check(f"G {k}: the two coordinates of one observation are independent in the tail",
+          joint, pm * pm, 5 * math.sqrt(pm * pm * (1 - pm * pm) / npair))
+
+# Binary antipodal at distance d with the midpoint threshold: the error is one
+# tail of one coordinate. The two closed forms are written out here rather than
+# read from the laboratory, and the two literals below come from a numerical
+# integration of the same two densities.
+for d, s2 in [(2.0, 0.05), (1.0, 0.08), (2.0, 0.02)]:
+    s = math.sqrt(s2)
+    want = {"gauss": Qs(d / (2 * s)),
+            "laplace": 0.5 * math.exp(-d / (math.sqrt(2) * s)),
+            "mix": (1 - ME) * Qs(d / (2 * s * MV)) + ME * Qs(d / (2 * s * MV * math.sqrt(MK)))}
+    for k in ["gauss", "laplace", "mix"]:
+        got = float((NOISE[k] * s > d / 2).mean())
+        tol = max(5 * math.sqrt(max(want[k], 1e-9) * (1 - want[k]) / n), 1e-5)
+        check(f"G {k}: binary antipodal error at d={d}, N0/2={s2} against the closed form",
+              got, want[k], tol)
+check("G laplace: closed form at d=2, N0/2=0.05 against an independently computed 0.000895881417",
+      0.5 * math.exp(-2.0 / (math.sqrt(2) * math.sqrt(0.05))), 0.000895881417, 1e-9)
+check("G impulsive: closed form at d=2, N0/2=0.05 against an independently computed 0.002640619898",
+      (1 - ME) * Qs(2.0 / (2 * math.sqrt(0.05) * MV))
+      + ME * Qs(2.0 / (2 * math.sqrt(0.05) * MV * math.sqrt(MK))), 0.002640619898, 1e-9)
+
+# The ordering the laboratory is built to show: at high Es/N0 the tail decides,
+# and the widest tail carries the most errors at the same noise power. QPSK,
+# minimum-distance decisions taken here in NumPy.
+QP = np.array(js["sets"]["qpsk"]["pts"])
+half = n // 2
+for db in [14, 18]:
+    sg = math.sqrt(10 ** (-db / 10) / 2)
+    rate = {}
+    for k in ["gauss", "laplace", "mix"]:
+        obs = QP[0] + sg * np.stack([NOISE[k][:half], NOISE[k][half:2 * half]], 1)
+        rate[k] = float((np.linalg.norm(obs[:, None] - QP[None], axis=2).argmin(1) != 0).mean())
+    truth(f"G QPSK at {db} dB, {half} trials: impulsive errs ({rate['mix']:.5f}) above "
+          f"Laplace ({rate['laplace']:.5f}) above Gaussian ({rate['gauss']:.5f})",
+          rate["mix"] > rate["laplace"] > rate["gauss"] or
+          (rate["mix"] > rate["laplace"] and rate["gauss"] == 0.0))
 
 print(f"\n{passed} passed, {failed} failed")
 raise SystemExit(1 if failed else 0)

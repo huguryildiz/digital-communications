@@ -61,6 +61,9 @@ const fs = require('fs');
 global.LABS = {KIT:{T:s=>s, M:s=>s, F:(v,d=3)=>String(v), GH:()=>v=>v, el:()=>null, gcd:(a,b)=>1,
   transport(){}, runbar:()=>''}};
 global.PLOT = {COL:{dec:{}}, labelScale:()=>1};
+/* The laboratories that take a finger drag register a touch guard on the
+   document as they load, so a stub is needed before the file is evaluated. */
+global.document = {addEventListener(){}};
 global.APP = {state:{layout:'wide', motion:'full'}};
 eval(fs.readFileSync(process.argv[1], 'utf8'));
 const X = LABS.X.core, Y = LABS.Y.core, H = LABS.H.core, Z = LABS.Z.core, BW = LABS.BW.core;

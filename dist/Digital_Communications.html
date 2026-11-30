@@ -7914,7 +7914,13 @@ Object.assign(LABS, (function(){
    G · Constellations and decision regions (section 4.3) — the reader chooses
        a constellation, drags its points and sets the noise; the regions are
        drawn from the minimum-distance rule, the observations are scattered and
-       counted, and the count is set beside the union bound.
+       counted, and the count is set beside the union bound. The noise
+       distribution is a control of its own: Gaussian, Laplace, or one sample
+       in a hundred from a bell a hundred times wider in power, all three at
+       the same variance N0/2 in each coordinate. The union bound on the card
+       stays the Gaussian one, so raising Es/N0 under the widest tail carries
+       the count above a bound the module has just proved, which is where the
+       Gaussian assumption in that bound becomes visible.
    W · Error bounds against simulation (section 4.4) — the general union
        bound, the intelligent union bound, the nearest-neighbour form, the
        minimum-distance bound and the exponential bound against Es/N0, with a
@@ -7966,6 +7972,31 @@ Object.assign(LABS, (function(){
     return x >= 0 ? r : 2-r;
   }
   const Q = x => 0.5*erfc(x/Math.SQRT2);
+
+  /* ---- noise models -------------------------------------------------------
+     One noise coordinate from each of three distributions, every stream at
+     unit variance, so a laboratory scales them all by the same sigma and
+     reads its error rates at one noise power. Coordinates are drawn
+     independently, and for the contaminated Gaussian the wide component is
+     chosen for each coordinate on its own. A model that switched the whole
+     vector at once would be isotropic, and its own detector would be the
+     minimum-distance detector again, which is the one thing worth seeing
+     here that it would hide.
+       Laplace: Var = 2 b^2, so b = 1/sqrt(2) carries unit variance.
+       Contaminated: Var = [(1-e) + e K] v^2, so v^2 = 1/[(1-e) + e K]. */
+  const MIX_E = 0.01, MIX_K = 100;
+  const MIX_V = Math.sqrt(1/((1-MIX_E) + MIX_E*MIX_K));
+  const NOISE = [['gauss','Gaussian'],['laplace','Laplace'],['mix','impulsive']];
+  function noiseStream(model, r){
+    const z = normalStream(r);
+    /* The inverse of the Laplace distribution function, from one uniform. */
+    if(model === 'laplace'){ const b = 1/Math.SQRT2;
+      return () => { const u = r() - 0.5;
+        return -b*Math.sign(u)*Math.log(Math.max(1e-12, 1 - 2*Math.abs(u))); }; }
+    if(model === 'mix') return () => { const wide = r() < MIX_E;
+      return MIX_V*(wide ? Math.sqrt(MIX_K) : 1)*z(); };
+    return z;
+  }
 
   /* A probability as TeX: four decimals down to 0.01, then three figures
      times a power of ten. */
@@ -8576,7 +8607,7 @@ Object.assign(LABS, (function(){
      ======================================================================= */
   const G = (() => {
     const GSETS = ['binary','pam4','qpsk','psk8','qam16'];
-    let st = { set:'qpsk', esn0:10 };
+    let st = { set:'qpsk', esn0:10, noise:'gauss' };
     const NTRIAL = 4000;
     let custom = null, drag = -1, view = null;
 
@@ -8591,8 +8622,10 @@ Object.assign(LABS, (function(){
 
       /* The measurement: pick a symbol, add noise, take the nearest point.
          One seed for the whole run, so the count moves smoothly as a point
-         is dragged. */
-      const r = rng(4242), nz = normalStream(rng(20260802));
+         is dragged. The noise stream changes with the model, the scale does
+         not: every model carries variance N0/2 in each coordinate, so the
+         three counts are read at one noise power. */
+      const r = rng(4242), nz = noiseStream(st.noise, rng(20260802));
       let wrong = 0; const scatter = [];
       for(let t=0;t<nTrial;t++){
         const i = Math.min(g.M-1, Math.floor(r()*g.M));
@@ -8626,19 +8659,50 @@ Object.assign(LABS, (function(){
         <div><dt>$N_{\\min}Q$ form</dt><dd>${pH(B.nearest)}</dd></div>`);
 
       const sd = Math.sqrt(Math.max(B.general,1e-9)*nTrial);
+      const gaussian = st.noise === 'gauss';
+      /* What the chosen model is, and where it is declared. The two
+         non-Gaussian cards carry the second sentence because the course
+         derives the observation vector from a Gaussian process, and that
+         derivation is not inherited here. */
+      const model = gaussian
+        ? `Each coordinate of the noise is Gaussian with variance $N_0/2$, independent of the other. Here the minimum-distance rule is the maximum-likelihood rule.`
+        : st.noise === 'laplace'
+        ? `Each coordinate follows the Laplace law $p(n)=e^{-|n|/b}/2b$ at the same variance $N_0/2$, so $b=\\sqrt{N_0}/2$. The noise is set in these coordinates, and a non-Gaussian process need not give independent coordinates at the waveform level.`
+        : `One coordinate sample in a hundred comes from a bell a hundred times wider in power, at the same variance $N_0/2$. The noise is set in these coordinates, and a non-Gaussian process need not give independent coordinates at the waveform level.`;
       root.querySelector('.derive:not(.verdict)').innerHTML = M(`
         <div class="eq"><span class="eq-label">Union bound</span>${T(
-          `P_e\\le\\tfrac{1}{M}\\textstyle\\sum_{m}\\sum_{j\\ne m}Q\\big(d_{mj}/\\sqrt{2N_0}\\big)`, true)}</div>`);
-      root.querySelector('.verdict').innerHTML = M(`
-        ${ B.general > 0.5
+          `P_e\\le\\tfrac{1}{M}\\textstyle\\sum_{m}\\sum_{j\\ne m}Q\\big(d_{mj}/\\sqrt{2N_0}\\big)`, true)}</div>
+        <div class="note def"><span class="note-h">Noise model</span>${model}</div>`);
+      /* Three cases, not two. `above` is the comparison the card speaks about,
+         and `over` is the same comparison with three standard deviations of
+         room, which is the one worth calling a crossing. Between them the
+         count has passed the sum by less than the scatter of a count, and a
+         card that said either "above" or "below" there would be wrong. The
+         binary set at low Es/N0 and the four-level set in the middle of its
+         range both sit in that gap. */
+      const above = wrong > B.general*nTrial;
+      const over = wrong > B.general*nTrial + 3*sd;
+      const verdict =
+        B.general > 0.5
           ? `<div class="note warn"><span class="note-h">Bound above one half</span>The terms overlap so much that their sum says almost nothing. Raise $E_s/N_0$.</div>`
-          : wrong > B.general*nTrial + 3*sd
+        : gaussian && over
           ? `<div class="note err"><span class="note-h">Count above the bound</span>A bound holds for the true rate. A count of a few errors scatters, so a small excess is chance.</div>`
-          : `<div class="note ok"><span class="note-h">Bound above, count below</span>The sum counts twice a point that is nearer to two wrong symbols.</div>`}`);
+        : over
+          ? `<div class="note err"><span class="note-h">Bound broken</span>The inequality $P(\\bigcup_j A_j)\\le\\sum_j P(A_j)$ holds for any noise. The $Q$ term inside the sum is the Gaussian answer, so the sum is no bound here.</div>`
+        : gaussian && above
+          ? `<div class="note warn"><span class="note-h">Count just above the bound</span>The count has passed the sum by less than its own scatter. A bound holds for the true rate, not for one count.</div>`
+        : above
+          ? `<div class="note warn"><span class="note-h">Count just above the sum</span>The count has passed the sum by less than its own scatter. Raise $E_s/N_0$ to put the crossing beyond doubt.</div>`
+        : gaussian
+          ? `<div class="note ok"><span class="note-h">Bound above, count below</span>The sum counts twice a point that is nearer to two wrong symbols.</div>`
+          : `<div class="note ok"><span class="note-h">Below a Gaussian bound</span>The count sits under the sum, but the sum is still the Gaussian answer. Raise $E_s/N_0$ until the count crosses it.</div>`;
+      root.querySelector('.verdict').innerHTML = M(verdict);
 
       root.querySelectorAll('[data-out]').forEach(o=>{ o.textContent = String(st[o.dataset.out]); });
       root.querySelectorAll('[data-seg=set]').forEach(b=>
         b.setAttribute('aria-pressed', String(b.dataset.val===st.set)));
+      root.querySelectorAll('[data-seg=noise]').forEach(b=>
+        b.setAttribute('aria-pressed', String(b.dataset.val===st.noise)));
     }
 
     /* Pointer position in data coordinates, read through the figure drawn
@@ -8661,7 +8725,8 @@ Object.assign(LABS, (function(){
     document.addEventListener('touchstart', e=>{ if(drag >= 0) e.preventDefault(); }, {passive:false});
     document.addEventListener('touchmove',  e=>{ if(drag >= 0) e.preventDefault(); }, {passive:false});
 
-    return { core:{ unitSet, geometry, bounds, Q }, mount(root){
+    return { core:{ unitSet, geometry, bounds, Q, noiseStream,
+                    mix:{ e:MIX_E, K:MIX_K, v:MIX_V } }, mount(root){
       root.innerHTML = M(`
         <div class="cols c-7-5" style="gap:40px">
           <div class="col stack"><div class="plots"></div><div class="verdict derive"></div></div>
@@ -8669,6 +8734,8 @@ Object.assign(LABS, (function(){
             <div class="ctrls">
               <div class="ctrl" style="grid-column:1/-1"><label><span>Set</span><span class="seg">
                 ${GSETS.map(k=>`<button data-seg="set" data-val="${k}">${SETS[k].label}</button>`).join('')}</span></label></div>
+              <div class="ctrl" style="grid-column:1/-1"><label><span>Noise</span><span class="seg">
+                ${NOISE.map(([k,l])=>`<button data-seg="noise" data-val="${k}">${l}</button>`).join('')}</span></label></div>
               <div class="ctrl"><label><span>$E_s/N_0$, dB</span><span class="val" data-out="esn0">10</span></label>
                 <input type="range" data-v="esn0" min="0" max="20" step="1" value="10"></div>
               <div class="ctrl"><label><span>Points</span><span class="seg">
@@ -8682,6 +8749,8 @@ Object.assign(LABS, (function(){
       root.addEventListener('click', e=>{
         const b = e.target.closest('[data-seg=set]');
         if(b){ st.set = b.dataset.val; custom = null; draw(root); return; }
+        const nb = e.target.closest('[data-seg=noise]');
+        if(nb){ st.noise = nb.dataset.val; draw(root); return; }
         if(e.target.closest('[data-do=reset]')){ custom = null; draw(root); }
       });
       const plots = root.querySelector('.plots');
