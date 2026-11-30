@@ -2,3 +2,6 @@
 numpy==2.5.3
 scipy>=1.14,<2
 sympy==1.14.0
+# Imported by the Python programs on the code pages, which verify/code_check.py runs; no script
+# here imports it, so a missing matplotlib fails that gate's Python half on the import alone.
+matplotlib>=3.8,<4
