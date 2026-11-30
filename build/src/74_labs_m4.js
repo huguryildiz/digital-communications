@@ -710,7 +710,11 @@ Object.assign(LABS, (function(){
       pts.forEach((p,k)=>a.point(p[0],p[1],{color:SC[cols[k]], r:drag===k?9:7.5, ring:P.COL.plate, ringw:2}));
       view = { xr:a.o.xr, yr:a.o.yr, x0:a.x0, x1:a.x1, y0:a.y0, y1:a.y1, W:a.W, H:a.H };
 
-      root.querySelector('.plots').innerHTML = `<div class="plot-wrap" style="cursor:grab;touch-action:${ph?'pan-y':'none'}">${a.svg()}</div>`;
+      /* The figure takes a drag in both directions, so it never offers the
+         browser a vertical pan: with pan-y the browser turns a downward drag
+         into a scroll and cancels the pointer. The page is scrolled from the
+         cards beside and below the figure. */
+      root.querySelector('.plots').innerHTML = `<div class="plot-wrap" style="cursor:grab;touch-action:none">${a.svg()}</div>`;
 
       root.querySelector('.ro').innerHTML = M(`
         <div><dt>Average energy</dt><dd>${N(g.Eavg,3)}</dd></div>
@@ -746,6 +750,15 @@ Object.assign(LABS, (function(){
       return [view.xr[0] + (q.x-view.x0)/(view.x1-view.x0)*(view.xr[1]-view.xr[0]),
               view.yr[0] + (view.y0-q.y)/(view.y0-view.y1)*(view.yr[1]-view.yr[0]), m.a];
     }
+
+    /* A finger drag that runs down the screen is taken for a scroll by the
+       browser as soon as the wrapper allows one, and the pointer is cancelled
+       mid-gesture. While a point is held, the figure owns the touch; with no
+       point held the page still scrolls. The svg under the finger is replaced
+       on every redraw and a touch event from a detached node never reaches the
+       figure, so the guard sits on the document and is registered once. */
+    document.addEventListener('touchstart', e=>{ if(drag >= 0) e.preventDefault(); }, {passive:false});
+    document.addEventListener('touchmove',  e=>{ if(drag >= 0) e.preventDefault(); }, {passive:false});
 
     return { core:{ unitSet, geometry, bounds, Q }, mount(root){
       root.innerHTML = M(`

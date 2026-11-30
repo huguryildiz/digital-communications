@@ -407,7 +407,9 @@ Object.assign(LABS, (function(){
       if(ph){
         root.querySelector('.plots').innerHTML = chipRow
           + `<div class="plot-wrap">${a1.svg()}</div>${legendRow(lgA)}<div class="plot-wrap">${a2.svg()}</div>${legendRow(lgB)}`
-          + `<div class="plot-wrap" data-plane style="touch-action:pan-y">${ac.svg()}</div>`;
+          /* The plane takes a drag in both directions; pan-y would let the
+             browser turn a downward drag into a scroll and cancel it. */
+          + `<div class="plot-wrap" data-plane style="touch-action:none">${ac.svg()}</div>`;
       } else {
         const both = `<svg viewBox="0 0 ${W1} ${hA+hB}" xmlns="http://www.w3.org/2000/svg" role="img">${nest(a1.svg(),W1,0,hA)}${nest(a2.svg(),W1,hA,hB)}</svg>`;
         root.querySelector('.plots').innerHTML = chipRow
@@ -470,6 +472,15 @@ Object.assign(LABS, (function(){
 
     const core = { table, symbols, NB, DEF,
       burst:(I,Qq,fc,t)=>I*Math.cos(2*Math.PI*fc*t) - Qq*Math.sin(2*Math.PI*fc*t) };
+
+    /* A finger drag that runs down the screen is taken for a scroll by the
+       browser as soon as the wrapper allows one, and the pointer is cancelled
+       mid-gesture. While the point is held, the figure owns the touch; with no
+       point held the page still scrolls. The svg under the finger is replaced
+       on every redraw and a touch event from a detached node never reaches the
+       figure, so the guard sits on the document and is registered once. */
+    document.addEventListener('touchstart', e=>{ if(drag) e.preventDefault(); }, {passive:false});
+    document.addEventListener('touchmove',  e=>{ if(drag) e.preventDefault(); }, {passive:false});
 
     return { core, mount(root){
       const seg = keys => keys.map(kk=>`<button data-seg="sch" data-val="${kk}">${SCH[kk].label}</button>`).join('');
