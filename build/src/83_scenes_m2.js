@@ -1332,7 +1332,12 @@ function figIsiLink(v){
   const yc = 44, bh = 42, by = yc-bh/2;
   const box = [[34,66],[140,60],[238,60],[376,56],[464,30],[528,68]];
   const it = [
-    {t:'arrow',x1:4,y1:yc,x2:34,y2:yc,label:'b_k',tex:true,color:C.ink},
+    /* The input arrow is the shortest in the chain and the moving dot starts
+       on it, so its name is set higher than a label the arrow carries itself,
+       which the dot would otherwise touch. The size, colour and centre are
+       the ones an arrow label is given. */
+    {t:'arrow',x1:4,y1:yc,x2:34,y2:yc,color:C.ink},
+    {t:'text',x:19,y:yc-16,label:'b_k',tex:true,fs:15,color:C.ink},
     {t:'box',x:34,y:by,w:66,h:bh,label:'PAM',fs:15},
     {t:'arrow',x1:100,y1:yc,x2:140,y2:yc,label:'a_k',tex:true,color:C.in},
     {t:'box',x:140,y:by,w:60,h:bh,label:'g(t)',tex:true},

@@ -583,7 +583,12 @@ function figExGsPskC(){
   for(let i=0;i<8;i++){
     const u = Math.PI*i/4, x = Math.cos(u), y = Math.sin(u);
     a.point(x, y, {color:C.in, r:6.5});
-    a.note(1.19*x, 1.19*y - 0.05, '\\mathbf{s}_'+i, {tex:true, fs:15, color:C.in,
+    /* The baseline sits a little under the radial position, which lifts the
+       glyphs clear of the point beside or above them. The label at the foot
+       of the circle is the one case where the glyphs grow back towards their
+       point, so there the baseline drops further instead. */
+    const below = Math.abs(x) <= 0.3 && y < 0;
+    a.note(1.19*x, 1.19*y - (below ? 0.16 : 0.05), '\\mathbf{s}_'+i, {tex:true, fs:15, color:C.in,
       anchor: x > 0.3 ? 'start' : x < -0.3 ? 'end' : 'middle'});
   }
   return a.svg();
