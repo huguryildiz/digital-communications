@@ -175,18 +175,18 @@ const note = m => console.log('  ' + m);
     for (const k of Object.keys(facts))
       if (shown[k] !== facts[k]) problems.push('the cover says ' + shown[k] + ' ' + k + '; the artifact has ' + facts[k]);
 
-    /* The three document cards each download a published PDF, never the
+    /* The three document cards each open a published PDF in a new tab, never the
        instructor edition, and each card's page images load. */
     const cards = await page.evaluate(() => [...document.querySelectorAll('.doc')].map(a => ({
       href: a.getAttribute('href'),
-      download: a.hasAttribute('download'),
+      newTab: a.target === '_blank' && !a.hasAttribute('download'),
       imgs: [...a.querySelectorAll('img')].filter(i => i.complete && i.naturalWidth > 0).length
     })));
     note('cover cards ' + cards.length + ' · with both images ' + cards.filter(c => c.imgs === 2).length);
     if (cards.length !== 3) problems.push('the cover shows ' + cards.length + ' document cards, not 3');
     for (const c of cards) {
       if (/instructor/i.test(c.href)) problems.push('a cover card links the instructor edition');
-      if (!/\.pdf$/i.test(c.href) || !c.download) problems.push('the ' + c.href + ' card is not a PDF download');
+      if (!/\.pdf$/i.test(c.href) || !c.newTab) problems.push('the ' + c.href + ' card is not a PDF that opens in a new tab');
       if (c.imgs !== 2) problems.push('an image on the ' + c.href + ' card did not load');
     }
 
