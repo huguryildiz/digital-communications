@@ -856,7 +856,53 @@ def _ss_figs():
     mountCourseMap(host);
     if(sc.slide) toneCards(host);
     fitScene();
+    playOpener(host, sc);
     chrome(sc);
+  }
+
+  /* A module opening builds itself once on arrival: the figure is laid down
+     from left to right, strokes drawn and labels faded in, then the result
+     cards fade in turn. Redrawing the same scene (a theme switch) does not
+     replay it, and every animation ends on the printed figure. */
+  let OPENED = null;
+  function playOpener(host, sc){
+    // only module openings, once per visit
+    if(!/^m\d+-open$/.test(sc.id)){ OPENED = null; return; }
+    if(OPENED === sc.id) return;
+    OPENED = sc.id;
+    if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const SEL = 'line,path,polyline,polygon,rect,circle,ellipse,text,foreignObject,image,use';
+    const SKIP = 'defs,clipPath,mask,marker,pattern,symbol';
+    host.querySelectorAll('figure.fig > svg').forEach(svg => {
+      const box = svg.getBoundingClientRect();
+      if(!box.width) return;
+      // a figure that already carries its own motion keeps it
+      if(Array.from(svg.querySelectorAll('*')).some(e => getComputedStyle(e).animationName !== 'none')) return;
+      // leaf shapes only: a text inside a text, or a shape inside a definition, is left alone
+      const els = Array.from(svg.querySelectorAll(SEL)).filter(el =>
+        !el.parentElement.closest(SEL + ',' + SKIP) && !/\bmtf-/.test(el.getAttribute('class')||''));
+      els.forEach(el => {
+        const r = el.getBoundingClientRect();
+        // a background panel as wide as the figure stays put
+        if(r.width > box.width * .9 && r.height > box.height * .5) return;
+        // the delay follows the element's left edge: the figure builds left to right
+        const t = .25 + 1.7 * Math.max(0, Math.min(1, (r.left - box.left) / box.width));
+        const cs = getComputedStyle(el), tag = el.tagName.toLowerCase();
+        // a label is not a mark: it fades, a little after the stroke it names
+        const mark = /^(line|path|polyline|polygon|rect|circle|ellipse)$/.test(tag);
+        el.style.setProperty('--op-d', (t + (mark ? 0 : .3)).toFixed(2) + 's');
+        const stroked = cs.stroke && cs.stroke !== 'none' && parseFloat(cs.strokeWidth) > 0;
+        const dashed = cs.strokeDasharray && cs.strokeDasharray !== 'none';
+        const open = (tag==='line' || tag==='polyline' || tag==='path') && (cs.fill==='none' || tag==='line');
+        if(stroked && open && !dashed){ el.setAttribute('pathLength','1'); el.classList.add('op-draw'); }
+        else el.classList.add(mark ? 'op-pop' : 'op-fade');
+      });
+    });
+    // the cards beside the figure fade in one after another once the figure is down
+    host.querySelectorAll('.scene-inner .note').forEach((n, i) => {
+      n.style.setProperty('--op-d', (.5 + i * .35).toFixed(2) + 's');
+      n.classList.add('op-rise');
+    });
   }
 
   /* No two cards on a slide share a colour (DESIGN.md, Information card). A
