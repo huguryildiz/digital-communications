@@ -717,9 +717,9 @@ window.C3 = [
  ['Step 2 — the second axis','$\\psi_1$ is zero on $[2,3)$ and $s_2$ is zero on $[0,2)$, so their product is zero at every $t$:'
   +'$$s_{21}=\\int s_2(t)\\psi_1(t)\\,dt=0.$$'
   +'Nothing is taken off $s_2$, so the remainder is the signal itself, and scaling it to unit energy leaves it unchanged:'
-  +'$$g_2(t)=s_2(t)-s_{21}\\psi_1(t)=s_2(t),\\qquad E_{g_2}=\\int_2^{3}1^{2}\\,dt=1,\\qquad \\psi_2(t)=\\frac{g_2(t)}{\\sqrt{E_{g_2}}}=s_2(t).$$'],
+  +'$$\\begin{aligned}g_2(t)&=s_2(t)-s_{21}\\psi_1(t)=s_2(t),\\\\E_{g_2}&=\\int_2^{3}1^{2}\\,dt=1,\\\\\\psi_2(t)&=\\frac{g_2(t)}{\\sqrt{E_{g_2}}}=s_2(t).\\end{aligned}$$'],
  ['Step 3 — the third signal','Each integral runs over the interval where its basis function is non-zero:'
-  +'$$s_{31}=\\int s_3(t)\\psi_1(t)\\,dt=\\int_0^{2}1\\cdot\\tfrac{1}{\\sqrt2}\\,dt=\\sqrt2,\\qquad s_{32}=\\int s_3(t)\\psi_2(t)\\,dt=\\int_2^{3}1\\cdot1\\,dt=1.$$'
+  +'$$\\begin{aligned}s_{31}&=\\int s_3(t)\\psi_1(t)\\,dt=\\int_0^{2}1\\cdot\\tfrac{1}{\\sqrt2}\\,dt=\\sqrt2,\\\\s_{32}&=\\int s_3(t)\\psi_2(t)\\,dt=\\int_2^{3}1\\cdot1\\,dt=1.\\end{aligned}$$'
   +'The two projections put back a pulse of height $1$ on $[0,2)$ and on $[2,3)$, which is $s_3$ itself:'
   +'$$g_3(t)=s_3(t)-s_{31}\\psi_1(t)-s_{32}\\psi_2(t)=s_3(t)-\\sqrt2\\cdot\\tfrac{1}{\\sqrt2}-1\\cdot1=0.$$'
   +'A zero remainder adds no axis, so the basis stops at two.'],
@@ -769,7 +769,7 @@ window.C3 = [
   +'$$\\psi_2(t)=\\frac{g_2(t)}{\\sqrt{E_{g_2}}}=\\sqrt{\\frac{2}{T}}\\,\\sin(2\\pi f_ct).$$'
   +'Every later signal is already a sum of $\\psi_1(t)$ and $\\psi_2(t)$, so $g_i(t)=0$ for $i\\ge2$ and the basis stops at two.'],
  ['Step 3 — the coordinates','Each integral keeps one term of Step 0 and drops the other, because the two basis functions are orthogonal:'
-  +'$$s_{i1}=\\int_0^{T}s_i(t)\\psi_1(t)\\,dt=A\\sqrt{\\tfrac{T}{2}}\\,\\cos\\tfrac{\\pi i}{4},\\qquad s_{i2}=\\int_0^{T}s_i(t)\\psi_2(t)\\,dt=A\\sqrt{\\tfrac{T}{2}}\\,\\sin\\tfrac{\\pi i}{4}.$$'],
+  +'$$\\begin{aligned}s_{i1}&=\\int_0^{T}s_i(t)\\psi_1(t)\\,dt=A\\sqrt{\\tfrac{T}{2}}\\,\\cos\\tfrac{\\pi i}{4},\\\\s_{i2}&=\\int_0^{T}s_i(t)\\psi_2(t)\\,dt=A\\sqrt{\\tfrac{T}{2}}\\,\\sin\\tfrac{\\pi i}{4}.\\end{aligned}$$'],
  ['Solution','With $E=A^{2}T/2$ the eight vectors are'
   +'$$\\mathbf{s}_i=\\sqrt{E}\\left(\\cos\\tfrac{\\pi i}{4},\\ \\sin\\tfrac{\\pi i}{4}\\right),\\qquad i=0,\\ldots,7.$$'
   +'They are eight points on one circle of radius $\\sqrt{E}$, one every $\\pi/4$. Two neighbours are $d_{\\min}=2\\sqrt{E}\\sin(\\pi/8)=0.765\\sqrt{E}$ apart.'],

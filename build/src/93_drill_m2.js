@@ -777,7 +777,7 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
      +'<b>Solution — (c).</b> A “0” is wrong when $N>2.6$. A “1” is wrong when $4+N<2.6$, that is $N<-1.4$. $$P(e\\mid 0)=\\frac{2.4^{2}}{50}=0.1152,\\qquad P(e\\mid 1)=\\frac{3.6^{2}}{50}=0.2592$$ '
      +'$$P_b=0.6(0.1152)+0.4(0.2592)=0.06912+0.10368=0.1728$$<br>'
      +'<b>Check.</b> $P_b$ at the optimum is the area under the smaller weighted density. On $[-1,2.6]$ it is $0.4(1+y)/25$, and on $[2.6,5]$ it is $0.6(5-y)/25$. '
-     +'$$\\int_{-1}^{2.6}\\frac{0.4(1+y)}{25}\\,dy=0.016\\cdot\\frac{3.6^{2}}{2}=0.10368,\\qquad\\int_{2.6}^{5}\\frac{0.6(5-y)}{25}\\,dy=0.024\\cdot\\frac{2.4^{2}}{2}=0.06912$$ The sum is $0.1728$.',
+     +'$$\\begin{aligned}\\int_{-1}^{2.6}\\frac{0.4(1+y)}{25}\\,dy&=0.016\\cdot\\frac{3.6^{2}}{2}=0.10368,\\\\\\int_{2.6}^{5}\\frac{0.6(5-y)}{25}\\,dy&=0.024\\cdot\\frac{2.4^{2}}{2}=0.06912\\end{aligned}$$ The sum is $0.1728$.',
   figSol: () => dens({xr:[-6,10], top:0.12, f0: y=>0.6*tri(5)(y), f1: y=>0.4*tri(5)(y-4), lams:[2.6], dec1: y=>y>2.6, xs:2,
     notes:[[-0.3,1.06,'0.6\\,f_Y(y\\mid 0)','end'],[4.3,0.8,'0.4\\,f_Y(y\\mid 1)','start'],[2.6,1.3,'\\lambda=2.6','middle','k']]}),
   err:'Common error: comparing the unweighted densities and getting $\\lambda=2$. The priors multiply the densities before they are compared.',
@@ -862,7 +862,7 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
   sol:'<b>Given.</b> $p_0=0.6$ and $p_1=0.4$. $Y\\sim\\mathcal{N}(0,1)$ given “0” and $Y\\sim\\mathcal{N}(3,4)$ given “1”.<br>'
      +'<b>Find.</b> The two conditional PDFs, the decision rule, and $P_b$.<br>'
      +'<b>Method.</b> Set the weighted densities equal and take logarithms. The variances differ, so the $y^{2}$ terms do not cancel. The result is a quadratic with two roots.<br>'
-     +'<b>Solution — (a).</b> $$f_Y(y\\mid 0)=\\frac{1}{\\sqrt{2\\pi}}e^{-y^{2}/2}=0.3989\\,e^{-y^{2}/2},\\qquad f_Y(y\\mid 1)=\\frac{1}{\\sqrt{2\\pi(4)}}e^{-(y-3)^{2}/8}=0.1995\\,e^{-(y-3)^{2}/8}$$<br>'
+     +'<b>Solution — (a).</b> $$\\begin{aligned}f_Y(y\\mid 0)&=\\frac{1}{\\sqrt{2\\pi}}e^{-y^{2}/2}=0.3989\\,e^{-y^{2}/2},\\\\f_Y(y\\mid 1)&=\\frac{1}{\\sqrt{2\\pi(4)}}e^{-(y-3)^{2}/8}=0.1995\\,e^{-(y-3)^{2}/8}\\end{aligned}$$<br>'
      +'<b>Solution — (b).</b> Set $0.6f_Y(\\lambda\\mid 0)=0.4f_Y(\\lambda\\mid 1)$. The factors in front are $0.6(0.3989)$ and $0.4(0.1995)$, whose ratio is $3$. Take logarithms and multiply by $8$. '
      +'$$\\begin{aligned}\\ln3-\\frac{\\lambda^{2}}{2}&=-\\frac{(\\lambda-3)^{2}}{8}\\\\8\\ln3-4\\lambda^{2}&=-\\lambda^{2}+6\\lambda-9\\\\3\\lambda^{2}+6\\lambda-9-8\\ln3&=0\\\\\\lambda^{2}+2\\lambda-5.930&=0\\end{aligned}$$ '
      +'The quadratic formula gives $\\lambda=-1\\pm\\sqrt{1+5.930}=-1\\pm2.632$. So $\\lambda_1=-3.632$ and $\\lambda_2=1.632$. '
@@ -911,7 +911,7 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
      +'<b>Method.</b> The priors come from the ratio: $p_0+3p_0=1$. The threshold then moves toward the less likely “0”.<br>'
      +'<b>Solution — (a).</b> $$f_Y(y\\mid 1)=0.3989\\,e^{-(y-2)^{2}/2},\\qquad f_Y(y\\mid 0)=0.3989\\,e^{-(y+2)^{2}/2}$$<br>'
      +'<b>Solution — (b).</b> $$\\begin{aligned}0.25\\,e^{-(\\lambda+2)^{2}/2}&=0.75\\,e^{-(\\lambda-2)^{2}/2}\\\\\\ln\\frac13&=\\frac{(\\lambda+2)^{2}-(\\lambda-2)^{2}}{2}=4\\lambda\\\\\\lambda&=\\frac{-1.0986}{4}=-0.2747\\end{aligned}$$ Decide “1” when $Y>-0.2747$.<br>'
-     +'<b>Solution — (c).</b> $$P(e\\mid 0)=Q(-0.2747+2)=Q(1.73)=0.04182,\\qquad P(e\\mid 1)=Q(2+0.2747)=Q(2.27)=0.01160$$ '
+     +'<b>Solution — (c).</b> $$\\begin{aligned}P(e\\mid 0)&=Q(-0.2747+2)=Q(1.73)=0.04182,\\\\P(e\\mid 1)&=Q(2+0.2747)=Q(2.27)=0.01160\\end{aligned}$$ '
      +'$$P_b=0.25(0.04182)+0.75(0.01160)=0.01046+0.00870=0.01916$$<br>'
      +'<b>Solution — (d).</b> At $\\lambda=0$ both errors are $Q(2.00)=0.02275$, so $P_b=0.02275$. The optimal threshold lowers $P_b$ by $16\\%$.<br>'
      +'<b>Check.</b> At $\\lambda=-0.2747$ the weighted densities are $0.25(0.3989)e^{-1.4884}=0.0225$ and $0.75(0.3989)e^{-2.5870}=0.0225$. They are equal.',
@@ -977,7 +977,7 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
      +'<b>Solution — (a).</b> $f_Y(y\\mid 0)=0.3989\\,e^{-y^{2}/2}$ and $f_Y(y\\mid 1)=0.3989\\,e^{-(y-3)^{2}/2}$. With equal priors $\\lambda=1.5$, midway. Each error is $Q(1.5/1)$, so $P_b=Q(1.50)=0.06681$.<br>'
      +'<b>Solution — (b).</b> Set $p_0f_Y(\\lambda\\mid 0)=p_1f_Y(\\lambda\\mid 1)$ and take logarithms. $$\\ln\\frac{p_0}{p_1}=\\frac{\\lambda^{2}-(\\lambda-3)^{2}}{2}=\\frac{6\\lambda-9}{2}=3\\lambda-4.5$$ '
      +'At $\\lambda=2$ this gives $\\ln(p_0/p_1)=1.5$, so $p_0/p_1=e^{1.5}=4.482$. With $p_1=1-p_0$, $$p_0=\\frac{4.482}{1+4.482}=0.8176,\\qquad p_1=0.1824.$$<br>'
-     +'<b>Solution — (c).</b> A “0” is wrong when $N>2$. A “1” is wrong when $3+N<2$, that is $N<-1$. $$P_b=0.8176\\,Q(2.00)+0.1824\\,Q(1.00)=0.8176(0.02275)+0.1824(0.1587)=0.01860+0.02895=0.04755$$<br>'
+     +'<b>Solution — (c).</b> A “0” is wrong when $N>2$. A “1” is wrong when $3+N<2$, that is $N<-1$. $$\\begin{aligned}P_b&=0.8176\\,Q(2.00)+0.1824\\,Q(1.00)\\\\&=0.8176(0.02275)+0.1824(0.1587)\\\\&=0.01860+0.02895=0.04755\\end{aligned}$$<br>'
      +'<b>Solution — (d).</b> At $\\lambda=1.5$ both conditional errors are $Q(1.50)=0.06681$. The weighted sum is $0.06681$ whatever the priors are. The threshold at $2$ gives $0.04755$, which is $29\\%$ lower.<br>'
      +'<b>Check.</b> At $\\lambda=2$ the weighted densities are $0.8176(0.3989)e^{-2}=0.3262(0.1353)=0.04414$ and $0.1824(0.3989)e^{-0.5}=0.07277(0.6065)=0.04414$. They are equal, so $\\lambda=2$ is optimal for this prior.',
   figSol: () => gdens(0, 3, 1, 0.8176, 2, [-3.5,6.5], {xs:1, notes:[[-0.3,1.08,'0.818\\,f_Y(y\\mid 0)','end'],[3.3,0.34,'0.182\\,f_Y(y\\mid 1)','start'],[2,1.3,'\\lambda=2','middle','k']]}),
