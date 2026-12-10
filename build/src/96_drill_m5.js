@@ -12,7 +12,7 @@
    error expression is given and the set is asked for, or two sets are
    compared at equal energy.
 
-   Six take their shape from a textbook problem (src 'Madhow P...') and keep
+   Six take their shape from a textbook problem (named in its src field) and keep
    the id of the question they replaced, the closest duplicate of one that
    stays. D5-09 (band) puts 16-QAM, QPSK and 64-QAM in one band or at one bit
    rate and prices each in power; it replaced a 16-QAM grid that D5-26 and

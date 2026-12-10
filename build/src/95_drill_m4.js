@@ -3,7 +3,7 @@
 
    Thirty questions in the form of the midterm and final examinations. Six
    shapes, one per type below. Three questions take their shape from a
-   textbook problem (src 'Madhow P6.xx') and keep the id of the question they
+   textbook problem (named in its src field) and keep the id of the question they
    replaced: D4-04 (bound), D4-05 (mismatch) and D4-26 (erasure).
 
      binary  — two drawn waveforms in white Gaussian noise, the correlator or
