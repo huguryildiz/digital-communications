@@ -2225,8 +2225,8 @@ codeScene('m6-code-channel', 'Channels', 'Channels in code',
     {t:'fig', frame:true, grow:true, sketch:{label:'Draw $C(p)$'}, svg:figBSCcap,
       caption:'Draw the capacity of the BSC against $p$ over the faint $H_b(p)$, then reveal it.'}
   ], right:[
-    {t:'eq', label:'Derivation', tex:'\\begin{aligned}I(X;Y)&=H(Y)-H(Y\\mid X)\\\\&=H(Y)-H_b(p)\\le1-H_b(p)\\end{aligned}',
-      note:'$H(Y\\mid X)=H_b(p)$ whatever the input. Equal inputs make $H(Y)=1$.'},
+    {t:'eq', label:'Derivation', tex:'\\begin{aligned}H(Y\\mid X)&=\\sum_xP(x)\\,H(Y\\mid X=x)=H_b(p)\\\\P(Y=0)&=q(1-p)+(1-q)p=\\tfrac12\\ \\text{ at }q=\\tfrac12\\\\I(X;Y)&=H(Y)-H_b(p)\\le1-H_b(p)\\end{aligned}',
+      note:'Each input flips with the same $p$, so every row has entropy $H_b(p)$. A binary $Y$ has $H(Y)\\le1$, with equality when its two values are equally likely.'},
     {t:'reveal', at:1, items:[
       {t:'eq', result:true, label:'Key result · BSC capacity', tex:'C=1-H_b(p)'}]},
     {t:'reveal', at:2, items:[

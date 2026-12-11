@@ -949,13 +949,13 @@ const SC = [
       svg:figEnergy,
       caption:'Drag the angle between $\\mathbf{s}_1$ and $\\mathbf{s}_2$. Both stay on the circle of radius $\\sqrt2$, so both energies stay $2$. Only their distance $d$ changes.'}
   ], right:[
-    {t:'eq', label:'Energy', tex:'E_i=\\int_0^{T}s_i^{2}(t)\\,dt=\\sum_{j=1}^{N}s_{ij}^{2}=\\|\\mathbf{s}_i\\|^{2}',
-      note:'Put $y=x$ in the key result. Energy is the squared distance from the point to the origin.'},
+    {t:'eq', label:'Energy', tex:'\\begin{aligned}E_i&=\\int_0^{T}\\Bigl(\\sum_{j}s_{ij}\\psi_j(t)\\Bigr)\\Bigl(\\sum_{k}s_{ik}\\psi_k(t)\\Bigr)dt\\\\&=\\sum_{j}\\sum_{k}s_{ij}s_{ik}\\int_0^{T}\\psi_j\\psi_k\\,dt=\\sum_{j=1}^{N}s_{ij}^{2}=\\|\\mathbf{s}_i\\|^{2}\\end{aligned}',
+      note:'Expand the square. Orthonormality keeps only the terms with $k=j$. Energy is the squared distance to the origin.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Distance', tex:'d_{ik}^{2}=\\|\\mathbf{s}_i-\\mathbf{s}_k\\|^{2}=\\int_0^{T}\\bigl(s_i(t)-s_k(t)\\bigr)^{2}dt',
         note:'Apply the key result to the difference $s_i-s_k$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'warn', head:'Distance, not energy', html:'Noise moves the received point. Two points far apart are hard to confuse, so $d$ decides the error rate. Module 4 derives the rule.'}]},
+      {t:'note', kind:'warn', head:'Distance, not energy', html:'Noise moves the received point. The distance $d$, not the energy, decides the error rate.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'$\\mathbf{s}_1=(1,1)$ and $\\mathbf{s}_2=(1,-1)$.<div class="nsep"></div>What is $d_{12}$?',
         ask:{key:'m3-energy', choices:['$\\sqrt2$','$2$','$4$'], answer:1,

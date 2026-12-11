@@ -979,9 +979,10 @@ window.C5 = [
 {t:'fig', svg:()=>nar(figPSKDetect(),0.55), cap:'8-PSK and its wedges, with received points at $\\theta=50^{\\circ}$, $160^{\\circ}$ and $-100^{\\circ}$. For each one the receiver picks the point of nearest phase (green ring).'},
 
 {t:'h3', text:'M-PSK error probability'},
-{t:'p', text:'Each point has two neighbours at $d_{\\min}$. The nearest-neighbour form of Chapter 4 is $P_e\\approx\\bar N_{\\min}\\,Q\\bigl(\\sqrt{d_{\\min}^{2}/2N_0}\\bigr)$, with $\\bar N_{\\min}=2$. Substitute the neighbour distance.'},
+{t:'p', text:'For $M>2$ each point has two neighbours, $2\\pi/M$ away on a circle of radius $\\sqrt{E_s}$. Half the chord between them is $\\sqrt{E_s}\\sin(\\pi/M)$, so $d_{\\min}=2\\sqrt{E_s}\\sin(\\pi/M)$. The symbol is wrong when noise carries it across the boundary to either neighbour. Each crossing has the pairwise probability $Q\\bigl(d_{\\min}/\\sqrt{2N_0}\\bigr)$ of Chapter 4, and the union bound adds the two. The two wrong half-planes overlap only far from the sent point, so at high SNR the bound is close and is used as $P_e$. Substitute the neighbour distance.'},
 {t:'eq', tex:'\\frac{d_{\\min}^{2}}{2N_0}=\\frac{4E_s\\sin^{2}(\\pi/M)}{2N_0}=\\frac{2E_s}{N_0}\\sin^{2}\\frac{\\pi}{M}'},
-{t:'eqbox', cap:'Symbol error', tex:'P_e\\approx2Q\\!\\left(\\sqrt{\\frac{2E_s}{N_0}}\\,\\sin\\frac{\\pi}{M}\\right),\\qquad E_s=kE_b'},
+{t:'eqbox', cap:'Symbol error', tex:'P_e\\approx2Q\\!\\left(\\sqrt{\\frac{2E_s}{N_0}}\\,\\sin\\frac{\\pi}{M}\\right),\\qquad E_s=kE_b',
+ after:'This holds for $M>2$. For $M=2$ the two neighbours are one point, and $P_e=Q\\bigl(\\sqrt{2E_s/N_0}\\bigr)$.'},
 {t:'p', text:'Doubling $M$ brings the points closer. To keep the same $d_{\\min}$, the symbol energy must grow by the ratio of the two $\\sin^{2}$ terms. From QPSK to 8-PSK:'},
 {t:'eq', tex:'\\frac{E_{s,8}}{E_{s,4}}=\\frac{\\sin^{2}(\\pi/4)}{\\sin^{2}(\\pi/8)}=\\frac{0.5}{0.1464}=3.41\\;(5.33\\text{ dB})'},
 {t:'p', text:'Each 8-PSK symbol now carries $3$ bits, not $2$. Per bit the cost is $5.33-10\\log_{10}1.5=5.33-1.76=3.57$ dB. For large $M$, $\\sin(\\pi/M)\\approx\\pi/M$, so each doubling divides $\\sin^{2}$ by $4$. The cost then tends to $6$ dB a doubling.'},
@@ -1099,7 +1100,9 @@ window.C5 = [
 ]},
 
 {t:'h3', text:'QAM error probability'},
-{t:'p', text:'A symbol is right only when both axes are right. Each axis is a $\\sqrt M$-level ASK with its own error $P_{\\sqrt M}$.'},
+{t:'p', text:'A symbol is right only when both axes are right. Each axis is a $\\sqrt M$-level ASK with its own error $P_{\\sqrt M}$. Its levels sit at $\\pm A,\\pm3A,\\dots$, so each threshold is $A$ from its level. An inner level errs on two sides and an end level on one.'},
+{t:'eq', tex:'\\begin{aligned}P_{\\sqrt M}&=\\frac{(\\sqrt M-2)\\cdot2Q(A/\\sigma)+2\\cdot Q(A/\\sigma)}{\\sqrt M}=2\\Bigl(1-\\frac{1}{\\sqrt M}\\Bigr)Q\\!\\left(\\frac{A}{\\sigma}\\right)\\\\E_s&=\\frac{2(M-1)}{3}A^{2},\\qquad\\frac{A^{2}}{\\sigma^{2}}=\\frac{2A^{2}}{N_0}=\\frac{3E_s}{(M-1)N_0}\\end{aligned}'},
+{t:'p', text:'Here $\\sigma^{2}=N_0/2$. With $L=\\sqrt M$, the positive levels of an axis are $A(2i-1)$ for $i=1,\\dots,L/2$, and the mean of their squares is $(L^{2}-1)A^{2}/3=(M-1)A^{2}/3$. The energy line adds the two axes. The noise on the two axes is independent, so the two errors combine as follows.'},
 {t:'eqbox', cap:'Exact square QAM', tex:'P_e=1-\\bigl(1-P_{\\sqrt M}\\bigr)^{2},\\qquad P_{\\sqrt M}=2\\left(1-\\tfrac{1}{\\sqrt M}\\right)Q\\!\\left(\\sqrt{\\tfrac{3E_s}{(M-1)N_0}}\\right)'},
 {t:'p', text:'Expand the square to compare this with the nearest-neighbour form.'},
 {t:'eq', tex:'1-\\bigl(1-P_{\\sqrt M}\\bigr)^{2}=2P_{\\sqrt M}-P_{\\sqrt M}^{2}'},

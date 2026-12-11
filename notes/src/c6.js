@@ -1373,7 +1373,7 @@ window.C6 = [
 {t:'h3', text:'Capacity of the binary symmetric channel'},
 {t:'p', text:'Write the mutual information from the output side and bound $H(Y)$.'},
 {t:'eqbox', cap:'Capacity of the BSC', tex:['\\begin{aligned}I(X;Y)&=H(Y)-H(Y\\mid X)\\\\&=H(Y)-H_b(p)\\\\&\\le1-H_b(p)\\end{aligned}', 'C=1-H_b(p)'],
- after:'Whatever the input, each output is wrong with probability $p$, so $H(Y\\mid X)=H_b(p)$. A binary output has $H(Y)\\le1$. Equal inputs give equal outputs and make $H(Y)=1$.'},
+ after:'Whatever the input, each output is wrong with probability $p$, so $H(Y\\mid X)=H_b(p)$. A binary output has $H(Y)\\le1$. With $q=P(X=0)$, $P(Y=0)=q(1-p)+(1-q)p$, which is $\\tfrac12$ at $q=\\tfrac12$. So equal inputs make $H(Y)=1$.'},
 {t:'fig', svg:fig(figBSCcap, null), cap:'The capacity $C=1-H_b(p)$ of the binary symmetric channel (solid) against its crossover $p$, over $H_b(p)$ (dashed). It is $0$ at $p=\\tfrac12$.'},
 {t:'p', text:'The capacity is $0$ at $p=\\tfrac12$, where the output ignores the input. At $p=1$ every bit flips, the receiver flips it back, and $C=1$. At $p=0.11$, $H_b=0.500$ and $C=0.500$ bit a use.'},
 

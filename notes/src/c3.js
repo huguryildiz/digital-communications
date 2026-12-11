@@ -556,8 +556,8 @@ window.C3 = [
 
 /* m3-energy */
 {t:'h3', text:'Energy and distance'},
-{t:'p', text:'Put $y=x$ in the key result. Energy is the squared distance from the point to the origin.'},
-{t:'eqbox', cap:'Energy', tex:'E_i=\\int_0^{T}s_i^{2}(t)\\,dt=\\sum_{j=1}^{N}s_{ij}^{2}=\\|\\mathbf{s}_i\\|^{2}'},
+{t:'p', text:'Write $s_i(t)$ in the basis, expand the square, and integrate term by term. Orthonormality keeps only the terms with $k=j$.'},
+{t:'eqbox', cap:'Energy', tex:'\\begin{aligned}E_i&=\\int_0^{T}\\Bigl(\\sum_{j}s_{ij}\\psi_j(t)\\Bigr)\\Bigl(\\sum_{k}s_{ik}\\psi_k(t)\\Bigr)dt\\\\&=\\sum_{j}\\sum_{k}s_{ij}s_{ik}\\int_0^{T}\\psi_j\\psi_k\\,dt=\\sum_{j=1}^{N}s_{ij}^{2}=\\|\\mathbf{s}_i\\|^{2}\\end{aligned}'},
 {t:'p', text:'Apply the key result to the difference $s_i-s_k$, whose vector is $\\mathbf{s}_i-\\mathbf{s}_k$.'},
 {t:'eqbox', cap:'Distance', tex:'d_{ik}^{2}=\\|\\mathbf{s}_i-\\mathbf{s}_k\\|^{2}=\\int_0^{T}\\bigl(s_i(t)-s_k(t)\\bigr)^{2}dt'},
 {t:'p', text:'In the figure, $\\mathbf{s}_1$ and $\\mathbf{s}_2$ stay on the circle of radius $\\sqrt2$. So both energies stay $2$, and only their distance $d$ changes with the angle between them.'},

@@ -552,5 +552,21 @@ check("m5-ex-link-b QPSK range (m)", lam_ / (4 * math.pi) * 10 ** (110.4 / 20), 
 check("m5-ex-link-b 16-QAM range (m)", lam_ / (4 * math.pi) * 10 ** (103.6 / 20), 624, 1.5)
 check("m5-ex-link-b 6.8 dB as a range factor", 10 ** (6.8 / 20), 2.2, 0.05)
 
+# M-PSK and square-QAM error derivations
+for M in (4, 8, 16, 32):
+    check(f"m5-mpsk-pe-b chord M={M}", math.dist((1, 0), (math.cos(2 * math.pi / M), math.sin(2 * math.pi / M))), 2 * math.sin(math.pi / M), 1e-12)
+for M in (4, 16, 64):
+    L = int(round(math.sqrt(M)))
+    lv = [2 * i - (L - 1) for i in range(L)]          # levels in units of A
+    check(f"m5-qam-pe-b per-axis mean square M={M}", sum(x * x for x in lv) / L, (M - 1) / 3, 1e-12)
+    check(f"m5-qam-pe-b neighbour weight M={M}", ((L - 2) * 2 + 2) / L, 2 * (1 - 1 / L), 1e-12)
+    # Monte Carlo of one axis against the closed form at A/sigma = 2
+    import random
+    rnd = random.Random(7 + M); n = 200000; err = 0
+    for _ in range(n):
+        x = lv[rnd.randrange(L)]; y = x + rnd.gauss(0, 0.5)    # A=1, sigma=0.5
+        d = min(lv, key=lambda c: abs(c - y)); err += d != x
+    check(f"m5-qam-pe-b per-axis MC M={M}", err / n, 2 * (1 - 1 / L) * Q(2.0), 0.15 * 2 * (1 - 1 / L) * Q(2.0))
+
 print(f"\n{passed} passed, {failed} failed")
 raise SystemExit(failed > 0)

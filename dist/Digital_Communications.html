@@ -25004,13 +25004,13 @@ const SC = [
       svg:figEnergy,
       caption:'Drag the angle between $\\mathbf{s}_1$ and $\\mathbf{s}_2$. Both stay on the circle of radius $\\sqrt2$, so both energies stay $2$. Only their distance $d$ changes.'}
   ], right:[
-    {t:'eq', label:'Energy', tex:'E_i=\\int_0^{T}s_i^{2}(t)\\,dt=\\sum_{j=1}^{N}s_{ij}^{2}=\\|\\mathbf{s}_i\\|^{2}',
-      note:'Put $y=x$ in the key result. Energy is the squared distance from the point to the origin.'},
+    {t:'eq', label:'Energy', tex:'\\begin{aligned}E_i&=\\int_0^{T}\\Bigl(\\sum_{j}s_{ij}\\psi_j(t)\\Bigr)\\Bigl(\\sum_{k}s_{ik}\\psi_k(t)\\Bigr)dt\\\\&=\\sum_{j}\\sum_{k}s_{ij}s_{ik}\\int_0^{T}\\psi_j\\psi_k\\,dt=\\sum_{j=1}^{N}s_{ij}^{2}=\\|\\mathbf{s}_i\\|^{2}\\end{aligned}',
+      note:'Expand the square. Orthonormality keeps only the terms with $k=j$. Energy is the squared distance to the origin.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Distance', tex:'d_{ik}^{2}=\\|\\mathbf{s}_i-\\mathbf{s}_k\\|^{2}=\\int_0^{T}\\bigl(s_i(t)-s_k(t)\\bigr)^{2}dt',
         note:'Apply the key result to the difference $s_i-s_k$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'warn', head:'Distance, not energy', html:'Noise moves the received point. Two points far apart are hard to confuse, so $d$ decides the error rate. Module 4 derives the rule.'}]},
+      {t:'note', kind:'warn', head:'Distance, not energy', html:'Noise moves the received point. The distance $d$, not the energy, decides the error rate.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'$\\mathbf{s}_1=(1,1)$ and $\\mathbf{s}_2=(1,-1)$.<div class="nsep"></div>What is $d_{12}$?',
         ask:{key:'m3-energy', choices:['$\\sqrt2$','$2$','$4$'], answer:1,
@@ -29687,6 +29687,26 @@ codeScene('m5-code-binary', 'Binary keying', 'Binary keying in code',
   ]}
 ]},
 
+{ id:'m5-mpsk-pe-b', module:'M5', nav:'Deriving the M-PSK error', title:'Deriving the M-PSK error probability',
+  objective:'Derive the nearest-neighbour symbol error of M-PSK from the chord between neighbours.',
+  keywords:'mpsk error derivation chord d_min 2 sqrt Es sin pi/M pairwise error Q d over sqrt 2N0 two neighbours union bound',
+  src:'CH9 s.78', slide:true, steps:2, blocks:[
+  {t:'eyebrow', text:'Module 5 · Phase-shift keying'},
+  {t:'title', text:'Deriving the M-PSK error probability'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, frames:{labels:['points','wedge','neighbours']}, svg:figExPSK,
+      caption:'8-PSK. The sent point $\\mathbf s_0$ is wrong when noise carries it out of its wedge, toward one of its two neighbours.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · The chord to a neighbour', tex:'d_{\\min}=2\\sqrt{E_s}\\,\\sin\\frac{\\pi}{M}',
+      note:'Two neighbours sit $2\\pi/M$ apart on a circle of radius $\\sqrt{E_s}$. Half the chord is $\\sqrt{E_s}\\sin(\\pi/M)$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · One neighbour', tex:'P(\\mathbf s_0\\to\\mathbf s_1)=Q\\!\\left(\\frac{d_{\\min}}{\\sqrt{2N_0}}\\right)=Q\\!\\left(\\sqrt{\\frac{2E_s}{N_0}}\\,\\sin\\frac{\\pi}{M}\\right)',
+        note:'The pairwise error of Module 4. Substitute Step 1: $d_{\\min}^{2}/2N_0=4E_s\\sin^{2}(\\pi/M)/2N_0$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Two neighbours', tex:'P_e\\le2Q\\!\\left(\\sqrt{\\frac{2E_s}{N_0}}\\,\\sin\\frac{\\pi}{M}\\right)',
+        note:'The two wrong half-planes overlap only far from $\\mathbf s_0$, so at high SNR the bound is close and is used as $P_e$. For $M=2$ the two neighbours are one point, and $P_e=Q(\\sqrt{2E_s/N_0})$.'}]}
+  ]}
+]},
 { id:'m5-gray', module:'M5', nav:'Gray labels', title:'Gray labels',
   objective:'Label the points so that neighbours differ in one bit, and turn symbol errors into bit errors.',
   keywords:'gray code labels neighbours one bit symbol error bit error P_b = P_e/k natural labels 8-psk simulation frames',
@@ -29925,6 +29945,26 @@ codeScene('m5-code-psk', 'Phase-shift keying', 'Phase-shift keying in code',
   ]}
 ]},
 
+{ id:'m5-qam-pe-b', module:'M5', nav:'Deriving the QAM error', title:'Deriving the square-QAM error probability',
+  objective:'Derive the per-axis error of square QAM, express it through the symbol energy, and combine the two axes.',
+  keywords:'qam error derivation per axis sqrt M ASK inner end points 2(1-1/sqrt M) average energy 2(M-1)A^2/3 both axes',
+  src:'CH9 s.94–95', slide:true, steps:2, blocks:[
+  {t:'eyebrow', text:'Module 5 · Amplitude and quadrature'},
+  {t:'title', text:'Deriving the square-QAM error probability'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, frames:{labels:['$I$ levels','$Q$ levels','grid','neighbours']}, svg:figQAM,
+      caption:'Square QAM is a $\\sqrt M$-level ASK on each axis. The levels sit at $\\pm A,\\pm3A,\\dots$, a spacing of $2A$.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · One axis', tex:'\\begin{aligned}P_{\\sqrt M}&=\\frac{(\\sqrt M-2)\\cdot2Q(A/\\sigma)+2\\cdot Q(A/\\sigma)}{\\sqrt M}\\\\&=2\\Bigl(1-\\frac{1}{\\sqrt M}\\Bigr)Q\\!\\left(\\frac{A}{\\sigma}\\right),\\qquad\\sigma^{2}=\\frac{N_0}{2}\\end{aligned}',
+      note:'An inner level errs on two sides and an end level on one. Each side is a threshold $A$ away.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Energy', tex:'\\begin{aligned}E_s&=2\\cdot\\frac{(\\sqrt M)^{2}-1}{3}A^{2}=\\frac{2(M-1)}{3}A^{2}\\\\\\frac{A^{2}}{\\sigma^{2}}&=\\frac{2A^{2}}{N_0}=\\frac{3E_s}{(M-1)N_0}\\end{aligned}',
+        note:'With $L=\\sqrt M$, the positive levels are $A(2i-1)$, $i=1,\\dots,L/2$. The mean of their squares is $(L^{2}-1)A^{2}/3=(M-1)A^{2}/3$ per axis, and there are two axes.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Both axes', tex:'P_e=1-\\bigl(1-P_{\\sqrt M}\\bigr)^{2},\\qquad P_{\\sqrt M}=2\\Bigl(1-\\frac{1}{\\sqrt M}\\Bigr)Q\\!\\left(\\sqrt{\\frac{3E_s}{(M-1)N_0}}\\right)',
+        note:'The noise on the two axes is independent. A symbol is right only when both axes are right.'}]}
+  ]}
+]},
 { id:'m5-qam-shapes', module:'M5', nav:'Eight-point constellations', title:'Eight-point constellations',
   objective:'Compare four eight-point sets with the same minimum distance by their average energy.',
   keywords:'eight point constellations rectangle circle pam-psk hybrid average energy d_min 2 1 dB gain packing frames',
@@ -32724,8 +32764,8 @@ codeScene('m6-code-channel', 'Channels', 'Channels in code',
     {t:'fig', frame:true, grow:true, sketch:{label:'Draw $C(p)$'}, svg:figBSCcap,
       caption:'Draw the capacity of the BSC against $p$ over the faint $H_b(p)$, then reveal it.'}
   ], right:[
-    {t:'eq', label:'Derivation', tex:'\\begin{aligned}I(X;Y)&=H(Y)-H(Y\\mid X)\\\\&=H(Y)-H_b(p)\\le1-H_b(p)\\end{aligned}',
-      note:'$H(Y\\mid X)=H_b(p)$ whatever the input. Equal inputs make $H(Y)=1$.'},
+    {t:'eq', label:'Derivation', tex:'\\begin{aligned}H(Y\\mid X)&=\\sum_xP(x)\\,H(Y\\mid X=x)=H_b(p)\\\\P(Y=0)&=q(1-p)+(1-q)p=\\tfrac12\\ \\text{ at }q=\\tfrac12\\\\I(X;Y)&=H(Y)-H_b(p)\\le1-H_b(p)\\end{aligned}',
+      note:'Each input flips with the same $p$, so every row has entropy $H_b(p)$. A binary $Y$ has $H(Y)\\le1$, with equality when its two values are equally likely.'},
     {t:'reveal', at:1, items:[
       {t:'eq', result:true, label:'Key result · BSC capacity', tex:'C=1-H_b(p)'}]},
     {t:'reveal', at:2, items:[
@@ -35172,10 +35212,10 @@ CONTENT.SECTIONS = {
         'm5-carrier','m5-iq','m5-bpsk','m5-bfsk','m5-bask','m5-binary-pe','m5-ex-binary',
         'm5-real-binary','m5-lab-iq','m5-code-binary'] },
     { n:'5.2', title:'Phase-shift keying',             ids:[
-        'm5-mpsk','m5-qpsk','m5-psk-detect','m5-mpsk-pe','m5-gray','m5-ex-psk','m5-phase-offset',
+        'm5-mpsk','m5-qpsk','m5-psk-detect','m5-mpsk-pe','m5-mpsk-pe-b','m5-gray','m5-ex-psk','m5-phase-offset',
         'm5-dpsk','m5-dpsk-pe','m5-real-psk','m5-lab-gray','m5-code-psk'] },
     { n:'5.3', title:'Amplitude and quadrature',       ids:[
-        'm5-mask','m5-ex-ask4','m5-qam','m5-qam-pe','m5-qam-shapes','m5-ex-qam16','m5-ex-qam16-b','m5-qam-vs-psk',
+        'm5-mask','m5-ex-ask4','m5-qam','m5-qam-pe','m5-qam-pe-b','m5-qam-shapes','m5-ex-qam16','m5-ex-qam16-b','m5-qam-vs-psk',
         'm5-real-qam','m5-lab-h','m5-code-qam'] },
     { n:'5.4', title:'Frequency-shift keying and orthogonal signals', ids:[
         'm5-mfsk','m5-orth-m','m5-noncoh','m5-real-fsk','m5-lab-fsk','m5-code-fsk'] },
@@ -35350,11 +35390,11 @@ CONTENT.BOOK = {
   'm5-open':'8.5', 'm5-carrier':'8.5.1', 'm5-iq':'8.6, 8.7', 'm5-bpsk':'8.6.1',
   'm5-bfsk':'9.5', 'm5-bask':'8.5.1', 'm5-binary-pe':'8.3.3', 'm5-ex-binary':'8.3.3',
   'm5-real-binary':'8.5.1, 8.6.1', 'm5-lab-iq':'8.6, 8.7',
-  'm5-mpsk':'8.6.1', 'm5-qpsk':'8.6.3', 'm5-psk-detect':'8.6.2', 'm5-mpsk-pe':'8.6.3',
+  'm5-mpsk':'8.6.1', 'm5-qpsk':'8.6.3', 'm5-psk-detect':'8.6.2', 'm5-mpsk-pe':'8.6.3', 'm5-mpsk-pe-b':'8.6.3',
   'm5-gray':'8.6.1, 8.6.3', 'm5-ex-psk':'8.6.3', 'm5-phase-offset':'8.6.4',
   'm5-dpsk':'8.6.4', 'm5-dpsk-pe':'8.6.5', 'm5-real-psk':'8.6.1, 8.6.4',
   'm5-lab-gray':'8.6.1, 8.6.3',
-  'm5-mask':'8.5.3', 'm5-ex-ask4':'8.5.3', 'm5-qam':'8.7.1', 'm5-qam-pe':'8.7.3',
+  'm5-mask':'8.5.3', 'm5-ex-ask4':'8.5.3', 'm5-qam':'8.7.1', 'm5-qam-pe':'8.7.3', 'm5-qam-pe-b':'8.7.3',
   'm5-qam-shapes':'8.7.1, 8.7.3', 'm5-ex-qam16':'8.7.3', 'm5-ex-qam16-b':'8.7.3', 'm5-qam-vs-psk':'8.7.3',
   'm5-real-qam':'8.7.1', 'm5-lab-h':'8.5.3, 8.6.3, 8.7.3',
   'm5-mfsk':'9.5, 9.1.2', 'm5-orth-m':'9.1.1, 9.1.2', 'm5-noncoh':'9.5.2, 9.5.3',

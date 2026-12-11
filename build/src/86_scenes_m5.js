@@ -1750,6 +1750,26 @@ codeScene('m5-code-binary', 'Binary keying', 'Binary keying in code',
   ]}
 ]},
 
+{ id:'m5-mpsk-pe-b', module:'M5', nav:'Deriving the M-PSK error', title:'Deriving the M-PSK error probability',
+  objective:'Derive the nearest-neighbour symbol error of M-PSK from the chord between neighbours.',
+  keywords:'mpsk error derivation chord d_min 2 sqrt Es sin pi/M pairwise error Q d over sqrt 2N0 two neighbours union bound',
+  src:'CH9 s.78', slide:true, steps:2, blocks:[
+  {t:'eyebrow', text:'Module 5 · Phase-shift keying'},
+  {t:'title', text:'Deriving the M-PSK error probability'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, frames:{labels:['points','wedge','neighbours']}, svg:figExPSK,
+      caption:'8-PSK. The sent point $\\mathbf s_0$ is wrong when noise carries it out of its wedge, toward one of its two neighbours.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · The chord to a neighbour', tex:'d_{\\min}=2\\sqrt{E_s}\\,\\sin\\frac{\\pi}{M}',
+      note:'Two neighbours sit $2\\pi/M$ apart on a circle of radius $\\sqrt{E_s}$. Half the chord is $\\sqrt{E_s}\\sin(\\pi/M)$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · One neighbour', tex:'P(\\mathbf s_0\\to\\mathbf s_1)=Q\\!\\left(\\frac{d_{\\min}}{\\sqrt{2N_0}}\\right)=Q\\!\\left(\\sqrt{\\frac{2E_s}{N_0}}\\,\\sin\\frac{\\pi}{M}\\right)',
+        note:'The pairwise error of Module 4. Substitute Step 1: $d_{\\min}^{2}/2N_0=4E_s\\sin^{2}(\\pi/M)/2N_0$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Two neighbours', tex:'P_e\\le2Q\\!\\left(\\sqrt{\\frac{2E_s}{N_0}}\\,\\sin\\frac{\\pi}{M}\\right)',
+        note:'The two wrong half-planes overlap only far from $\\mathbf s_0$, so at high SNR the bound is close and is used as $P_e$. For $M=2$ the two neighbours are one point, and $P_e=Q(\\sqrt{2E_s/N_0})$.'}]}
+  ]}
+]},
 { id:'m5-gray', module:'M5', nav:'Gray labels', title:'Gray labels',
   objective:'Label the points so that neighbours differ in one bit, and turn symbol errors into bit errors.',
   keywords:'gray code labels neighbours one bit symbol error bit error P_b = P_e/k natural labels 8-psk simulation frames',
@@ -1988,6 +2008,26 @@ codeScene('m5-code-psk', 'Phase-shift keying', 'Phase-shift keying in code',
   ]}
 ]},
 
+{ id:'m5-qam-pe-b', module:'M5', nav:'Deriving the QAM error', title:'Deriving the square-QAM error probability',
+  objective:'Derive the per-axis error of square QAM, express it through the symbol energy, and combine the two axes.',
+  keywords:'qam error derivation per axis sqrt M ASK inner end points 2(1-1/sqrt M) average energy 2(M-1)A^2/3 both axes',
+  src:'CH9 s.94–95', slide:true, steps:2, blocks:[
+  {t:'eyebrow', text:'Module 5 · Amplitude and quadrature'},
+  {t:'title', text:'Deriving the square-QAM error probability'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, frames:{labels:['$I$ levels','$Q$ levels','grid','neighbours']}, svg:figQAM,
+      caption:'Square QAM is a $\\sqrt M$-level ASK on each axis. The levels sit at $\\pm A,\\pm3A,\\dots$, a spacing of $2A$.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · One axis', tex:'\\begin{aligned}P_{\\sqrt M}&=\\frac{(\\sqrt M-2)\\cdot2Q(A/\\sigma)+2\\cdot Q(A/\\sigma)}{\\sqrt M}\\\\&=2\\Bigl(1-\\frac{1}{\\sqrt M}\\Bigr)Q\\!\\left(\\frac{A}{\\sigma}\\right),\\qquad\\sigma^{2}=\\frac{N_0}{2}\\end{aligned}',
+      note:'An inner level errs on two sides and an end level on one. Each side is a threshold $A$ away.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Energy', tex:'\\begin{aligned}E_s&=2\\cdot\\frac{(\\sqrt M)^{2}-1}{3}A^{2}=\\frac{2(M-1)}{3}A^{2}\\\\\\frac{A^{2}}{\\sigma^{2}}&=\\frac{2A^{2}}{N_0}=\\frac{3E_s}{(M-1)N_0}\\end{aligned}',
+        note:'With $L=\\sqrt M$, the positive levels are $A(2i-1)$, $i=1,\\dots,L/2$. The mean of their squares is $(L^{2}-1)A^{2}/3=(M-1)A^{2}/3$ per axis, and there are two axes.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Both axes', tex:'P_e=1-\\bigl(1-P_{\\sqrt M}\\bigr)^{2},\\qquad P_{\\sqrt M}=2\\Bigl(1-\\frac{1}{\\sqrt M}\\Bigr)Q\\!\\left(\\sqrt{\\frac{3E_s}{(M-1)N_0}}\\right)',
+        note:'The noise on the two axes is independent. A symbol is right only when both axes are right.'}]}
+  ]}
+]},
 { id:'m5-qam-shapes', module:'M5', nav:'Eight-point constellations', title:'Eight-point constellations',
   objective:'Compare four eight-point sets with the same minimum distance by their average energy.',
   keywords:'eight point constellations rectangle circle pam-psk hybrid average energy d_min 2 1 dB gain packing frames',

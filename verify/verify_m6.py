@@ -624,5 +624,8 @@ check("m6-ex-phone ln 2", math.log(2), 0.69315, 0.000005)
 zd2 = (zI(0.6 + 1e-4) - 2 * zI(0.6) + zI(0.6 - 1e-4)) / 1e-8
 check("m6-ex-zchannel I'' formula", zd2, -1 / ((1 - 0.36) * math.log(2)), 1e-3)
 
+for pp in (0.05, 0.11, 0.3):
+    check(f"m6-bsc-cap P(Y=0) at q=1/2, p={pp}", 0.5 * (1 - pp) + 0.5 * pp, 0.5, 1e-12)
+
 print(f"\n{passed} passed, {failed} failed")
 raise SystemExit(failed > 0)

@@ -131,10 +131,10 @@ CONTENT.SECTIONS = {
         'm5-carrier','m5-iq','m5-bpsk','m5-bfsk','m5-bask','m5-binary-pe','m5-ex-binary',
         'm5-real-binary','m5-lab-iq','m5-code-binary'] },
     { n:'5.2', title:'Phase-shift keying',             ids:[
-        'm5-mpsk','m5-qpsk','m5-psk-detect','m5-mpsk-pe','m5-gray','m5-ex-psk','m5-phase-offset',
+        'm5-mpsk','m5-qpsk','m5-psk-detect','m5-mpsk-pe','m5-mpsk-pe-b','m5-gray','m5-ex-psk','m5-phase-offset',
         'm5-dpsk','m5-dpsk-pe','m5-real-psk','m5-lab-gray','m5-code-psk'] },
     { n:'5.3', title:'Amplitude and quadrature',       ids:[
-        'm5-mask','m5-ex-ask4','m5-qam','m5-qam-pe','m5-qam-shapes','m5-ex-qam16','m5-ex-qam16-b','m5-qam-vs-psk',
+        'm5-mask','m5-ex-ask4','m5-qam','m5-qam-pe','m5-qam-pe-b','m5-qam-shapes','m5-ex-qam16','m5-ex-qam16-b','m5-qam-vs-psk',
         'm5-real-qam','m5-lab-h','m5-code-qam'] },
     { n:'5.4', title:'Frequency-shift keying and orthogonal signals', ids:[
         'm5-mfsk','m5-orth-m','m5-noncoh','m5-real-fsk','m5-lab-fsk','m5-code-fsk'] },
@@ -309,11 +309,11 @@ CONTENT.BOOK = {
   'm5-open':'8.5', 'm5-carrier':'8.5.1', 'm5-iq':'8.6, 8.7', 'm5-bpsk':'8.6.1',
   'm5-bfsk':'9.5', 'm5-bask':'8.5.1', 'm5-binary-pe':'8.3.3', 'm5-ex-binary':'8.3.3',
   'm5-real-binary':'8.5.1, 8.6.1', 'm5-lab-iq':'8.6, 8.7',
-  'm5-mpsk':'8.6.1', 'm5-qpsk':'8.6.3', 'm5-psk-detect':'8.6.2', 'm5-mpsk-pe':'8.6.3',
+  'm5-mpsk':'8.6.1', 'm5-qpsk':'8.6.3', 'm5-psk-detect':'8.6.2', 'm5-mpsk-pe':'8.6.3', 'm5-mpsk-pe-b':'8.6.3',
   'm5-gray':'8.6.1, 8.6.3', 'm5-ex-psk':'8.6.3', 'm5-phase-offset':'8.6.4',
   'm5-dpsk':'8.6.4', 'm5-dpsk-pe':'8.6.5', 'm5-real-psk':'8.6.1, 8.6.4',
   'm5-lab-gray':'8.6.1, 8.6.3',
-  'm5-mask':'8.5.3', 'm5-ex-ask4':'8.5.3', 'm5-qam':'8.7.1', 'm5-qam-pe':'8.7.3',
+  'm5-mask':'8.5.3', 'm5-ex-ask4':'8.5.3', 'm5-qam':'8.7.1', 'm5-qam-pe':'8.7.3', 'm5-qam-pe-b':'8.7.3',
   'm5-qam-shapes':'8.7.1, 8.7.3', 'm5-ex-qam16':'8.7.3', 'm5-ex-qam16-b':'8.7.3', 'm5-qam-vs-psk':'8.7.3',
   'm5-real-qam':'8.7.1', 'm5-lab-h':'8.5.3, 8.6.3, 8.7.3',
   'm5-mfsk':'9.5, 9.1.2', 'm5-orth-m':'9.1.1, 9.1.2', 'm5-noncoh':'9.5.2, 9.5.3',
