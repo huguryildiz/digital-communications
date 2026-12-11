@@ -17,6 +17,9 @@ const path = require('path');
     const known=new Set(['DIV','SPAN','P','B','I','EM','BUTTON','SVG','PATH','G','TEXT','LINE','CIRCLE','RECT','DL','DT','DD','H1','H2','H3','H4','UL','OL','LI','FIGURE','FIGCAPTION','INPUT','LABEL','TABLE','TR','TD','TH','TBODY','THEAD','SMALL','BR','A','SUP','SUB','MATH','SEMANTICS','MROW','MI','MO','MN','ANNOTATION','MSUB','MSUP','MFRAC','MSTYLE','TSPAN','POLYLINE','POLYGON','SELECT','OPTION','CANVAS','CODE','STRONG','HR','KBD','SECTION','ARTICLE','HEADER','FOOTER','NAV','IMG','MSQRT','MUNDER','MOVER','MUNDEROVER','MSUBSUP','MTABLE','MTR','MTD','MTEXT','MSPACE','MPADDED','MENCLOSE','MOPERATOR','DEFS','MARKER','ELLIPSE','USE','CLIPPATH','FOREIGNOBJECT','MARQUEE','DFN',
       /* the title motif blurs its glow with an SVG filter */
       'FILTER','FEGAUSSIANBLUR',
+      /* gradients, masks, embedded images and colour filters in drawn figures */
+      'LINEARGRADIENT','RADIALGRADIENT','STOP','MASK','IMAGE','STYLE',
+      'FECOLORMATRIX','FECOMPONENTTRANSFER','FEFUNCR','FEFUNCG','FEFUNCB',
       /* a code page shows its program in a pre block, editable in a textarea on the site */
       'PRE','TEXTAREA']);
     host.querySelectorAll('*').forEach(e=>{ const t=e.tagName.toUpperCase();
