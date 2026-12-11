@@ -1,5 +1,22 @@
 <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CommSysLab">
+  <style>
+    /* One 6s cycle sends a bright head with a soft tail along the mark, then rests.
+       Scoped to svg:root so it plays only when the file is shown on its own; the
+       overlays rest invisible, so a still, a favicon or an inlined copy is unchanged. */
+    .csl-head, .csl-tail { fill: none; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+    .csl-head { stroke: #ffffff; stroke-width: 2.8; stroke-dasharray: 5 300; }
+    .csl-tail { stroke: url(#csl-wave); stroke-width: 4.4; stroke-dasharray: 18 300;
+                filter: url(#csl-blur); }
+    svg:root .csl-head { animation: csl-head 6s cubic-bezier(.4,0,.5,1) infinite; }
+    svg:root .csl-tail { animation: csl-tail 6s cubic-bezier(.4,0,.5,1) infinite; }
+    @keyframes csl-head { 0% { stroke-dashoffset: 5; opacity: 0 } 3%, 31% { opacity: .95 }
+                         34%, 100% { stroke-dashoffset: -100; opacity: 0 } }
+    @keyframes csl-tail { 0% { stroke-dashoffset: 18; opacity: 0 } 3%, 31% { opacity: .6 }
+                         34%, 100% { stroke-dashoffset: -100; opacity: 0 } }
+    @media (prefers-reduced-motion: reduce) { svg:root .csl-head, svg:root .csl-tail { animation: none; } }
+  </style>
   <defs>
+    <filter id="csl-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="0.9"/></filter>
     <linearGradient id="csl-wave" x1="9" y1="24" x2="39" y2="24" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#39ff85"/><stop offset="0.55" stop-color="#5b8cff"/><stop offset="1" stop-color="#ff9f45"/>
     </linearGradient>
@@ -10,4 +27,6 @@
   <rect x="2.5" y="2.5" width="43" height="43" rx="12" fill="#04050f" stroke="url(#csl-border)" stroke-width="1.6"/>
   <path d="M9 24 C 10.8 14.5, 13.7 14.5, 15.5 24 C 17.3 33.5, 20.2 33.5, 22 24" stroke="url(#csl-wave)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M22 24 H 25 V 15 H 31 V 33 H 37 V 24 H 39" stroke="url(#csl-wave)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="csl-tail" pathLength="100" d="M9 24 C 10.8 14.5, 13.7 14.5, 15.5 24 C 17.3 33.5, 20.2 33.5, 22 24 H 25 V 15 H 31 V 33 H 37 V 24 H 39"/>
+  <path class="csl-head" pathLength="100" d="M9 24 C 10.8 14.5, 13.7 14.5, 15.5 24 C 17.3 33.5, 20.2 33.5, 22 24 H 25 V 15 H 31 V 33 H 37 V 24 H 39"/>
 </svg>
