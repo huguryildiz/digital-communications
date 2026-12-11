@@ -2678,12 +2678,12 @@ const SC = [
   ]}
 ]},
 
-{ id:'m2-ex-mf', module:'M2', nav:'Worked example · a rectangular pulse', title:'Worked example: the matched filter of a rectangular pulse',
-  objective:'Find the matched filter, its output and the largest peak SNR for a rectangular pulse.',
-  keywords:'worked example matched filter rectangular pulse triangle output energy peak snr 13 dB sketch',
+{ id:'m2-ex-mf', module:'M2', nav:'Worked example · a rectangular pulse (1/2)', title:'Worked example: the matched filter of a rectangular pulse (1/2)',
+  objective:'Find the matched filter of a rectangular pulse and the rising half of its output.',
+  keywords:'worked example matched filter rectangular pulse time reversal convolution overlap rising ramp',
   src:'CH8 s.10–13', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 2 · Worked example'},
-  {t:'title', text:'Worked example: the matched filter of a rectangular pulse'},
+  {t:'title', text:'Worked example: the matched filter of a rectangular pulse (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$g(t)$','shift: $g(t+T)$','reverse: $h(t)=g(T-t)$','output: $y(t)$'], ms:1100}, svg:figExMf,
       caption:'Step through: move $g(t)$ left by $T$, then mirror it about $t=0$ to get $h(t)$. The last step shows the output $y(t)$.'}
@@ -2692,12 +2692,33 @@ const SC = [
       ask:{key:'m2-ex-mf', choices:['$10$','$20$','$40$'], answer:1,
         why:'$E=A^{2}T=2\\times10^{-3}$ J and $N_0=2\\times10^{-4}$ W/Hz, so $2E/N_0=20$.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Method', tex:'\\begin{aligned}h(t)&=g(T-t)=A,\\quad 0\\le t\\le T\\\\y(t)&=\\textstyle\\int_{0}^{t}A^{2}\\,d\\tau=A^{2}t,\\quad 0\\le t\\le T\\\\y(t)&=\\textstyle\\int_{t-T}^{T}A^{2}\\,d\\tau=A^{2}(2T-t),\\quad T\\le t\\le 2T\\end{aligned}'}]},
+      {t:'eq', label:'Step 1 · The matched filter', tex:'h(t)=g(T-t)=A,\\qquad 0\\le t\\le T',
+        note:'Reverse $g$ in time and delay it by $T$. A flat pulse looks the same reversed, so $h$ is again $A$ on $[0,T]$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'\\begin{aligned}E&=A^{2}T=(2)^{2}(0.5\\times10^{-3})=2\\times10^{-3}\\ \\text{J}\\\\\\eta_{\\max}&=\\frac{2E}{N_0}=\\frac{2(2\\times10^{-3})}{2\\times10^{-4}}=20\\end{aligned}',
-        note:'Check: $10\\log_{10}20=13.0$ dB, and $y(T)=A^{2}T=E$.'}]},
+      {t:'eq', label:'Step 2 · The output for $0\\le t\\le T$', tex:'\\begin{aligned}y(t)&=\\int_{-\\infty}^{\\infty}g(\\tau)\\,h(t-\\tau)\\,d\\tau\\\\&=\\int_{0}^{t}A\\cdot A\\,d\\tau=A^{2}t\\end{aligned}',
+        note:'$g(\\tau)=A$ on $[0,T]$ and $h(t-\\tau)=A$ on $[t-T,t]$. For $0\\le t\\le T$ the two overlap on $[0,t]$.'}]},
     {t:'reveal', at:3, items:[
-      {t:'note', kind:'err', head:'Common error', html:'Use $N_0=2\\times10^{-4}$, not $N_0/2$, in $2E/N_0$. The wrong value gives $40$.'}]}
+      {t:'note', kind:'err', head:'Common error', html:'Integrate over the overlap only. Using $[0,T]$ for every $t$ gives a constant output, not a ramp.'}]}
+  ]}
+]},
+
+{ id:'m2-ex-mf-b', module:'M2', nav:'Worked example · a rectangular pulse (2/2)', title:'Worked example: the matched filter of a rectangular pulse (2/2)',
+  objective:'Finish the output of the matched filter, then find the pulse energy and the largest peak SNR.',
+  keywords:'worked example matched filter falling ramp triangle output energy peak snr 20 13 dB',
+  src:'CH8 s.10–13', slide:true, steps:2, blocks:[
+  {t:'eyebrow', text:'Module 2 · Worked example'},
+  {t:'title', text:'Worked example: the matched filter of a rectangular pulse (2/2)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, frames:{labels:['$g(t)$','shift: $g(t+T)$','reverse: $h(t)=g(T-t)$','output: $y(t)$'], ms:1100}, svg:figExMf,
+      caption:'The last frame is the output $y(t)$: a triangle that peaks at $t=T$ with height $A^{2}T=E$.'}
+  ], right:[
+    {t:'eq', label:'Step 3 · The output for $T\\le t\\le 2T$', tex:'y(t)=\\int_{t-T}^{T}A\\cdot A\\,d\\tau=A^{2}\\bigl(T-(t-T)\\bigr)=A^{2}(2T-t)',
+      note:'Now the overlap is $[t-T,T]$. It shrinks to nothing at $t=2T$, so $y$ falls back to zero.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 4 · Energy and peak SNR', tex:'\\begin{aligned}E&=\\int_{0}^{T}A^{2}\\,dt=A^{2}T=(2)^{2}(0.5\\times10^{-3})=2\\times10^{-3}\\ \\text{J}\\\\\\eta_{\\max}&=\\frac{2E}{N_0}=\\frac{2(2\\times10^{-3})}{2\\times10^{-4}}=20\\end{aligned}',
+        note:'The peak SNR of a matched filter is $2E/N_0$. Here $N_0=2(10^{-4})=2\\times10^{-4}$ W/Hz.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'note', kind:'ok', head:'Check', html:'$10\\log_{10}20=13.0$ dB. The peak $y(T)=A^{2}T$ equals $E$, as it must for a matched filter.<div class="nsep"></div>Common error: use $N_0$, not $N_0/2$, in $2E/N_0$. The wrong value gives $40$.'}]}
   ]}
 ]},
 
@@ -3149,10 +3170,10 @@ REAL_DEMOD,
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Leibniz rule', tex:'\\frac{d}{db}\\int_{a}^{b}f(x)\\,dx=f(b),\\qquad\\frac{d}{da}\\int_{a}^{b}f(x)\\,dx=-f(a)'},
       {t:'eq', label:'Set the derivative to zero', tex:'\\frac{dP_e}{d\\lambda}=-p_0\\,f_Y(\\lambda\\mid s_0)+p_1\\,f_Y(\\lambda\\mid s_1)=0',
-        note:'$\\lambda$ is the lower limit of the first integral, hence the minus sign.'}]},
+        note:'$\\lambda$ is the lower limit of the first integral, hence the minus sign. The derivative is negative left of the crossing and positive right of it, so the zero is a minimum.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solve for $\\lambda$', key:true, result:true, tex:'\\begin{aligned}p_0\\,e^{-(\\lambda+\\sqrt{E_b})^{2}/N_0}&=p_1\\,e^{-(\\lambda-\\sqrt{E_b})^{2}/N_0}\\\\4\\lambda\\sqrt{E_b}&=N_0\\ln\\frac{p_0}{p_1}\\\\\\lambda_{\\mathrm{opt}}&=\\frac{N_0}{4\\sqrt{E_b}}\\ln\\frac{p_0}{p_1}\\end{aligned}',
-        note:'Cancel the common factor $1/\\sqrt{\\pi N_0}$, take logarithms, then expand the two squares.'}]},
+      {t:'eq', label:'Solve for $\\lambda$', key:true, result:true, tex:'\\begin{aligned}p_0\\,e^{-(\\lambda+\\sqrt{E_b})^{2}/N_0}&=p_1\\,e^{-(\\lambda-\\sqrt{E_b})^{2}/N_0}\\\\(\\lambda+\\sqrt{E_b})^{2}-(\\lambda-\\sqrt{E_b})^{2}&=N_0\\ln\\frac{p_0}{p_1}\\\\4\\lambda\\sqrt{E_b}&=N_0\\ln\\frac{p_0}{p_1}\\\\\\lambda_{\\mathrm{opt}}&=\\frac{N_0}{4\\sqrt{E_b}}\\ln\\frac{p_0}{p_1}\\end{aligned}',
+        note:'Cancel $1/\\sqrt{\\pi N_0}$ and take logarithms. Expanding, the $\\lambda^{2}$ and $E_b$ terms cancel and $4\\lambda\\sqrt{E_b}$ is left.'}]},
   ]}
 ]},
 
@@ -3226,12 +3247,12 @@ REAL_DEMOD,
   ]}
 ]},
 
-{ id:'m2-ex-pe', module:'M2', nav:'Worked example · unequal priors', title:'Worked example: unequal priors',
+{ id:'m2-ex-pe', module:'M2', nav:'Worked example · unequal priors (1/3)', title:'Worked example: unequal priors (1/3)',
   objective:'Find the optimal threshold for unequal priors.',
   keywords:'worked example unequal priors optimal threshold 0.0212 logarithm density parabolas',
   src:'CH8 s.32–34', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 2 · Worked example'},
-  {t:'title', text:'Worked example: unequal priors'},
+  {t:'title', text:'Worked example: unequal priors (1/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figExLog,
       caption:'The two weighted densities on a logarithmic scale, where each is a parabola. They cross at $\\lambda_{\\mathrm{opt}}$, just right of zero.'},
@@ -3241,22 +3262,22 @@ REAL_DEMOD,
       ask:{key:'m2-ex-pe', choices:['$-0.0212$','$0$','$0.0212$'], answer:2,
         why:'$\\lambda_{\\mathrm{opt}}=\\frac{0.1}{4}\\ln\\frac{0.7}{0.3}=0.025(0.847)=0.0212$.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Method', tex:'\\lambda_{\\mathrm{opt}}=\\frac{N_0}{4\\sqrt{E_b}}\\ln\\frac{p_0}{p_1}',
-        note:'The priors are unequal, so the threshold is not zero. $p_0=1-P(s_1)=0.7$.'}]},
+      {t:'eq', label:'Step 1 · The priors and the rule', tex:'p_0=1-P(s_1)=1-0.3=0.7,\\qquad \\lambda_{\\mathrm{opt}}=\\frac{N_0}{4\\sqrt{E_b}}\\ln\\frac{p_0}{p_1}',
+        note:'The two priors add to $1$. The threshold rule was derived in 2.3.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'\\begin{aligned}\\lambda_{\\mathrm{opt}}&=\\frac{0.1}{4(1)}\\ln\\frac{0.7}{0.3}\\\\&=0.025(0.8473)\\\\&=0.0212\\end{aligned}',
+      {t:'eq', label:'Step 2 · Substitute', tex:'\\begin{aligned}\\lambda_{\\mathrm{opt}}&=\\frac{0.1}{4(1)}\\ln\\frac{0.7}{0.3}\\\\&=0.025(0.8473)\\\\&=0.0212\\end{aligned}',
         note:'Check: both weighted densities equal $3.70\\times10^{-5}$ there.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'err', head:'Common error', html:'Use $p_0=0.7$, not the given $0.3$, for $s_0$. Swapping them gives $-0.0212$.'}]}
   ]}
 ]},
 
-{ id:'m2-ex-pe-b', module:'M2', nav:'Worked example · the error probability', title:'Worked example: the error probability',
-  objective:'Compute the average error probability at the optimal threshold and compare it with a threshold at zero.',
+{ id:'m2-ex-pe-b', module:'M2', nav:'Worked example · unequal priors (2/3)', title:'Worked example: unequal priors (2/3)',
+  objective:'Form the two conditional error probabilities at the optimal threshold.',
   keywords:'worked example unequal priors average error probability optimal threshold zero threshold comparison',
-  src:'CH8 s.32–34', slide:true, steps:3, blocks:[
+  src:'CH8 s.32–34', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 2 · Worked example'},
-  {t:'title', text:'Worked example: the error probability'},
+  {t:'title', text:'Worked example: unequal priors (2/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figExPe,
       caption:'$P_e$ against the threshold for the same link. The minimum sits at $\\lambda_{\\mathrm{opt}}=0.0212$. At $\\lambda=0$ it is about $10$ per cent higher.'}
@@ -3265,11 +3286,30 @@ REAL_DEMOD,
       ask:{key:'m2-ex-pe-b', choices:['about $10$ per cent lower','half as large','the same'], answer:0,
         why:'$P_e(\\lambda_{\\mathrm{opt}})=3.53\\times10^{-6}$ and $P_e(0)=3.87\\times10^{-6}$, a ratio of $1.10$.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Method', tex:'P_e=p_0\\,Q\\!\\left(\\frac{\\lambda+\\sqrt{E_b}}{\\sigma}\\right)+p_1\\,Q\\!\\left(\\frac{\\sqrt{E_b}-\\lambda}{\\sigma}\\right),\\quad\\sigma=\\sqrt{N_0/2}=0.2236'}]},
+      {t:'eq', label:'Step 3 · The noise spread', tex:'\\sigma=\\sqrt{N_0/2}=\\sqrt{0.05}=0.2236',
+        note:'The decision value is $y=\\pm\\sqrt{E_b}+n$, with $n$ Gaussian of variance $N_0/2$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'\\begin{aligned}P(\\text{err}\\mid s_0)&=Q\\!\\left(\\tfrac{1.0212}{0.2236}\\right)=Q(4.567)=2.48\\times10^{-6}\\\\P(\\text{err}\\mid s_1)&=Q\\!\\left(\\tfrac{0.9788}{0.2236}\\right)=Q(4.377)=6.01\\times10^{-6}\\\\P_e&=0.7(2.48)+0.3(6.01)=3.53\\times10^{-6}\\end{aligned}',
-        note:'Check: at $\\lambda=0$, $P_e=Q(4.472)=3.87\\times10^{-6}$.'}]},
-    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 4 · The two conditional errors', tex:'\\begin{aligned}P(\\text{err}\\mid s_0)&=P(y>\\lambda\\mid s_0)=Q\\!\\left(\\frac{\\lambda+\\sqrt{E_b}}{\\sigma}\\right)=Q\\!\\left(\\frac{1.0212}{0.2236}\\right)=Q(4.567)\\approx2.475\\times10^{-6}\\\\P(\\text{err}\\mid s_1)&=P(y<\\lambda\\mid s_1)=Q\\!\\left(\\frac{\\sqrt{E_b}-\\lambda}{\\sigma}\\right)=Q\\!\\left(\\frac{0.9788}{0.2236}\\right)=Q(4.377)\\approx6.005\\times10^{-6}\\end{aligned}',
+        note:'Each error is the distance from the symbol to $\\lambda$, in units of $\\sigma$. $Q$ is evaluated at the unrounded arguments.'}]}
+  ]}
+]},
+
+{ id:'m2-ex-pe-c', module:'M2', nav:'Worked example · unequal priors (3/3)', title:'Worked example: unequal priors (3/3)',
+  objective:'Weight the two conditional errors by their priors and compare the result with a threshold at zero.',
+  keywords:'worked example unequal priors average error probability optimal threshold zero threshold comparison ten per cent',
+  src:'CH8 s.32–34', slide:true, steps:2, blocks:[
+  {t:'eyebrow', text:'Module 2 · Worked example'},
+  {t:'title', text:'Worked example: unequal priors (3/3)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:figExPe,
+      caption:'$P_e$ against the threshold for the same link. The minimum sits at $\\lambda_{\\mathrm{opt}}=0.0212$. At $\\lambda=0$ it is about $10$ per cent higher.'}
+  ], right:[
+    {t:'eq', label:'Step 5 · Weight by the priors', tex:'\\begin{aligned}P_e&=p_0\\,P(\\text{err}\\mid s_0)+p_1\\,P(\\text{err}\\mid s_1)\\\\&=\\bigl[0.7(2.475)+0.3(6.005)\\bigr]\\times10^{-6}\\\\&=(1.733+1.802)\\times10^{-6}\\approx3.53\\times10^{-6}\\end{aligned}',
+      note:'The total probability rule: each error counts as often as its symbol is sent.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 6 · Against $\\lambda=0$', tex:'P_e(0)=Q\\!\\left(\\frac{1}{0.2236}\\right)=Q(4.472)=3.87\\times10^{-6},\\qquad \\frac{3.87}{3.53}=1.10',
+        note:'At $\\lambda=0$ both conditional errors equal $Q(\\sqrt{E_b}/\\sigma)$, so the priors drop out.'}]},
+    {t:'reveal', at:2, items:[
       {t:'note', kind:'err', head:'Common error', html:'Use $\\sigma=\\sqrt{N_0/2}$, not $\\sqrt{N_0}$. The wrong $\\sigma$ raises $P_e$ over a hundred times.'}]}
   ]}
 ]},
@@ -3761,10 +3801,10 @@ REAL_ISI,
       ask:{key:'m2-ex-rc', choices:['$10$ kHz','$15$ kHz','$20$ kHz'], answer:1,
         why:'$W=10$ kHz, so $B_T=W(1+\\alpha)=10(1.5)=15$ kHz.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Method', tex:'W=\\frac{R_b}{2},\\qquad f_1=W(1-\\alpha),\\qquad B_T=2W-f_1=W(1+\\alpha)',
-        note:'The spectrum is flat up to $f_1$ and falls to zero at $B_T$, with its half-height point at $W$.'}]},
+      {t:'eq', label:'Step 1 · The three band edges', tex:'W=\\frac{R_b}{2},\\qquad f_1=W(1-\\alpha),\\qquad B_T=2W-f_1=W(1+\\alpha)',
+        note:'$W$ is the Nyquist bandwidth of $R_b$ symbols a second. The spectrum is flat up to $f_1$, half height at $W$, and zero from $B_T=2W-f_1$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'\\begin{aligned}W&=20/2=10\\ \\text{kHz}\\\\f_1&=10(1-0.5)=5\\ \\text{kHz}\\\\B_T&=10(1+0.5)=15\\ \\text{kHz}\\end{aligned}',
+      {t:'eq', label:'Step 2 · Substitute', tex:'\\begin{aligned}W&=20/2=10\\ \\text{kHz}\\\\f_1&=10(1-0.5)=5\\ \\text{kHz}\\\\B_T&=10(1+0.5)=15\\ \\text{kHz}\\end{aligned}',
         note:'Check: $B_T-W=W-f_1=5$ kHz, so the roll-off is symmetric about $W$.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'err', head:'Common error', html:'Use $W=R_b/2=10$ kHz, not $R_b=20$ kHz. The wrong $W$ gives $B_T=30$ kHz, twice the true value.'}]}

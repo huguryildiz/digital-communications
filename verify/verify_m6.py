@@ -595,5 +595,34 @@ for i, want in enumerate([1.251, 0.751, 0.251]):
 check("c6 water level at P=8", mu8, (8 + 3.1) / 5, 1e-6)
 check("c6 water level at P=8 value", mu8, 2.22, 0.0005)
 
+# Worked examples rewritten step by step: the intermediate values each step states
+for pk, v in zip(RATE, [0.529, 0.521, 0.464, 0.332]):
+    check(f"m6-ex-rate term p={pk}", -pk * L2(pk), v, 0.0005)
+check("m6-ex-symmetric term 0.6", -0.6 * L2(0.6), 0.442, 0.0005)
+check("m6-ex-symmetric term 0.2", -0.2 * L2(0.2), 0.464, 0.0005)
+check("m6-ex-phone SNR ratio", 10 ** (30 / 10), 1000, 1e-9)
+check("m6-ex-phone C (kb/s)", 3100 * L2(1001) / 1e3, 30.9, 0.05)
+zp = 1 / 5
+check("m6-ex-zchannel (1-p)/p = 4", (1 - zp) / zp, 4, 1e-12)
+check("m6-ex-zchannel q* = 1 - 2p", 1 - 2 * zp, 0.6, 1e-12)
+zI = lambda q: hb((1 - q) / 2) - (1 - q)
+zdI = (zI(0.6 + 1e-6) - zI(0.6 - 1e-6)) / 2e-6
+check("m6-ex-zchannel dI/dq at 0.6", zdI, 0.0, 1e-6)
+check("m6-ex-zchannel 0.2 log2 5", 0.2 * L2(5), 0.464, 0.0005)
+check("m6-ex-zchannel 0.8 log2 5/4", 0.8 * L2(5 / 4), 0.258, 0.0005)
+check("m6-ex-zchannel equal inputs", zI(0.5), 0.3113, 0.00005)
+# Source-coding bound: rounded lengths pass Kraft and land within one bit
+SB = [0.7, 0.2, 0.1]
+lk = [math.ceil(-L2(pk)) for pk in SB]
+check("m6-bound-b Kraft sum of rounded lengths <= 1", min(1.0, sum(2.0 ** -l for l in lk)), sum(2.0 ** -l for l in lk), 1e-12)
+Lb = sum(pk * l for pk, l in zip(SB, lk))
+check("m6-bound-b H <= Lbar", min(Lb, H(SB)), H(SB), 1e-12)
+check("m6-bound-b Lbar < H + 1 (strict)", float(Lb < H(SB) + 1), 1.0, 0)
+check("m6-ex-rate unrounded rate", H(RATE) * 6000, 11078.6, 0.05)
+check("m6-ex-phone ln 1001", math.log(1001), 6.9088, 0.00005)
+check("m6-ex-phone ln 2", math.log(2), 0.69315, 0.000005)
+zd2 = (zI(0.6 + 1e-4) - 2 * zI(0.6) + zI(0.6 - 1e-4)) / 1e-8
+check("m6-ex-zchannel I'' formula", zd2, -1 / ((1 - 0.36) * math.log(2)), 1e-3)
+
 print(f"\n{passed} passed, {failed} failed")
 raise SystemExit(failed > 0)

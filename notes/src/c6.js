@@ -1073,7 +1073,7 @@ window.C6 = [
  ['Given','A source band-limited to $W=3$ kHz is sampled at the Nyquist rate. Each sample takes one of four levels with probabilities $0.4,0.3,0.2,0.1$.'],
  ['Find','The information rate $R$ in bits a second.'],
  ['Method','The rate is bits a sample times samples a second, $R=H(S)\\,f_s$. The Nyquist rate of Chapter 1 is $f_s=2W=6000$ samples a second.'],
- ['Solution','$H(S)=-\\sum_kp_k\\log_2p_k=0.529+0.521+0.464+0.332=1.846$ bits a sample. Then $R=1.846\\times6000=11\\,079$ b/s.'],
+ ['Solution','$H(S)=-\\sum_kp_k\\log_2p_k=0.529+0.521+0.464+0.332=1.846$ bits a sample, or $1.8464$ unrounded. Then $R=1.8464\\times6000=11\\,078.6\\approx11\\,079$ b/s.'],
  ['Check','Four levels carry at most $\\log_24=2$ bits a sample, or $12\\,000$ b/s. The skewed levels carry less, as the entropy bound requires.']
 ]},
 {t:'box', kind:'err', hd:'Common error', html:'Multiply by the sample rate $2W$, not by the bandwidth $W$. Using $3000$ samples a second gives half the rate, $5539$ b/s.'},
@@ -1158,13 +1158,19 @@ window.C6 = [
 {t:'eqbox', cap:'Kraft sums of the three codes', tex:'\\begin{aligned}\\text{I}:&\\ \\tfrac12+\\tfrac12+\\tfrac14+\\tfrac14=1.5\\\\\\text{II}:&\\ \\tfrac12+\\tfrac14+\\tfrac18+\\tfrac18=1\\\\\\text{III}:&\\ \\tfrac12+\\tfrac14+\\tfrac18+\\tfrac1{16}=0.9375\\end{aligned}',
  after:'Code I gives $1.5>1$, so no prefix code has its lengths. Code II gives exactly $1$. Lengths $1,2,2,3$ give $\\tfrac12+\\tfrac14+\\tfrac14+\\tfrac18=1.125>1$ and allow no prefix code either.'},
 {t:'fig', svg:fig(figKraft, {frame:0}), cap:'Each codeword of length $l$ owns $2^{-l}$ of the unit interval, shown for Code I. Its stretches overlap, and the Kraft sum at the bottom is $1.5$, past $1$ (red).'},
+{t:'p', text:'The proof reads each codeword as a binary fraction. A codeword $c_1c_2\\cdots c_l$ owns the interval that starts at $0.c_1c_2\\cdots c_l$ and has width $2^{-l}$.'},
+{t:'eqbox', cap:'Interval of a codeword', tex:'c=c_1c_2\\cdots c_l\\ \\longmapsto\\ \\bigl[\\,0.c_1c_2\\cdots c_l,\\ \\ 0.c_1c_2\\cdots c_l+2^{-l}\\bigr)',
+ after:'If two intervals overlapped, one codeword would start the other. So the intervals of a prefix code are disjoint pieces of $[0,1)$, and their widths add to at most $1$.'},
+{t:'p', text:'The converse builds the code. Sort the lengths from short to long. Give each codeword the next free interval, starting at the running sum of $2^{-l}$. Codeword $i$ is the start $s_i=\\sum_{j<i}2^{-l_j}$ written as a binary fraction with exactly $l_i$ bits, leading zeros included. This works because every earlier length is at most $l_i$, so $2^{l_i}s_i$ is a whole number. When the Kraft sum is at most $1$, the last interval ends at or before $1$, and no interval overlaps another. So the code is a prefix code.'},
 {t:'box', kind:'warn', hd:'Lengths, not codewords', html:'Code III passes the test and is still not a prefix code. The inequality tests lengths only. The lengths $1,2,3,4$ of Code III allow the prefix code $\\mathtt{0},\\mathtt{10},\\mathtt{110},\\mathtt{1110}$.'},
 
 {t:'h3', text:'The source-coding bound'},
 {t:'p', text:'The ideal length of a codeword is $-\\log_2p_k$, the information of its symbol. It is rarely a whole number, so round it up.'},
 {t:'eqbox', cap:'Rounded lengths', tex:['l_k=\\lceil-\\log_2p_k\\rceil\\;\\Longrightarrow\\;-\\log_2p_k\\le l_k<-\\log_2p_k+1', '2^{-l_k}\\le p_k\\;\\Longrightarrow\\;\\sum_k2^{-l_k}\\le\\sum_kp_k=1'],
  after:'The second line shows that the rounded lengths pass the Kraft test. So a prefix code with these lengths exists.'},
-{t:'p', text:'Multiply the first line by $p_k$ and sum over $k$. The left side becomes $H(S)$, and the middle becomes $\\bar{L}$.'},
+{t:'p', text:'Multiply the right side of the first line by $p_k$ and sum over $k$. The sum of $p_kl_k$ is $\\bar{L}$, so $\\bar{L}<H(S)+1$.'},
+{t:'p', text:'The lower side holds for every prefix code, not only for rounded lengths. Write the difference as one sum, use $\\ln x\\le x-1$, and then the Kraft inequality.'},
+{t:'eqbox', cap:'Lower side', tex:'\\begin{aligned}H(S)-\\bar{L}&=\\sum_kp_k\\log_2\\frac{2^{-l_k}}{p_k}\\\\&\\le\\frac{1}{\\ln2}\\sum_kp_k\\Bigl(\\frac{2^{-l_k}}{p_k}-1\\Bigr)\\\\&=\\frac{1}{\\ln2}\\Bigl(\\sum_k2^{-l_k}-1\\Bigr)\\le0\\end{aligned}'},
 {t:'eqbox', cap:'Source-coding bound', tex:'H(S)\\le\\bar{L}<H(S)+1',
  after:'The rounding adds less than one bit a symbol. If every $p_k=2^{-l_k}$, the source is <b>dyadic</b>. Then no length is rounded, and $\\bar{L}=H(S)$.'},
 {t:'p', text:'The rounding bit can be spread over a block. Apply the bound to the extension $S^n$, whose entropy is $nH(S)$, and divide by $n$.'},
@@ -1386,7 +1392,7 @@ window.C6 = [
  ['Solution','Only $X=1$ leaves the output uncertain, with $H_b(\\tfrac12)=1$ bit, so $H(Y\\mid X)=1-q$. The output is $1$ with probability $(1-q)/2$, so $I(q)=H_b\\bigl(\\tfrac{1-q}{2}\\bigr)-(1-q)$. The derivative of $H_b(x)$ is $\\log_2\\frac{1-x}{x}$, and $x=\\tfrac{1-q}{2}$ has $\\mathrm{d}x/\\mathrm{d}q=-\\tfrac12$. So $\\mathrm{d}I/\\mathrm{d}q=1-\\tfrac12\\log_2\\frac{1+q}{1-q}$. Setting it to zero gives $\\frac{1+q}{1-q}=4$, so $q^{*}=0.6$. Then $x=0.2$ and $C=H_b(0.2)-0.4=0.7219-0.4=0.3219$ bit a use.'],
  ['Check','Write $H_b(0.2)=0.2\\log_25+0.8\\log_2\\tfrac54=\\log_25-1.6$. Then $C=\\log_25-2=\\log_2\\tfrac54=0.3219$, the same value. The best input sends the reliable $0$ three times in five.']
 ]},
-{t:'box', kind:'err', hd:'Common error', html:'Use the maximum over $q$, not equal inputs. At $q=\\tfrac12$, $I=H_b(0.25)-0.5=0.3113$, below $C$. On an asymmetric channel the best input is not uniform.'},
+{t:'box', kind:'err', hd:'Common error', html:'Use the maximum over $q$, not equal inputs. At $q=\\tfrac12$, $I=H_b(0.25)-0.5=0.3113$, below $C$. For this Z-channel, equal inputs do not reach capacity.'},
 {t:'fig', svg:fig(figZ, null), cap:'Top: the Z-channel. A $0$ always arrives, and a $1$ turns into $0$ half the time. Bottom: $I(X;Y)$ against $q$, with its peak at $q^{*}=0.6$ and the value at $q=\\tfrac12$ (grey).', short:'The Z-channel and its mutual information.'},
 
 {t:'ex', hd:'Example 6.3 — a symmetric three-output channel', rows:[
@@ -1477,7 +1483,7 @@ window.C6 = [
  ['Given','A telephone line passes $300$ Hz to $3.4$ kHz at an SNR of $30$ dB.'],
  ['Find','The capacity $C$.'],
  ['Method','The band is $W=3400-300=3100$ Hz. The formula $C=W\\log_2(1+\\text{SNR})$ takes the SNR as a ratio, so convert it first: $\\text{SNR}=10^{30/10}=1000$.'],
- ['Solution','$C=3100\\log_2(1001)=3100\\times9.967=30.9$ kb/s.'],
+ ['Solution','$\\log_2(1001)=\\ln1001/\\ln2=6.9088/0.69315=9.967$, so $C=3100\\times9.967=30.9$ kb/s.'],
  ['Check','At $30$ dB, $\\log_21001$ is close to $10$, so each hertz carries about $10$ bits a second. Then $3.1$ kHz carries about $31$ kb/s.']
 ]},
 {t:'box', kind:'err', hd:'Common error', html:'Use $\\text{SNR}=1000$, not $30$, inside the logarithm. With $30$ the answer comes out as $3100\\log_2(1+30)=15.4$ kb/s.'},

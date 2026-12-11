@@ -1634,10 +1634,10 @@ const SC = [
       ask:{key:'m5-ex-binary', choices:['$1$','$10$','$100$'], answer:1,
         why:'$E_b=P/R_b=4\\times10^{-20}$ J, so $E_b/N_0=10$, or $10$ dB.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Method', tex:'E_b=\\frac{P}{R_b}=\\frac{4\\times10^{-15}}{10^{5}}=4\\times10^{-20}\\ \\text{J},\\qquad \\frac{E_b}{N_0}=10',
-        note:'Energy a bit is power times bit time.'}]},
+      {t:'eq', label:'Step 1 · Energy a bit and $E_b/N_0$', tex:'E_b=P\\,T_b=\\frac{P}{R_b}=\\frac{4\\times10^{-15}}{10^{5}}=4\\times10^{-20}\\ \\text{J},\\qquad \\frac{E_b}{N_0}=\\frac{4\\times10^{-20}}{4\\times10^{-21}}=10',
+        note:'Energy a bit is power times bit time, $T_b=1/R_b$. $10$ is $10$ dB.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'\\begin{aligned}\\text{BPSK:}\\quad P_b&=Q(\\sqrt{20})=3.87\\times10^{-6}\\\\\\text{BFSK:}\\quad P_b&=Q(\\sqrt{10})=7.83\\times10^{-4}\\end{aligned}',
+      {t:'eq', label:'Step 2 · Each scheme', tex:'\\begin{aligned}\\text{BPSK:}\\quad P_b&=Q\\Bigl(\\sqrt{2E_b/N_0}\\Bigr)=Q(\\sqrt{20})\\approx3.87\\times10^{-6}\\\\\\text{BFSK:}\\quad P_b&=Q\\Bigl(\\sqrt{E_b/N_0}\\Bigr)=Q(\\sqrt{10})\\approx7.83\\times10^{-4}\\end{aligned}',
         note:'BFSK would need $8\\times10^{-15}$ W to match BPSK.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'err', head:'Common error', html:'Use $E_b=P/R_b$, not $P$, over $N_0$. $P/N_0=10^{6}$ Hz is not a signal-to-noise ratio.'}]}
@@ -1788,10 +1788,11 @@ codeScene('m5-code-binary', 'Binary keying', 'Binary keying in code',
       ask:{key:'m5-ex-psk', choices:['$10$','$30$','$3.3$'], answer:1,
         why:'$10$ dB is a ratio of $10$, and each symbol carries $3$ bits: $E_s/N_0=30$.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Method', tex:'\\frac{E_s}{N_0}=3(10)=30,\\qquad x=\\sqrt{2(30)}\\,\\sin\\frac{\\pi}{8}=2.96',
-        note:'Two neighbours, each $d_{\\min}$ from the sent point.'}]},
+      {t:'eq', label:'Step 1 · Symbol energy and the $Q$ argument', tex:'\\frac{E_s}{N_0}=\\log_2 8\\cdot\\frac{E_b}{N_0}=3(10)=30,\\qquad x=\\sqrt{\\frac{2E_s}{N_0}}\\,\\sin\\frac{\\pi}{M}=\\sqrt{60}\\,(0.3827)=2.964',
+        note:'$10$ dB is the ratio $10$, and each symbol carries $3$ bits. The argument is the M-PSK one, $d_{\\min}/\\sqrt{2N_0}$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'\\begin{aligned}P_e&\\approx2Q(2.96)=2(1.52\\times10^{-3})=3.0\\times10^{-3}\\\\P_b&\\approx\\frac{P_e}{3}=1.0\\times10^{-3}\\end{aligned}'}]},
+      {t:'eq', label:'Step 2 · Symbol and bit errors', tex:'\\begin{aligned}P_e&\\approx2Q(2.964)=2(1.517\\times10^{-3})=3.0\\times10^{-3}\\\\P_b&\\approx\\frac{P_e}{\\log_2M}=\\frac{3.0\\times10^{-3}}{3}=1.0\\times10^{-3}\\end{aligned}',
+        note:'Two neighbours sit at $d_{\\min}$. With Gray labels a symbol error to a neighbour costs one bit of three.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'err', head:'Common error', html:'Use $E_s=3E_b$, not $E_b$, inside $Q$. With $E_b$ the argument is $1.71$ and $P_e$ comes out as $0.087$.'}]}
   ]}
@@ -1926,10 +1927,11 @@ codeScene('m5-code-psk', 'Phase-shift keying', 'Phase-shift keying in code',
       ask:{key:'m5-ex-ask4', choices:['$1$','$1.5$','$2$'], answer:1,
         why:'The end points have $1$ neighbour and the inner two have $2$: $(1+2+2+1)/4=1.5$.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Method', tex:'E_s=\\frac{A^{2}(9+1+1+9)}{4}=5A^{2},\\qquad \\frac{d_{\\min}^{2}}{2N_0}=\\frac{4A^{2}}{2N_0}=\\frac{2E_s}{5N_0}',
-        note:'Write $d_{\\min}=2A$ in terms of $E_s$.'}]},
+      {t:'eq', label:'Step 1 · Energy and distance', tex:'E_s=\\frac{(3A)^{2}+A^{2}+A^{2}+(3A)^{2}}{4}=5A^{2},\\qquad \\frac{d_{\\min}^{2}}{2N_0}=\\frac{(2A)^{2}}{2N_0}=\\frac{2A^{2}}{N_0}=\\frac{2E_s}{5N_0}',
+        note:'The levels are $\\pm A$ and $\\pm3A$, equally likely, so $d_{\\min}=2A$. Put $A^{2}=E_s/5$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'P_e\\approx1.5\\,Q\\!\\left(\\sqrt{\\tfrac{2(25)}{5}}\\right)=1.5\\,Q(\\sqrt{10})=1.5(7.83\\times10^{-4})=1.17\\times10^{-3}'}]},
+      {t:'eq', label:'Step 2 · Nearest neighbours', tex:'\\bar N_{\\min}=\\frac{1+2+2+1}{4}=1.5,\\qquad P_e\\approx1.5\\,Q\\!\\left(\\sqrt{\\tfrac{2(25)}{5}}\\right)=1.5\\,Q(\\sqrt{10})=1.5(7.83\\times10^{-4})=1.17\\times10^{-3}',
+        note:'An end point has one neighbour, an inner point two.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'err', head:'Common error', html:'Use $\\bar N_{\\min}=1.5$, not $2$. The two end points have one neighbour each.'}]}
   ]}
@@ -2010,12 +2012,12 @@ codeScene('m5-code-psk', 'Phase-shift keying', 'Phase-shift keying in code',
   ]}
 ]},
 
-{ id:'m5-ex-qam16', module:'M5', nav:'Worked example · 16-QAM', title:'Worked example: 16-QAM',
-  objective:'Find the energy, symbol error and bit error of 16-QAM with Gray labels.',
+{ id:'m5-ex-qam16', module:'M5', nav:'Worked example · 16-QAM (1/2)', title:'Worked example: 16-QAM (1/2)',
+  objective:'Find the average energy of 16-QAM and the argument of its error probability.',
   keywords:'worked example 16-qam decision boundaries average energy 10 Es/N0 80 symbol error 3Q(4) bit error gray sketch',
-  src:'CH9 s.96', slide:true, steps:3, blocks:[
+  src:'CH9 s.96', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 5 · Worked example'},
-  {t:'title', text:'Worked example: 16-QAM'},
+  {t:'title', text:'Worked example: 16-QAM (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, sketch:{label:'Draw the boundaries'}, svg:figExQAM16,
       caption:'16-QAM on the grid $\\pm1$, $\\pm3$. Draw the decision boundaries, then reveal them.'}
@@ -2024,11 +2026,30 @@ codeScene('m5-code-psk', 'Phase-shift keying', 'Phase-shift keying in code',
       ask:{key:'m5-ex-qam16', choices:['$5$','$10$','$20$'], answer:1,
         why:'$E_s=(M-1)d^{2}/6=15(4)/6=10$.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Method', tex:'\\frac{d_{\\min}^{2}}{2N_0}=\\frac{3E_s}{15N_0}=\\frac{E_s}{5N_0}=16,\\qquad \\bar N_{\\min}=3',
-        note:'The boundaries sit halfway between levels, at $0$ and $\\pm2$ on each axis.'}]},
+      {t:'eq', label:'Step 1 · The average energy', tex:'E_s=\\frac{1}{16}\\sum_{i}\\bigl(a_i^{2}+b_i^{2}\\bigr)=2\\cdot\\frac{1^{2}+3^{2}}{2}=10=\\frac{(M-1)\\,d_{\\min}^{2}}{6}=\\frac{15(4)}{6}',
+        note:'Each axis takes $\\pm1$ and $\\pm3$ equally often, so each contributes $(1+9)/2=5$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'\\begin{aligned}P_e&\\approx3\\,Q(\\sqrt{16})=3\\,Q(4)=9.5\\times10^{-5}\\\\P_b&\\approx\\frac{P_e}{4}=2.4\\times10^{-5}\\end{aligned}'}]},
-    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 2 · The $Q$ argument', tex:'N_0=\\frac{E_s}{80}=0.125,\\qquad \\frac{d_{\\min}^{2}}{2N_0}=\\frac{4}{0.25}=16=\\frac{E_s}{5N_0}',
+        note:'The boundaries sit halfway between levels, at $0$ and $\\pm2$ on each axis, a distance $d_{\\min}/2=1$ from each point.'}]}
+  ]}
+]},
+
+{ id:'m5-ex-qam16-b', module:'M5', nav:'Worked example · 16-QAM (2/2)', title:'Worked example: 16-QAM (2/2)',
+  objective:'Count the neighbours of 16-QAM and find its symbol and bit error probabilities with Gray labels.',
+  keywords:'worked example 16-qam nearest neighbours corner edge inner average three symbol error 3Q(4) bit error gray',
+  src:'CH9 s.96', slide:true, steps:2, blocks:[
+  {t:'eyebrow', text:'Module 5 · Worked example'},
+  {t:'title', text:'Worked example: 16-QAM (2/2)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:figExQAM16,
+      caption:'16-QAM on the grid $\\pm1$, $\\pm3$. A corner point has $2$ neighbours at $d_{\\min}$, an edge point $3$ and an inner point $4$.'}
+  ], right:[
+    {t:'eq', label:'Step 3 · Nearest neighbours', tex:'\\bar N_{\\min}=\\frac{4(2)+8(3)+4(4)}{16}=\\frac{48}{16}=3',
+      note:'Four corners, eight edge points and four inner points.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 4 · Symbol and bit errors', tex:'\\begin{aligned}P_e&\\approx\\bar N_{\\min}\\,Q(\\sqrt{16})=3\\,Q(4)=3(3.17\\times10^{-5})=9.5\\times10^{-5}\\\\P_b&\\approx\\frac{P_e}{\\log_2 16}=\\frac{9.5\\times10^{-5}}{4}=2.4\\times10^{-5}\\end{aligned}',
+        note:'With Gray labels a neighbour differs in one bit of four.'}]},
+    {t:'reveal', at:2, items:[
       {t:'note', kind:'err', head:'Common error', html:'Use $\\bar N_{\\min}=3$, not $4$. Only the four inner points have four neighbours.'}]}
   ]}
 ]},
@@ -2332,12 +2353,12 @@ codeScene('m5-code-fsk', 'Frequency-shift keying', 'FSK in code',
   ]}
 ]},
 
-{ id:'m5-ex-link', module:'M5', nav:'Worked example · a link budget', title:'Worked example: a link budget',
-  objective:'Compare the bit rate and the range of two schemes on one free-space link.',
+{ id:'m5-ex-link', module:'M5', nav:'Worked example · a link budget (1/2)', title:'Worked example: a link budget (1/2)',
+  objective:'Find the bit rates and the sensitivity of QPSK and 16-QAM on one link.',
   keywords:'worked example link budget 5.8 GHz qpsk 16-qam sensitivity path loss range margin 20 log frames',
-  slide:true, steps:3, blocks:[
+  slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 5 · Worked example'},
-  {t:'title', text:'Worked example: a link budget'},
+  {t:'title', text:'Worked example: a link budget (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$P_r(d)$','QPSK','16-QAM']}, svg:figExLink,
       caption:'Received power against distance, with each sensitivity plus the $15$ dB margin. Where they cross is the range.'}
@@ -2346,11 +2367,30 @@ codeScene('m5-code-fsk', 'Frequency-shift keying', 'FSK in code',
       ask:{key:'m5-ex-link', choices:['QPSK','16-QAM','the same'], answer:0,
         why:'16-QAM needs $3.8$ dB more $E_b/N_0$ and twice the bit rate, $3.0$ dB more: $6.8$ dB in all.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Method', tex:'R_s=\\frac{B}{1+\\alpha}=20\\ \\text{Msym/s},\\qquad L_p=P_t+G_t+G_r-P_{\\min}-\\text{margin}',
-        note:'QPSK carries $40$ Mb/s, 16-QAM $80$ Mb/s. $-174+\\text{NF}=-167$.'}]},
+      {t:'eq', label:'Step 1 · Symbol and bit rates', tex:'R_s=\\frac{B}{1+\\alpha}=\\frac{25}{1.25}=20\\ \\text{Msym/s},\\qquad R_b=R_s\\log_2M=40\\ \\text{Mb/s (QPSK)},\\ 80\\ \\text{Mb/s (16-QAM)}',
+        note:'A raised-cosine pulse uses $B=R_s(1+\\alpha)$. QPSK carries $2$ bits a symbol, 16-QAM $4$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'\\begin{aligned}\\text{QPSK:}\\quad P_{\\min}&=-167+76.0+9.6=-81.4\\ \\text{dBm},\\quad L_p=110.4\\ \\text{dB}\\\\\\text{16-QAM:}\\quad P_{\\min}&=-167+79.0+13.4=-74.6\\ \\text{dBm},\\quad L_p=103.6\\ \\text{dB}\\\\d&=(\\lambda/4\\pi)\\,10^{L_p/20}=1.36\\ \\text{and}\\ 0.62\\ \\text{km},\\quad\\lambda=5.17\\ \\text{cm}\\end{aligned}'}]},
-    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 2 · Sensitivity', tex:'\\begin{aligned}P_{\\min}&=\\underbrace{-174+\\text{NF}}_{N_0=-167\\ \\text{dBm/Hz}}+10\\log_{10}R_b+\\frac{E_b}{N_0}\\Big|_{\\text{dB}}\\\\\\text{QPSK:}&\\ -167+76.0+9.6=-81.4\\ \\text{dBm}\\\\\\text{16-QAM:}&\\ -167+79.0+13.4=-74.6\\ \\text{dBm}\\end{aligned}',
+        note:'$P=E_bR_b$, so in decibels the needed power is $N_0$ plus $R_b$ plus $E_b/N_0$. $10\\log_{10}(40\\times10^{6})=76.0$ and $10\\log_{10}(80\\times10^{6})=79.0$.'}]}
+  ]}
+]},
+
+{ id:'m5-ex-link-b', module:'M5', nav:'Worked example · a link budget (2/2)', title:'Worked example: a link budget (2/2)',
+  objective:'Turn each sensitivity into an allowed path loss and a free-space range, and compare the two schemes.',
+  keywords:'worked example link budget path loss free space range wavelength 20 log 1.36 km 0.62 km margin',
+  slide:true, steps:2, blocks:[
+  {t:'eyebrow', text:'Module 5 · Worked example'},
+  {t:'title', text:'Worked example: a link budget (2/2)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, frames:{labels:['$P_r(d)$','QPSK','16-QAM']}, svg:figExLink,
+      caption:'Received power against distance, with each sensitivity plus the $15$ dB margin. Where they cross is the range.'}
+  ], right:[
+    {t:'eq', label:'Step 3 · Allowed path loss', tex:'\\begin{aligned}L_p&=P_t+G_t+G_r-P_{\\min}-\\text{margin}\\\\\\text{QPSK:}&\\ 20+24+81.4-15=110.4\\ \\text{dB}\\\\\\text{16-QAM:}&\\ 20+24+74.6-15=103.6\\ \\text{dB}\\end{aligned}',
+      note:'The received power $P_t+G_t+G_r-L_p$ must stay $15$ dB above the sensitivity.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 4 · Free-space range', tex:'\\begin{aligned}L_p&=20\\log_{10}\\frac{4\\pi d}{\\lambda}\\ \\Rightarrow\\ d=\\frac{\\lambda}{4\\pi}\\,10^{L_p/20},\\qquad \\lambda=\\frac{c}{f}=\\frac{3\\times10^{8}}{5.8\\times10^{9}}=5.17\\ \\text{cm}\\\\d&=(4.12\\times10^{-3}\\ \\text{m})\\cdot10^{5.52}=1364\\ \\text{m}=1.36\\ \\text{km (QPSK)}\\\\d&=(4.12\\times10^{-3}\\ \\text{m})\\cdot10^{5.18}=624\\ \\text{m}=0.62\\ \\text{km (16-QAM)}\\end{aligned}',
+        note:'Solve the free-space loss for $d$. The $6.8$ dB gap is a factor $10^{6.8/20}=2.2$ in range.'}]},
+    {t:'reveal', at:2, items:[
       {t:'note', kind:'err', head:'Common error', html:'Use $20\\log_{10}$, not $10\\log_{10}$, for range: $6.8$ dB is a factor $2.2$ in $d$, not $4.8$.'}]}
   ]}
 ]},

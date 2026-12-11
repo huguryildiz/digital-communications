@@ -1606,10 +1606,11 @@ const SC = [
     given('m6-ex-rate', 'A source band-limited to $W=3$ kHz is sampled at the Nyquist rate. Each sample takes one of four levels with probabilities $0.4,0.3,0.2,0.1$.<div class="nsep"></div>Find the information rate. How many samples a second?',
       ['$3000$','$6000$','$12000$'], 1, 'The Nyquist rate is $2W=6000$ samples a second.'),
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Method', tex:'R=H(S)\\,f_s,\\qquad f_s=2W=6000\\ \\text{samples/s}',
-        note:'Bits a sample times samples a second.'}]},
+      {t:'eq', label:'Step 1 · Entropy, term by term', tex:'\\begin{aligned}H(S)&=-\\sum_k p_k\\log_2p_k\\\\&=0.4(1.322)+0.3(1.737)+0.2(2.322)+0.1(3.322)\\\\&=0.529+0.521+0.464+0.332=1.846\\ \\text{bits}\\end{aligned}',
+        note:'Each term is $p_k\\log_2(1/p_k)$. For example $\\log_2(1/0.4)=\\log_2 2.5=1.322$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'\\begin{aligned}H(S)&=0.529+0.521+0.464+0.332=1.846\\ \\text{bits}\\\\R&=1.846\\times6000=11\\,079\\ \\text{b/s}\\end{aligned}'}]},
+      {t:'eq', label:'Step 2 · Bits a second', tex:'R=H(S)\\,f_s=(1.8464)\\times2(3000)=11\\,078.6\\approx11\\,079\\ \\text{b/s}',
+        note:'Bits a sample times samples a second. The Nyquist rate is $f_s=2W$.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'err', head:'Common error', html:'Multiply by the sample rate $2W$, not by the bandwidth $W$. Using $3000$ gives half the rate, $5539$ b/s.'}]}
   ]}
@@ -1761,6 +1762,26 @@ codeScene('m6-code-entropy', 'Entropy', 'Entropy in code',
   ]}
 ]},
 
+{ id:'m6-kraft-b', module:'M6', nav:'Proof of the Kraft inequality', title:'Proof of the Kraft inequality',
+  objective:'Prove the Kraft inequality by giving each codeword its own piece of the unit interval.',
+  keywords:'kraft inequality proof binary fraction interval disjoint prefix code construction sorted lengths cumulative sum',
+  src:'CH10 s.15–16', slide:true, steps:2, blocks:[
+  {t:'eyebrow', text:'Module 6 · The limits of compression'},
+  {t:'title', text:'Proof of the Kraft inequality'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, frames:{labels:['Code I','Code II','Code III','$1,2,3,4$']}, svg:figKraft,
+      caption:'Each codeword of length $l$ owns $2^{-l}$ of the unit interval. A prefix code has no overlaps.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · A codeword owns an interval', tex:'c=c_1c_2\\cdots c_l\\ \\longmapsto\\ \\bigl[\\,0.c_1c_2\\cdots c_l,\\ \\ 0.c_1c_2\\cdots c_l+2^{-l}\\bigr)',
+      note:'Read the codeword as a binary fraction. Every word that starts with $c$ lies in this interval, and its width is $2^{-l}$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Prefix means no overlap', tex:'\\text{intervals disjoint inside }[0,1)\\ \\Longrightarrow\\ \\sum_{k=1}^{K}2^{-l_k}\\le1',
+        note:'If two intervals overlapped, one codeword would start the other. Disjoint pieces of $[0,1)$ have total width at most $1$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'note', kind:'ok', head:'The converse', html:'Sort the lengths from short to long. Give each codeword the next free interval, starting at the running sum of $2^{-l}$. Codeword $i$ is the start $s_i=\\sum_{j<i}2^{-l_j}$ written with $l_i$ bits: $2^{l_i}s_i$ is a whole number. The Kraft sum keeps the last interval inside $[0,1)$.'}]}
+  ]}
+]},
+
 { id:'m6-bound', module:'M6', nav:'The source-coding bound', title:'The source-coding bound',
   objective:'Bound the average length of a prefix code within one bit of the entropy, and within 1/n for blocks.',
   keywords:'source coding bound H less than L less than H+1 dyadic rounding blocks 1/n codebook K^n 59049 slider',
@@ -1783,6 +1804,29 @@ codeScene('m6-code-entropy', 'Entropy', 'Entropy in code',
     {t:'reveal', at:3, items:[
       given('m6-bound', 'Blocks of $n=10$ symbols.<div class="nsep"></div>At most how far above $H(S)$ is $L_n/n$?',
         ['$0.01$ bit','$0.1$ bit','$1$ bit'], 1, '$1/n=1/10=0.1$ bit a symbol.')]}
+  ]}
+]},
+
+{ id:'m6-bound-b', module:'M6', nav:'Proof of the source-coding bound', title:'Proof of the source-coding bound',
+  objective:'Derive both sides of the bound from the Kraft inequality and the rounded lengths.',
+  keywords:'source coding bound proof upper bound ceiling lengths kraft lower bound ln x le x-1 entropy average length',
+  src:'CH10 s.17–18', slide:true, steps:2, blocks:[
+  {t:'eyebrow', text:'Module 6 · The limits of compression'},
+  {t:'title', text:'Proof of the source-coding bound'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true,
+      live:{controls:[{k:'n', label:'$n$', min:1, max:10, step:1, v:1}]},
+      svg:figBound,
+      caption:'Bounds on the bits a symbol for the source $0.7,0.2,0.1$. At $n=1$ the gap is one bit.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Rounded lengths are allowed', tex:'l_k=\\lceil-\\log_2p_k\\rceil\\ \\Rightarrow\\ 2^{-l_k}\\le p_k\\ \\Rightarrow\\ \\sum_k2^{-l_k}\\le\\sum_kp_k=1',
+      note:'These lengths pass the Kraft test, so a prefix code with them exists.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · The upper side', tex:'\\begin{aligned}l_k&<-\\log_2p_k+1\\\\\\bar{L}=\\sum_kp_kl_k&<\\sum_kp_k(-\\log_2p_k)+\\sum_kp_k=H(S)+1\\end{aligned}',
+        note:'Rounding up adds less than one bit to each length. Average with the weights $p_k$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · The lower side', tex:'\\begin{aligned}H(S)-\\bar{L}&=\\sum_kp_k\\log_2\\frac{2^{-l_k}}{p_k}\\\\&\\le\\frac{1}{\\ln2}\\sum_kp_k\\Bigl(\\frac{2^{-l_k}}{p_k}-1\\Bigr)\\\\&=\\frac{1}{\\ln2}\\Bigl(\\sum_k2^{-l_k}-1\\Bigr)\\le0\\end{aligned}',
+        note:'Use $\\ln x\\le x-1$, then the Kraft inequality. This holds for every prefix code.'}]}
   ]}
 ]},
 
@@ -2217,12 +2261,12 @@ codeScene('m6-code-channel', 'Channels', 'Channels in code',
   ]}
 ]},
 
-{ id:'m6-ex-zchannel', module:'M6', nav:'Worked example · the Z-channel', title:'Worked example: the Z-channel',
-  objective:'Find the capacity of the Z-channel by maximising its mutual information over the input distribution.',
+{ id:'m6-ex-zchannel', module:'M6', nav:'Worked example · the Z-channel (1/2)', title:'Worked example: the Z-channel (1/2)',
+  objective:'Write the mutual information of the Z-channel as a function of the input probability.',
   keywords:'worked example z-channel asymmetric capacity optimum input 0.6 log2(5/4) 0.3219 0.3113',
-  src:'CH10 s.32', slide:true, steps:3, blocks:[
+  src:'CH10 s.32', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 6 · Worked example'},
-  {t:'title', text:'Worked example: the Z-channel'},
+  {t:'title', text:'Worked example: the Z-channel (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figZ,
       caption:'Top: a $0$ always arrives, and a $1$ turns into $0$ half the time. Bottom: $I(X;Y)$ against $q$, with its peak and the value at $q=\\tfrac12$ (grey).'}
@@ -2230,12 +2274,31 @@ codeScene('m6-code-channel', 'Channels', 'Channels in code',
     given('m6-ex-zchannel', 'A $0$ is always received as $0$. A $1$ is received as $0$ or $1$ with probability $\\tfrac12$ each. Let $q=P(X=0)$.<div class="nsep"></div>Find $C$. What is $H(Y\\mid X)$?',
       ['$1-q$','$q$','$1$'], 0, 'Only $X=1$ is uncertain, with $H_b(\\tfrac12)=1$ bit, so $H(Y\\mid X)=1-q$.'),
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Method', tex:'I(q)=H_b\\bigl(\\tfrac{1-q}{2}\\bigr)-(1-q)',
-        note:'$P(Y=1)=(1-q)/2$. Set $\\mathrm{d}I/\\mathrm{d}q=0$.'}]},
+      {t:'eq', label:'Step 1 · The output distribution', tex:'P(Y=1)=P(X=1)\\cdot\\tfrac12=\\frac{1-q}{2},\\qquad H(Y)=H_b\\Bigl(\\frac{1-q}{2}\\Bigr)',
+        note:'Only a sent $1$ can arrive as $1$, and it does so half the time.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'q^{*}=0.6,\\qquad C=H_b(0.2)-0.4=\\log_2\\tfrac54=0.3219'}]},
-    {t:'reveal', at:3, items:[
-      {t:'note', kind:'err', head:'Common error', html:'Equal inputs give $0.3113$, not $C$. On an asymmetric channel the best input is not uniform.'}]}
+      {t:'eq', label:'Step 2 · The mutual information', tex:'\\begin{aligned}H(Y\\mid X)&=q\\cdot0+(1-q)\\,H_b\\bigl(\\tfrac12\\bigr)=1-q\\\\I(q)&=H(Y)-H(Y\\mid X)=H_b\\Bigl(\\frac{1-q}{2}\\Bigr)-(1-q)\\end{aligned}',
+        note:'A sent $0$ is certain. A sent $1$ is a fair coin, worth $1$ bit.'}]}
+  ]}
+]},
+
+{ id:'m6-ex-zchannel-b', module:'M6', nav:'Worked example · the Z-channel (2/2)', title:'Worked example: the Z-channel (2/2)',
+  objective:'Maximise the mutual information of the Z-channel over q to find the best input and the capacity.',
+  keywords:'worked example z-channel derivative binary entropy optimum input 0.6 capacity log2(5/4) 0.3219 equal inputs 0.3113',
+  src:'CH10 s.32', slide:true, steps:2, blocks:[
+  {t:'eyebrow', text:'Module 6 · Worked example'},
+  {t:'title', text:'Worked example: the Z-channel (2/2)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:figZ,
+      caption:'Bottom: $I(X;Y)$ against $q$. Its peak is at $q=0.6$, above the value at $q=\\tfrac12$ (grey).'}
+  ], right:[
+    {t:'eq', label:'Step 3 · Set the derivative to zero', tex:'\\begin{aligned}\\frac{dI}{dq}&=\\log_2\\frac{1-p}{p}\\cdot\\Bigl(-\\frac12\\Bigr)+1=0,\\qquad p=\\frac{1-q}{2}\\\\\\log_2\\frac{1-p}{p}&=2\\ \\Rightarrow\\ \\frac{1-p}{p}=4\\ \\Rightarrow\\ p=\\frac15\\ \\Rightarrow\\ q^{*}=1-2p=0.6\\end{aligned}',
+      note:'Use $\\frac{d}{dp}H_b(p)=\\log_2\\frac{1-p}{p}$ and the chain rule with $dp/dq=-\\tfrac12$. The second derivative $-1/[(1-q^2)\\ln2]$ is negative, so this is the maximum.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 4 · The capacity', tex:'C=I(0.6)=H_b(0.2)-0.4=0.7219-0.4=0.3219=\\log_2\\tfrac54',
+        note:'$H_b(0.2)=0.2\\log_25+0.8\\log_2\\tfrac54=0.464+0.258$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Equal inputs give $I(0.5)=H_b(0.25)-0.5=0.3113$, not $C$. For this Z-channel, equal inputs do not reach capacity.'}]}
   ]}
 ]},
 
@@ -2252,11 +2315,11 @@ codeScene('m6-code-channel', 'Channels', 'Channels in code',
     given('m6-ex-symmetric', 'Three inputs, three outputs. Each row of the matrix is a shift of $0.6,0.2,0.2$.<div class="nsep"></div>Find $C$. Which input reaches it?',
       ['$x_0$ always','uniform','$0.6,0.2,0.2$'], 1, 'The rows are shifts of one another. Inputs of $\\tfrac13$ each make the outputs equal and $H(Y)$ as large as it can be.'),
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Method', tex:'C=\\log_2K-H(\\text{row})',
-        note:'$H(Y\\mid X)$ is the entropy of one row for every input. The uniform output gives $H(Y)=\\log_2K$.'}]},
+      {t:'eq', label:'Step 1 · The noise entropy', tex:'H(Y\\mid X)=H(0.6,0.2,0.2)=0.6\\log_2\\tfrac{1}{0.6}+2(0.2)\\log_2\\tfrac{1}{0.2}=0.442+0.929=1.371',
+        note:'Every row holds the same three numbers, so $H(Y\\mid X=x)$ is the same for every input, and so is its average.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'C=\\log_23-H(0.6,0.2,0.2)=1.585-1.371=0.2140',
-        note:'At least $1/0.214=4.67$ uses to carry one bit.'}]},
+      {t:'eq', label:'Step 2 · Uniform input, uniform output', tex:'\\begin{aligned}P(Y=y)&=\\tfrac13(0.6+0.2+0.2)=\\tfrac13\\ \\Rightarrow\\ H(Y)=\\log_23=1.585\\\\C&=H(Y)-H(Y\\mid X)=1.585-1.371=0.2140\\end{aligned}',
+        note:'Each column also holds $0.6,0.2,0.2$. $H(Y)$ cannot exceed $\\log_23$, and the uniform input reaches it. At least $1/0.214=4.67$ uses carry one bit.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'err', head:'Common error', html:'$\\log_23$ is the most any three-output channel carries, not its capacity. Subtract the row entropy.'}]}
   ]}
@@ -2446,9 +2509,11 @@ codeScene('m6-code-capacity', 'Capacity', 'Capacity in code',
     given('m6-ex-phone', 'A telephone line passes $300$ Hz to $3.4$ kHz at an SNR of $30$ dB.<div class="nsep"></div>Find $C$. What is $W$?',
       ['$3.1$ kHz','$3.4$ kHz','$3.7$ kHz'], 0, '$W=3400-300=3100$ Hz.'),
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Method', tex:'\\text{SNR}=10^{30/10}=1000,\\qquad C=W\\log_2(1+\\text{SNR})'}]},
+      {t:'eq', label:'Step 1 · SNR as a ratio', tex:'\\text{SNR}=10^{30/10}=10^{3}=1000,\\qquad C=W\\log_2(1+\\text{SNR})',
+        note:'The capacity formula needs the ratio, not decibels.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'C=3100\\log_2(1001)=3100\\times9.967=30.9\\ \\text{kb/s}'}]},
+      {t:'eq', label:'Step 2 · Substitute', tex:'\\log_2 1001=\\frac{\\ln1001}{\\ln2}=\\frac{6.9088}{0.69315}=9.967,\\qquad C=3100\\times9.967=30.9\\ \\text{kb/s}',
+        note:'Change the base with $\\log_2x=\\ln x/\\ln2$.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'err', head:'Common error', html:'$3100\\log_2(1+30)=15.4$ kb/s puts decibels inside the logarithm. Convert first.'}]}
   ]}

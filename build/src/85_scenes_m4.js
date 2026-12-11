@@ -1507,11 +1507,11 @@ const SC = [
       ask:{key:'m4-ex-pam4', choices:['$0.56$','$1.78$','$3.16$'], answer:1,
         why:'The peak is $1/\\sqrt{\\pi N_0}=1/\\sqrt{0.1\\pi}=1.78$.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Method', tex:'r=s_m+n,\\qquad n\\sim\\mathcal N\\!\\left(0,\\tfrac{N_0}{2}\\right)',
+      {t:'eq', label:'Step 1 · The correlator output', tex:'r=\\int_0^{T}\\bigl(s_m\\psi(t)+w(t)\\bigr)\\psi(t)\\,dt=s_m+n,\\qquad n\\sim\\mathcal N\\!\\left(0,\\tfrac{N_0}{2}\\right)',
         note:'One basis function, so one correlator and one number. The noise shifts it by a Gaussian amount.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'f(r\\mid s_m)=\\frac{1}{\\sqrt{\\pi N_0}}\\,e^{-(r-s_m)^{2}/N_0},\\qquad \\sigma^{2}=\\frac{N_0}{2}=0.05',
-        note:'Check: $\\sigma=0.22$, well inside half the spacing, $0.5$.'}]},
+      {t:'eq', label:'Step 2 · The Gaussian density', tex:'f(r\\mid s_m)=\\frac{1}{\\sqrt{2\\pi\\sigma^{2}}}\\,e^{-(r-s_m)^{2}/2\\sigma^{2}}=\\frac{1}{\\sqrt{\\pi N_0}}\\,e^{-(r-s_m)^{2}/N_0},\\qquad \\frac{1}{\\sqrt{0.1\\pi}}=1.78',
+        note:'Put $\\sigma^{2}=N_0/2=0.05$, so $2\\sigma^{2}=N_0$. The peak is at $r=s_m$. Check: $\\sigma=0.22$, well inside half the spacing, $0.5$.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'err', head:'Common error', html:'Use $N_0/2$, not $N_0$, as the variance. $N_0$ makes each bell $\\sqrt2$ times too wide.'}]}
   ]}
@@ -1531,10 +1531,10 @@ const SC = [
       ask:{key:'m4-ex-orth', choices:['$0$','$2$','$4$'], answer:1,
         why:'$r_1=\\sqrt E+n_1=2+n_1$, so its mean is $\\sqrt E=2$.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Method', tex:'r_1=\\sqrt{E}+n_1,\\qquad r_k=n_k,\\quad k=2,3,4',
+      {t:'eq', label:'Step 1 · The four correlator outputs', tex:'r_k=\\int_0^{T}r(t)\\psi_k(t)\\,dt=s_{1k}+n_k:\\qquad r_1=\\sqrt{E}+n_1=2+n_1,\\quad r_k=n_k,\\ k=2,3,4',
         note:'Only the first correlator sees the signal. The other three see noise alone.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'f(r_1\\mid\\mathbf s_1)=\\frac{e^{-(r_1-2)^{2}}}{\\sqrt{\\pi}},\\qquad f(r_k\\mid\\mathbf s_1)=\\frac{e^{-r_k^{2}}}{\\sqrt{\\pi}}',
+      {t:'eq', label:'Step 2 · Their densities', tex:'f(r_1\\mid\\mathbf s_1)=\\frac{e^{-(r_1-2)^{2}}}{\\sqrt{\\pi}},\\qquad f(r_k\\mid\\mathbf s_1)=\\frac{e^{-r_k^{2}}}{\\sqrt{\\pi}}',
         note:'Each has variance $N_0/2=0.5$ and peak $1/\\sqrt\\pi=0.56$. The four are independent. Check: the means $(2,0,0,0)$ have squared length $4=E$.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'err', head:'Common error', html:'Use $\\sqrt E=2$, not $E=4$, as the mean of $r_1$. The coordinate of $\\mathbf s_1$ is its length, and $E$ is its squared length.'}]}
@@ -1601,8 +1601,8 @@ REAL_OBSERVE,
     {t:'eq', label:'Gaussian likelihood', tex:'f(\\mathbf r\\mid\\mathbf s_i)=\\frac{1}{(\\pi N_0)^{N/2}}\\,e^{-\\|\\mathbf r-\\mathbf s_i\\|^{2}/N_0}',
       note:'The $N$ noise components are independent, so the density is a product of $N$ bells.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', result:true, label:'Key result · minimum distance', tex:'\\hat s=\\arg\\min_i\\Bigl(\\|\\mathbf r-\\mathbf s_i\\|^{2}-N_0\\ln P(\\mathbf s_i)\\Bigr)',
-        note:'Take the logarithm of $P(\\mathbf s_i)f(\\mathbf r\\mid\\mathbf s_i)$ and drop the constant. With equal priors, pick the nearest point.'}]},
+      {t:'eq', result:true, label:'Key result · minimum distance', tex:'\\begin{aligned}\\ln\\bigl[P(\\mathbf s_i)f(\\mathbf r\\mid\\mathbf s_i)\\bigr]&=\\ln P(\\mathbf s_i)-\\tfrac N2\\ln(\\pi N_0)-\\frac{\\|\\mathbf r-\\mathbf s_i\\|^{2}}{N_0}\\\\\\hat s&=\\arg\\min_i\\Bigl(\\|\\mathbf r-\\mathbf s_i\\|^{2}-N_0\\ln P(\\mathbf s_i)\\Bigr)\\end{aligned}',
+        note:'The logarithm keeps the order, so maximise it instead. Drop the constant $\\tfrac N2\\ln(\\pi N_0)$, multiply by $-N_0$ and minimise. With equal priors, pick the nearest point.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Given', html:'$\\mathbf r$ as drawn, $N_0=1$. $P(\\mathbf s_4)=0.7$ and the other three are $0.1$.<div class="nsep"></div>Which point does MAP pick?',
         ask:{key:'m4-mindist', choices:['$\\mathbf s_1$','$\\mathbf s_4$','$\\mathbf s_2$'], answer:1,
@@ -1680,12 +1680,12 @@ REAL_OBSERVE,
   ]}
 ]},
 
-{ id:'m4-ex-map', module:'M4', nav:'Worked example · a MAP threshold', title:'Worked example: a MAP threshold',
-  objective:'Find the MAP threshold and the error probability of a binary antipodal link with unequal priors.',
+{ id:'m4-ex-map', module:'M4', nav:'Worked example · a MAP threshold (1/2)', title:'Worked example: a MAP threshold (1/2)',
+  objective:'Find the MAP threshold of a binary antipodal link with unequal priors from the two weighted densities.',
   keywords:'worked example map threshold antipodal unequal priors ln ratio error probability sketch',
   src:'CH9 s.29–34', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example'},
-  {t:'title', text:'Worked example: a MAP threshold'},
+  {t:'title', text:'Worked example: a MAP threshold (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, sketch:{label:'Mark the threshold, then check it.'}, svg:figExMap,
       caption:'Solid: $0.25\\,f(r\\mid s_1)$ at $+1$. Dashed: $0.75\\,f(r\\mid s_2)$ at $-1$. The answer marks $\\tau$ and the two error areas.'}
@@ -1694,22 +1694,42 @@ REAL_OBSERVE,
       ask:{key:'m4-ex-map', choices:['toward $+1$','toward $-1$','it stays at $0$'], answer:0,
         why:'$s_1$ is the less likely signal, so its region shrinks. The threshold moves toward $+1$.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Method', tex:'\\tau=\\frac{N_0}{4\\sqrt{E_b}}\\,\\ln\\frac{P(s_2)}{P(s_1)}',
-        note:'Set the two weighted densities equal at $r=\\tau$ and take logarithms. The squares cancel.'}]},
+      {t:'eq', label:'Step 1 · Equal weighted densities at $\\tau$', tex:'\\begin{aligned}P(s_1)\\,e^{-(\\tau-1)^{2}/N_0}&=P(s_2)\\,e^{-(\\tau+1)^{2}/N_0}\\\\(\\tau+1)^{2}-(\\tau-1)^{2}&=N_0\\ln\\frac{P(s_2)}{P(s_1)}\\\\4\\tau&=N_0\\ln\\frac{P(s_2)}{P(s_1)}\\end{aligned}',
+        note:'The common factor $1/\\sqrt{\\pi N_0}$ cancels. Take logarithms. In the difference of squares the $\\tau^{2}$ and $1$ terms cancel.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'\\tau=\\tfrac{0.5}{4}\\ln3=0.137,\\qquad P_e=0.25\\,Q(1.73)+0.75\\,Q(2.27)=0.0192',
-        note:'Each $Q$ argument is the distance from a point to $\\tau$, over $\\sigma=\\sqrt{N_0/2}=0.5$. Check: ML keeps $\\tau=0$ and gets $Q(2)=0.0228$, so MAP is about $16\\%$ better.'}]},
+      {t:'eq', label:'Step 2 · Substitute', tex:'\\tau=\\frac{N_0}{4}\\ln\\frac{0.75}{0.25}=\\frac{0.5}{4}\\ln3=0.125(1.0986)=0.137',
+        note:'$\\tau>0$: the boundary moves toward the less likely $+1$.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'err', head:'Common error', html:'Use $\\ln\\bigl(P(s_2)/P(s_1)\\bigr)$, not its inverse. The inverse gives $\\tau=-0.137$.'}]}
   ]}
 ]},
 
-{ id:'m4-ex-receiver', module:'M4', nav:'Worked example · a receiver for four waveforms', title:'Worked example: a receiver for four waveforms',
-  objective:'Build the optimal receiver for four drawn waveforms and decide one received point.',
-  keywords:'worked example optimal receiver four waveforms unit pulses basis points regions correlation metric energy term frames',
-  src:'CH9 s.39–46', slide:true, steps:3, blocks:[
+{ id:'m4-ex-map-b', module:'M4', nav:'Worked example · a MAP threshold (2/2)', title:'Worked example: a MAP threshold (2/2)',
+  objective:'Find the error probability at the MAP threshold and compare it with the ML threshold at zero.',
+  keywords:'worked example map threshold error probability q function priors weighted sum ml comparison sixteen per cent',
+  src:'CH9 s.29–34', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example'},
-  {t:'title', text:'Worked example: a receiver for four waveforms'},
+  {t:'title', text:'Worked example: a MAP threshold (2/2)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:figExMap,
+      caption:'Solid: $0.25\\,f(r\\mid s_1)$ at $+1$. Dashed: $0.75\\,f(r\\mid s_2)$ at $-1$. The two error areas lie on either side of $\\tau=0.137$.'}
+  ], right:[
+    {t:'eq', label:'Step 3 · The two conditional errors', tex:'\\begin{aligned}P(\\text{err}\\mid s_1)&=P(r<\\tau\\mid s_1)=Q\\!\\left(\\frac{1-\\tau}{\\sigma}\\right)=Q\\!\\left(\\frac{0.8627}{0.5}\\right)=Q(1.725)=0.0422\\\\P(\\text{err}\\mid s_2)&=P(r>\\tau\\mid s_2)=Q\\!\\left(\\frac{\\tau+1}{\\sigma}\\right)=Q\\!\\left(\\frac{1.1373}{0.5}\\right)=Q(2.275)=0.0115\\end{aligned}',
+      note:'$\\sigma=\\sqrt{N_0/2}=\\sqrt{0.25}=0.5$. Each argument is the distance from the point to $\\tau$, in units of $\\sigma$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 4 · Weight by the priors', tex:'P_e=0.25(0.0422)+0.75(0.0115)=0.0106+0.0086=0.0192',
+        note:'Each conditional error counts as often as its signal is sent.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'note', kind:'ok', head:'Check', html:'ML keeps $\\tau=0$, so both errors are $Q(1/0.5)=Q(2)=0.0228$. MAP is about $16\\%$ better.'}]}
+  ]}
+]},
+
+{ id:'m4-ex-receiver', module:'M4', nav:'Worked example · a receiver for four waveforms (1/2)', title:'Worked example: a receiver for four waveforms (1/2)',
+  objective:'Find a basis, the signal points and their energies for four drawn waveforms.',
+  keywords:'worked example optimal receiver four waveforms unit pulses basis points regions correlation metric energy term frames',
+  src:'CH9 s.39–46', slide:true, steps:2, blocks:[
+  {t:'eyebrow', text:'Module 4 · Worked example'},
+  {t:'title', text:'Worked example: a receiver for four waveforms (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['signals','basis','points','regions']}, svg:figExReceiver,
       caption:'Four waveforms built from two unit pulses. Step to the basis, the points and the regions of the minimum-distance receiver.'}
@@ -1718,12 +1738,30 @@ REAL_OBSERVE,
       ask:{key:'m4-ex-receiver', choices:['$s_1$','$s_2$','$s_3$'], answer:1,
         why:'The metrics are $0.4$ for $s_1$ and $0.5$ for $s_2$, so $s_2$ wins.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Method', tex:'\\begin{aligned}&\\psi_1=1\\text{ on }[0,1),\\qquad \\psi_2=1\\text{ on }[1,2)\\\\&\\mathbf s_1=(2,0),\\ \\mathbf s_2=(1,1),\\ \\mathbf s_3=(-1,1),\\ \\mathbf s_4=(-1,-1)\\end{aligned}',
-        note:'Read the height on each half. The energies are $4,2,2,2$.'}]},
+      {t:'eq', label:'Step 1 · A basis by inspection', tex:'\\psi_1(t)=1\\ \\text{on }[0,1),\\qquad \\psi_2(t)=1\\ \\text{on }[1,2)',
+        note:'Each waveform is constant on $[0,1)$ and on $[1,2)$. The two unit pulses have unit energy and do not overlap.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'\\begin{aligned}\\mathbf r\\cdot\\mathbf s_i-\\tfrac{E_i}{2}:&\\quad 2.4-2=0.4,\\quad 1.5-1=0.5,\\\\&\\quad {-0.9}-1=-1.9,\\quad -1.5-1=-2.5\\end{aligned}',
-        note:'The largest is $0.5$, so $\\hat s=s_2$. Check: the squared distances are $0.53$ to $\\mathbf s_2$ and $0.73$ to $\\mathbf s_1$.'}]},
-    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 2 · Points and energies', tex:'\\begin{aligned}\\mathbf s_1&=(2,0),\\ \\mathbf s_2=(1,1),\\ \\mathbf s_3=(-1,1),\\ \\mathbf s_4=(-1,-1)\\\\E_i&=\\|\\mathbf s_i\\|^{2}=4,\\ 2,\\ 2,\\ 2\\end{aligned}',
+        note:'Each coordinate is $\\int s_i\\psi_j\\,dt$: the height on that half times its width $1$.'}]}
+  ]}
+]},
+
+{ id:'m4-ex-receiver-b', module:'M4', nav:'Worked example · a receiver for four waveforms (2/2)', title:'Worked example: a receiver for four waveforms (2/2)',
+  objective:'Compute the correlation metric of each signal for one received point and decide it.',
+  keywords:'worked example optimal receiver correlation metric energy term dot product decision squared distance check',
+  src:'CH9 s.39–46', slide:true, steps:2, blocks:[
+  {t:'eyebrow', text:'Module 4 · Worked example'},
+  {t:'title', text:'Worked example: a receiver for four waveforms (2/2)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, frames:{labels:['signals','basis','points','regions']}, svg:figExReceiver,
+      caption:'The last frame shows the regions of the minimum-distance receiver. $\\mathbf r=(1.2,0.3)$ falls in the region of $\\mathbf s_2$.'}
+  ], right:[
+    {t:'eq', label:'Step 3 · The correlation metric', tex:'\\begin{aligned}\\mathbf r\\cdot\\mathbf s_1-\\tfrac{E_1}{2}&=1.2(2)+0.3(0)-2=0.4\\\\\\mathbf r\\cdot\\mathbf s_2-\\tfrac{E_2}{2}&=1.2+0.3-1=0.5\\\\\\mathbf r\\cdot\\mathbf s_3-\\tfrac{E_3}{2}&=-1.2+0.3-1=-1.9\\\\\\mathbf r\\cdot\\mathbf s_4-\\tfrac{E_4}{2}&=-1.2-0.3-1=-2.5\\end{aligned}',
+      note:'Equal priors, so the receiver picks the largest $\\mathbf r\\cdot\\mathbf s_i-E_i/2$. The energy term matters, since $E_1$ differs.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 4 · Decide and check', tex:'\\hat s=s_2,\\qquad \\|\\mathbf r-\\mathbf s_2\\|^{2}=0.2^{2}+0.7^{2}=0.53<\\|\\mathbf r-\\mathbf s_1\\|^{2}=0.8^{2}+0.3^{2}=0.73',
+        note:'The largest metric is $0.5$. The minimum-distance rule gives the same answer.'}]},
+    {t:'reveal', at:2, items:[
       {t:'note', kind:'err', head:'Common error', html:'Use $\\mathbf r\\cdot\\mathbf s_i-E_i/2$, not $\\mathbf r\\cdot\\mathbf s_i$, if the energies differ. Correlation alone picks $s_1$.'}]}
   ]}
 ]},
@@ -1947,8 +1985,8 @@ REAL_REGIONS,
       svg:figChernoff,
       caption:'Solid: $Q(x)$. Dashed: $\\tfrac12e^{-x^{2}/2}$. Drag $x$. The bound stays above $Q(x)$, and both fall with the same exponent.'}
   ], right:[
-    {t:'eq', label:'Exponential bound', tex:'Q(x)\\le\\tfrac12e^{-x^{2}/2},\\qquad x\\ge0',
-      note:'A plain exponential that sits above $Q$ for every $x\\ge0$.'},
+    {t:'eq', label:'Exponential bound', tex:'\\begin{aligned}Q(x)&=\\int_{0}^{\\infty}\\tfrac{1}{\\sqrt{2\\pi}}e^{-(x+v)^{2}/2}\\,dv\\\\&\\le e^{-x^{2}/2}\\int_{0}^{\\infty}\\tfrac{1}{\\sqrt{2\\pi}}e^{-v^{2}/2}\\,dv=\\tfrac12e^{-x^{2}/2},\\qquad x\\ge0\\end{aligned}',
+      note:'Put $u=x+v$ in the definition of $Q$. For $x,v\\ge0$, $(x+v)^{2}\\ge x^{2}+v^{2}$, so $e^{-(x+v)^{2}/2}\\le e^{-x^{2}/2}e^{-v^{2}/2}$. The last integral is $Q(0)=\\tfrac12$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Applied to the bound', tex:'P_e\\le\\frac{M-1}{2}\\,e^{-d_{\\min}^{2}/4N_0}',
         note:'Put $x^{2}=d_{\\min}^{2}/2N_0$ in the minimum-distance bound. The error falls exponentially in $d_{\\min}^{2}/N_0$.'}]},
@@ -2001,12 +2039,12 @@ REAL_REGIONS,
   ]}
 ]},
 
-{ id:'m4-ex-union', module:'M4', nav:'Worked example · four forms on QPSK', title:'Worked example: four forms on QPSK',
-  objective:'Compute the general, intelligent, nearest-neighbour and minimum-distance forms for QPSK and compare them.',
+{ id:'m4-ex-union', module:'M4', nav:'Worked example · four forms on QPSK (1/2)', title:'Worked example: four forms on QPSK (1/2)',
+  objective:'Find the distances and the pairwise error terms of QPSK at one noise level.',
   keywords:'worked example qpsk union bound intelligent nearest neighbour minimum distance compare exact frames',
-  src:'CH9 s.62–63', slide:true, steps:3, blocks:[
+  src:'CH9 s.62–63', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example'},
-  {t:'title', text:'Worked example: four forms on QPSK'},
+  {t:'title', text:'Worked example: four forms on QPSK (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['general','intelligent','nearest','$d_{\\min}$']}, svg:figExUnion,
       caption:'From $\\mathbf s_1$: all three points, the two faces, the circle of radius $d_{\\min}$, and the diagonal point moved in to $d_{\\min}$.'}
@@ -2015,22 +2053,39 @@ REAL_REGIONS,
       ask:{key:'m4-ex-union', choices:['general','intelligent','$d_{\\min}$ bound'], answer:2,
         why:'It counts three terms at $Q(3)$. The others count two, plus a tiny diagonal term.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Method', tex:'Q(3)=1.35\\times10^{-3},\\qquad Q(\\sqrt{18})=Q(4.24)=1.1\\times10^{-5}',
-        note:'Neighbours at $d=2$ give $x=3$. The diagonal at $2\\sqrt2$ gives $x=\\sqrt{18}$.'}]},
+      {t:'eq', label:'Step 1 · Distances from $\\mathbf s_1=(1,1)$', tex:'d_{12}=d_{14}=2,\\qquad d_{13}=\\sqrt{2^{2}+2^{2}}=2\\sqrt2',
+        note:'Two neighbours share a side of the square. The third point is across the diagonal.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'\\begin{aligned}\\text{general}&=2Q(3)+Q(4.24)=2.71\\times10^{-3}\\\\\\text{intelligent}=\\text{nearest}&=2Q(3)=2.70\\times10^{-3}\\\\d_{\\min}\\text{ bound}&=3Q(3)=4.05\\times10^{-3}\\end{aligned}',
-        note:'Check: the exact value is $1-\\bigl(1-Q(3)\\bigr)^{2}=2.70\\times10^{-3}$.'}]},
-    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 2 · Each $Q$ argument', tex:'\\begin{aligned}\\frac{d}{\\sqrt{2N_0}}&=\\frac{d}{\\sqrt{4/9}}=\\frac{3d}{2}\\\\d=2:\\ Q(3)&=1.35\\times10^{-3},\\qquad d=2\\sqrt2:\\ Q(3\\sqrt2)=Q(4.24)=1.1\\times10^{-5}\\end{aligned}',
+        note:'A pairwise error at distance $d$ has probability $Q\\bigl(d/\\sqrt{2N_0}\\bigr)$. $\\sqrt{4/9}=2/3$.'}]}
+  ]}
+]},
+
+{ id:'m4-ex-union-c', module:'M4', nav:'Worked example · four forms on QPSK (2/2)', title:'Worked example: four forms on QPSK (2/2)',
+  objective:'Assemble the four union-bound forms for QPSK and compare them with the exact error probability.',
+  keywords:'worked example union bound general intelligent nearest neighbour minimum distance qpsk exact comparison',
+  src:'CH9 s.62–63', slide:true, steps:2, blocks:[
+  {t:'eyebrow', text:'Module 4 · Worked example'},
+  {t:'title', text:'Worked example: four forms on QPSK (2/2)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, frames:{labels:['general','intelligent','nearest','$d_{\\min}$']}, svg:figExUnion,
+      caption:'Step through the four forms. Each counts a different set of pairwise errors from $\\mathbf s_1$.'}
+  ], right:[
+    {t:'eq', label:'Step 3 · The four forms', tex:'\\begin{aligned}\\text{general}&=2Q(3)+Q(4.24)=2.71\\times10^{-3}\\\\\\text{intelligent}=\\text{nearest}&=2Q(3)=2.70\\times10^{-3}\\\\d_{\\min}\\text{ bound}&=(M-1)Q(3)=3Q(3)=4.05\\times10^{-3}\\end{aligned}',
+      note:'The general form counts all three other points. The intelligent form counts only the two that share a face of the region. The $d_{\\min}$ bound puts all three at $d_{\\min}$.'},
+    {t:'reveal', at:1, items:[
+      {t:'note', kind:'ok', head:'Check', html:'The exact value is $1-\\bigl(1-Q(3)\\bigr)^{2}=2.70\\times10^{-3}$. The $d_{\\min}$ bound is the largest of the four.'}]},
+    {t:'reveal', at:2, items:[
       {t:'note', kind:'err', head:'Common error', html:'Use $\\bar N_{\\min}=2$, not $3$. The diagonal point is at $2\\sqrt2$, not at $d_{\\min}=2$.'}]}
   ]}
 ]},
 
-{ id:'m4-ex-union-b', module:'M4', nav:'Worked example · a rectangle', title:'Worked example: a rectangle',
-  objective:'Compute the intelligent bound and the nearest-neighbour form for a set where they differ.',
+{ id:'m4-ex-union-b', module:'M4', nav:'Worked example · a rectangle (1/2)', title:'Worked example: a rectangle (1/2)',
+  objective:'Find the distances and the pairwise error terms of a rectangular constellation.',
   keywords:'worked example rectangle four points faces intelligent bound nearest neighbour differ exact frames',
-  src:'CH9 s.64–65', slide:true, steps:3, blocks:[
+  src:'CH9 s.64–65', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example'},
-  {t:'title', text:'Worked example: a rectangle'},
+  {t:'title', text:'Worked example: a rectangle (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['distances','faces','nearest']}, svg:figExUnionB,
       caption:'Four points $(\\pm1.5,\\pm1)$. Step from the three distances to the two faces of $R_1$, and then to its one nearest neighbour.'}
@@ -2039,13 +2094,30 @@ REAL_REGIONS,
       ask:{key:'m4-ex-union-b', choices:['$(-1.5,1)$','$(1.5,-1)$','$(-1.5,-1)$'], answer:0,
         why:'It shares the face $r_1=0$ but sits at distance $3$, more than $d_{\\min}=2$.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Method', tex:'d=2:\\ Q\\bigl(2/\\sqrt{0.8}\\bigr)=Q(2.24)=1.27\\times10^{-2},\\qquad d=3:\\ Q(3.35)=4.0\\times10^{-4}',
-        note:'Each argument is $d/\\sqrt{2N_0}=d/\\sqrt{0.8}$. All four points are alike.'}]},
+      {t:'eq', label:'Step 1 · Distances from $\\mathbf s_1=(1.5,1)$', tex:'d=2\\ \\text{to }(1.5,-1),\\qquad d=3\\ \\text{to }(-1.5,1),\\qquad d=\\sqrt{3^{2}+2^{2}}=3.61\\ \\text{to }(-1.5,-1)',
+        note:'The two points along the sides share a face of the region of $\\mathbf s_1$. The diagonal point does not.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'\\begin{aligned}\\text{intelligent}&=Q(2.24)+Q(3.35)=1.31\\times10^{-2}\\\\\\text{nearest}&=\\bar N_{\\min}\\,Q(2.24)=1.27\\times10^{-2}\\end{aligned}',
-        note:'Check: exact $1.31\\times10^{-2}$. The nearest-neighbour form is $3\\%$ low, not a bound.'}]},
-    {t:'reveal', at:3, items:[
-      {t:'note', kind:'err', head:'Common error', html:'Use $Q(2.24)+Q(3.35)$ for both faces, not only $Q(2.24)$ for the nearest neighbour.'}]}
+      {t:'eq', label:'Step 2 · Each $Q$ argument', tex:'\\frac{d}{\\sqrt{2N_0}}=\\frac{d}{\\sqrt{0.8}}:\\qquad Q(2.236)=1.27\\times10^{-2},\\qquad Q(3.354)=4.0\\times10^{-4}',
+        note:'$\\sqrt{0.8}=0.894$, so $d=2$ gives $2.236$ and $d=3$ gives $3.354$. All four points are alike.'}]}
+  ]}
+]},
+
+{ id:'m4-ex-union-d', module:'M4', nav:'Worked example · a rectangle (2/2)', title:'Worked example: a rectangle (2/2)',
+  objective:'Assemble the intelligent and the nearest-neighbour forms for the rectangle and compare them with the exact value.',
+  keywords:'worked example rectangle intelligent union bound nearest neighbour faces exact error probability three per cent',
+  src:'CH9 s.64–65', slide:true, steps:2, blocks:[
+  {t:'eyebrow', text:'Module 4 · Worked example'},
+  {t:'title', text:'Worked example: a rectangle (2/2)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, frames:{labels:['distances','faces','nearest']}, svg:figExUnionB,
+      caption:'Step through: the distances, the two faces of the region of $\\mathbf s_1$, and the single nearest neighbour.'}
+  ], right:[
+    {t:'eq', label:'Step 3 · Two forms', tex:'\\begin{aligned}\\text{intelligent}&=Q(2.236)+Q(3.354)=1.27\\times10^{-2}+0.04\\times10^{-2}=1.31\\times10^{-2}\\\\\\text{nearest}&=\\bar N_{\\min}\\,Q(2.236)=1\\cdot Q(2.236)=1.27\\times10^{-2}\\end{aligned}',
+      note:'The intelligent form counts both faces. Only one point is at $d_{\\min}=2$, so $\\bar N_{\\min}=1$.'},
+    {t:'reveal', at:1, items:[
+      {t:'note', kind:'ok', head:'Check', html:'The noise on the two axes is independent, so the exact value is $1-\\bigl(1-Q(3.354)\\bigr)\\bigl(1-Q(2.236)\\bigr)=1.31\\times10^{-2}$. The nearest-neighbour form is $3\\%$ low, not a bound.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Use $Q(2.236)+Q(3.354)$ for both faces, not only $Q(2.236)$ for the nearest neighbour.'}]}
   ]}
 ]},
 

@@ -573,7 +573,7 @@ window.C3 = [
  ['Given','Four signals, each $\\pm1$ on $[0,1)$ and on $[1,2)$, giving all four sign pairs.'],
  ['Find','A basis and the four vectors. How many basis functions?'],
  ['Method','Every signal is built from a pulse on $[0,1)$ and a pulse on $[1,2)$, so two basis functions are enough. Read off the pieces, then check unit energy and orthogonality.'],
- ['Solution','Take $\\psi_1(t)=1$ for $0\\le t<1$ and $\\psi_2(t)=1$ for $1\\le t<2$. Then $\\int\\psi_1^{2}(t)\\,dt=\\int\\psi_2^{2}(t)\\,dt=1$. Also $\\int\\psi_1(t)\\psi_2(t)\\,dt=0$, because the pulses never overlap. Each coordinate is the height on that half times its width $1$. So $\\mathbf{s}_1=(1,1)$, $\\mathbf{s}_2=(1,-1)$, $\\mathbf{s}_3=(-1,1)$ and $\\mathbf{s}_4=(-1,-1)$, with $N=2$.'],
+ ['Solution','Take $\\psi_1(t)=1$ for $0\\le t<1$ and $\\psi_2(t)=1$ for $1\\le t<2$. Then $\\int\\psi_1^{2}(t)\\,dt=\\int\\psi_2^{2}(t)\\,dt=1$. Also $\\int\\psi_1(t)\\psi_2(t)\\,dt=0$, because the pulses never overlap. Each coordinate is $s_{ij}=\\int s_i\\psi_j\\,dt$. Since $\\psi_j$ is $1$ on piece $j$ and $0$ elsewhere, it is the height on that piece times its width $1$. So $\\mathbf{s}_1=(1,1)$, $\\mathbf{s}_2=(1,-1)$, $\\mathbf{s}_3=(-1,1)$ and $\\mathbf{s}_4=(-1,-1)$, with $N=2$.'],
  ['Check','The four points form a square. Each energy is $1^{2}+1^{2}=2$ from the vectors, and $\\int_0^{2}(\\pm1)^{2}\\,dt=2$ from the waveforms.']
 ]},
 {t:'box', kind:'err', hd:'Common error', html:'Use $\\psi_1=s_1/\\sqrt{E_1}$ as an axis, not $s_1$ itself. Here $E_1=2$, so an unscaled axis puts every coordinate a factor $\\sqrt2$ off.'},
@@ -645,7 +645,7 @@ window.C3 = [
  ['Given','For $0\\le t\\le T$ and whole $f_cT$: $s_{1,2}(t)=\\mp\\sqrt{2/T}\\cos(2\\pi f_ct)+\\sqrt{2/T}\\sin(2\\pi f_ct)$ and $s_{3,4}(t)=\\mp\\sqrt{2/T}\\cos(2\\pi f_ct)-\\sqrt{2/T}\\sin(2\\pi f_ct)$.'],
  ['Find','The basis, the four points and the energy of each.'],
  ['Method','By inspection, every waveform is a sum of two functions. $$\\psi_1(t)=\\sqrt{\\tfrac2T}\\cos(2\\pi f_ct),\\qquad \\psi_2(t)=\\sqrt{\\tfrac2T}\\sin(2\\pi f_ct),\\qquad 0\\le t\\le T$$ Show that they are orthonormal. The coefficients are then the coordinates.'],
- ['Solution','First the two functions are orthogonal. Use $\\sin A\\cos B=\\tfrac12[\\sin(A+B)+\\sin(A-B)]$ with $A=B$, then integrate. $$\\begin{aligned}\\int_0^{T}\\psi_1(t)\\psi_2(t)\\,dt&=\\frac2T\\int_0^{T}\\cos(2\\pi f_ct)\\sin(2\\pi f_ct)\\,dt\\\\&=\\frac1T\\int_0^{T}\\bigl[\\sin(4\\pi f_ct)+\\sin0\\bigr]dt\\\\&=\\frac1T\\Bigl[-\\frac{\\cos(4\\pi f_ct)}{4\\pi f_c}\\Bigr]_0^{T}\\\\&=-\\frac{\\cos(4\\pi f_cT)-\\cos0}{4\\pi f_cT}=-\\frac{1-1}{4\\pi f_cT}=0\\end{aligned}$$ Since $2f_cT$ is whole, $\\cos(4\\pi f_cT)=1$. Next each has unit energy. Use $\\cos^{2}x=\\tfrac12+\\tfrac12\\cos2x$. $$\\begin{aligned}\\int_0^{T}\\psi_1^{2}(t)\\,dt&=\\frac2T\\int_0^{T}\\cos^{2}(2\\pi f_ct)\\,dt\\\\&=\\frac2T\\int_0^{T}\\Bigl[\\frac12+\\frac12\\cos(4\\pi f_ct)\\Bigr]dt\\\\&=\\frac1T\\,T+\\frac1T\\Bigl[\\frac{\\sin(4\\pi f_ct)}{4\\pi f_c}\\Bigr]_0^{T}\\\\&=1+\\frac{\\sin(4\\pi f_cT)-\\sin0}{4\\pi f_cT}=1+0=1\\end{aligned}$$ For $\\psi_2$ use $\\sin^{2}x=\\tfrac12-\\tfrac12\\cos2x$. The same steps give $1-0=1$, so the basis is orthonormal. The coordinates are the coefficients: $\\mathbf{s}_1=(-1,1)$, $\\mathbf{s}_2=(1,1)$, $\\mathbf{s}_3=(-1,-1)$ and $\\mathbf{s}_4=(1,-1)$. The points form a square. Each energy is $1+1=2$, and $d_{\\min}=2$.'],
+ ['Solution','First the two functions are orthogonal. Use $\\sin A\\cos B=\\tfrac12[\\sin(A+B)+\\sin(A-B)]$ with $A=B$, then integrate. $$\\begin{aligned}\\int_0^{T}\\psi_1(t)\\psi_2(t)\\,dt&=\\frac2T\\int_0^{T}\\cos(2\\pi f_ct)\\sin(2\\pi f_ct)\\,dt\\\\&=\\frac1T\\int_0^{T}\\bigl[\\sin(4\\pi f_ct)+\\sin0\\bigr]dt\\\\&=\\frac1T\\Bigl[-\\frac{\\cos(4\\pi f_ct)}{4\\pi f_c}\\Bigr]_0^{T}\\\\&=-\\frac{\\cos(4\\pi f_cT)-\\cos0}{4\\pi f_cT}=-\\frac{1-1}{4\\pi f_cT}=0\\end{aligned}$$ Since $2f_cT$ is whole, $\\cos(4\\pi f_cT)=1$. Next each has unit energy. Use $\\cos^{2}x=\\tfrac12+\\tfrac12\\cos2x$. $$\\begin{aligned}\\int_0^{T}\\psi_1^{2}(t)\\,dt&=\\frac2T\\int_0^{T}\\cos^{2}(2\\pi f_ct)\\,dt\\\\&=\\frac2T\\int_0^{T}\\Bigl[\\frac12+\\frac12\\cos(4\\pi f_ct)\\Bigr]dt\\\\&=\\frac1T\\,T+\\frac1T\\Bigl[\\frac{\\sin(4\\pi f_ct)}{4\\pi f_c}\\Bigr]_0^{T}\\\\&=1+\\frac{\\sin(4\\pi f_cT)-\\sin0}{4\\pi f_cT}=1+0=1\\end{aligned}$$ For $\\psi_2$ use $\\sin^{2}x=\\tfrac12-\\tfrac12\\cos2x$. The same steps give $1-0=1$, so the basis is orthonormal. Project to read the coordinates. Since $s_1=-\\psi_1+\\psi_2$, $s_{11}=\\int s_1\\psi_1\\,dt=-1+0=-1$ and $s_{12}=\\int s_1\\psi_2\\,dt=0+1=1$. The others follow from their signs: $\\mathbf{s}_1=(-1,1)$, $\\mathbf{s}_2=(1,1)$, $\\mathbf{s}_3=(-1,-1)$ and $\\mathbf{s}_4=(1,-1)$. The points form a square. Each energy is $1+1=2$, and $d_{\\min}=2$.'],
  ['Check','This is the square of the four pulse signals of Example 3.1. The waveforms differ, and the picture is the same. Common error: drop the factor $\\sqrt{2/T}$. Then $\\int_0^{T}\\cos^{2}(2\\pi f_ct)\\,dt=T/2$, not $1$.']
 ]},
 
@@ -721,7 +721,7 @@ window.C3 = [
  ['Step 3 — the third signal','Each integral runs over the interval where its basis function is non-zero:'
   +'$$\\begin{aligned}s_{31}&=\\int s_3(t)\\psi_1(t)\\,dt=\\int_0^{2}1\\cdot\\tfrac{1}{\\sqrt2}\\,dt=\\sqrt2,\\\\s_{32}&=\\int s_3(t)\\psi_2(t)\\,dt=\\int_2^{3}1\\cdot1\\,dt=1.\\end{aligned}$$'
   +'The two projections put back a pulse of height $1$ on $[0,2)$ and on $[2,3)$, which is $s_3$ itself:'
-  +'$$g_3(t)=s_3(t)-s_{31}\\psi_1(t)-s_{32}\\psi_2(t)=s_3(t)-\\sqrt2\\cdot\\tfrac{1}{\\sqrt2}-1\\cdot1=0.$$'
+  +'$$g_3(t)=s_3(t)-\\sqrt2\\,\\psi_1(t)-\\psi_2(t).$$ On $[0,2)$ it is $1-\\sqrt2\\cdot\\tfrac{1}{\\sqrt2}-0=0$, and on $[2,3)$ it is $1-0-1=0$, so $g_3(t)=0$.'
   +'A zero remainder adds no axis, so the basis stops at two.'],
  ['Solution','Each signal is now written in the basis, and its coefficients are its coordinates:'
   +'$$\\begin{aligned}s_1(t)&=\\sqrt2\\,\\psi_1(t)+0\\,\\psi_2(t), &\\quad \\mathbf{s}_1&=(\\sqrt2,0)\\\\s_2(t)&=0\\,\\psi_1(t)+1\\,\\psi_2(t), &\\quad \\mathbf{s}_2&=(0,1)\\\\s_3(t)&=\\sqrt2\\,\\psi_1(t)+1\\,\\psi_2(t), &\\quad \\mathbf{s}_3&=(\\sqrt2,1)\\end{aligned}$$'],
@@ -767,7 +767,7 @@ window.C3 = [
   +'What is left of $s_1(t)$ is its sine term, and scaling it to unit energy gives the second basis function:'
   +'$$g_2(t)=s_1(t)-s_{11}\\psi_1(t)=A\\sin\\tfrac{\\pi}{4}\\,\\sin(2\\pi f_ct),\\qquad E_{g_2}=A^{2}\\sin^{2}\\tfrac{\\pi}{4}\\cdot\\tfrac{T}{2}=\\tfrac{A^{2}T}{4},$$'
   +'$$\\psi_2(t)=\\frac{g_2(t)}{\\sqrt{E_{g_2}}}=\\sqrt{\\frac{2}{T}}\\,\\sin(2\\pi f_ct).$$'
-  +'Every later signal is already a sum of $\\psi_1(t)$ and $\\psi_2(t)$, so $g_i(t)=0$ for $i\\ge2$ and the basis stops at two.'],
+  +'Every later signal is already a sum of $\\psi_1(t)$ and $\\psi_2(t)$, so the remainders of $s_2(t),\\dots,s_7(t)$ are zero and the basis stops at two.'],
  ['Step 3 — the coordinates','Each integral keeps one term of Step 0 and drops the other, because the two basis functions are orthogonal:'
   +'$$\\begin{aligned}s_{i1}&=\\int_0^{T}s_i(t)\\psi_1(t)\\,dt=A\\sqrt{\\tfrac{T}{2}}\\,\\cos\\tfrac{\\pi i}{4},\\\\s_{i2}&=\\int_0^{T}s_i(t)\\psi_2(t)\\,dt=A\\sqrt{\\tfrac{T}{2}}\\,\\sin\\tfrac{\\pi i}{4}.\\end{aligned}$$'],
  ['Solution','With $E=A^{2}T/2$ the eight vectors are'
@@ -775,7 +775,7 @@ window.C3 = [
   +'They are eight points on one circle of radius $\\sqrt{E}$, one every $\\pi/4$. Two neighbours are $d_{\\min}=2\\sqrt{E}\\sin(\\pi/8)=0.765\\sqrt{E}$ apart.'],
  ['Check','Every point has $|\\mathbf{s}_i|^{2}=E\\cos^{2}\\tfrac{\\pi i}{4}+E\\sin^{2}\\tfrac{\\pi i}{4}=E$, which is the energy $\\int_0^{T}s_i^{2}(t)\\,dt$ of each signal. A phase shift moves no energy.']
 ]},
-{t:'box', kind:'err', hd:'Common error', html:'$\\int_0^{T}\\cos^{2}(2\\pi f_ct)\\,dt=T/2$ holds only when $f_cT$ is an integer. Without it the term $\\tfrac{1}{8\\pi f_c}\\sin(4\\pi f_cT)$ stays, and the basis is no longer orthonormal.'},
+{t:'box', kind:'err', hd:'Common error', html:'$\\int_0^{T}\\cos^{2}(2\\pi f_ct)\\,dt=T/2$ holds when $f_cT$ is an integer, and more generally when $2f_cT$ is. Otherwise check it: the term $\\tfrac{1}{8\\pi f_c}\\sin(4\\pi f_cT)$ may stay, and the basis may not be orthonormal.'},
 {t:'p', text:'The first figure draws the first two signals with the remainder and the two basis functions. The second draws the eight points.'},
 {t:'fig', svg:figExGsPsk, cap:'The first two signals of Example 3.5 in cyan, with $A=1$, $T=1$ and three whole cycles. Over them are the remainder $g_2(t)$ and the two basis functions.',
  short:'Eight phases need two axes.'},

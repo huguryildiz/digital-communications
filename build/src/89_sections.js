@@ -80,13 +80,13 @@ CONTENT.SECTIONS = {
         'm2-real-random','m2-lab-t','m2-code-random'] },
     { n:'2.2', title:'The matched filter',             ids:[
         'm2-awgn','m2-filter-choice','m2-receiver','m2-split','m2-model','m2-noise-power','m2-schwarz','m2-bound',
-        'm2-matched','m2-mf-freq','m2-conv','m2-mf-correlator','m2-props','m2-props-snr','m2-sample-time','m2-sample-dist','m2-ex-mf','m2-real-matched','m2-lab-c','m2-code-matched'] },
+        'm2-matched','m2-mf-freq','m2-conv','m2-mf-correlator','m2-props','m2-props-snr','m2-sample-time','m2-sample-dist','m2-ex-mf','m2-ex-mf-b','m2-real-matched','m2-lab-c','m2-code-matched'] },
     { n:'2.3', title:'The demodulator',                ids:[
         'm2-basis','m2-antipodal','m2-space','m2-demod-mf','m2-demod-signal','m2-demod','m2-demod-shapes','m2-demod-train',
         'm2-corr-out','m2-correlator','m2-demod-noise','m2-demod-noise-var',
         'm2-demod-noise-hist','m2-demod-ppm','m2-real-demod','m2-lab-p','m2-code-demod'] },
     { n:'2.4', title:'The decision and its error',     ids:[
-        'm2-stat','m2-errors','m2-threshold','m2-threshold-b','m2-q','m2-pe','m2-ex-pe','m2-ex-pe-b','m2-real-decision','m2-lab-d','m2-code-decision'] },
+        'm2-stat','m2-errors','m2-threshold','m2-threshold-b','m2-q','m2-pe','m2-ex-pe','m2-ex-pe-b','m2-ex-pe-c','m2-real-decision','m2-lab-d','m2-code-decision'] },
     { n:'2.5', title:'Intersymbol interference',       ids:[
         'm2-isi-link','m2-isi-tx','m2-isi-channel','m2-isi','m2-isi-sample',
         'm2-eye','m2-eye-read','m2-eye-close','m2-eye-noise','m2-real-isi','m2-lab-q','m2-code-isi'] },
@@ -102,10 +102,10 @@ CONTENT.SECTIONS = {
         'm3-vectors','m3-ortho','m3-project','m3-inner','m3-analyzer','m3-energy','m3-ex-inspect',
         'm3-real-vectors','m3-lab-r','m3-code-vectors'] },
     { n:'3.2', title:'Constellations',                 ids:[
-        'm3-constellation','m3-binary','m3-passband','m3-ex-qpsk','m3-remarks','m3-psk',
+        'm3-constellation','m3-binary','m3-passband','m3-ex-qpsk','m3-ex-qpsk-b','m3-remarks','m3-psk',
         'm3-real-constellation','m3-lab-s','m3-code-constellation'] },
     { n:'3.3', title:'The Gram–Schmidt procedure',     ids:[
-        'm3-gs','m3-ex-gs','m3-ex-gs-c','m3-ex-gs-b','m3-ex-gs-psk','m3-ex-gs-psk-b','m3-ex-gs-psk-c','m3-basis-change','m3-real-gs','m3-lab-f','m3-code-gs'] },
+        'm3-gs','m3-ex-gs','m3-ex-gs-c','m3-ex-gs-b','m3-ex-gs-d','m3-ex-gs-psk','m3-ex-gs-psk-b','m3-ex-gs-psk-c','m3-basis-change','m3-real-gs','m3-lab-f','m3-code-gs'] },
     { n:'3.4', title:'Summary',                        ids:['m3-chain','m3-quick','m3-synth','m3-projects'] }
   ],
 
@@ -115,12 +115,12 @@ CONTENT.SECTIONS = {
         'm4-mary','m4-model','m4-corrbank','m4-mfbank','m4-vector','m4-irrelevant','m4-noisecorr','m4-noisepdf','m4-noise','m4-ex-pam4','m4-ex-orth',
         'm4-real-observe','m4-lab-u','m4-code-observe'] },
     { n:'4.2', title:'The decision rule',              ids:[
-        'm4-map','m4-mindist','m4-metric','m4-receiver','m4-optimal','m4-ex-map','m4-ex-receiver',
+        'm4-map','m4-mindist','m4-metric','m4-receiver','m4-optimal','m4-ex-map','m4-ex-map-b','m4-ex-receiver','m4-ex-receiver-b',
         'm4-real-rule','m4-lab-v','m4-code-rule'] },
     { n:'4.3', title:'Decision regions',               ids:[
         'm4-regions','m4-regions-priors','m4-binary','m4-binary-priors','m4-real-regions','m4-lab-g','m4-code-regions'] },
     { n:'4.4', title:'Error probability and the union bound', ids:[
-        'm4-pe','m4-union','m4-dmin','m4-chernoff','m4-intel','m4-nn','m4-ex-union','m4-ex-union-b',
+        'm4-pe','m4-union','m4-dmin','m4-chernoff','m4-intel','m4-nn','m4-ex-union','m4-ex-union-c','m4-ex-union-b','m4-ex-union-d',
         'm4-tightness','m4-real-union','m4-lab-w','m4-code-union'] },
     { n:'4.5', title:'Summary',                        ids:['m4-chain','m4-quick','m4-synth','m4-projects'] }
   ],
@@ -134,13 +134,13 @@ CONTENT.SECTIONS = {
         'm5-mpsk','m5-qpsk','m5-psk-detect','m5-mpsk-pe','m5-gray','m5-ex-psk','m5-phase-offset',
         'm5-dpsk','m5-dpsk-pe','m5-real-psk','m5-lab-gray','m5-code-psk'] },
     { n:'5.3', title:'Amplitude and quadrature',       ids:[
-        'm5-mask','m5-ex-ask4','m5-qam','m5-qam-pe','m5-qam-shapes','m5-ex-qam16','m5-qam-vs-psk',
+        'm5-mask','m5-ex-ask4','m5-qam','m5-qam-pe','m5-qam-shapes','m5-ex-qam16','m5-ex-qam16-b','m5-qam-vs-psk',
         'm5-real-qam','m5-lab-h','m5-code-qam'] },
     { n:'5.4', title:'Frequency-shift keying and orthogonal signals', ids:[
         'm5-mfsk','m5-orth-m','m5-noncoh','m5-real-fsk','m5-lab-fsk','m5-code-fsk'] },
     { n:'5.5', title:'Bandwidth and the choice of scheme', ids:[
         'm5-spectrum','m5-msk','m5-plane','m5-compare','m5-adaptive','m5-noise-floor','m5-budget',
-        'm5-ex-link','m5-real-choice','m5-lab-plane','m5-code-compare'] },
+        'm5-ex-link','m5-ex-link-b','m5-real-choice','m5-lab-plane','m5-code-compare'] },
     { n:'5.6', title:'Summary',                        ids:['m5-chain','m5-quick','m5-synth','m5-projects'] }
   ],
 
@@ -150,7 +150,7 @@ CONTENT.SECTIONS = {
         'm6-selfinfo','m6-questions','m6-entropy','m6-hb','m6-ex-rate','m6-extension',
         'm6-real-entropy','m6-lab-i','m6-code-entropy'] },
     { n:'6.2', title:'The limits of compression',      ids:[
-        'm6-coding','m6-typical','m6-source-thm','m6-prefix','m6-kraft','m6-bound','m6-rd',
+        'm6-coding','m6-typical','m6-source-thm','m6-prefix','m6-kraft','m6-kraft-b','m6-bound','m6-bound-b','m6-rd',
         'm6-real-codes','m6-lab-typical','m6-code-bound'] },
     { n:'6.3', title:'Huffman and Lempel–Ziv coding', ids:[
         'm6-huffman','m6-huffman-var','m6-huffman-ext','m6-arith','m6-lz','m6-lz-long',
@@ -159,7 +159,7 @@ CONTENT.SECTIONS = {
         'm6-dmc','m6-inputdist','m6-bsc','m6-joint','m6-condent','m6-mutual','m6-mutual-props',
         'm6-real-info','m6-lab-mi','m6-code-channel'] },
     { n:'6.5', title:'Channel capacity',               ids:[
-        'm6-capacity','m6-bsc-cap','m6-bec','m6-ex-zchannel','m6-ex-symmetric','m6-why-capacity',
+        'm6-capacity','m6-bsc-cap','m6-bec','m6-ex-zchannel','m6-ex-zchannel-b','m6-ex-symmetric','m6-why-capacity',
         'm6-repetition','m6-coding-thm','m6-codes-glimpse','m6-transmission','m6-real-capacity',
         'm6-lab-k','m6-code-capacity'] },
     { n:'6.6', title:'The Gaussian channel',           ids:[
@@ -241,13 +241,13 @@ CONTENT.BOOK = {
   'm2-rp-gauss':'5.3.1', 'm2-rp-sample':'5.3.1, 5.3.3', 'm2-real-random':'5.3', 'm2-lab-t':'5.2.5, 5.3.3',
   'm2-awgn':'5.3.2', 'm2-split':'8.3.2', 'm2-mf-freq':'8.3.2', 'm2-mf-correlator':'8.3.2', 'm2-sample-dist':'8.3.3', 'm2-noise-power':'8.3.2', 'm2-props-snr':'8.3.2',
   'm2-filter-choice':'8.3.2', 'm2-receiver':'8.3.2', 'm2-model':'8.3.2', 'm2-schwarz':'8.3.2', 'm2-bound':'8.3.2', 'm2-matched':'8.3.2', 'm2-conv':'8.3.2', 'm2-props':'8.3.2',
-  'm2-ex-mf':'8.3.2', 'm2-real-matched':'8.3.2', 'm2-lab-c':'8.3.2',
+  'm2-ex-mf':'8.3.2', 'm2-ex-mf-b':'8.3.2', 'm2-real-matched':'8.3.2', 'm2-lab-c':'8.3.2',
   'm2-basis':'8.2.1', 'm2-antipodal':'8.2.1', 'm2-space':'8.2.1', 'm2-demod-mf':'8.3.2', 'm2-demod-signal':'8.3.2', 'm2-demod':'8.3.2',
   'm2-demod-shapes':'8.3.2', 'm2-demod-train':'8.3.2', 'm2-corr-out':'8.3.1', 'm2-correlator':'8.3.1',
   'm2-demod-noise':'8.3.1', 'm2-demod-noise-var':'8.3.1',
   'm2-demod-noise-hist':'8.3.1', 'm2-demod-ppm':'8.3.1', 'm2-real-demod':'8.3.1', 'm2-lab-p':'8.3.1',
   'm2-stat':'8.3.3', 'm2-errors':'8.3.3', 'm2-threshold':'8.3.3', 'm2-threshold-b':'8.3.3', 'm2-q':'8.3.3', 'm2-pe':'8.3.3',
-  'm2-ex-pe':'8.3.3', 'm2-ex-pe-b':'8.3.3', 'm2-real-decision':'8.3.3', 'm2-lab-d':'8.3.3',
+  'm2-ex-pe':'8.3.3', 'm2-ex-pe-b':'8.3.3', 'm2-ex-pe-c':'8.3.3', 'm2-real-decision':'8.3.3', 'm2-lab-d':'8.3.3',
   'm2-isi-link':'10.1.1', 'm2-isi-tx':'10.1.1', 'm2-isi-channel':'10.1.1', 'm2-isi-sample':'10.1.1',
   'm2-isi':'10.1.1', 'm2-real-isi':'10.1.1', 'm2-lab-q':'10.1.1',
   'm2-nyq-sinc':'10.3.1', 'm2-nyq-sample':'10.3.1', 'm2-nyquist':'10.3.1', 'm2-nyq-channel':'10.3.1', 'm2-sinc-timing':'10.3.1',
@@ -268,9 +268,9 @@ CONTENT.BOOK = {
      the code pages carry no anchor beyond their section's, as in Module 2. */
   'm3-open':'8.1', 'm3-vectors':'8.1', 'm3-ortho':'8.1', 'm3-project':'8.1', 'm3-analyzer':'8.1',
   'm3-inner':'8.1', 'm3-energy':'8.1', 'm3-ex-inspect':'8.1', 'm3-real-vectors':'8.1', 'm3-lab-r':'8.1',
-  'm3-constellation':'8.1', 'm3-binary':'8.2', 'm3-passband':'8.6.1', 'm3-ex-qpsk':'8.6.1',
+  'm3-constellation':'8.1', 'm3-binary':'8.2', 'm3-passband':'8.6.1', 'm3-ex-qpsk':'8.6.1', 'm3-ex-qpsk-b':'8.6.1',
   'm3-remarks':'8.1', 'm3-psk':'8.6.1', 'm3-real-constellation':'8.6.1, 8.7.1', 'm3-lab-s':'8.1, 8.6.1',
-  'm3-gs':'8.1', 'm3-ex-gs':'8.1', 'm3-ex-gs-c':'8.1', 'm3-ex-gs-b':'8.1', 'm3-ex-gs-psk':'8.1, 8.6.1', 'm3-ex-gs-psk-b':'8.1, 8.6.1', 'm3-ex-gs-psk-c':'8.1, 8.6.1',
+  'm3-gs':'8.1', 'm3-ex-gs':'8.1', 'm3-ex-gs-c':'8.1', 'm3-ex-gs-b':'8.1', 'm3-ex-gs-d':'8.1', 'm3-ex-gs-psk':'8.1, 8.6.1', 'm3-ex-gs-psk-b':'8.1, 8.6.1', 'm3-ex-gs-psk-c':'8.1, 8.6.1',
   'm3-basis-change':'8.1', 'm3-real-gs':'8.1', 'm3-lab-f':'8.1',
   'm3-chain':'8.1', 'm3-quick':'8.1', 'm3-synth':'8.1', 'm3-projects':'8.1',
 
@@ -290,11 +290,11 @@ CONTENT.BOOK = {
   'm4-corrbank':'8.4.1', 'm4-vector':'8.4.1',
   'm4-ex-pam4':'8.4.1', 'm4-ex-orth':'8.4.1', 'm4-real-observe':'8.4.1', 'm4-lab-u':'8.4.1',
   'm4-map':'8.4.1', 'm4-mindist':'8.4.1', 'm4-metric':'8.4.1', 'm4-receiver':'8.4.1', 'm4-optimal':'8.4.1',
-  'm4-ex-map':'8.4.1', 'm4-ex-receiver':'8.4.1', 'm4-real-rule':'8.4.1', 'm4-lab-v':'8.4.1',
+  'm4-ex-map':'8.4.1', 'm4-ex-map-b':'8.4.1', 'm4-ex-receiver':'8.4.1', 'm4-ex-receiver-b':'8.4.1', 'm4-real-rule':'8.4.1', 'm4-lab-v':'8.4.1',
   'm4-regions':'8.4.1', 'm4-regions-priors':'8.4.1', 'm4-binary':'8.3.3, 8.4.2', 'm4-binary-priors':'8.3.3',
   'm4-real-regions':'8.4.1', 'm4-lab-g':'8.4.1',
   'm4-pe':'8.4.1, 8.4.2', 'm4-union':'8.4.2', 'm4-dmin':'8.4.2', 'm4-chernoff':'8.4.2',
-  'm4-ex-union':'8.4.2', 'm4-ex-union-b':'8.4.2', 'm4-tightness':'8.4.2', 'm4-real-union':'8.4.2', 'm4-lab-w':'8.4.2',
+  'm4-ex-union':'8.4.2', 'm4-ex-union-c':'8.4.2', 'm4-ex-union-b':'8.4.2', 'm4-ex-union-d':'8.4.2', 'm4-tightness':'8.4.2', 'm4-real-union':'8.4.2', 'm4-lab-w':'8.4.2',
   'm4-chain':'8.4', 'm4-quick':'8.4', 'm4-synth':'8.4', 'm4-projects':'8.4',
 
   /* Module 5 spans three chapters of the book: 8.5 for M-ary PAM, 8.6 for
@@ -314,12 +314,12 @@ CONTENT.BOOK = {
   'm5-dpsk':'8.6.4', 'm5-dpsk-pe':'8.6.5', 'm5-real-psk':'8.6.1, 8.6.4',
   'm5-lab-gray':'8.6.1, 8.6.3',
   'm5-mask':'8.5.3', 'm5-ex-ask4':'8.5.3', 'm5-qam':'8.7.1', 'm5-qam-pe':'8.7.3',
-  'm5-qam-shapes':'8.7.1, 8.7.3', 'm5-ex-qam16':'8.7.3', 'm5-qam-vs-psk':'8.7.3',
+  'm5-qam-shapes':'8.7.1, 8.7.3', 'm5-ex-qam16':'8.7.3', 'm5-ex-qam16-b':'8.7.3', 'm5-qam-vs-psk':'8.7.3',
   'm5-real-qam':'8.7.1', 'm5-lab-h':'8.5.3, 8.6.3, 8.7.3',
   'm5-mfsk':'9.5, 9.1.2', 'm5-orth-m':'9.1.1, 9.1.2', 'm5-noncoh':'9.5.2, 9.5.3',
   'm5-real-fsk':'9.5, 9.6.1', 'm5-lab-fsk':'9.1, 9.5',
   'm5-spectrum':'10.2, 9.7', 'm5-msk':'9.6.1, 9.6.2', 'm5-plane':'9.7', 'm5-compare':'9.7',
-  'm5-noise-floor':'6.4.1, 6.4.2', 'm5-budget':'14.5, 6.4.3', 'm5-ex-link':'14.5',
+  'm5-noise-floor':'6.4.1, 6.4.2', 'm5-budget':'14.5, 6.4.3', 'm5-ex-link':'14.5', 'm5-ex-link-b':'14.5',
   'm5-real-choice':'9.7', 'm5-lab-plane':'9.7',
   'm5-chain':'8.6, 8.7', 'm5-quick':'8.5, 8.6, 8.7, 9.7',
   'm5-synth':'8.5, 8.6, 8.7, 9.1, 9.5, 9.7', 'm5-projects':'8.6, 9.7',
@@ -340,14 +340,14 @@ CONTENT.BOOK = {
   'm6-selfinfo':'12.1.1', 'm6-entropy':'12.1.1', 'm6-hb':'12.1.1', 'm6-ex-rate':'12.1.1',
   'm6-extension':'12.1.2', 'm6-real-entropy':'12.1.1, 12.2', 'm6-lab-i':'12.1.1',
   'm6-coding':'12.2, 12.3.1', 'm6-typical':'12.2', 'm6-source-thm':'12.2',
-  'm6-prefix':'12.3.1', 'm6-bound':'12.3.1', 'm6-real-codes':'12.3.1', 'm6-lab-typical':'12.2',
+  'm6-prefix':'12.3.1', 'm6-bound':'12.3.1', 'm6-bound-b':'12.3.1', 'm6-real-codes':'12.3.1', 'm6-lab-typical':'12.2',
   'm6-huffman':'12.3.1', 'm6-huffman-var':'12.3.1', 'm6-huffman-ext':'12.3.1',
   'm6-lz':'12.3.2', 'm6-lz-long':'12.3.2', 'm6-real-compress':'12.3.1, 12.3.2',
   'm6-lab-j':'12.3.1',
   'm6-dmc':'12.4', 'm6-inputdist':'12.4', 'm6-bsc':'12.4', 'm6-joint':'12.1.2',
   'm6-condent':'12.1.2', 'm6-mutual':'12.1.3', 'm6-mutual-props':'12.1.3',
   'm6-real-info':'12.1.3', 'm6-lab-mi':'12.1.3, 12.4',
-  'm6-capacity':'12.5', 'm6-bsc-cap':'12.5', 'm6-bec':'12.5', 'm6-ex-zchannel':'12.5',
+  'm6-capacity':'12.5', 'm6-bsc-cap':'12.5', 'm6-bec':'12.5', 'm6-ex-zchannel':'12.5', 'm6-ex-zchannel-b':'12.5',
   'm6-ex-symmetric':'12.5', 'm6-why-capacity':'12.5', 'm6-coding-thm':'12.5',
   'm6-transmission':'12.6', 'm6-real-capacity':'12.5', 'm6-lab-k':'12.5',
   'm6-awgn':'12.4, 12.5.1', 'm6-shannon':'12.5.1', 'm6-ex-phone':'12.5.1',

@@ -977,13 +977,13 @@ const SC = [
       ask:{key:'m3-ex-inspect', choices:['$1$','$2$','$4$'], answer:1,
         why:'Every signal is built from a pulse on $[0,1)$ and a pulse on $[1,2)$, so two basis functions are enough.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Method', tex:'\\begin{aligned}\\psi_1(t)&=1,\\ 0\\le t<1,\\qquad \\psi_2(t)=1,\\ 1\\le t<2\\\\\\int\\psi_1^{2}(t)\\,dt&=\\int\\psi_2^{2}(t)\\,dt=1,\\qquad \\int\\psi_1(t)\\psi_2(t)\\,dt=0\\end{aligned}',
-        note:'Read off the pieces, then check unit energy and orthogonality. The pulses never overlap.'}]},
+      {t:'eq', label:'Step 1 · A basis by inspection', tex:'\\begin{aligned}\\psi_1(t)&=1,\\ 0\\le t<1,\\qquad \\psi_2(t)=1,\\ 1\\le t<2\\\\\\int\\psi_1^{2}(t)\\,dt&=\\int\\psi_2^{2}(t)\\,dt=1,\\qquad \\int\\psi_1(t)\\psi_2(t)\\,dt=0\\end{aligned}',
+        note:'Read off the pieces. The pulses never overlap.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'\\mathbf{s}_1=(1,1),\\quad \\mathbf{s}_2=(1,-1),\\quad \\mathbf{s}_3=(-1,1),\\quad \\mathbf{s}_4=(-1,-1)',
-        note:'Each coordinate is the height on that half times its width $1$. The four points form a square, and each energy is $2$.'}]},
+      {t:'eq', label:'Step 2 · Project each signal', tex:'\\begin{aligned}s_{ij}&=\\int s_i(t)\\,\\psi_j(t)\\,dt=(\\text{height on piece }j)\\times1\\\\\\mathbf{s}_1&=(1,1),\\quad \\mathbf{s}_2=(1,-1),\\quad \\mathbf{s}_3=(-1,1),\\quad \\mathbf{s}_4=(-1,-1)\\end{aligned}',
+        note:'$\\psi_j$ is $1$ on piece $j$ and $0$ elsewhere, so the integral keeps only that piece. Each energy is $1+1=2$.'}]},
     {t:'reveal', at:3, items:[
-      {t:'note', kind:'err', head:'Common error', html:'Use $\\psi_1=s_1/\\sqrt{E_1}$ as an axis, not $s_1$ itself. Here $E_1=2$, so an unscaled axis puts every coordinate a factor $\\sqrt2$ off.'}]}
+      {t:'note', kind:'err', head:'Common error', html:'Use $\\psi_1=s_1/\\sqrt{E_1}$ as an axis, not $s_1$. With $E_1=2$, every coordinate is then off by $\\sqrt2$.'}]}
   ]}
 ]},
 
@@ -1074,30 +1074,41 @@ REAL_VECTORS,
   ]}
 ]},
 
-{ id:'m3-ex-qpsk', module:'M3', nav:'Worked example · four carrier waveforms', title:'Worked example: four carrier waveforms',
-  objective:'Find the basis and the constellation of four carrier waveforms, and compare it with the pulse set of 3.1.',
-  keywords:'worked example qpsk four carrier waveforms cosine sine inspection orthogonal unit energy orthonormal constellation square',
-  src:'CH9 s.13–14', slide:true, steps:3, budget:'a worked example whose derivation fills both columns. The constellation is drawn on the next slide',
+{ id:'m3-ex-qpsk', module:'M3', nav:'Worked example · four carrier waveforms (1/2)', title:'Worked example: four carrier waveforms (1/2)',
+  objective:'Read a basis for four carrier waveforms by inspection and show that its two functions are orthogonal.',
+  keywords:'worked example qpsk four carrier waveforms cosine sine inspection basis orthogonal product to sum whole cycles',
+  src:'CH9 s.13–14', slide:true, steps:2, budget:'a worked example whose derivation fills both columns. The constellation is drawn on a later slide',
   blocks:[
   {t:'eyebrow', text:'Module 3 · Worked example'},
-  {t:'title', text:'Worked example: four carrier waveforms'},
+  {t:'title', text:'Worked example: four carrier waveforms (1/2)'},
   {t:'cols', ratio:'c-6-6', left:[
-    {t:'note', kind:'def', head:'Given · $s_1(t)$ and $s_2(t)$', html:'For $0\\le t\\le T$ and whole $f_cT$:<br>$s_{1,2}(t)=\\mp\\sqrt{\\tfrac2T}\\cos(2\\pi f_ct)+\\sqrt{\\tfrac2T}\\sin(2\\pi f_ct)$'},
-    {t:'note', kind:'def', head:'Given · $s_3(t)$ and $s_4(t)$', html:'For $0\\le t\\le T$ and whole $f_cT$:<br>$s_{3,4}(t)=\\mp\\sqrt{\\tfrac2T}\\cos(2\\pi f_ct)-\\sqrt{\\tfrac2T}\\sin(2\\pi f_ct)$<div class="nsep"></div>Find the basis, the four points and the energy of each.'},
-    {t:'eq', label:'Method · basis by inspection', tex:'\\psi_1(t)=\\sqrt{\\tfrac2T}\\cos(2\\pi f_ct),\\qquad \\psi_2(t)=\\sqrt{\\tfrac2T}\\sin(2\\pi f_ct),\\qquad 0\\le t\\le T',
-      note:'Every waveform is a sum of these two. Show that they are orthonormal, and the coefficients are the coordinates.'},
-    {t:'reveal', at:3, items:[
-      {t:'eq', label:'Solution', tex:'\\mathbf{s}_1=(-1,1),\\quad \\mathbf{s}_2=(1,1),\\quad \\mathbf{s}_3=(-1,-1),\\quad \\mathbf{s}_4=(1,-1)',
-        note:'A square: every energy is $1+1=2$, and $d_{\\min}=2$.'}]}
+    {t:'note', kind:'def', head:'Given', html:'For $0\\le t\\le T$ and whole $f_cT$:<br>$s_{1,2}(t)=\\mp\\sqrt{\\tfrac2T}\\cos(2\\pi f_ct)+\\sqrt{\\tfrac2T}\\sin(2\\pi f_ct)$<br>$s_{3,4}(t)=\\mp\\sqrt{\\tfrac2T}\\cos(2\\pi f_ct)-\\sqrt{\\tfrac2T}\\sin(2\\pi f_ct)$<div class="nsep"></div>Find the basis, the four points and the energy of each.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · A basis by inspection', tex:'\\psi_1(t)=\\sqrt{\\tfrac2T}\\cos(2\\pi f_ct),\\qquad \\psi_2(t)=\\sqrt{\\tfrac2T}\\sin(2\\pi f_ct),\\qquad 0\\le t\\le T',
+        note:'Every waveform is a sum of these two. If they are orthonormal, the coefficients are the coordinates.'}]}
+  ], right:[
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · The two are orthogonal', tex:'\\begin{aligned}\\int_0^{T}\\psi_1(t)\\psi_2(t)\\,dt&=\\frac2T\\int_0^{T}\\cos(2\\pi f_ct)\\sin(2\\pi f_ct)\\,dt\\\\&=\\frac1T\\int_0^{T}\\bigl[\\sin(4\\pi f_ct)+\\sin0\\bigr]dt\\\\&=\\frac1T\\Bigl[-\\frac{\\cos(4\\pi f_ct)}{4\\pi f_c}\\Bigr]_0^{T}\\\\&=-\\frac{\\cos(4\\pi f_cT)-\\cos0}{4\\pi f_cT}=-\\frac{1-1}{4\\pi f_cT}=0\\end{aligned}',
+        note:'Line two uses $\\sin A\\cos B=\\tfrac12[\\sin(A+B)+\\sin(A-B)]$ with $A=B$. Since $2f_cT$ is whole, $\\cos(4\\pi f_cT)=1$.'}]}
+  ]}
+]},
+
+{ id:'m3-ex-qpsk-b', module:'M3', nav:'Worked example · four carrier waveforms (2/2)', title:'Worked example: four carrier waveforms (2/2)',
+  objective:'Show that each basis function has unit energy, then read the four points and their energies.',
+  keywords:'worked example qpsk unit energy cos squared coordinates projection square constellation energy two minimum distance',
+  src:'CH9 s.13–14', slide:true, steps:2, budget:'a worked example whose derivation fills both columns. The constellation is drawn on a later slide',
+  blocks:[
+  {t:'eyebrow', text:'Module 3 · Worked example'},
+  {t:'title', text:'Worked example: four carrier waveforms (2/2)'},
+  {t:'cols', ratio:'c-6-6', left:[
+    {t:'eq', label:'Step 3 · Each has unit energy', tex:'\\begin{aligned}\\int_0^{T}\\psi_1^{2}(t)\\,dt&=\\frac2T\\int_0^{T}\\cos^{2}(2\\pi f_ct)\\,dt\\\\&=\\frac2T\\int_0^{T}\\Bigl[\\frac12+\\frac12\\cos(4\\pi f_ct)\\Bigr]dt\\\\&=\\frac1T\\,T+\\frac1T\\Bigl[\\frac{\\sin(4\\pi f_ct)}{4\\pi f_c}\\Bigr]_0^{T}\\\\&=1+\\frac{\\sin(4\\pi f_cT)-\\sin0}{4\\pi f_cT}=1+0=1\\end{aligned}',
+        note:'For $\\psi_2$ use $\\sin^{2}x=\\tfrac12-\\tfrac12\\cos2x$. The same steps give $1-0=1$, so the basis is orthonormal.'}
   ], right:[
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Orthogonal', tex:'\\begin{aligned}\\int_0^{T}\\psi_1(t)\\psi_2(t)\\,dt&=\\frac2T\\int_0^{T}\\cos(2\\pi f_ct)\\sin(2\\pi f_ct)\\,dt\\\\&=\\frac1T\\int_0^{T}\\bigl[\\sin(4\\pi f_ct)+\\sin0\\bigr]dt\\\\&=\\frac1T\\Bigl[-\\frac{\\cos(4\\pi f_ct)}{4\\pi f_c}\\Bigr]_0^{T}\\\\&=-\\frac{\\cos(4\\pi f_cT)-\\cos0}{4\\pi f_cT}=-\\frac{1-1}{4\\pi f_cT}=0\\end{aligned}',
-        note:'Line two uses $\\sin A\\cos B=\\tfrac12[\\sin(A+B)+\\sin(A-B)]$ with $A=B$. Since $2f_cT$ is whole, $\\cos(4\\pi f_cT)=1$.'}]},
+      {t:'eq', label:'Step 4 · The coordinates', tex:'\\begin{aligned}s_{11}&=\\int_0^{T}s_1\\psi_1\\,dt=-\\!\\int_0^{T}\\psi_1^{2}\\,dt+\\int_0^{T}\\psi_2\\psi_1\\,dt=-1+0=-1\\\\s_{12}&=\\int_0^{T}s_1\\psi_2\\,dt=-\\!\\int_0^{T}\\psi_1\\psi_2\\,dt+\\int_0^{T}\\psi_2^{2}\\,dt=0+1=1\\\\\\mathbf{s}_1&=(-1,1),\\quad \\mathbf{s}_2=(1,1),\\quad \\mathbf{s}_3=(-1,-1),\\quad \\mathbf{s}_4=(1,-1)\\end{aligned}',
+        note:'$s_1=-\\psi_1+\\psi_2$. Steps 2 and 3 give $\\int\\psi_1\\psi_2=0$ and $\\int\\psi_j^{2}=1$. The other three follow the same way from their signs.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Unit energy', tex:'\\begin{aligned}\\int_0^{T}\\psi_1^{2}(t)\\,dt&=\\frac2T\\int_0^{T}\\cos^{2}(2\\pi f_ct)\\,dt\\\\&=\\frac2T\\int_0^{T}\\Bigl[\\frac12+\\frac12\\cos(4\\pi f_ct)\\Bigr]dt\\\\&=\\frac1T\\,T+\\frac1T\\Bigl[\\frac{\\sin(4\\pi f_ct)}{4\\pi f_c}\\Bigr]_0^{T}\\\\&=1+\\frac{\\sin(4\\pi f_cT)-\\sin0}{4\\pi f_cT}=1+0=1\\end{aligned}',
-        note:'For $\\psi_2$ use $\\sin^{2}x=\\tfrac12-\\tfrac12\\cos2x$. The same steps give $1-0=1$, so the basis is orthonormal.'}]},
-    {t:'reveal', at:3, items:[
-      {t:'note', kind:'def', head:'Check', html:'This is the square of the four pulse signals in 3.1. The waveforms differ, and the picture is the same.<div class="nsep"></div>Common error: drop the factor $\\sqrt{2/T}$. Then $\\int_0^{T}\\cos^{2}(2\\pi f_ct)\\,dt=T/2$, not $1$.'}]}
+      {t:'note', kind:'def', head:'Check', html:'A square: every energy is $1+1=2$, and $d_{\\min}=2$. This is the square of the four pulse signals in 3.1. The waveforms differ, and the picture is the same.<div class="nsep"></div>Common error: drop the factor $\\sqrt{2/T}$. Then $\\int_0^{T}\\cos^{2}(2\\pi f_ct)\\,dt=T/2$, not $1$.'}]}
   ]}
 ]},
 
@@ -1191,12 +1202,12 @@ REAL_CONST,
   ]}
 ]},
 
-{ id:'m3-ex-gs', module:'M3', nav:'Worked example · three pulses', title:'Worked example: Gram–Schmidt for three pulses',
+{ id:'m3-ex-gs', module:'M3', nav:'Worked example · three pulses (1/2)', title:'Worked example: Gram–Schmidt for three pulses (1/2)',
   objective:'Run the procedure on three pulses, find that two axes suffice, and write the vectors.',
   keywords:'worked example gram schmidt three pulses two basis functions remainder zero constellation frames',
   src:'CH9 s.19–21', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 3 · Worked example'},
-  {t:'title', text:'Worked example: Gram–Schmidt for three pulses'},
+  {t:'title', text:'Worked example: Gram–Schmidt for three pulses (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$s_1,s_2,s_3$','$\\psi_1$','$\\psi_2$','$g_3=0$']}, svg:figExGs,
       caption:'Each row holds one signal in cyan. Step to the basis function it produces, drawn over it. The third leaves nothing.'},
@@ -1212,13 +1223,13 @@ REAL_CONST,
   ]}
 ]},
 
-{ id:'m3-ex-gs-c', module:'M3', nav:'Worked example · the third signal and the vectors',
-  title:'Worked example: the third signal and the vectors',
+{ id:'m3-ex-gs-c', module:'M3', nav:'Worked example · three pulses (2/2)',
+  title:'Worked example: Gram–Schmidt for three pulses (2/2)',
   objective:'Finish the procedure on the three pulses: project the third signal, find a zero remainder, and read the three vectors.',
   keywords:'worked example gram schmidt third signal projection remainder zero coordinates vectors constellation square root two',
   src:'CH9 s.19–21', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 3 · Worked example'},
-  {t:'title', text:'Worked example: the third signal and the vectors'},
+  {t:'title', text:'Worked example: Gram–Schmidt for three pulses (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figExGsVec,
       caption:'The three signals as points in the plane the basis spans. The dashed guides read each coordinate off its axis.'}
@@ -1229,20 +1240,20 @@ REAL_CONST,
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 3 · the two coordinates', tex:'\\begin{aligned}s_{31}&=\\int s_3(t)\\psi_1(t)\\,dt=\\int_0^{2}1\\cdot\\tfrac{1}{\\sqrt2}\\,dt=\\sqrt2\\\\s_{32}&=\\int s_3(t)\\psi_2(t)\\,dt=\\int_2^{3}1\\cdot1\\,dt=1\\end{aligned}'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Step 3 · the remainder', tex:'\\begin{aligned}g_3(t)&=s_3(t)-s_{31}\\psi_1(t)-s_{32}\\psi_2(t)\\\\&=s_3(t)-\\sqrt2\\cdot\\tfrac{1}{\\sqrt2}-1\\cdot 1=0\\end{aligned}',
-        note:'The two projections put back $s_3$ itself. A zero remainder adds no axis, so the basis stops at two.'}]},
+      {t:'eq', label:'Step 3 · the remainder', tex:'\\begin{aligned}g_3(t)&=s_3(t)-\\sqrt2\\,\\psi_1(t)-1\\cdot\\psi_2(t)\\\\\\text{on }[0,2):&\\quad 1-\\sqrt2\\cdot\\tfrac{1}{\\sqrt2}-0=0\\\\\\text{on }[2,3):&\\quad 1-0-1\\cdot1=0\\end{aligned}',
+        note:'The projections rebuild $s_3$. A zero remainder adds no axis.'}]},
     {t:'reveal', at:3, items:[
       {t:'eq', label:'Solution · the three vectors', tex:'\\begin{aligned}s_1(t)&=\\sqrt2\\,\\psi_1(t)+0\\,\\psi_2(t), &\\quad \\mathbf{s}_1&=(\\sqrt2,0)\\\\s_2(t)&=0\\,\\psi_1(t)+1\\,\\psi_2(t), &\\quad \\mathbf{s}_2&=(0,1)\\\\s_3(t)&=\\sqrt2\\,\\psi_1(t)+1\\,\\psi_2(t), &\\quad \\mathbf{s}_3&=(\\sqrt2,1)\\end{aligned}',
         note:'Check: the squared lengths $2$, $1$ and $3$ are the energies $\\int s_i^{2}(t)\\,dt$.'}]}
   ]}
 ]},
 
-{ id:'m3-ex-gs-b', module:'M3', nav:'Worked example · four signals, three axes', title:'Worked example: four signals, three axes',
+{ id:'m3-ex-gs-b', module:'M3', nav:'Worked example · four signals, three axes (1/2)', title:'Worked example: four signals, three axes (1/2)',
   objective:'Run the procedure on four signals that span three dimensions and view the constellation in three dimensions.',
   keywords:'worked example gram schmidt four signals three dimensions linear combination remainder g_3 3d constellation frames',
-  src:'CH9 s.19–21', slide:true, steps:3, blocks:[
+  src:'CH9 s.19–21', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 3 · Worked example'},
-  {t:'title', text:'Worked example: four signals, three axes'},
+  {t:'title', text:'Worked example: four signals, three axes (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$s_1(t)$','$s_2(t)$','$s_3(t)$','$g_3(t)$','Constellation']},
@@ -1253,22 +1264,43 @@ REAL_CONST,
       ask:{key:'m3-ex-gs-b', choices:['$2$','$3$','$4$'], answer:1,
         why:'$s_4(t)=s_1(t)+s_2(t)+s_3(t)$, so $g_4(t)=0$. The other three each add an axis.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Method', tex:'\\begin{aligned}\\psi_1(t)&=\\tfrac{s_1(t)}{\\sqrt2},\\quad \\psi_2(t)=\\tfrac{s_2(t)}{\\sqrt2}\\quad(s_{21}=0)\\\\s_{31}&=0,\\quad s_{32}=-\\sqrt2\\\\g_3(t)&=s_3(t)+\\sqrt2\\,\\psi_2(t)=1\\ \\text{on }[2,3)=\\psi_3(t)\\end{aligned}'}]},
+      {t:'eq', label:'Step 1 · The first two axes', tex:'\\begin{aligned}\\psi_1&=\\frac{s_1}{\\sqrt{E_1}}=\\frac{s_1}{\\sqrt2}\\\\s_{21}&=\\int s_2\\,\\psi_1\\,dt=\\tfrac{1}{\\sqrt2}(1-1)=0\\\\\\psi_2&=\\frac{s_2}{\\sqrt{E_2}}=\\frac{s_2}{\\sqrt2}\\end{aligned}',
+        note:'$E_1=E_2=2$. Each integral is a sum over unit pieces: height times height. $s_{21}=0$, so $s_2$ is already orthogonal to $\\psi_1$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'\\begin{aligned}\\mathbf{s}_1&=(\\sqrt2,0,0),&\\mathbf{s}_2&=(0,\\sqrt2,0)\\\\\\mathbf{s}_3&=(0,-\\sqrt2,1),&\\mathbf{s}_4&=(\\sqrt2,0,1)\\end{aligned}',
-        note:'Check: energies $2$, $2$, $3$, $3$, equal to $\\int s_i^{2}(t)\\,dt$.'}]},
-    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 2 · The third signal adds an axis', tex:'\\begin{aligned}s_{31}&=\\tfrac{1}{\\sqrt2}(-1+1)=0,\\qquad s_{32}=\\tfrac{1}{\\sqrt2}(-1-1)=-\\sqrt2\\\\g_3&=s_3-s_{31}\\psi_1-s_{32}\\psi_2=s_3+\\sqrt2\\,\\psi_2\\\\&=1\\ \\text{on }[2,3),\\ 0\\ \\text{elsewhere}\\ \\Rightarrow\\ \\psi_3=g_3\\end{aligned}',
+        note:'On $[0,1)$: $-1+1=0$. On $[1,2)$: $1-1=0$. On $[2,3)$ only $s_3=1$ is left. Its energy is $1$, so no scaling is needed.'}]}
+  ]}
+]},
+
+{ id:'m3-ex-gs-d', module:'M3', nav:'Worked example · four signals, three axes (2/2)', title:'Worked example: four signals, three axes (2/2)',
+  objective:'Show that the fourth signal adds no axis and read the four vectors in three dimensions.',
+  keywords:'worked example gram schmidt fourth signal zero remainder dependent three dimensions vectors energies check',
+  src:'CH9 s.19–21', slide:true, steps:2, blocks:[
+  {t:'eyebrow', text:'Module 3 · Worked example'},
+  {t:'title', text:'Worked example: four signals, three axes (2/2)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true,
+      frames:{labels:['$s_1(t)$','$s_2(t)$','$s_3(t)$','$g_3(t)$','Constellation']},
+      svg:figExGsB,
+      caption:'The last frame shows the four points. $\\mathbf{s}_4$ sits one unit above $\\mathbf{s}_1$, along $\\psi_3$.'}
+  ], right:[
+    {t:'eq', label:'Step 3 · The fourth signal adds nothing', tex:'\\begin{aligned}s_{41}&=\\tfrac{1}{\\sqrt2}(1+1)=\\sqrt2,\\quad s_{42}=\\tfrac{1}{\\sqrt2}(1-1)=0,\\quad s_{43}=1\\\\g_4&=s_4-\\sqrt2\\,\\psi_1-0\\,\\psi_2-1\\,\\psi_3=0\\end{aligned}',
+      note:'On $[0,2)$: $1-\\sqrt2\\cdot\\tfrac{1}{\\sqrt2}=0$. On $[2,3)$: $1-1=0$. A zero remainder means $s_4$ lies in the span of the first three.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 4 · The four vectors', tex:'\\begin{aligned}\\mathbf{s}_1&=(\\sqrt2,0,0),&\\mathbf{s}_2&=(0,\\sqrt2,0)\\\\\\mathbf{s}_3&=(0,-\\sqrt2,1),&\\mathbf{s}_4&=(\\sqrt2,0,1)\\end{aligned}',
+        note:'Check the energies: $\\|\\mathbf{s}_3\\|^{2}=2+1=3=\\int s_3^{2}(t)\\,dt$, and the same for the other three.'}]},
+    {t:'reveal', at:2, items:[
       {t:'note', kind:'err', head:'Common error', html:'Use one axis for each independent signal, not one for each signal, so $N\\le M$. Here $g_4(t)=0$, so $N=3$, not $M=4$.'}]}
   ]}
 ]},
 
-{ id:'m3-ex-gs-psk', module:'M3', nav:'Worked example · eight phases, two axes',
-  title:'Worked example: eight phases, two axes',
+{ id:'m3-ex-gs-psk', module:'M3', nav:'Worked example · eight phases (1/3)',
+  title:'Worked example: eight phases, two axes (1/3)',
   objective:'Open eight phase-shifted carriers into a cosine and a sine, and scale the carrier to the first basis function.',
   keywords:'worked example gram schmidt 8psk eight phases cosine of a difference first axis carrier whole cycles unit energy frames',
   src:'CH9 s.22', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 3 · The Gram–Schmidt procedure'},
-  {t:'title', text:'Worked example: eight phases, two axes'},
+  {t:'title', text:'Worked example: eight phases, two axes (1/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$s_0$','$\\psi_1$']}, svg:figExGsPskA,
       caption:'The first signal in cyan, drawn with $A=1$, $T=1$ and three whole cycles. Step to the basis function it gives.'}
@@ -1285,13 +1317,13 @@ REAL_CONST,
   ]}
 ]},
 
-{ id:'m3-ex-gs-psk-b', module:'M3', nav:'Worked example · the second axis',
-  title:'Worked example: the second axis',
+{ id:'m3-ex-gs-psk-b', module:'M3', nav:'Worked example · eight phases (2/3)',
+  title:'Worked example: eight phases, two axes (2/3)',
   objective:'Remove the part of the second carrier that lies along the first axis and scale the remainder to the second basis function.',
   keywords:'worked example gram schmidt 8psk second axis projection remainder sine quadrature stop rule orthonormal frames',
   src:'CH9 s.22', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 3 · The Gram–Schmidt procedure'},
-  {t:'title', text:'Worked example: the second axis'},
+  {t:'title', text:'Worked example: eight phases, two axes (2/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$s_1$','$g_2$','$\\psi_2$']}, svg:figExGsPskB,
       caption:'The second signal in cyan. Step to what is left after its part along $\\psi_1(t)$ is removed, and to the basis function that remainder gives.'},
@@ -1304,17 +1336,17 @@ REAL_CONST,
       {t:'eq', label:'Step 2 · the second axis', tex:'\\begin{aligned}s_{11}&=\\int_0^{T}s_1(t)\\psi_1(t)\\,dt=A\\sqrt{\\tfrac{T}{2}}\\,\\cos\\tfrac{\\pi}{4}\\\\g_2(t)&=s_1(t)-s_{11}\\psi_1(t)=A\\sin\\tfrac{\\pi}{4}\\,\\sin(2\\pi f_ct)\\\\E_{g_2}&=A^{2}\\sin^{2}\\tfrac{\\pi}{4}\\cdot\\tfrac{T}{2}=\\tfrac{A^{2}T}{4},\\qquad \\psi_2(t)=\\frac{g_2(t)}{\\sqrt{E_{g_2}}}=\\sqrt{\\tfrac{2}{T}}\\,\\sin(2\\pi f_ct)\\end{aligned}',
         note:'The sine left over, scaled to unit energy, is the second axis.'}]},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'warn', head:'Stop rule', html:'Step 0 writes every $s_i(t)$ with the same cosine and sine, so $g_i(t)=0$ for $i\\ge2$. Eight signals, two axes.'}]}
+      {t:'note', kind:'warn', head:'Stop rule', html:'Step 0 writes every $s_i(t)$ with the same cosine and sine, so the remainders of $s_2(t),\\dots,s_7(t)$ are zero. Eight signals, two axes.'}]}
   ]}
 ]},
 
-{ id:'m3-ex-gs-psk-c', module:'M3', nav:'Worked example · the eight-point constellation',
-  title:'Worked example: the eight-point constellation',
+{ id:'m3-ex-gs-psk-c', module:'M3', nav:'Worked example · eight phases (3/3)',
+  title:'Worked example: eight phases, two axes (3/3)',
   objective:'Read the coordinates of the eight phase-shifted carriers and draw them as eight points on one circle.',
   keywords:'worked example 8psk constellation coordinates circle equal energy minimum distance chord phase spacing',
   src:'CH9 s.22', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 3 · The Gram–Schmidt procedure'},
-  {t:'title', text:'Worked example: the eight-point constellation'},
+  {t:'title', text:'Worked example: eight phases, two axes (3/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figExGsPskC,
       caption:'The eight points share one circle of radius $\\sqrt{E}=A\\sqrt{T/2}$ and sit $\\pi/4$ apart. The chord between two neighbours is $d_{\\min}$.'}
@@ -1329,7 +1361,7 @@ REAL_CONST,
       {t:'eq', label:'Solution · the constellation', tex:'\\mathbf{s}_i=\\sqrt{E}\\left(\\cos\\tfrac{\\pi i}{4},\\ \\sin\\tfrac{\\pi i}{4}\\right),\\qquad E=\\tfrac{A^{2}T}{2}',
         note:'One point every $\\pi/4$, with $d_{\\min}=2\\sqrt{E}\\sin(\\pi/8)=0.765\\sqrt{E}$. Check: $|\\mathbf{s}_i|^{2}=E=\\int_0^{T}s_i^{2}(t)\\,dt$.'}]},
     {t:'reveal', at:3, items:[
-      {t:'note', kind:'err', head:'Common error', html:'$\\int_0^{T}\\cos^{2}(2\\pi f_ct)\\,dt=T/2$ holds only when $f_cT$ is an integer. Otherwise the term $\\tfrac{1}{8\\pi f_c}\\sin(4\\pi f_cT)$ stays and the basis is not orthonormal.'}]}
+      {t:'note', kind:'err', head:'Common error', html:'$\\int_0^{T}\\cos^{2}(2\\pi f_ct)\\,dt=T/2$ needs $2f_cT$ to be an integer. Otherwise the term $\\tfrac{1}{8\\pi f_c}\\sin(4\\pi f_cT)$ stays.'}]}
   ]}
 ]},
 

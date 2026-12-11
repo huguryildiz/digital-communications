@@ -1271,7 +1271,7 @@ window.C4 = [
  ['Given','Antipodal signals $\\pm1$, so $E_b=1$, with $P(s_1)=0.25$ at $+1$, $P(s_2)=0.75$ at $-1$, and $N_0=0.5$.'],
  ['Find','The MAP threshold $\\tau$, the direction it moves, and the error probability.'],
  ['Method','The MAP threshold is where the two weighted densities are equal. Set them equal at $r=\\tau$ and take logarithms. The common factor $1/\\sqrt{\\pi N_0}$ cancels. $$\\begin{aligned}\\ln P(s_1)-\\frac{(\\tau-\\sqrt{E_b})^{2}}{N_0}&=\\ln P(s_2)-\\frac{(\\tau+\\sqrt{E_b})^{2}}{N_0}\\\\ \\frac{(\\tau+\\sqrt{E_b})^{2}-(\\tau-\\sqrt{E_b})^{2}}{N_0}&=\\ln\\frac{P(s_2)}{P(s_1)}\\\\ \\frac{4\\sqrt{E_b}\\,\\tau}{N_0}&=\\ln\\frac{P(s_2)}{P(s_1)}\\end{aligned}$$ The squares $\\tau^{2}$ and $E_b$ cancel in the second line. So $\\tau=\\dfrac{N_0}{4\\sqrt{E_b}}\\ln\\dfrac{P(s_2)}{P(s_1)}$.'],
- ['Solution','$\\tau=\\tfrac{0.5}{4}\\ln\\tfrac{0.75}{0.25}=0.125\\ln3=0.137$. It is positive, so it moves toward $+1$, the less likely signal. Each $Q$ argument is the distance from a point to $\\tau$, over $\\sigma=\\sqrt{N_0/2}=0.5$. $$\\begin{aligned}P_e&=0.25\\,Q\\!\\left(\\frac{1-0.137}{0.5}\\right)+0.75\\,Q\\!\\left(\\frac{1+0.137}{0.5}\\right)\\\\&=0.25\\,Q(1.73)+0.75\\,Q(2.27)\\\\&=0.25(0.0422)+0.75(0.0115)=0.0192\\end{aligned}$$'],
+ ['Solution','$\\tau=\\tfrac{0.5}{4}\\ln\\tfrac{0.75}{0.25}=0.125\\ln3=0.137$. It is positive, so it moves toward $+1$, the less likely signal. Each $Q$ argument is the distance from a point to $\\tau$, over $\\sigma=\\sqrt{N_0/2}=0.5$. $$\\begin{aligned}P_e&=0.25\\,Q\\!\\left(\\frac{1-0.1373}{0.5}\\right)+0.75\\,Q\\!\\left(\\frac{1+0.1373}{0.5}\\right)\\\\&=0.25\\,Q(1.725)+0.75\\,Q(2.275)\\\\&=0.25(0.0422)+0.75(0.0115)=0.0192\\end{aligned}$$'],
  ['Check','ML keeps $\\tau=0$ and gets $Q(1/0.5)=Q(2)=0.0228$. MAP is about $16\\%$ better.']
 ]},
 {t:'box', kind:'err', hd:'Common error', html:'Use $\\ln\\bigl(P(s_2)/P(s_1)\\bigr)$, not its inverse. The inverse gives $\\tau=-0.137$.'},
@@ -1406,6 +1406,8 @@ window.C4 = [
 
 {t:'h3', text:'An exponential bound'},
 {t:'p', text:'The function $Q(x)$ has no closed form. A plain exponential sits above it for every $x\\ge0$.'},
+{t:'p', text:'Put $u=x+v$ in the definition of $Q$. For $x,v\\ge0$, $(x+v)^{2}\\ge x^{2}+v^{2}$, so $e^{-(x+v)^{2}/2}\\le e^{-x^{2}/2}e^{-v^{2}/2}$. The last integral is $Q(0)=\\tfrac12$.'},
+{t:'eq', tex:'\\begin{aligned}Q(x)&=\\int_{0}^{\\infty}\\tfrac{1}{\\sqrt{2\\pi}}e^{-(x+v)^{2}/2}\\,dv\\\\&\\le e^{-x^{2}/2}\\int_{0}^{\\infty}\\tfrac{1}{\\sqrt{2\\pi}}e^{-v^{2}/2}\\,dv=\\tfrac12e^{-x^{2}/2}\\end{aligned}'},
 {t:'eqbox', cap:'Exponential bound', tex:'Q(x)\\le\\tfrac12e^{-x^{2}/2},\\qquad x\\ge0'},
 {t:'p', text:'Put $x^{2}=d_{\\min}^{2}/2N_0$ into the minimum-distance bound. Then $x^{2}/2=d_{\\min}^{2}/4N_0$.'},
 {t:'eqbox', cap:'Applied to the bound', tex:'P_e\\le\\frac{M-1}{2}\\,e^{-d_{\\min}^{2}/4N_0}',
@@ -1449,11 +1451,11 @@ window.C4 = [
 {t:'ex', hd:'Example 4.6 — a rectangle', rows:[
  ['Given','Four equally likely points $(\\pm1.5,\\pm1)$ with $N_0=0.4$.'],
  ['Find','The intelligent bound and the nearest-neighbour form. Which point shares a face with $\\mathbf s_1=(1.5,1)$ but is not a nearest neighbour?'],
- ['Method','From $\\mathbf s_1$ the others are at $3$, $2$ and $\\sqrt{13}$. The region of $\\mathbf s_1$ is the first quadrant, and its faces are shared with the points at $3$ and $2$. Each $Q$ argument is $d/\\sqrt{2N_0}=d/\\sqrt{0.8}$. $$d=2:\\ Q(2.24)=1.27\\times10^{-2},\\qquad d=3:\\ Q(3.35)=4.0\\times10^{-4}$$'],
- ['Solution','$$\\begin{aligned}\\text{intelligent}&=Q(2.24)+Q(3.35)=1.31\\times10^{-2}\\\\ \\text{nearest}&=\\bar N_{\\min}\\,Q(2.24)=1.27\\times10^{-2}\\end{aligned}$$ Each point has one neighbour at $d_{\\min}=2$, so $\\bar N_{\\min}=1$. The point $(-1.5,1)$ shares the face $r_1=0$ but sits at $3$, more than $d_{\\min}$.'],
- ['Check','The regions are quadrants, so the exact value is $1-\\bigl(1-Q(3.35)\\bigr)\\bigl(1-Q(2.24)\\bigr)=1.31\\times10^{-2}$. The nearest-neighbour form is $3\\%$ below it, so it is not a bound.']
+ ['Method','From $\\mathbf s_1$ the others are at $3$, $2$ and $\\sqrt{13}$. The region of $\\mathbf s_1$ is the first quadrant, and its faces are shared with the points at $3$ and $2$. Each $Q$ argument is $d/\\sqrt{2N_0}=d/\\sqrt{0.8}$. $$d=2:\\ Q(2.236)=1.27\\times10^{-2},\\qquad d=3:\\ Q(3.354)=4.0\\times10^{-4}$$'],
+ ['Solution','$$\\begin{aligned}\\text{intelligent}&=Q(2.236)+Q(3.354)=1.31\\times10^{-2}\\\\ \\text{nearest}&=\\bar N_{\\min}\\,Q(2.236)=1.27\\times10^{-2}\\end{aligned}$$ Each point has one neighbour at $d_{\\min}=2$, so $\\bar N_{\\min}=1$. The point $(-1.5,1)$ shares the face $r_1=0$ but sits at $3$, more than $d_{\\min}$.'],
+ ['Check','The regions are quadrants, so the exact value is $1-\\bigl(1-Q(3.354)\\bigr)\\bigl(1-Q(2.236)\\bigr)=1.31\\times10^{-2}$. The nearest-neighbour form is $3\\%$ below it, so it is not a bound.']
 ]},
-{t:'box', kind:'err', hd:'Common error', html:'Use $Q(2.24)+Q(3.35)$ for both faces, not only $Q(2.24)$ for the nearest neighbour.'},
+{t:'box', kind:'err', hd:'Common error', html:'Use $Q(2.236)+Q(3.354)$ for both faces, not only $Q(2.236)$ for the nearest neighbour.'},
 {t:'p', text:'The figure below marks the faces and the nearest neighbour of $\\mathbf s_1$ in Example 4.6.'},
 {t:'fig', svg:figExUnionB,
  cap:'Example 4.6. The two red faces of $R_1$ are shared with the points at $3$ and $2$. The dashed circle of radius $d_{\\min}=2$ passes through one nearest neighbour, ringed.'},

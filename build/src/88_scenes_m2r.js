@@ -1322,8 +1322,8 @@ const SC = [
         }
       ],
       right:[
-        {t:'note', kind:'def', head:'Output spectrum', html:'For receiver noise, set $X(t)=w(t)$ and $Y(t)=n(t)$. The filter scales the PSD by $|H(f)|^2$.'},
-        {t:'eq', label:'LTI result', tex:'\\begin{aligned}S_Y(f)&=H(f)H^*(f)S_X(f)\\\\&=|H(f)|^2S_X(f)\\end{aligned}', note:'For a real filter and a WSS input, the output PSD is the input PSD times $|H(f)|^2$. Assume the output statistics exist.'},
+        {t:'eq', label:'Step 1 · Output autocorrelation', tex:'\\begin{aligned}R_Y(\\tau)&=E\\Bigl[\\int h(u)X(t-u)\\,du\\int h(v)X(t+\\tau-v)\\,dv\\Bigr]\\\\&=\\iint h(u)\\,h(v)\\,R_X(\\tau+u-v)\\,du\\,dv\\end{aligned}', note:'Write $Y=h*X$ twice and move $E$ inside: $h$ is not random. The two times differ by $\\tau+u-v$, and $X$ is WSS.'},
+        {t:'eq', label:'Step 2 · Transform both sides', tex:'\\begin{aligned}S_Y(f)&=\\underbrace{\\int h(u)\\,e^{j2\\pi fu}du}_{=H^*(f)}\\;\\underbrace{\\int h(v)\\,e^{-j2\\pi fv}dv}_{=H(f)}\\;\\underbrace{\\int R_X(s)\\,e^{-j2\\pi fs}ds}_{=S_X(f)}\\\\&=|H(f)|^{2}\\,S_X(f)\\end{aligned}', note:'Put $s=\\tau+u-v$, so $e^{-j2\\pi f\\tau}$ splits into three factors. $h$ is real, so the first is $H^*(f)$. For receiver noise, $X=w$ and $Y=n$.'},
         {
           t:'note',
           kind:'def',

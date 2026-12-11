@@ -22718,12 +22718,12 @@ const SC = [
   ]}
 ]},
 
-{ id:'m2-ex-mf', module:'M2', nav:'Worked example · a rectangular pulse', title:'Worked example: the matched filter of a rectangular pulse',
-  objective:'Find the matched filter, its output and the largest peak SNR for a rectangular pulse.',
-  keywords:'worked example matched filter rectangular pulse triangle output energy peak snr 13 dB sketch',
+{ id:'m2-ex-mf', module:'M2', nav:'Worked example · a rectangular pulse (1/2)', title:'Worked example: the matched filter of a rectangular pulse (1/2)',
+  objective:'Find the matched filter of a rectangular pulse and the rising half of its output.',
+  keywords:'worked example matched filter rectangular pulse time reversal convolution overlap rising ramp',
   src:'CH8 s.10–13', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 2 · Worked example'},
-  {t:'title', text:'Worked example: the matched filter of a rectangular pulse'},
+  {t:'title', text:'Worked example: the matched filter of a rectangular pulse (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$g(t)$','shift: $g(t+T)$','reverse: $h(t)=g(T-t)$','output: $y(t)$'], ms:1100}, svg:figExMf,
       caption:'Step through: move $g(t)$ left by $T$, then mirror it about $t=0$ to get $h(t)$. The last step shows the output $y(t)$.'}
@@ -22732,12 +22732,33 @@ const SC = [
       ask:{key:'m2-ex-mf', choices:['$10$','$20$','$40$'], answer:1,
         why:'$E=A^{2}T=2\\times10^{-3}$ J and $N_0=2\\times10^{-4}$ W/Hz, so $2E/N_0=20$.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Method', tex:'\\begin{aligned}h(t)&=g(T-t)=A,\\quad 0\\le t\\le T\\\\y(t)&=\\textstyle\\int_{0}^{t}A^{2}\\,d\\tau=A^{2}t,\\quad 0\\le t\\le T\\\\y(t)&=\\textstyle\\int_{t-T}^{T}A^{2}\\,d\\tau=A^{2}(2T-t),\\quad T\\le t\\le 2T\\end{aligned}'}]},
+      {t:'eq', label:'Step 1 · The matched filter', tex:'h(t)=g(T-t)=A,\\qquad 0\\le t\\le T',
+        note:'Reverse $g$ in time and delay it by $T$. A flat pulse looks the same reversed, so $h$ is again $A$ on $[0,T]$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'\\begin{aligned}E&=A^{2}T=(2)^{2}(0.5\\times10^{-3})=2\\times10^{-3}\\ \\text{J}\\\\\\eta_{\\max}&=\\frac{2E}{N_0}=\\frac{2(2\\times10^{-3})}{2\\times10^{-4}}=20\\end{aligned}',
-        note:'Check: $10\\log_{10}20=13.0$ dB, and $y(T)=A^{2}T=E$.'}]},
+      {t:'eq', label:'Step 2 · The output for $0\\le t\\le T$', tex:'\\begin{aligned}y(t)&=\\int_{-\\infty}^{\\infty}g(\\tau)\\,h(t-\\tau)\\,d\\tau\\\\&=\\int_{0}^{t}A\\cdot A\\,d\\tau=A^{2}t\\end{aligned}',
+        note:'$g(\\tau)=A$ on $[0,T]$ and $h(t-\\tau)=A$ on $[t-T,t]$. For $0\\le t\\le T$ the two overlap on $[0,t]$.'}]},
     {t:'reveal', at:3, items:[
-      {t:'note', kind:'err', head:'Common error', html:'Use $N_0=2\\times10^{-4}$, not $N_0/2$, in $2E/N_0$. The wrong value gives $40$.'}]}
+      {t:'note', kind:'err', head:'Common error', html:'Integrate over the overlap only. Using $[0,T]$ for every $t$ gives a constant output, not a ramp.'}]}
+  ]}
+]},
+
+{ id:'m2-ex-mf-b', module:'M2', nav:'Worked example · a rectangular pulse (2/2)', title:'Worked example: the matched filter of a rectangular pulse (2/2)',
+  objective:'Finish the output of the matched filter, then find the pulse energy and the largest peak SNR.',
+  keywords:'worked example matched filter falling ramp triangle output energy peak snr 20 13 dB',
+  src:'CH8 s.10–13', slide:true, steps:2, blocks:[
+  {t:'eyebrow', text:'Module 2 · Worked example'},
+  {t:'title', text:'Worked example: the matched filter of a rectangular pulse (2/2)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, frames:{labels:['$g(t)$','shift: $g(t+T)$','reverse: $h(t)=g(T-t)$','output: $y(t)$'], ms:1100}, svg:figExMf,
+      caption:'The last frame is the output $y(t)$: a triangle that peaks at $t=T$ with height $A^{2}T=E$.'}
+  ], right:[
+    {t:'eq', label:'Step 3 · The output for $T\\le t\\le 2T$', tex:'y(t)=\\int_{t-T}^{T}A\\cdot A\\,d\\tau=A^{2}\\bigl(T-(t-T)\\bigr)=A^{2}(2T-t)',
+      note:'Now the overlap is $[t-T,T]$. It shrinks to nothing at $t=2T$, so $y$ falls back to zero.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 4 · Energy and peak SNR', tex:'\\begin{aligned}E&=\\int_{0}^{T}A^{2}\\,dt=A^{2}T=(2)^{2}(0.5\\times10^{-3})=2\\times10^{-3}\\ \\text{J}\\\\\\eta_{\\max}&=\\frac{2E}{N_0}=\\frac{2(2\\times10^{-3})}{2\\times10^{-4}}=20\\end{aligned}',
+        note:'The peak SNR of a matched filter is $2E/N_0$. Here $N_0=2(10^{-4})=2\\times10^{-4}$ W/Hz.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'note', kind:'ok', head:'Check', html:'$10\\log_{10}20=13.0$ dB. The peak $y(T)=A^{2}T$ equals $E$, as it must for a matched filter.<div class="nsep"></div>Common error: use $N_0$, not $N_0/2$, in $2E/N_0$. The wrong value gives $40$.'}]}
   ]}
 ]},
 
@@ -23189,10 +23210,10 @@ REAL_DEMOD,
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Leibniz rule', tex:'\\frac{d}{db}\\int_{a}^{b}f(x)\\,dx=f(b),\\qquad\\frac{d}{da}\\int_{a}^{b}f(x)\\,dx=-f(a)'},
       {t:'eq', label:'Set the derivative to zero', tex:'\\frac{dP_e}{d\\lambda}=-p_0\\,f_Y(\\lambda\\mid s_0)+p_1\\,f_Y(\\lambda\\mid s_1)=0',
-        note:'$\\lambda$ is the lower limit of the first integral, hence the minus sign.'}]},
+        note:'$\\lambda$ is the lower limit of the first integral, hence the minus sign. The derivative is negative left of the crossing and positive right of it, so the zero is a minimum.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solve for $\\lambda$', key:true, result:true, tex:'\\begin{aligned}p_0\\,e^{-(\\lambda+\\sqrt{E_b})^{2}/N_0}&=p_1\\,e^{-(\\lambda-\\sqrt{E_b})^{2}/N_0}\\\\4\\lambda\\sqrt{E_b}&=N_0\\ln\\frac{p_0}{p_1}\\\\\\lambda_{\\mathrm{opt}}&=\\frac{N_0}{4\\sqrt{E_b}}\\ln\\frac{p_0}{p_1}\\end{aligned}',
-        note:'Cancel the common factor $1/\\sqrt{\\pi N_0}$, take logarithms, then expand the two squares.'}]},
+      {t:'eq', label:'Solve for $\\lambda$', key:true, result:true, tex:'\\begin{aligned}p_0\\,e^{-(\\lambda+\\sqrt{E_b})^{2}/N_0}&=p_1\\,e^{-(\\lambda-\\sqrt{E_b})^{2}/N_0}\\\\(\\lambda+\\sqrt{E_b})^{2}-(\\lambda-\\sqrt{E_b})^{2}&=N_0\\ln\\frac{p_0}{p_1}\\\\4\\lambda\\sqrt{E_b}&=N_0\\ln\\frac{p_0}{p_1}\\\\\\lambda_{\\mathrm{opt}}&=\\frac{N_0}{4\\sqrt{E_b}}\\ln\\frac{p_0}{p_1}\\end{aligned}',
+        note:'Cancel $1/\\sqrt{\\pi N_0}$ and take logarithms. Expanding, the $\\lambda^{2}$ and $E_b$ terms cancel and $4\\lambda\\sqrt{E_b}$ is left.'}]},
   ]}
 ]},
 
@@ -23266,12 +23287,12 @@ REAL_DEMOD,
   ]}
 ]},
 
-{ id:'m2-ex-pe', module:'M2', nav:'Worked example · unequal priors', title:'Worked example: unequal priors',
+{ id:'m2-ex-pe', module:'M2', nav:'Worked example · unequal priors (1/3)', title:'Worked example: unequal priors (1/3)',
   objective:'Find the optimal threshold for unequal priors.',
   keywords:'worked example unequal priors optimal threshold 0.0212 logarithm density parabolas',
   src:'CH8 s.32–34', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 2 · Worked example'},
-  {t:'title', text:'Worked example: unequal priors'},
+  {t:'title', text:'Worked example: unequal priors (1/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figExLog,
       caption:'The two weighted densities on a logarithmic scale, where each is a parabola. They cross at $\\lambda_{\\mathrm{opt}}$, just right of zero.'},
@@ -23281,22 +23302,22 @@ REAL_DEMOD,
       ask:{key:'m2-ex-pe', choices:['$-0.0212$','$0$','$0.0212$'], answer:2,
         why:'$\\lambda_{\\mathrm{opt}}=\\frac{0.1}{4}\\ln\\frac{0.7}{0.3}=0.025(0.847)=0.0212$.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Method', tex:'\\lambda_{\\mathrm{opt}}=\\frac{N_0}{4\\sqrt{E_b}}\\ln\\frac{p_0}{p_1}',
-        note:'The priors are unequal, so the threshold is not zero. $p_0=1-P(s_1)=0.7$.'}]},
+      {t:'eq', label:'Step 1 · The priors and the rule', tex:'p_0=1-P(s_1)=1-0.3=0.7,\\qquad \\lambda_{\\mathrm{opt}}=\\frac{N_0}{4\\sqrt{E_b}}\\ln\\frac{p_0}{p_1}',
+        note:'The two priors add to $1$. The threshold rule was derived in 2.3.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'\\begin{aligned}\\lambda_{\\mathrm{opt}}&=\\frac{0.1}{4(1)}\\ln\\frac{0.7}{0.3}\\\\&=0.025(0.8473)\\\\&=0.0212\\end{aligned}',
+      {t:'eq', label:'Step 2 · Substitute', tex:'\\begin{aligned}\\lambda_{\\mathrm{opt}}&=\\frac{0.1}{4(1)}\\ln\\frac{0.7}{0.3}\\\\&=0.025(0.8473)\\\\&=0.0212\\end{aligned}',
         note:'Check: both weighted densities equal $3.70\\times10^{-5}$ there.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'err', head:'Common error', html:'Use $p_0=0.7$, not the given $0.3$, for $s_0$. Swapping them gives $-0.0212$.'}]}
   ]}
 ]},
 
-{ id:'m2-ex-pe-b', module:'M2', nav:'Worked example · the error probability', title:'Worked example: the error probability',
-  objective:'Compute the average error probability at the optimal threshold and compare it with a threshold at zero.',
+{ id:'m2-ex-pe-b', module:'M2', nav:'Worked example · unequal priors (2/3)', title:'Worked example: unequal priors (2/3)',
+  objective:'Form the two conditional error probabilities at the optimal threshold.',
   keywords:'worked example unequal priors average error probability optimal threshold zero threshold comparison',
-  src:'CH8 s.32–34', slide:true, steps:3, blocks:[
+  src:'CH8 s.32–34', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 2 · Worked example'},
-  {t:'title', text:'Worked example: the error probability'},
+  {t:'title', text:'Worked example: unequal priors (2/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figExPe,
       caption:'$P_e$ against the threshold for the same link. The minimum sits at $\\lambda_{\\mathrm{opt}}=0.0212$. At $\\lambda=0$ it is about $10$ per cent higher.'}
@@ -23305,11 +23326,30 @@ REAL_DEMOD,
       ask:{key:'m2-ex-pe-b', choices:['about $10$ per cent lower','half as large','the same'], answer:0,
         why:'$P_e(\\lambda_{\\mathrm{opt}})=3.53\\times10^{-6}$ and $P_e(0)=3.87\\times10^{-6}$, a ratio of $1.10$.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Method', tex:'P_e=p_0\\,Q\\!\\left(\\frac{\\lambda+\\sqrt{E_b}}{\\sigma}\\right)+p_1\\,Q\\!\\left(\\frac{\\sqrt{E_b}-\\lambda}{\\sigma}\\right),\\quad\\sigma=\\sqrt{N_0/2}=0.2236'}]},
+      {t:'eq', label:'Step 3 · The noise spread', tex:'\\sigma=\\sqrt{N_0/2}=\\sqrt{0.05}=0.2236',
+        note:'The decision value is $y=\\pm\\sqrt{E_b}+n$, with $n$ Gaussian of variance $N_0/2$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'\\begin{aligned}P(\\text{err}\\mid s_0)&=Q\\!\\left(\\tfrac{1.0212}{0.2236}\\right)=Q(4.567)=2.48\\times10^{-6}\\\\P(\\text{err}\\mid s_1)&=Q\\!\\left(\\tfrac{0.9788}{0.2236}\\right)=Q(4.377)=6.01\\times10^{-6}\\\\P_e&=0.7(2.48)+0.3(6.01)=3.53\\times10^{-6}\\end{aligned}',
-        note:'Check: at $\\lambda=0$, $P_e=Q(4.472)=3.87\\times10^{-6}$.'}]},
-    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 4 · The two conditional errors', tex:'\\begin{aligned}P(\\text{err}\\mid s_0)&=P(y>\\lambda\\mid s_0)=Q\\!\\left(\\frac{\\lambda+\\sqrt{E_b}}{\\sigma}\\right)=Q\\!\\left(\\frac{1.0212}{0.2236}\\right)=Q(4.567)\\approx2.475\\times10^{-6}\\\\P(\\text{err}\\mid s_1)&=P(y<\\lambda\\mid s_1)=Q\\!\\left(\\frac{\\sqrt{E_b}-\\lambda}{\\sigma}\\right)=Q\\!\\left(\\frac{0.9788}{0.2236}\\right)=Q(4.377)\\approx6.005\\times10^{-6}\\end{aligned}',
+        note:'Each error is the distance from the symbol to $\\lambda$, in units of $\\sigma$. $Q$ is evaluated at the unrounded arguments.'}]}
+  ]}
+]},
+
+{ id:'m2-ex-pe-c', module:'M2', nav:'Worked example · unequal priors (3/3)', title:'Worked example: unequal priors (3/3)',
+  objective:'Weight the two conditional errors by their priors and compare the result with a threshold at zero.',
+  keywords:'worked example unequal priors average error probability optimal threshold zero threshold comparison ten per cent',
+  src:'CH8 s.32–34', slide:true, steps:2, blocks:[
+  {t:'eyebrow', text:'Module 2 · Worked example'},
+  {t:'title', text:'Worked example: unequal priors (3/3)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:figExPe,
+      caption:'$P_e$ against the threshold for the same link. The minimum sits at $\\lambda_{\\mathrm{opt}}=0.0212$. At $\\lambda=0$ it is about $10$ per cent higher.'}
+  ], right:[
+    {t:'eq', label:'Step 5 · Weight by the priors', tex:'\\begin{aligned}P_e&=p_0\\,P(\\text{err}\\mid s_0)+p_1\\,P(\\text{err}\\mid s_1)\\\\&=\\bigl[0.7(2.475)+0.3(6.005)\\bigr]\\times10^{-6}\\\\&=(1.733+1.802)\\times10^{-6}\\approx3.53\\times10^{-6}\\end{aligned}',
+      note:'The total probability rule: each error counts as often as its symbol is sent.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 6 · Against $\\lambda=0$', tex:'P_e(0)=Q\\!\\left(\\frac{1}{0.2236}\\right)=Q(4.472)=3.87\\times10^{-6},\\qquad \\frac{3.87}{3.53}=1.10',
+        note:'At $\\lambda=0$ both conditional errors equal $Q(\\sqrt{E_b}/\\sigma)$, so the priors drop out.'}]},
+    {t:'reveal', at:2, items:[
       {t:'note', kind:'err', head:'Common error', html:'Use $\\sigma=\\sqrt{N_0/2}$, not $\\sqrt{N_0}$. The wrong $\\sigma$ raises $P_e$ over a hundred times.'}]}
   ]}
 ]},
@@ -23801,10 +23841,10 @@ REAL_ISI,
       ask:{key:'m2-ex-rc', choices:['$10$ kHz','$15$ kHz','$20$ kHz'], answer:1,
         why:'$W=10$ kHz, so $B_T=W(1+\\alpha)=10(1.5)=15$ kHz.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Method', tex:'W=\\frac{R_b}{2},\\qquad f_1=W(1-\\alpha),\\qquad B_T=2W-f_1=W(1+\\alpha)',
-        note:'The spectrum is flat up to $f_1$ and falls to zero at $B_T$, with its half-height point at $W$.'}]},
+      {t:'eq', label:'Step 1 · The three band edges', tex:'W=\\frac{R_b}{2},\\qquad f_1=W(1-\\alpha),\\qquad B_T=2W-f_1=W(1+\\alpha)',
+        note:'$W$ is the Nyquist bandwidth of $R_b$ symbols a second. The spectrum is flat up to $f_1$, half height at $W$, and zero from $B_T=2W-f_1$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'\\begin{aligned}W&=20/2=10\\ \\text{kHz}\\\\f_1&=10(1-0.5)=5\\ \\text{kHz}\\\\B_T&=10(1+0.5)=15\\ \\text{kHz}\\end{aligned}',
+      {t:'eq', label:'Step 2 · Substitute', tex:'\\begin{aligned}W&=20/2=10\\ \\text{kHz}\\\\f_1&=10(1-0.5)=5\\ \\text{kHz}\\\\B_T&=10(1+0.5)=15\\ \\text{kHz}\\end{aligned}',
         note:'Check: $B_T-W=W-f_1=5$ kHz, so the roll-off is symmetric about $W$.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'err', head:'Common error', html:'Use $W=R_b/2=10$ kHz, not $R_b=20$ kHz. The wrong $W$ gives $B_T=30$ kHz, twice the true value.'}]}
@@ -24992,13 +25032,13 @@ const SC = [
       ask:{key:'m3-ex-inspect', choices:['$1$','$2$','$4$'], answer:1,
         why:'Every signal is built from a pulse on $[0,1)$ and a pulse on $[1,2)$, so two basis functions are enough.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Method', tex:'\\begin{aligned}\\psi_1(t)&=1,\\ 0\\le t<1,\\qquad \\psi_2(t)=1,\\ 1\\le t<2\\\\\\int\\psi_1^{2}(t)\\,dt&=\\int\\psi_2^{2}(t)\\,dt=1,\\qquad \\int\\psi_1(t)\\psi_2(t)\\,dt=0\\end{aligned}',
-        note:'Read off the pieces, then check unit energy and orthogonality. The pulses never overlap.'}]},
+      {t:'eq', label:'Step 1 · A basis by inspection', tex:'\\begin{aligned}\\psi_1(t)&=1,\\ 0\\le t<1,\\qquad \\psi_2(t)=1,\\ 1\\le t<2\\\\\\int\\psi_1^{2}(t)\\,dt&=\\int\\psi_2^{2}(t)\\,dt=1,\\qquad \\int\\psi_1(t)\\psi_2(t)\\,dt=0\\end{aligned}',
+        note:'Read off the pieces. The pulses never overlap.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'\\mathbf{s}_1=(1,1),\\quad \\mathbf{s}_2=(1,-1),\\quad \\mathbf{s}_3=(-1,1),\\quad \\mathbf{s}_4=(-1,-1)',
-        note:'Each coordinate is the height on that half times its width $1$. The four points form a square, and each energy is $2$.'}]},
+      {t:'eq', label:'Step 2 · Project each signal', tex:'\\begin{aligned}s_{ij}&=\\int s_i(t)\\,\\psi_j(t)\\,dt=(\\text{height on piece }j)\\times1\\\\\\mathbf{s}_1&=(1,1),\\quad \\mathbf{s}_2=(1,-1),\\quad \\mathbf{s}_3=(-1,1),\\quad \\mathbf{s}_4=(-1,-1)\\end{aligned}',
+        note:'$\\psi_j$ is $1$ on piece $j$ and $0$ elsewhere, so the integral keeps only that piece. Each energy is $1+1=2$.'}]},
     {t:'reveal', at:3, items:[
-      {t:'note', kind:'err', head:'Common error', html:'Use $\\psi_1=s_1/\\sqrt{E_1}$ as an axis, not $s_1$ itself. Here $E_1=2$, so an unscaled axis puts every coordinate a factor $\\sqrt2$ off.'}]}
+      {t:'note', kind:'err', head:'Common error', html:'Use $\\psi_1=s_1/\\sqrt{E_1}$ as an axis, not $s_1$. With $E_1=2$, every coordinate is then off by $\\sqrt2$.'}]}
   ]}
 ]},
 
@@ -25089,30 +25129,41 @@ REAL_VECTORS,
   ]}
 ]},
 
-{ id:'m3-ex-qpsk', module:'M3', nav:'Worked example · four carrier waveforms', title:'Worked example: four carrier waveforms',
-  objective:'Find the basis and the constellation of four carrier waveforms, and compare it with the pulse set of 3.1.',
-  keywords:'worked example qpsk four carrier waveforms cosine sine inspection orthogonal unit energy orthonormal constellation square',
-  src:'CH9 s.13–14', slide:true, steps:3, budget:'a worked example whose derivation fills both columns. The constellation is drawn on the next slide',
+{ id:'m3-ex-qpsk', module:'M3', nav:'Worked example · four carrier waveforms (1/2)', title:'Worked example: four carrier waveforms (1/2)',
+  objective:'Read a basis for four carrier waveforms by inspection and show that its two functions are orthogonal.',
+  keywords:'worked example qpsk four carrier waveforms cosine sine inspection basis orthogonal product to sum whole cycles',
+  src:'CH9 s.13–14', slide:true, steps:2, budget:'a worked example whose derivation fills both columns. The constellation is drawn on a later slide',
   blocks:[
   {t:'eyebrow', text:'Module 3 · Worked example'},
-  {t:'title', text:'Worked example: four carrier waveforms'},
+  {t:'title', text:'Worked example: four carrier waveforms (1/2)'},
   {t:'cols', ratio:'c-6-6', left:[
-    {t:'note', kind:'def', head:'Given · $s_1(t)$ and $s_2(t)$', html:'For $0\\le t\\le T$ and whole $f_cT$:<br>$s_{1,2}(t)=\\mp\\sqrt{\\tfrac2T}\\cos(2\\pi f_ct)+\\sqrt{\\tfrac2T}\\sin(2\\pi f_ct)$'},
-    {t:'note', kind:'def', head:'Given · $s_3(t)$ and $s_4(t)$', html:'For $0\\le t\\le T$ and whole $f_cT$:<br>$s_{3,4}(t)=\\mp\\sqrt{\\tfrac2T}\\cos(2\\pi f_ct)-\\sqrt{\\tfrac2T}\\sin(2\\pi f_ct)$<div class="nsep"></div>Find the basis, the four points and the energy of each.'},
-    {t:'eq', label:'Method · basis by inspection', tex:'\\psi_1(t)=\\sqrt{\\tfrac2T}\\cos(2\\pi f_ct),\\qquad \\psi_2(t)=\\sqrt{\\tfrac2T}\\sin(2\\pi f_ct),\\qquad 0\\le t\\le T',
-      note:'Every waveform is a sum of these two. Show that they are orthonormal, and the coefficients are the coordinates.'},
-    {t:'reveal', at:3, items:[
-      {t:'eq', label:'Solution', tex:'\\mathbf{s}_1=(-1,1),\\quad \\mathbf{s}_2=(1,1),\\quad \\mathbf{s}_3=(-1,-1),\\quad \\mathbf{s}_4=(1,-1)',
-        note:'A square: every energy is $1+1=2$, and $d_{\\min}=2$.'}]}
+    {t:'note', kind:'def', head:'Given', html:'For $0\\le t\\le T$ and whole $f_cT$:<br>$s_{1,2}(t)=\\mp\\sqrt{\\tfrac2T}\\cos(2\\pi f_ct)+\\sqrt{\\tfrac2T}\\sin(2\\pi f_ct)$<br>$s_{3,4}(t)=\\mp\\sqrt{\\tfrac2T}\\cos(2\\pi f_ct)-\\sqrt{\\tfrac2T}\\sin(2\\pi f_ct)$<div class="nsep"></div>Find the basis, the four points and the energy of each.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · A basis by inspection', tex:'\\psi_1(t)=\\sqrt{\\tfrac2T}\\cos(2\\pi f_ct),\\qquad \\psi_2(t)=\\sqrt{\\tfrac2T}\\sin(2\\pi f_ct),\\qquad 0\\le t\\le T',
+        note:'Every waveform is a sum of these two. If they are orthonormal, the coefficients are the coordinates.'}]}
+  ], right:[
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · The two are orthogonal', tex:'\\begin{aligned}\\int_0^{T}\\psi_1(t)\\psi_2(t)\\,dt&=\\frac2T\\int_0^{T}\\cos(2\\pi f_ct)\\sin(2\\pi f_ct)\\,dt\\\\&=\\frac1T\\int_0^{T}\\bigl[\\sin(4\\pi f_ct)+\\sin0\\bigr]dt\\\\&=\\frac1T\\Bigl[-\\frac{\\cos(4\\pi f_ct)}{4\\pi f_c}\\Bigr]_0^{T}\\\\&=-\\frac{\\cos(4\\pi f_cT)-\\cos0}{4\\pi f_cT}=-\\frac{1-1}{4\\pi f_cT}=0\\end{aligned}',
+        note:'Line two uses $\\sin A\\cos B=\\tfrac12[\\sin(A+B)+\\sin(A-B)]$ with $A=B$. Since $2f_cT$ is whole, $\\cos(4\\pi f_cT)=1$.'}]}
+  ]}
+]},
+
+{ id:'m3-ex-qpsk-b', module:'M3', nav:'Worked example · four carrier waveforms (2/2)', title:'Worked example: four carrier waveforms (2/2)',
+  objective:'Show that each basis function has unit energy, then read the four points and their energies.',
+  keywords:'worked example qpsk unit energy cos squared coordinates projection square constellation energy two minimum distance',
+  src:'CH9 s.13–14', slide:true, steps:2, budget:'a worked example whose derivation fills both columns. The constellation is drawn on a later slide',
+  blocks:[
+  {t:'eyebrow', text:'Module 3 · Worked example'},
+  {t:'title', text:'Worked example: four carrier waveforms (2/2)'},
+  {t:'cols', ratio:'c-6-6', left:[
+    {t:'eq', label:'Step 3 · Each has unit energy', tex:'\\begin{aligned}\\int_0^{T}\\psi_1^{2}(t)\\,dt&=\\frac2T\\int_0^{T}\\cos^{2}(2\\pi f_ct)\\,dt\\\\&=\\frac2T\\int_0^{T}\\Bigl[\\frac12+\\frac12\\cos(4\\pi f_ct)\\Bigr]dt\\\\&=\\frac1T\\,T+\\frac1T\\Bigl[\\frac{\\sin(4\\pi f_ct)}{4\\pi f_c}\\Bigr]_0^{T}\\\\&=1+\\frac{\\sin(4\\pi f_cT)-\\sin0}{4\\pi f_cT}=1+0=1\\end{aligned}',
+        note:'For $\\psi_2$ use $\\sin^{2}x=\\tfrac12-\\tfrac12\\cos2x$. The same steps give $1-0=1$, so the basis is orthonormal.'}
   ], right:[
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Orthogonal', tex:'\\begin{aligned}\\int_0^{T}\\psi_1(t)\\psi_2(t)\\,dt&=\\frac2T\\int_0^{T}\\cos(2\\pi f_ct)\\sin(2\\pi f_ct)\\,dt\\\\&=\\frac1T\\int_0^{T}\\bigl[\\sin(4\\pi f_ct)+\\sin0\\bigr]dt\\\\&=\\frac1T\\Bigl[-\\frac{\\cos(4\\pi f_ct)}{4\\pi f_c}\\Bigr]_0^{T}\\\\&=-\\frac{\\cos(4\\pi f_cT)-\\cos0}{4\\pi f_cT}=-\\frac{1-1}{4\\pi f_cT}=0\\end{aligned}',
-        note:'Line two uses $\\sin A\\cos B=\\tfrac12[\\sin(A+B)+\\sin(A-B)]$ with $A=B$. Since $2f_cT$ is whole, $\\cos(4\\pi f_cT)=1$.'}]},
+      {t:'eq', label:'Step 4 · The coordinates', tex:'\\begin{aligned}s_{11}&=\\int_0^{T}s_1\\psi_1\\,dt=-\\!\\int_0^{T}\\psi_1^{2}\\,dt+\\int_0^{T}\\psi_2\\psi_1\\,dt=-1+0=-1\\\\s_{12}&=\\int_0^{T}s_1\\psi_2\\,dt=-\\!\\int_0^{T}\\psi_1\\psi_2\\,dt+\\int_0^{T}\\psi_2^{2}\\,dt=0+1=1\\\\\\mathbf{s}_1&=(-1,1),\\quad \\mathbf{s}_2=(1,1),\\quad \\mathbf{s}_3=(-1,-1),\\quad \\mathbf{s}_4=(1,-1)\\end{aligned}',
+        note:'$s_1=-\\psi_1+\\psi_2$. Steps 2 and 3 give $\\int\\psi_1\\psi_2=0$ and $\\int\\psi_j^{2}=1$. The other three follow the same way from their signs.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Unit energy', tex:'\\begin{aligned}\\int_0^{T}\\psi_1^{2}(t)\\,dt&=\\frac2T\\int_0^{T}\\cos^{2}(2\\pi f_ct)\\,dt\\\\&=\\frac2T\\int_0^{T}\\Bigl[\\frac12+\\frac12\\cos(4\\pi f_ct)\\Bigr]dt\\\\&=\\frac1T\\,T+\\frac1T\\Bigl[\\frac{\\sin(4\\pi f_ct)}{4\\pi f_c}\\Bigr]_0^{T}\\\\&=1+\\frac{\\sin(4\\pi f_cT)-\\sin0}{4\\pi f_cT}=1+0=1\\end{aligned}',
-        note:'For $\\psi_2$ use $\\sin^{2}x=\\tfrac12-\\tfrac12\\cos2x$. The same steps give $1-0=1$, so the basis is orthonormal.'}]},
-    {t:'reveal', at:3, items:[
-      {t:'note', kind:'def', head:'Check', html:'This is the square of the four pulse signals in 3.1. The waveforms differ, and the picture is the same.<div class="nsep"></div>Common error: drop the factor $\\sqrt{2/T}$. Then $\\int_0^{T}\\cos^{2}(2\\pi f_ct)\\,dt=T/2$, not $1$.'}]}
+      {t:'note', kind:'def', head:'Check', html:'A square: every energy is $1+1=2$, and $d_{\\min}=2$. This is the square of the four pulse signals in 3.1. The waveforms differ, and the picture is the same.<div class="nsep"></div>Common error: drop the factor $\\sqrt{2/T}$. Then $\\int_0^{T}\\cos^{2}(2\\pi f_ct)\\,dt=T/2$, not $1$.'}]}
   ]}
 ]},
 
@@ -25206,12 +25257,12 @@ REAL_CONST,
   ]}
 ]},
 
-{ id:'m3-ex-gs', module:'M3', nav:'Worked example · three pulses', title:'Worked example: Gram–Schmidt for three pulses',
+{ id:'m3-ex-gs', module:'M3', nav:'Worked example · three pulses (1/2)', title:'Worked example: Gram–Schmidt for three pulses (1/2)',
   objective:'Run the procedure on three pulses, find that two axes suffice, and write the vectors.',
   keywords:'worked example gram schmidt three pulses two basis functions remainder zero constellation frames',
   src:'CH9 s.19–21', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 3 · Worked example'},
-  {t:'title', text:'Worked example: Gram–Schmidt for three pulses'},
+  {t:'title', text:'Worked example: Gram–Schmidt for three pulses (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$s_1,s_2,s_3$','$\\psi_1$','$\\psi_2$','$g_3=0$']}, svg:figExGs,
       caption:'Each row holds one signal in cyan. Step to the basis function it produces, drawn over it. The third leaves nothing.'},
@@ -25227,13 +25278,13 @@ REAL_CONST,
   ]}
 ]},
 
-{ id:'m3-ex-gs-c', module:'M3', nav:'Worked example · the third signal and the vectors',
-  title:'Worked example: the third signal and the vectors',
+{ id:'m3-ex-gs-c', module:'M3', nav:'Worked example · three pulses (2/2)',
+  title:'Worked example: Gram–Schmidt for three pulses (2/2)',
   objective:'Finish the procedure on the three pulses: project the third signal, find a zero remainder, and read the three vectors.',
   keywords:'worked example gram schmidt third signal projection remainder zero coordinates vectors constellation square root two',
   src:'CH9 s.19–21', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 3 · Worked example'},
-  {t:'title', text:'Worked example: the third signal and the vectors'},
+  {t:'title', text:'Worked example: Gram–Schmidt for three pulses (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figExGsVec,
       caption:'The three signals as points in the plane the basis spans. The dashed guides read each coordinate off its axis.'}
@@ -25244,20 +25295,20 @@ REAL_CONST,
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 3 · the two coordinates', tex:'\\begin{aligned}s_{31}&=\\int s_3(t)\\psi_1(t)\\,dt=\\int_0^{2}1\\cdot\\tfrac{1}{\\sqrt2}\\,dt=\\sqrt2\\\\s_{32}&=\\int s_3(t)\\psi_2(t)\\,dt=\\int_2^{3}1\\cdot1\\,dt=1\\end{aligned}'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Step 3 · the remainder', tex:'\\begin{aligned}g_3(t)&=s_3(t)-s_{31}\\psi_1(t)-s_{32}\\psi_2(t)\\\\&=s_3(t)-\\sqrt2\\cdot\\tfrac{1}{\\sqrt2}-1\\cdot 1=0\\end{aligned}',
-        note:'The two projections put back $s_3$ itself. A zero remainder adds no axis, so the basis stops at two.'}]},
+      {t:'eq', label:'Step 3 · the remainder', tex:'\\begin{aligned}g_3(t)&=s_3(t)-\\sqrt2\\,\\psi_1(t)-1\\cdot\\psi_2(t)\\\\\\text{on }[0,2):&\\quad 1-\\sqrt2\\cdot\\tfrac{1}{\\sqrt2}-0=0\\\\\\text{on }[2,3):&\\quad 1-0-1\\cdot1=0\\end{aligned}',
+        note:'The projections rebuild $s_3$. A zero remainder adds no axis.'}]},
     {t:'reveal', at:3, items:[
       {t:'eq', label:'Solution · the three vectors', tex:'\\begin{aligned}s_1(t)&=\\sqrt2\\,\\psi_1(t)+0\\,\\psi_2(t), &\\quad \\mathbf{s}_1&=(\\sqrt2,0)\\\\s_2(t)&=0\\,\\psi_1(t)+1\\,\\psi_2(t), &\\quad \\mathbf{s}_2&=(0,1)\\\\s_3(t)&=\\sqrt2\\,\\psi_1(t)+1\\,\\psi_2(t), &\\quad \\mathbf{s}_3&=(\\sqrt2,1)\\end{aligned}',
         note:'Check: the squared lengths $2$, $1$ and $3$ are the energies $\\int s_i^{2}(t)\\,dt$.'}]}
   ]}
 ]},
 
-{ id:'m3-ex-gs-b', module:'M3', nav:'Worked example · four signals, three axes', title:'Worked example: four signals, three axes',
+{ id:'m3-ex-gs-b', module:'M3', nav:'Worked example · four signals, three axes (1/2)', title:'Worked example: four signals, three axes (1/2)',
   objective:'Run the procedure on four signals that span three dimensions and view the constellation in three dimensions.',
   keywords:'worked example gram schmidt four signals three dimensions linear combination remainder g_3 3d constellation frames',
-  src:'CH9 s.19–21', slide:true, steps:3, blocks:[
+  src:'CH9 s.19–21', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 3 · Worked example'},
-  {t:'title', text:'Worked example: four signals, three axes'},
+  {t:'title', text:'Worked example: four signals, three axes (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$s_1(t)$','$s_2(t)$','$s_3(t)$','$g_3(t)$','Constellation']},
@@ -25268,22 +25319,43 @@ REAL_CONST,
       ask:{key:'m3-ex-gs-b', choices:['$2$','$3$','$4$'], answer:1,
         why:'$s_4(t)=s_1(t)+s_2(t)+s_3(t)$, so $g_4(t)=0$. The other three each add an axis.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Method', tex:'\\begin{aligned}\\psi_1(t)&=\\tfrac{s_1(t)}{\\sqrt2},\\quad \\psi_2(t)=\\tfrac{s_2(t)}{\\sqrt2}\\quad(s_{21}=0)\\\\s_{31}&=0,\\quad s_{32}=-\\sqrt2\\\\g_3(t)&=s_3(t)+\\sqrt2\\,\\psi_2(t)=1\\ \\text{on }[2,3)=\\psi_3(t)\\end{aligned}'}]},
+      {t:'eq', label:'Step 1 · The first two axes', tex:'\\begin{aligned}\\psi_1&=\\frac{s_1}{\\sqrt{E_1}}=\\frac{s_1}{\\sqrt2}\\\\s_{21}&=\\int s_2\\,\\psi_1\\,dt=\\tfrac{1}{\\sqrt2}(1-1)=0\\\\\\psi_2&=\\frac{s_2}{\\sqrt{E_2}}=\\frac{s_2}{\\sqrt2}\\end{aligned}',
+        note:'$E_1=E_2=2$. Each integral is a sum over unit pieces: height times height. $s_{21}=0$, so $s_2$ is already orthogonal to $\\psi_1$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'\\begin{aligned}\\mathbf{s}_1&=(\\sqrt2,0,0),&\\mathbf{s}_2&=(0,\\sqrt2,0)\\\\\\mathbf{s}_3&=(0,-\\sqrt2,1),&\\mathbf{s}_4&=(\\sqrt2,0,1)\\end{aligned}',
-        note:'Check: energies $2$, $2$, $3$, $3$, equal to $\\int s_i^{2}(t)\\,dt$.'}]},
-    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 2 · The third signal adds an axis', tex:'\\begin{aligned}s_{31}&=\\tfrac{1}{\\sqrt2}(-1+1)=0,\\qquad s_{32}=\\tfrac{1}{\\sqrt2}(-1-1)=-\\sqrt2\\\\g_3&=s_3-s_{31}\\psi_1-s_{32}\\psi_2=s_3+\\sqrt2\\,\\psi_2\\\\&=1\\ \\text{on }[2,3),\\ 0\\ \\text{elsewhere}\\ \\Rightarrow\\ \\psi_3=g_3\\end{aligned}',
+        note:'On $[0,1)$: $-1+1=0$. On $[1,2)$: $1-1=0$. On $[2,3)$ only $s_3=1$ is left. Its energy is $1$, so no scaling is needed.'}]}
+  ]}
+]},
+
+{ id:'m3-ex-gs-d', module:'M3', nav:'Worked example · four signals, three axes (2/2)', title:'Worked example: four signals, three axes (2/2)',
+  objective:'Show that the fourth signal adds no axis and read the four vectors in three dimensions.',
+  keywords:'worked example gram schmidt fourth signal zero remainder dependent three dimensions vectors energies check',
+  src:'CH9 s.19–21', slide:true, steps:2, blocks:[
+  {t:'eyebrow', text:'Module 3 · Worked example'},
+  {t:'title', text:'Worked example: four signals, three axes (2/2)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true,
+      frames:{labels:['$s_1(t)$','$s_2(t)$','$s_3(t)$','$g_3(t)$','Constellation']},
+      svg:figExGsB,
+      caption:'The last frame shows the four points. $\\mathbf{s}_4$ sits one unit above $\\mathbf{s}_1$, along $\\psi_3$.'}
+  ], right:[
+    {t:'eq', label:'Step 3 · The fourth signal adds nothing', tex:'\\begin{aligned}s_{41}&=\\tfrac{1}{\\sqrt2}(1+1)=\\sqrt2,\\quad s_{42}=\\tfrac{1}{\\sqrt2}(1-1)=0,\\quad s_{43}=1\\\\g_4&=s_4-\\sqrt2\\,\\psi_1-0\\,\\psi_2-1\\,\\psi_3=0\\end{aligned}',
+      note:'On $[0,2)$: $1-\\sqrt2\\cdot\\tfrac{1}{\\sqrt2}=0$. On $[2,3)$: $1-1=0$. A zero remainder means $s_4$ lies in the span of the first three.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 4 · The four vectors', tex:'\\begin{aligned}\\mathbf{s}_1&=(\\sqrt2,0,0),&\\mathbf{s}_2&=(0,\\sqrt2,0)\\\\\\mathbf{s}_3&=(0,-\\sqrt2,1),&\\mathbf{s}_4&=(\\sqrt2,0,1)\\end{aligned}',
+        note:'Check the energies: $\\|\\mathbf{s}_3\\|^{2}=2+1=3=\\int s_3^{2}(t)\\,dt$, and the same for the other three.'}]},
+    {t:'reveal', at:2, items:[
       {t:'note', kind:'err', head:'Common error', html:'Use one axis for each independent signal, not one for each signal, so $N\\le M$. Here $g_4(t)=0$, so $N=3$, not $M=4$.'}]}
   ]}
 ]},
 
-{ id:'m3-ex-gs-psk', module:'M3', nav:'Worked example · eight phases, two axes',
-  title:'Worked example: eight phases, two axes',
+{ id:'m3-ex-gs-psk', module:'M3', nav:'Worked example · eight phases (1/3)',
+  title:'Worked example: eight phases, two axes (1/3)',
   objective:'Open eight phase-shifted carriers into a cosine and a sine, and scale the carrier to the first basis function.',
   keywords:'worked example gram schmidt 8psk eight phases cosine of a difference first axis carrier whole cycles unit energy frames',
   src:'CH9 s.22', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 3 · The Gram–Schmidt procedure'},
-  {t:'title', text:'Worked example: eight phases, two axes'},
+  {t:'title', text:'Worked example: eight phases, two axes (1/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$s_0$','$\\psi_1$']}, svg:figExGsPskA,
       caption:'The first signal in cyan, drawn with $A=1$, $T=1$ and three whole cycles. Step to the basis function it gives.'}
@@ -25300,13 +25372,13 @@ REAL_CONST,
   ]}
 ]},
 
-{ id:'m3-ex-gs-psk-b', module:'M3', nav:'Worked example · the second axis',
-  title:'Worked example: the second axis',
+{ id:'m3-ex-gs-psk-b', module:'M3', nav:'Worked example · eight phases (2/3)',
+  title:'Worked example: eight phases, two axes (2/3)',
   objective:'Remove the part of the second carrier that lies along the first axis and scale the remainder to the second basis function.',
   keywords:'worked example gram schmidt 8psk second axis projection remainder sine quadrature stop rule orthonormal frames',
   src:'CH9 s.22', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 3 · The Gram–Schmidt procedure'},
-  {t:'title', text:'Worked example: the second axis'},
+  {t:'title', text:'Worked example: eight phases, two axes (2/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$s_1$','$g_2$','$\\psi_2$']}, svg:figExGsPskB,
       caption:'The second signal in cyan. Step to what is left after its part along $\\psi_1(t)$ is removed, and to the basis function that remainder gives.'},
@@ -25319,17 +25391,17 @@ REAL_CONST,
       {t:'eq', label:'Step 2 · the second axis', tex:'\\begin{aligned}s_{11}&=\\int_0^{T}s_1(t)\\psi_1(t)\\,dt=A\\sqrt{\\tfrac{T}{2}}\\,\\cos\\tfrac{\\pi}{4}\\\\g_2(t)&=s_1(t)-s_{11}\\psi_1(t)=A\\sin\\tfrac{\\pi}{4}\\,\\sin(2\\pi f_ct)\\\\E_{g_2}&=A^{2}\\sin^{2}\\tfrac{\\pi}{4}\\cdot\\tfrac{T}{2}=\\tfrac{A^{2}T}{4},\\qquad \\psi_2(t)=\\frac{g_2(t)}{\\sqrt{E_{g_2}}}=\\sqrt{\\tfrac{2}{T}}\\,\\sin(2\\pi f_ct)\\end{aligned}',
         note:'The sine left over, scaled to unit energy, is the second axis.'}]},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'warn', head:'Stop rule', html:'Step 0 writes every $s_i(t)$ with the same cosine and sine, so $g_i(t)=0$ for $i\\ge2$. Eight signals, two axes.'}]}
+      {t:'note', kind:'warn', head:'Stop rule', html:'Step 0 writes every $s_i(t)$ with the same cosine and sine, so the remainders of $s_2(t),\\dots,s_7(t)$ are zero. Eight signals, two axes.'}]}
   ]}
 ]},
 
-{ id:'m3-ex-gs-psk-c', module:'M3', nav:'Worked example · the eight-point constellation',
-  title:'Worked example: the eight-point constellation',
+{ id:'m3-ex-gs-psk-c', module:'M3', nav:'Worked example · eight phases (3/3)',
+  title:'Worked example: eight phases, two axes (3/3)',
   objective:'Read the coordinates of the eight phase-shifted carriers and draw them as eight points on one circle.',
   keywords:'worked example 8psk constellation coordinates circle equal energy minimum distance chord phase spacing',
   src:'CH9 s.22', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 3 · The Gram–Schmidt procedure'},
-  {t:'title', text:'Worked example: the eight-point constellation'},
+  {t:'title', text:'Worked example: eight phases, two axes (3/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figExGsPskC,
       caption:'The eight points share one circle of radius $\\sqrt{E}=A\\sqrt{T/2}$ and sit $\\pi/4$ apart. The chord between two neighbours is $d_{\\min}$.'}
@@ -25344,7 +25416,7 @@ REAL_CONST,
       {t:'eq', label:'Solution · the constellation', tex:'\\mathbf{s}_i=\\sqrt{E}\\left(\\cos\\tfrac{\\pi i}{4},\\ \\sin\\tfrac{\\pi i}{4}\\right),\\qquad E=\\tfrac{A^{2}T}{2}',
         note:'One point every $\\pi/4$, with $d_{\\min}=2\\sqrt{E}\\sin(\\pi/8)=0.765\\sqrt{E}$. Check: $|\\mathbf{s}_i|^{2}=E=\\int_0^{T}s_i^{2}(t)\\,dt$.'}]},
     {t:'reveal', at:3, items:[
-      {t:'note', kind:'err', head:'Common error', html:'$\\int_0^{T}\\cos^{2}(2\\pi f_ct)\\,dt=T/2$ holds only when $f_cT$ is an integer. Otherwise the term $\\tfrac{1}{8\\pi f_c}\\sin(4\\pi f_cT)$ stays and the basis is not orthonormal.'}]}
+      {t:'note', kind:'err', head:'Common error', html:'$\\int_0^{T}\\cos^{2}(2\\pi f_ct)\\,dt=T/2$ needs $2f_cT$ to be an integer. Otherwise the term $\\tfrac{1}{8\\pi f_c}\\sin(4\\pi f_cT)$ stays.'}]}
   ]}
 ]},
 
@@ -27053,11 +27125,11 @@ const SC = [
       ask:{key:'m4-ex-pam4', choices:['$0.56$','$1.78$','$3.16$'], answer:1,
         why:'The peak is $1/\\sqrt{\\pi N_0}=1/\\sqrt{0.1\\pi}=1.78$.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Method', tex:'r=s_m+n,\\qquad n\\sim\\mathcal N\\!\\left(0,\\tfrac{N_0}{2}\\right)',
+      {t:'eq', label:'Step 1 · The correlator output', tex:'r=\\int_0^{T}\\bigl(s_m\\psi(t)+w(t)\\bigr)\\psi(t)\\,dt=s_m+n,\\qquad n\\sim\\mathcal N\\!\\left(0,\\tfrac{N_0}{2}\\right)',
         note:'One basis function, so one correlator and one number. The noise shifts it by a Gaussian amount.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'f(r\\mid s_m)=\\frac{1}{\\sqrt{\\pi N_0}}\\,e^{-(r-s_m)^{2}/N_0},\\qquad \\sigma^{2}=\\frac{N_0}{2}=0.05',
-        note:'Check: $\\sigma=0.22$, well inside half the spacing, $0.5$.'}]},
+      {t:'eq', label:'Step 2 · The Gaussian density', tex:'f(r\\mid s_m)=\\frac{1}{\\sqrt{2\\pi\\sigma^{2}}}\\,e^{-(r-s_m)^{2}/2\\sigma^{2}}=\\frac{1}{\\sqrt{\\pi N_0}}\\,e^{-(r-s_m)^{2}/N_0},\\qquad \\frac{1}{\\sqrt{0.1\\pi}}=1.78',
+        note:'Put $\\sigma^{2}=N_0/2=0.05$, so $2\\sigma^{2}=N_0$. The peak is at $r=s_m$. Check: $\\sigma=0.22$, well inside half the spacing, $0.5$.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'err', head:'Common error', html:'Use $N_0/2$, not $N_0$, as the variance. $N_0$ makes each bell $\\sqrt2$ times too wide.'}]}
   ]}
@@ -27077,10 +27149,10 @@ const SC = [
       ask:{key:'m4-ex-orth', choices:['$0$','$2$','$4$'], answer:1,
         why:'$r_1=\\sqrt E+n_1=2+n_1$, so its mean is $\\sqrt E=2$.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Method', tex:'r_1=\\sqrt{E}+n_1,\\qquad r_k=n_k,\\quad k=2,3,4',
+      {t:'eq', label:'Step 1 · The four correlator outputs', tex:'r_k=\\int_0^{T}r(t)\\psi_k(t)\\,dt=s_{1k}+n_k:\\qquad r_1=\\sqrt{E}+n_1=2+n_1,\\quad r_k=n_k,\\ k=2,3,4',
         note:'Only the first correlator sees the signal. The other three see noise alone.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'f(r_1\\mid\\mathbf s_1)=\\frac{e^{-(r_1-2)^{2}}}{\\sqrt{\\pi}},\\qquad f(r_k\\mid\\mathbf s_1)=\\frac{e^{-r_k^{2}}}{\\sqrt{\\pi}}',
+      {t:'eq', label:'Step 2 · Their densities', tex:'f(r_1\\mid\\mathbf s_1)=\\frac{e^{-(r_1-2)^{2}}}{\\sqrt{\\pi}},\\qquad f(r_k\\mid\\mathbf s_1)=\\frac{e^{-r_k^{2}}}{\\sqrt{\\pi}}',
         note:'Each has variance $N_0/2=0.5$ and peak $1/\\sqrt\\pi=0.56$. The four are independent. Check: the means $(2,0,0,0)$ have squared length $4=E$.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'err', head:'Common error', html:'Use $\\sqrt E=2$, not $E=4$, as the mean of $r_1$. The coordinate of $\\mathbf s_1$ is its length, and $E$ is its squared length.'}]}
@@ -27147,8 +27219,8 @@ REAL_OBSERVE,
     {t:'eq', label:'Gaussian likelihood', tex:'f(\\mathbf r\\mid\\mathbf s_i)=\\frac{1}{(\\pi N_0)^{N/2}}\\,e^{-\\|\\mathbf r-\\mathbf s_i\\|^{2}/N_0}',
       note:'The $N$ noise components are independent, so the density is a product of $N$ bells.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', result:true, label:'Key result · minimum distance', tex:'\\hat s=\\arg\\min_i\\Bigl(\\|\\mathbf r-\\mathbf s_i\\|^{2}-N_0\\ln P(\\mathbf s_i)\\Bigr)',
-        note:'Take the logarithm of $P(\\mathbf s_i)f(\\mathbf r\\mid\\mathbf s_i)$ and drop the constant. With equal priors, pick the nearest point.'}]},
+      {t:'eq', result:true, label:'Key result · minimum distance', tex:'\\begin{aligned}\\ln\\bigl[P(\\mathbf s_i)f(\\mathbf r\\mid\\mathbf s_i)\\bigr]&=\\ln P(\\mathbf s_i)-\\tfrac N2\\ln(\\pi N_0)-\\frac{\\|\\mathbf r-\\mathbf s_i\\|^{2}}{N_0}\\\\\\hat s&=\\arg\\min_i\\Bigl(\\|\\mathbf r-\\mathbf s_i\\|^{2}-N_0\\ln P(\\mathbf s_i)\\Bigr)\\end{aligned}',
+        note:'The logarithm keeps the order, so maximise it instead. Drop the constant $\\tfrac N2\\ln(\\pi N_0)$, multiply by $-N_0$ and minimise. With equal priors, pick the nearest point.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Given', html:'$\\mathbf r$ as drawn, $N_0=1$. $P(\\mathbf s_4)=0.7$ and the other three are $0.1$.<div class="nsep"></div>Which point does MAP pick?',
         ask:{key:'m4-mindist', choices:['$\\mathbf s_1$','$\\mathbf s_4$','$\\mathbf s_2$'], answer:1,
@@ -27226,12 +27298,12 @@ REAL_OBSERVE,
   ]}
 ]},
 
-{ id:'m4-ex-map', module:'M4', nav:'Worked example · a MAP threshold', title:'Worked example: a MAP threshold',
-  objective:'Find the MAP threshold and the error probability of a binary antipodal link with unequal priors.',
+{ id:'m4-ex-map', module:'M4', nav:'Worked example · a MAP threshold (1/2)', title:'Worked example: a MAP threshold (1/2)',
+  objective:'Find the MAP threshold of a binary antipodal link with unequal priors from the two weighted densities.',
   keywords:'worked example map threshold antipodal unequal priors ln ratio error probability sketch',
   src:'CH9 s.29–34', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example'},
-  {t:'title', text:'Worked example: a MAP threshold'},
+  {t:'title', text:'Worked example: a MAP threshold (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, sketch:{label:'Mark the threshold, then check it.'}, svg:figExMap,
       caption:'Solid: $0.25\\,f(r\\mid s_1)$ at $+1$. Dashed: $0.75\\,f(r\\mid s_2)$ at $-1$. The answer marks $\\tau$ and the two error areas.'}
@@ -27240,22 +27312,42 @@ REAL_OBSERVE,
       ask:{key:'m4-ex-map', choices:['toward $+1$','toward $-1$','it stays at $0$'], answer:0,
         why:'$s_1$ is the less likely signal, so its region shrinks. The threshold moves toward $+1$.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Method', tex:'\\tau=\\frac{N_0}{4\\sqrt{E_b}}\\,\\ln\\frac{P(s_2)}{P(s_1)}',
-        note:'Set the two weighted densities equal at $r=\\tau$ and take logarithms. The squares cancel.'}]},
+      {t:'eq', label:'Step 1 · Equal weighted densities at $\\tau$', tex:'\\begin{aligned}P(s_1)\\,e^{-(\\tau-1)^{2}/N_0}&=P(s_2)\\,e^{-(\\tau+1)^{2}/N_0}\\\\(\\tau+1)^{2}-(\\tau-1)^{2}&=N_0\\ln\\frac{P(s_2)}{P(s_1)}\\\\4\\tau&=N_0\\ln\\frac{P(s_2)}{P(s_1)}\\end{aligned}',
+        note:'The common factor $1/\\sqrt{\\pi N_0}$ cancels. Take logarithms. In the difference of squares the $\\tau^{2}$ and $1$ terms cancel.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'\\tau=\\tfrac{0.5}{4}\\ln3=0.137,\\qquad P_e=0.25\\,Q(1.73)+0.75\\,Q(2.27)=0.0192',
-        note:'Each $Q$ argument is the distance from a point to $\\tau$, over $\\sigma=\\sqrt{N_0/2}=0.5$. Check: ML keeps $\\tau=0$ and gets $Q(2)=0.0228$, so MAP is about $16\\%$ better.'}]},
+      {t:'eq', label:'Step 2 · Substitute', tex:'\\tau=\\frac{N_0}{4}\\ln\\frac{0.75}{0.25}=\\frac{0.5}{4}\\ln3=0.125(1.0986)=0.137',
+        note:'$\\tau>0$: the boundary moves toward the less likely $+1$.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'err', head:'Common error', html:'Use $\\ln\\bigl(P(s_2)/P(s_1)\\bigr)$, not its inverse. The inverse gives $\\tau=-0.137$.'}]}
   ]}
 ]},
 
-{ id:'m4-ex-receiver', module:'M4', nav:'Worked example · a receiver for four waveforms', title:'Worked example: a receiver for four waveforms',
-  objective:'Build the optimal receiver for four drawn waveforms and decide one received point.',
-  keywords:'worked example optimal receiver four waveforms unit pulses basis points regions correlation metric energy term frames',
-  src:'CH9 s.39–46', slide:true, steps:3, blocks:[
+{ id:'m4-ex-map-b', module:'M4', nav:'Worked example · a MAP threshold (2/2)', title:'Worked example: a MAP threshold (2/2)',
+  objective:'Find the error probability at the MAP threshold and compare it with the ML threshold at zero.',
+  keywords:'worked example map threshold error probability q function priors weighted sum ml comparison sixteen per cent',
+  src:'CH9 s.29–34', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example'},
-  {t:'title', text:'Worked example: a receiver for four waveforms'},
+  {t:'title', text:'Worked example: a MAP threshold (2/2)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:figExMap,
+      caption:'Solid: $0.25\\,f(r\\mid s_1)$ at $+1$. Dashed: $0.75\\,f(r\\mid s_2)$ at $-1$. The two error areas lie on either side of $\\tau=0.137$.'}
+  ], right:[
+    {t:'eq', label:'Step 3 · The two conditional errors', tex:'\\begin{aligned}P(\\text{err}\\mid s_1)&=P(r<\\tau\\mid s_1)=Q\\!\\left(\\frac{1-\\tau}{\\sigma}\\right)=Q\\!\\left(\\frac{0.8627}{0.5}\\right)=Q(1.725)=0.0422\\\\P(\\text{err}\\mid s_2)&=P(r>\\tau\\mid s_2)=Q\\!\\left(\\frac{\\tau+1}{\\sigma}\\right)=Q\\!\\left(\\frac{1.1373}{0.5}\\right)=Q(2.275)=0.0115\\end{aligned}',
+      note:'$\\sigma=\\sqrt{N_0/2}=\\sqrt{0.25}=0.5$. Each argument is the distance from the point to $\\tau$, in units of $\\sigma$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 4 · Weight by the priors', tex:'P_e=0.25(0.0422)+0.75(0.0115)=0.0106+0.0086=0.0192',
+        note:'Each conditional error counts as often as its signal is sent.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'note', kind:'ok', head:'Check', html:'ML keeps $\\tau=0$, so both errors are $Q(1/0.5)=Q(2)=0.0228$. MAP is about $16\\%$ better.'}]}
+  ]}
+]},
+
+{ id:'m4-ex-receiver', module:'M4', nav:'Worked example · a receiver for four waveforms (1/2)', title:'Worked example: a receiver for four waveforms (1/2)',
+  objective:'Find a basis, the signal points and their energies for four drawn waveforms.',
+  keywords:'worked example optimal receiver four waveforms unit pulses basis points regions correlation metric energy term frames',
+  src:'CH9 s.39–46', slide:true, steps:2, blocks:[
+  {t:'eyebrow', text:'Module 4 · Worked example'},
+  {t:'title', text:'Worked example: a receiver for four waveforms (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['signals','basis','points','regions']}, svg:figExReceiver,
       caption:'Four waveforms built from two unit pulses. Step to the basis, the points and the regions of the minimum-distance receiver.'}
@@ -27264,12 +27356,30 @@ REAL_OBSERVE,
       ask:{key:'m4-ex-receiver', choices:['$s_1$','$s_2$','$s_3$'], answer:1,
         why:'The metrics are $0.4$ for $s_1$ and $0.5$ for $s_2$, so $s_2$ wins.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Method', tex:'\\begin{aligned}&\\psi_1=1\\text{ on }[0,1),\\qquad \\psi_2=1\\text{ on }[1,2)\\\\&\\mathbf s_1=(2,0),\\ \\mathbf s_2=(1,1),\\ \\mathbf s_3=(-1,1),\\ \\mathbf s_4=(-1,-1)\\end{aligned}',
-        note:'Read the height on each half. The energies are $4,2,2,2$.'}]},
+      {t:'eq', label:'Step 1 · A basis by inspection', tex:'\\psi_1(t)=1\\ \\text{on }[0,1),\\qquad \\psi_2(t)=1\\ \\text{on }[1,2)',
+        note:'Each waveform is constant on $[0,1)$ and on $[1,2)$. The two unit pulses have unit energy and do not overlap.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'\\begin{aligned}\\mathbf r\\cdot\\mathbf s_i-\\tfrac{E_i}{2}:&\\quad 2.4-2=0.4,\\quad 1.5-1=0.5,\\\\&\\quad {-0.9}-1=-1.9,\\quad -1.5-1=-2.5\\end{aligned}',
-        note:'The largest is $0.5$, so $\\hat s=s_2$. Check: the squared distances are $0.53$ to $\\mathbf s_2$ and $0.73$ to $\\mathbf s_1$.'}]},
-    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 2 · Points and energies', tex:'\\begin{aligned}\\mathbf s_1&=(2,0),\\ \\mathbf s_2=(1,1),\\ \\mathbf s_3=(-1,1),\\ \\mathbf s_4=(-1,-1)\\\\E_i&=\\|\\mathbf s_i\\|^{2}=4,\\ 2,\\ 2,\\ 2\\end{aligned}',
+        note:'Each coordinate is $\\int s_i\\psi_j\\,dt$: the height on that half times its width $1$.'}]}
+  ]}
+]},
+
+{ id:'m4-ex-receiver-b', module:'M4', nav:'Worked example · a receiver for four waveforms (2/2)', title:'Worked example: a receiver for four waveforms (2/2)',
+  objective:'Compute the correlation metric of each signal for one received point and decide it.',
+  keywords:'worked example optimal receiver correlation metric energy term dot product decision squared distance check',
+  src:'CH9 s.39–46', slide:true, steps:2, blocks:[
+  {t:'eyebrow', text:'Module 4 · Worked example'},
+  {t:'title', text:'Worked example: a receiver for four waveforms (2/2)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, frames:{labels:['signals','basis','points','regions']}, svg:figExReceiver,
+      caption:'The last frame shows the regions of the minimum-distance receiver. $\\mathbf r=(1.2,0.3)$ falls in the region of $\\mathbf s_2$.'}
+  ], right:[
+    {t:'eq', label:'Step 3 · The correlation metric', tex:'\\begin{aligned}\\mathbf r\\cdot\\mathbf s_1-\\tfrac{E_1}{2}&=1.2(2)+0.3(0)-2=0.4\\\\\\mathbf r\\cdot\\mathbf s_2-\\tfrac{E_2}{2}&=1.2+0.3-1=0.5\\\\\\mathbf r\\cdot\\mathbf s_3-\\tfrac{E_3}{2}&=-1.2+0.3-1=-1.9\\\\\\mathbf r\\cdot\\mathbf s_4-\\tfrac{E_4}{2}&=-1.2-0.3-1=-2.5\\end{aligned}',
+      note:'Equal priors, so the receiver picks the largest $\\mathbf r\\cdot\\mathbf s_i-E_i/2$. The energy term matters, since $E_1$ differs.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 4 · Decide and check', tex:'\\hat s=s_2,\\qquad \\|\\mathbf r-\\mathbf s_2\\|^{2}=0.2^{2}+0.7^{2}=0.53<\\|\\mathbf r-\\mathbf s_1\\|^{2}=0.8^{2}+0.3^{2}=0.73',
+        note:'The largest metric is $0.5$. The minimum-distance rule gives the same answer.'}]},
+    {t:'reveal', at:2, items:[
       {t:'note', kind:'err', head:'Common error', html:'Use $\\mathbf r\\cdot\\mathbf s_i-E_i/2$, not $\\mathbf r\\cdot\\mathbf s_i$, if the energies differ. Correlation alone picks $s_1$.'}]}
   ]}
 ]},
@@ -27493,8 +27603,8 @@ REAL_REGIONS,
       svg:figChernoff,
       caption:'Solid: $Q(x)$. Dashed: $\\tfrac12e^{-x^{2}/2}$. Drag $x$. The bound stays above $Q(x)$, and both fall with the same exponent.'}
   ], right:[
-    {t:'eq', label:'Exponential bound', tex:'Q(x)\\le\\tfrac12e^{-x^{2}/2},\\qquad x\\ge0',
-      note:'A plain exponential that sits above $Q$ for every $x\\ge0$.'},
+    {t:'eq', label:'Exponential bound', tex:'\\begin{aligned}Q(x)&=\\int_{0}^{\\infty}\\tfrac{1}{\\sqrt{2\\pi}}e^{-(x+v)^{2}/2}\\,dv\\\\&\\le e^{-x^{2}/2}\\int_{0}^{\\infty}\\tfrac{1}{\\sqrt{2\\pi}}e^{-v^{2}/2}\\,dv=\\tfrac12e^{-x^{2}/2},\\qquad x\\ge0\\end{aligned}',
+      note:'Put $u=x+v$ in the definition of $Q$. For $x,v\\ge0$, $(x+v)^{2}\\ge x^{2}+v^{2}$, so $e^{-(x+v)^{2}/2}\\le e^{-x^{2}/2}e^{-v^{2}/2}$. The last integral is $Q(0)=\\tfrac12$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Applied to the bound', tex:'P_e\\le\\frac{M-1}{2}\\,e^{-d_{\\min}^{2}/4N_0}',
         note:'Put $x^{2}=d_{\\min}^{2}/2N_0$ in the minimum-distance bound. The error falls exponentially in $d_{\\min}^{2}/N_0$.'}]},
@@ -27547,12 +27657,12 @@ REAL_REGIONS,
   ]}
 ]},
 
-{ id:'m4-ex-union', module:'M4', nav:'Worked example · four forms on QPSK', title:'Worked example: four forms on QPSK',
-  objective:'Compute the general, intelligent, nearest-neighbour and minimum-distance forms for QPSK and compare them.',
+{ id:'m4-ex-union', module:'M4', nav:'Worked example · four forms on QPSK (1/2)', title:'Worked example: four forms on QPSK (1/2)',
+  objective:'Find the distances and the pairwise error terms of QPSK at one noise level.',
   keywords:'worked example qpsk union bound intelligent nearest neighbour minimum distance compare exact frames',
-  src:'CH9 s.62–63', slide:true, steps:3, blocks:[
+  src:'CH9 s.62–63', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example'},
-  {t:'title', text:'Worked example: four forms on QPSK'},
+  {t:'title', text:'Worked example: four forms on QPSK (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['general','intelligent','nearest','$d_{\\min}$']}, svg:figExUnion,
       caption:'From $\\mathbf s_1$: all three points, the two faces, the circle of radius $d_{\\min}$, and the diagonal point moved in to $d_{\\min}$.'}
@@ -27561,22 +27671,39 @@ REAL_REGIONS,
       ask:{key:'m4-ex-union', choices:['general','intelligent','$d_{\\min}$ bound'], answer:2,
         why:'It counts three terms at $Q(3)$. The others count two, plus a tiny diagonal term.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Method', tex:'Q(3)=1.35\\times10^{-3},\\qquad Q(\\sqrt{18})=Q(4.24)=1.1\\times10^{-5}',
-        note:'Neighbours at $d=2$ give $x=3$. The diagonal at $2\\sqrt2$ gives $x=\\sqrt{18}$.'}]},
+      {t:'eq', label:'Step 1 · Distances from $\\mathbf s_1=(1,1)$', tex:'d_{12}=d_{14}=2,\\qquad d_{13}=\\sqrt{2^{2}+2^{2}}=2\\sqrt2',
+        note:'Two neighbours share a side of the square. The third point is across the diagonal.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'\\begin{aligned}\\text{general}&=2Q(3)+Q(4.24)=2.71\\times10^{-3}\\\\\\text{intelligent}=\\text{nearest}&=2Q(3)=2.70\\times10^{-3}\\\\d_{\\min}\\text{ bound}&=3Q(3)=4.05\\times10^{-3}\\end{aligned}',
-        note:'Check: the exact value is $1-\\bigl(1-Q(3)\\bigr)^{2}=2.70\\times10^{-3}$.'}]},
-    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 2 · Each $Q$ argument', tex:'\\begin{aligned}\\frac{d}{\\sqrt{2N_0}}&=\\frac{d}{\\sqrt{4/9}}=\\frac{3d}{2}\\\\d=2:\\ Q(3)&=1.35\\times10^{-3},\\qquad d=2\\sqrt2:\\ Q(3\\sqrt2)=Q(4.24)=1.1\\times10^{-5}\\end{aligned}',
+        note:'A pairwise error at distance $d$ has probability $Q\\bigl(d/\\sqrt{2N_0}\\bigr)$. $\\sqrt{4/9}=2/3$.'}]}
+  ]}
+]},
+
+{ id:'m4-ex-union-c', module:'M4', nav:'Worked example · four forms on QPSK (2/2)', title:'Worked example: four forms on QPSK (2/2)',
+  objective:'Assemble the four union-bound forms for QPSK and compare them with the exact error probability.',
+  keywords:'worked example union bound general intelligent nearest neighbour minimum distance qpsk exact comparison',
+  src:'CH9 s.62–63', slide:true, steps:2, blocks:[
+  {t:'eyebrow', text:'Module 4 · Worked example'},
+  {t:'title', text:'Worked example: four forms on QPSK (2/2)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, frames:{labels:['general','intelligent','nearest','$d_{\\min}$']}, svg:figExUnion,
+      caption:'Step through the four forms. Each counts a different set of pairwise errors from $\\mathbf s_1$.'}
+  ], right:[
+    {t:'eq', label:'Step 3 · The four forms', tex:'\\begin{aligned}\\text{general}&=2Q(3)+Q(4.24)=2.71\\times10^{-3}\\\\\\text{intelligent}=\\text{nearest}&=2Q(3)=2.70\\times10^{-3}\\\\d_{\\min}\\text{ bound}&=(M-1)Q(3)=3Q(3)=4.05\\times10^{-3}\\end{aligned}',
+      note:'The general form counts all three other points. The intelligent form counts only the two that share a face of the region. The $d_{\\min}$ bound puts all three at $d_{\\min}$.'},
+    {t:'reveal', at:1, items:[
+      {t:'note', kind:'ok', head:'Check', html:'The exact value is $1-\\bigl(1-Q(3)\\bigr)^{2}=2.70\\times10^{-3}$. The $d_{\\min}$ bound is the largest of the four.'}]},
+    {t:'reveal', at:2, items:[
       {t:'note', kind:'err', head:'Common error', html:'Use $\\bar N_{\\min}=2$, not $3$. The diagonal point is at $2\\sqrt2$, not at $d_{\\min}=2$.'}]}
   ]}
 ]},
 
-{ id:'m4-ex-union-b', module:'M4', nav:'Worked example · a rectangle', title:'Worked example: a rectangle',
-  objective:'Compute the intelligent bound and the nearest-neighbour form for a set where they differ.',
+{ id:'m4-ex-union-b', module:'M4', nav:'Worked example · a rectangle (1/2)', title:'Worked example: a rectangle (1/2)',
+  objective:'Find the distances and the pairwise error terms of a rectangular constellation.',
   keywords:'worked example rectangle four points faces intelligent bound nearest neighbour differ exact frames',
-  src:'CH9 s.64–65', slide:true, steps:3, blocks:[
+  src:'CH9 s.64–65', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 4 · Worked example'},
-  {t:'title', text:'Worked example: a rectangle'},
+  {t:'title', text:'Worked example: a rectangle (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['distances','faces','nearest']}, svg:figExUnionB,
       caption:'Four points $(\\pm1.5,\\pm1)$. Step from the three distances to the two faces of $R_1$, and then to its one nearest neighbour.'}
@@ -27585,13 +27712,30 @@ REAL_REGIONS,
       ask:{key:'m4-ex-union-b', choices:['$(-1.5,1)$','$(1.5,-1)$','$(-1.5,-1)$'], answer:0,
         why:'It shares the face $r_1=0$ but sits at distance $3$, more than $d_{\\min}=2$.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Method', tex:'d=2:\\ Q\\bigl(2/\\sqrt{0.8}\\bigr)=Q(2.24)=1.27\\times10^{-2},\\qquad d=3:\\ Q(3.35)=4.0\\times10^{-4}',
-        note:'Each argument is $d/\\sqrt{2N_0}=d/\\sqrt{0.8}$. All four points are alike.'}]},
+      {t:'eq', label:'Step 1 · Distances from $\\mathbf s_1=(1.5,1)$', tex:'d=2\\ \\text{to }(1.5,-1),\\qquad d=3\\ \\text{to }(-1.5,1),\\qquad d=\\sqrt{3^{2}+2^{2}}=3.61\\ \\text{to }(-1.5,-1)',
+        note:'The two points along the sides share a face of the region of $\\mathbf s_1$. The diagonal point does not.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'\\begin{aligned}\\text{intelligent}&=Q(2.24)+Q(3.35)=1.31\\times10^{-2}\\\\\\text{nearest}&=\\bar N_{\\min}\\,Q(2.24)=1.27\\times10^{-2}\\end{aligned}',
-        note:'Check: exact $1.31\\times10^{-2}$. The nearest-neighbour form is $3\\%$ low, not a bound.'}]},
-    {t:'reveal', at:3, items:[
-      {t:'note', kind:'err', head:'Common error', html:'Use $Q(2.24)+Q(3.35)$ for both faces, not only $Q(2.24)$ for the nearest neighbour.'}]}
+      {t:'eq', label:'Step 2 · Each $Q$ argument', tex:'\\frac{d}{\\sqrt{2N_0}}=\\frac{d}{\\sqrt{0.8}}:\\qquad Q(2.236)=1.27\\times10^{-2},\\qquad Q(3.354)=4.0\\times10^{-4}',
+        note:'$\\sqrt{0.8}=0.894$, so $d=2$ gives $2.236$ and $d=3$ gives $3.354$. All four points are alike.'}]}
+  ]}
+]},
+
+{ id:'m4-ex-union-d', module:'M4', nav:'Worked example · a rectangle (2/2)', title:'Worked example: a rectangle (2/2)',
+  objective:'Assemble the intelligent and the nearest-neighbour forms for the rectangle and compare them with the exact value.',
+  keywords:'worked example rectangle intelligent union bound nearest neighbour faces exact error probability three per cent',
+  src:'CH9 s.64–65', slide:true, steps:2, blocks:[
+  {t:'eyebrow', text:'Module 4 · Worked example'},
+  {t:'title', text:'Worked example: a rectangle (2/2)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, frames:{labels:['distances','faces','nearest']}, svg:figExUnionB,
+      caption:'Step through: the distances, the two faces of the region of $\\mathbf s_1$, and the single nearest neighbour.'}
+  ], right:[
+    {t:'eq', label:'Step 3 · Two forms', tex:'\\begin{aligned}\\text{intelligent}&=Q(2.236)+Q(3.354)=1.27\\times10^{-2}+0.04\\times10^{-2}=1.31\\times10^{-2}\\\\\\text{nearest}&=\\bar N_{\\min}\\,Q(2.236)=1\\cdot Q(2.236)=1.27\\times10^{-2}\\end{aligned}',
+      note:'The intelligent form counts both faces. Only one point is at $d_{\\min}=2$, so $\\bar N_{\\min}=1$.'},
+    {t:'reveal', at:1, items:[
+      {t:'note', kind:'ok', head:'Check', html:'The noise on the two axes is independent, so the exact value is $1-\\bigl(1-Q(3.354)\\bigr)\\bigl(1-Q(2.236)\\bigr)=1.31\\times10^{-2}$. The nearest-neighbour form is $3\\%$ low, not a bound.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Use $Q(2.236)+Q(3.354)$ for both faces, not only $Q(2.236)$ for the nearest neighbour.'}]}
   ]}
 ]},
 
@@ -29427,10 +29571,10 @@ const SC = [
       ask:{key:'m5-ex-binary', choices:['$1$','$10$','$100$'], answer:1,
         why:'$E_b=P/R_b=4\\times10^{-20}$ J, so $E_b/N_0=10$, or $10$ dB.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Method', tex:'E_b=\\frac{P}{R_b}=\\frac{4\\times10^{-15}}{10^{5}}=4\\times10^{-20}\\ \\text{J},\\qquad \\frac{E_b}{N_0}=10',
-        note:'Energy a bit is power times bit time.'}]},
+      {t:'eq', label:'Step 1 · Energy a bit and $E_b/N_0$', tex:'E_b=P\\,T_b=\\frac{P}{R_b}=\\frac{4\\times10^{-15}}{10^{5}}=4\\times10^{-20}\\ \\text{J},\\qquad \\frac{E_b}{N_0}=\\frac{4\\times10^{-20}}{4\\times10^{-21}}=10',
+        note:'Energy a bit is power times bit time, $T_b=1/R_b$. $10$ is $10$ dB.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'\\begin{aligned}\\text{BPSK:}\\quad P_b&=Q(\\sqrt{20})=3.87\\times10^{-6}\\\\\\text{BFSK:}\\quad P_b&=Q(\\sqrt{10})=7.83\\times10^{-4}\\end{aligned}',
+      {t:'eq', label:'Step 2 · Each scheme', tex:'\\begin{aligned}\\text{BPSK:}\\quad P_b&=Q\\Bigl(\\sqrt{2E_b/N_0}\\Bigr)=Q(\\sqrt{20})\\approx3.87\\times10^{-6}\\\\\\text{BFSK:}\\quad P_b&=Q\\Bigl(\\sqrt{E_b/N_0}\\Bigr)=Q(\\sqrt{10})\\approx7.83\\times10^{-4}\\end{aligned}',
         note:'BFSK would need $8\\times10^{-15}$ W to match BPSK.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'err', head:'Common error', html:'Use $E_b=P/R_b$, not $P$, over $N_0$. $P/N_0=10^{6}$ Hz is not a signal-to-noise ratio.'}]}
@@ -29581,10 +29725,11 @@ codeScene('m5-code-binary', 'Binary keying', 'Binary keying in code',
       ask:{key:'m5-ex-psk', choices:['$10$','$30$','$3.3$'], answer:1,
         why:'$10$ dB is a ratio of $10$, and each symbol carries $3$ bits: $E_s/N_0=30$.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Method', tex:'\\frac{E_s}{N_0}=3(10)=30,\\qquad x=\\sqrt{2(30)}\\,\\sin\\frac{\\pi}{8}=2.96',
-        note:'Two neighbours, each $d_{\\min}$ from the sent point.'}]},
+      {t:'eq', label:'Step 1 · Symbol energy and the $Q$ argument', tex:'\\frac{E_s}{N_0}=\\log_2 8\\cdot\\frac{E_b}{N_0}=3(10)=30,\\qquad x=\\sqrt{\\frac{2E_s}{N_0}}\\,\\sin\\frac{\\pi}{M}=\\sqrt{60}\\,(0.3827)=2.964',
+        note:'$10$ dB is the ratio $10$, and each symbol carries $3$ bits. The argument is the M-PSK one, $d_{\\min}/\\sqrt{2N_0}$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'\\begin{aligned}P_e&\\approx2Q(2.96)=2(1.52\\times10^{-3})=3.0\\times10^{-3}\\\\P_b&\\approx\\frac{P_e}{3}=1.0\\times10^{-3}\\end{aligned}'}]},
+      {t:'eq', label:'Step 2 · Symbol and bit errors', tex:'\\begin{aligned}P_e&\\approx2Q(2.964)=2(1.517\\times10^{-3})=3.0\\times10^{-3}\\\\P_b&\\approx\\frac{P_e}{\\log_2M}=\\frac{3.0\\times10^{-3}}{3}=1.0\\times10^{-3}\\end{aligned}',
+        note:'Two neighbours sit at $d_{\\min}$. With Gray labels a symbol error to a neighbour costs one bit of three.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'err', head:'Common error', html:'Use $E_s=3E_b$, not $E_b$, inside $Q$. With $E_b$ the argument is $1.71$ and $P_e$ comes out as $0.087$.'}]}
   ]}
@@ -29719,10 +29864,11 @@ codeScene('m5-code-psk', 'Phase-shift keying', 'Phase-shift keying in code',
       ask:{key:'m5-ex-ask4', choices:['$1$','$1.5$','$2$'], answer:1,
         why:'The end points have $1$ neighbour and the inner two have $2$: $(1+2+2+1)/4=1.5$.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Method', tex:'E_s=\\frac{A^{2}(9+1+1+9)}{4}=5A^{2},\\qquad \\frac{d_{\\min}^{2}}{2N_0}=\\frac{4A^{2}}{2N_0}=\\frac{2E_s}{5N_0}',
-        note:'Write $d_{\\min}=2A$ in terms of $E_s$.'}]},
+      {t:'eq', label:'Step 1 · Energy and distance', tex:'E_s=\\frac{(3A)^{2}+A^{2}+A^{2}+(3A)^{2}}{4}=5A^{2},\\qquad \\frac{d_{\\min}^{2}}{2N_0}=\\frac{(2A)^{2}}{2N_0}=\\frac{2A^{2}}{N_0}=\\frac{2E_s}{5N_0}',
+        note:'The levels are $\\pm A$ and $\\pm3A$, equally likely, so $d_{\\min}=2A$. Put $A^{2}=E_s/5$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'P_e\\approx1.5\\,Q\\!\\left(\\sqrt{\\tfrac{2(25)}{5}}\\right)=1.5\\,Q(\\sqrt{10})=1.5(7.83\\times10^{-4})=1.17\\times10^{-3}'}]},
+      {t:'eq', label:'Step 2 · Nearest neighbours', tex:'\\bar N_{\\min}=\\frac{1+2+2+1}{4}=1.5,\\qquad P_e\\approx1.5\\,Q\\!\\left(\\sqrt{\\tfrac{2(25)}{5}}\\right)=1.5\\,Q(\\sqrt{10})=1.5(7.83\\times10^{-4})=1.17\\times10^{-3}',
+        note:'An end point has one neighbour, an inner point two.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'err', head:'Common error', html:'Use $\\bar N_{\\min}=1.5$, not $2$. The two end points have one neighbour each.'}]}
   ]}
@@ -29803,12 +29949,12 @@ codeScene('m5-code-psk', 'Phase-shift keying', 'Phase-shift keying in code',
   ]}
 ]},
 
-{ id:'m5-ex-qam16', module:'M5', nav:'Worked example · 16-QAM', title:'Worked example: 16-QAM',
-  objective:'Find the energy, symbol error and bit error of 16-QAM with Gray labels.',
+{ id:'m5-ex-qam16', module:'M5', nav:'Worked example · 16-QAM (1/2)', title:'Worked example: 16-QAM (1/2)',
+  objective:'Find the average energy of 16-QAM and the argument of its error probability.',
   keywords:'worked example 16-qam decision boundaries average energy 10 Es/N0 80 symbol error 3Q(4) bit error gray sketch',
-  src:'CH9 s.96', slide:true, steps:3, blocks:[
+  src:'CH9 s.96', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 5 · Worked example'},
-  {t:'title', text:'Worked example: 16-QAM'},
+  {t:'title', text:'Worked example: 16-QAM (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, sketch:{label:'Draw the boundaries'}, svg:figExQAM16,
       caption:'16-QAM on the grid $\\pm1$, $\\pm3$. Draw the decision boundaries, then reveal them.'}
@@ -29817,11 +29963,30 @@ codeScene('m5-code-psk', 'Phase-shift keying', 'Phase-shift keying in code',
       ask:{key:'m5-ex-qam16', choices:['$5$','$10$','$20$'], answer:1,
         why:'$E_s=(M-1)d^{2}/6=15(4)/6=10$.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Method', tex:'\\frac{d_{\\min}^{2}}{2N_0}=\\frac{3E_s}{15N_0}=\\frac{E_s}{5N_0}=16,\\qquad \\bar N_{\\min}=3',
-        note:'The boundaries sit halfway between levels, at $0$ and $\\pm2$ on each axis.'}]},
+      {t:'eq', label:'Step 1 · The average energy', tex:'E_s=\\frac{1}{16}\\sum_{i}\\bigl(a_i^{2}+b_i^{2}\\bigr)=2\\cdot\\frac{1^{2}+3^{2}}{2}=10=\\frac{(M-1)\\,d_{\\min}^{2}}{6}=\\frac{15(4)}{6}',
+        note:'Each axis takes $\\pm1$ and $\\pm3$ equally often, so each contributes $(1+9)/2=5$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'\\begin{aligned}P_e&\\approx3\\,Q(\\sqrt{16})=3\\,Q(4)=9.5\\times10^{-5}\\\\P_b&\\approx\\frac{P_e}{4}=2.4\\times10^{-5}\\end{aligned}'}]},
-    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 2 · The $Q$ argument', tex:'N_0=\\frac{E_s}{80}=0.125,\\qquad \\frac{d_{\\min}^{2}}{2N_0}=\\frac{4}{0.25}=16=\\frac{E_s}{5N_0}',
+        note:'The boundaries sit halfway between levels, at $0$ and $\\pm2$ on each axis, a distance $d_{\\min}/2=1$ from each point.'}]}
+  ]}
+]},
+
+{ id:'m5-ex-qam16-b', module:'M5', nav:'Worked example · 16-QAM (2/2)', title:'Worked example: 16-QAM (2/2)',
+  objective:'Count the neighbours of 16-QAM and find its symbol and bit error probabilities with Gray labels.',
+  keywords:'worked example 16-qam nearest neighbours corner edge inner average three symbol error 3Q(4) bit error gray',
+  src:'CH9 s.96', slide:true, steps:2, blocks:[
+  {t:'eyebrow', text:'Module 5 · Worked example'},
+  {t:'title', text:'Worked example: 16-QAM (2/2)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:figExQAM16,
+      caption:'16-QAM on the grid $\\pm1$, $\\pm3$. A corner point has $2$ neighbours at $d_{\\min}$, an edge point $3$ and an inner point $4$.'}
+  ], right:[
+    {t:'eq', label:'Step 3 · Nearest neighbours', tex:'\\bar N_{\\min}=\\frac{4(2)+8(3)+4(4)}{16}=\\frac{48}{16}=3',
+      note:'Four corners, eight edge points and four inner points.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 4 · Symbol and bit errors', tex:'\\begin{aligned}P_e&\\approx\\bar N_{\\min}\\,Q(\\sqrt{16})=3\\,Q(4)=3(3.17\\times10^{-5})=9.5\\times10^{-5}\\\\P_b&\\approx\\frac{P_e}{\\log_2 16}=\\frac{9.5\\times10^{-5}}{4}=2.4\\times10^{-5}\\end{aligned}',
+        note:'With Gray labels a neighbour differs in one bit of four.'}]},
+    {t:'reveal', at:2, items:[
       {t:'note', kind:'err', head:'Common error', html:'Use $\\bar N_{\\min}=3$, not $4$. Only the four inner points have four neighbours.'}]}
   ]}
 ]},
@@ -30125,12 +30290,12 @@ codeScene('m5-code-fsk', 'Frequency-shift keying', 'FSK in code',
   ]}
 ]},
 
-{ id:'m5-ex-link', module:'M5', nav:'Worked example · a link budget', title:'Worked example: a link budget',
-  objective:'Compare the bit rate and the range of two schemes on one free-space link.',
+{ id:'m5-ex-link', module:'M5', nav:'Worked example · a link budget (1/2)', title:'Worked example: a link budget (1/2)',
+  objective:'Find the bit rates and the sensitivity of QPSK and 16-QAM on one link.',
   keywords:'worked example link budget 5.8 GHz qpsk 16-qam sensitivity path loss range margin 20 log frames',
-  slide:true, steps:3, blocks:[
+  slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 5 · Worked example'},
-  {t:'title', text:'Worked example: a link budget'},
+  {t:'title', text:'Worked example: a link budget (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$P_r(d)$','QPSK','16-QAM']}, svg:figExLink,
       caption:'Received power against distance, with each sensitivity plus the $15$ dB margin. Where they cross is the range.'}
@@ -30139,11 +30304,30 @@ codeScene('m5-code-fsk', 'Frequency-shift keying', 'FSK in code',
       ask:{key:'m5-ex-link', choices:['QPSK','16-QAM','the same'], answer:0,
         why:'16-QAM needs $3.8$ dB more $E_b/N_0$ and twice the bit rate, $3.0$ dB more: $6.8$ dB in all.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Method', tex:'R_s=\\frac{B}{1+\\alpha}=20\\ \\text{Msym/s},\\qquad L_p=P_t+G_t+G_r-P_{\\min}-\\text{margin}',
-        note:'QPSK carries $40$ Mb/s, 16-QAM $80$ Mb/s. $-174+\\text{NF}=-167$.'}]},
+      {t:'eq', label:'Step 1 · Symbol and bit rates', tex:'R_s=\\frac{B}{1+\\alpha}=\\frac{25}{1.25}=20\\ \\text{Msym/s},\\qquad R_b=R_s\\log_2M=40\\ \\text{Mb/s (QPSK)},\\ 80\\ \\text{Mb/s (16-QAM)}',
+        note:'A raised-cosine pulse uses $B=R_s(1+\\alpha)$. QPSK carries $2$ bits a symbol, 16-QAM $4$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'\\begin{aligned}\\text{QPSK:}\\quad P_{\\min}&=-167+76.0+9.6=-81.4\\ \\text{dBm},\\quad L_p=110.4\\ \\text{dB}\\\\\\text{16-QAM:}\\quad P_{\\min}&=-167+79.0+13.4=-74.6\\ \\text{dBm},\\quad L_p=103.6\\ \\text{dB}\\\\d&=(\\lambda/4\\pi)\\,10^{L_p/20}=1.36\\ \\text{and}\\ 0.62\\ \\text{km},\\quad\\lambda=5.17\\ \\text{cm}\\end{aligned}'}]},
-    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 2 · Sensitivity', tex:'\\begin{aligned}P_{\\min}&=\\underbrace{-174+\\text{NF}}_{N_0=-167\\ \\text{dBm/Hz}}+10\\log_{10}R_b+\\frac{E_b}{N_0}\\Big|_{\\text{dB}}\\\\\\text{QPSK:}&\\ -167+76.0+9.6=-81.4\\ \\text{dBm}\\\\\\text{16-QAM:}&\\ -167+79.0+13.4=-74.6\\ \\text{dBm}\\end{aligned}',
+        note:'$P=E_bR_b$, so in decibels the needed power is $N_0$ plus $R_b$ plus $E_b/N_0$. $10\\log_{10}(40\\times10^{6})=76.0$ and $10\\log_{10}(80\\times10^{6})=79.0$.'}]}
+  ]}
+]},
+
+{ id:'m5-ex-link-b', module:'M5', nav:'Worked example · a link budget (2/2)', title:'Worked example: a link budget (2/2)',
+  objective:'Turn each sensitivity into an allowed path loss and a free-space range, and compare the two schemes.',
+  keywords:'worked example link budget path loss free space range wavelength 20 log 1.36 km 0.62 km margin',
+  slide:true, steps:2, blocks:[
+  {t:'eyebrow', text:'Module 5 · Worked example'},
+  {t:'title', text:'Worked example: a link budget (2/2)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, frames:{labels:['$P_r(d)$','QPSK','16-QAM']}, svg:figExLink,
+      caption:'Received power against distance, with each sensitivity plus the $15$ dB margin. Where they cross is the range.'}
+  ], right:[
+    {t:'eq', label:'Step 3 · Allowed path loss', tex:'\\begin{aligned}L_p&=P_t+G_t+G_r-P_{\\min}-\\text{margin}\\\\\\text{QPSK:}&\\ 20+24+81.4-15=110.4\\ \\text{dB}\\\\\\text{16-QAM:}&\\ 20+24+74.6-15=103.6\\ \\text{dB}\\end{aligned}',
+      note:'The received power $P_t+G_t+G_r-L_p$ must stay $15$ dB above the sensitivity.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 4 · Free-space range', tex:'\\begin{aligned}L_p&=20\\log_{10}\\frac{4\\pi d}{\\lambda}\\ \\Rightarrow\\ d=\\frac{\\lambda}{4\\pi}\\,10^{L_p/20},\\qquad \\lambda=\\frac{c}{f}=\\frac{3\\times10^{8}}{5.8\\times10^{9}}=5.17\\ \\text{cm}\\\\d&=(4.12\\times10^{-3}\\ \\text{m})\\cdot10^{5.52}=1364\\ \\text{m}=1.36\\ \\text{km (QPSK)}\\\\d&=(4.12\\times10^{-3}\\ \\text{m})\\cdot10^{5.18}=624\\ \\text{m}=0.62\\ \\text{km (16-QAM)}\\end{aligned}',
+        note:'Solve the free-space loss for $d$. The $6.8$ dB gap is a factor $10^{6.8/20}=2.2$ in range.'}]},
+    {t:'reveal', at:2, items:[
       {t:'note', kind:'err', head:'Common error', html:'Use $20\\log_{10}$, not $10\\log_{10}$, for range: $6.8$ dB is a factor $2.2$ in $d$, not $4.8$.'}]}
   ]}
 ]},
@@ -31921,10 +32105,11 @@ const SC = [
     given('m6-ex-rate', 'A source band-limited to $W=3$ kHz is sampled at the Nyquist rate. Each sample takes one of four levels with probabilities $0.4,0.3,0.2,0.1$.<div class="nsep"></div>Find the information rate. How many samples a second?',
       ['$3000$','$6000$','$12000$'], 1, 'The Nyquist rate is $2W=6000$ samples a second.'),
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Method', tex:'R=H(S)\\,f_s,\\qquad f_s=2W=6000\\ \\text{samples/s}',
-        note:'Bits a sample times samples a second.'}]},
+      {t:'eq', label:'Step 1 · Entropy, term by term', tex:'\\begin{aligned}H(S)&=-\\sum_k p_k\\log_2p_k\\\\&=0.4(1.322)+0.3(1.737)+0.2(2.322)+0.1(3.322)\\\\&=0.529+0.521+0.464+0.332=1.846\\ \\text{bits}\\end{aligned}',
+        note:'Each term is $p_k\\log_2(1/p_k)$. For example $\\log_2(1/0.4)=\\log_2 2.5=1.322$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'\\begin{aligned}H(S)&=0.529+0.521+0.464+0.332=1.846\\ \\text{bits}\\\\R&=1.846\\times6000=11\\,079\\ \\text{b/s}\\end{aligned}'}]},
+      {t:'eq', label:'Step 2 · Bits a second', tex:'R=H(S)\\,f_s=(1.8464)\\times2(3000)=11\\,078.6\\approx11\\,079\\ \\text{b/s}',
+        note:'Bits a sample times samples a second. The Nyquist rate is $f_s=2W$.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'err', head:'Common error', html:'Multiply by the sample rate $2W$, not by the bandwidth $W$. Using $3000$ gives half the rate, $5539$ b/s.'}]}
   ]}
@@ -32076,6 +32261,26 @@ codeScene('m6-code-entropy', 'Entropy', 'Entropy in code',
   ]}
 ]},
 
+{ id:'m6-kraft-b', module:'M6', nav:'Proof of the Kraft inequality', title:'Proof of the Kraft inequality',
+  objective:'Prove the Kraft inequality by giving each codeword its own piece of the unit interval.',
+  keywords:'kraft inequality proof binary fraction interval disjoint prefix code construction sorted lengths cumulative sum',
+  src:'CH10 s.15–16', slide:true, steps:2, blocks:[
+  {t:'eyebrow', text:'Module 6 · The limits of compression'},
+  {t:'title', text:'Proof of the Kraft inequality'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, frames:{labels:['Code I','Code II','Code III','$1,2,3,4$']}, svg:figKraft,
+      caption:'Each codeword of length $l$ owns $2^{-l}$ of the unit interval. A prefix code has no overlaps.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · A codeword owns an interval', tex:'c=c_1c_2\\cdots c_l\\ \\longmapsto\\ \\bigl[\\,0.c_1c_2\\cdots c_l,\\ \\ 0.c_1c_2\\cdots c_l+2^{-l}\\bigr)',
+      note:'Read the codeword as a binary fraction. Every word that starts with $c$ lies in this interval, and its width is $2^{-l}$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Prefix means no overlap', tex:'\\text{intervals disjoint inside }[0,1)\\ \\Longrightarrow\\ \\sum_{k=1}^{K}2^{-l_k}\\le1',
+        note:'If two intervals overlapped, one codeword would start the other. Disjoint pieces of $[0,1)$ have total width at most $1$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'note', kind:'ok', head:'The converse', html:'Sort the lengths from short to long. Give each codeword the next free interval, starting at the running sum of $2^{-l}$. Codeword $i$ is the start $s_i=\\sum_{j<i}2^{-l_j}$ written with $l_i$ bits: $2^{l_i}s_i$ is a whole number. The Kraft sum keeps the last interval inside $[0,1)$.'}]}
+  ]}
+]},
+
 { id:'m6-bound', module:'M6', nav:'The source-coding bound', title:'The source-coding bound',
   objective:'Bound the average length of a prefix code within one bit of the entropy, and within 1/n for blocks.',
   keywords:'source coding bound H less than L less than H+1 dyadic rounding blocks 1/n codebook K^n 59049 slider',
@@ -32098,6 +32303,29 @@ codeScene('m6-code-entropy', 'Entropy', 'Entropy in code',
     {t:'reveal', at:3, items:[
       given('m6-bound', 'Blocks of $n=10$ symbols.<div class="nsep"></div>At most how far above $H(S)$ is $L_n/n$?',
         ['$0.01$ bit','$0.1$ bit','$1$ bit'], 1, '$1/n=1/10=0.1$ bit a symbol.')]}
+  ]}
+]},
+
+{ id:'m6-bound-b', module:'M6', nav:'Proof of the source-coding bound', title:'Proof of the source-coding bound',
+  objective:'Derive both sides of the bound from the Kraft inequality and the rounded lengths.',
+  keywords:'source coding bound proof upper bound ceiling lengths kraft lower bound ln x le x-1 entropy average length',
+  src:'CH10 s.17–18', slide:true, steps:2, blocks:[
+  {t:'eyebrow', text:'Module 6 · The limits of compression'},
+  {t:'title', text:'Proof of the source-coding bound'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true,
+      live:{controls:[{k:'n', label:'$n$', min:1, max:10, step:1, v:1}]},
+      svg:figBound,
+      caption:'Bounds on the bits a symbol for the source $0.7,0.2,0.1$. At $n=1$ the gap is one bit.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Rounded lengths are allowed', tex:'l_k=\\lceil-\\log_2p_k\\rceil\\ \\Rightarrow\\ 2^{-l_k}\\le p_k\\ \\Rightarrow\\ \\sum_k2^{-l_k}\\le\\sum_kp_k=1',
+      note:'These lengths pass the Kraft test, so a prefix code with them exists.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · The upper side', tex:'\\begin{aligned}l_k&<-\\log_2p_k+1\\\\\\bar{L}=\\sum_kp_kl_k&<\\sum_kp_k(-\\log_2p_k)+\\sum_kp_k=H(S)+1\\end{aligned}',
+        note:'Rounding up adds less than one bit to each length. Average with the weights $p_k$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · The lower side', tex:'\\begin{aligned}H(S)-\\bar{L}&=\\sum_kp_k\\log_2\\frac{2^{-l_k}}{p_k}\\\\&\\le\\frac{1}{\\ln2}\\sum_kp_k\\Bigl(\\frac{2^{-l_k}}{p_k}-1\\Bigr)\\\\&=\\frac{1}{\\ln2}\\Bigl(\\sum_k2^{-l_k}-1\\Bigr)\\le0\\end{aligned}',
+        note:'Use $\\ln x\\le x-1$, then the Kraft inequality. This holds for every prefix code.'}]}
   ]}
 ]},
 
@@ -32532,12 +32760,12 @@ codeScene('m6-code-channel', 'Channels', 'Channels in code',
   ]}
 ]},
 
-{ id:'m6-ex-zchannel', module:'M6', nav:'Worked example · the Z-channel', title:'Worked example: the Z-channel',
-  objective:'Find the capacity of the Z-channel by maximising its mutual information over the input distribution.',
+{ id:'m6-ex-zchannel', module:'M6', nav:'Worked example · the Z-channel (1/2)', title:'Worked example: the Z-channel (1/2)',
+  objective:'Write the mutual information of the Z-channel as a function of the input probability.',
   keywords:'worked example z-channel asymmetric capacity optimum input 0.6 log2(5/4) 0.3219 0.3113',
-  src:'CH10 s.32', slide:true, steps:3, blocks:[
+  src:'CH10 s.32', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 6 · Worked example'},
-  {t:'title', text:'Worked example: the Z-channel'},
+  {t:'title', text:'Worked example: the Z-channel (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figZ,
       caption:'Top: a $0$ always arrives, and a $1$ turns into $0$ half the time. Bottom: $I(X;Y)$ against $q$, with its peak and the value at $q=\\tfrac12$ (grey).'}
@@ -32545,12 +32773,31 @@ codeScene('m6-code-channel', 'Channels', 'Channels in code',
     given('m6-ex-zchannel', 'A $0$ is always received as $0$. A $1$ is received as $0$ or $1$ with probability $\\tfrac12$ each. Let $q=P(X=0)$.<div class="nsep"></div>Find $C$. What is $H(Y\\mid X)$?',
       ['$1-q$','$q$','$1$'], 0, 'Only $X=1$ is uncertain, with $H_b(\\tfrac12)=1$ bit, so $H(Y\\mid X)=1-q$.'),
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Method', tex:'I(q)=H_b\\bigl(\\tfrac{1-q}{2}\\bigr)-(1-q)',
-        note:'$P(Y=1)=(1-q)/2$. Set $\\mathrm{d}I/\\mathrm{d}q=0$.'}]},
+      {t:'eq', label:'Step 1 · The output distribution', tex:'P(Y=1)=P(X=1)\\cdot\\tfrac12=\\frac{1-q}{2},\\qquad H(Y)=H_b\\Bigl(\\frac{1-q}{2}\\Bigr)',
+        note:'Only a sent $1$ can arrive as $1$, and it does so half the time.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'q^{*}=0.6,\\qquad C=H_b(0.2)-0.4=\\log_2\\tfrac54=0.3219'}]},
-    {t:'reveal', at:3, items:[
-      {t:'note', kind:'err', head:'Common error', html:'Equal inputs give $0.3113$, not $C$. On an asymmetric channel the best input is not uniform.'}]}
+      {t:'eq', label:'Step 2 · The mutual information', tex:'\\begin{aligned}H(Y\\mid X)&=q\\cdot0+(1-q)\\,H_b\\bigl(\\tfrac12\\bigr)=1-q\\\\I(q)&=H(Y)-H(Y\\mid X)=H_b\\Bigl(\\frac{1-q}{2}\\Bigr)-(1-q)\\end{aligned}',
+        note:'A sent $0$ is certain. A sent $1$ is a fair coin, worth $1$ bit.'}]}
+  ]}
+]},
+
+{ id:'m6-ex-zchannel-b', module:'M6', nav:'Worked example · the Z-channel (2/2)', title:'Worked example: the Z-channel (2/2)',
+  objective:'Maximise the mutual information of the Z-channel over q to find the best input and the capacity.',
+  keywords:'worked example z-channel derivative binary entropy optimum input 0.6 capacity log2(5/4) 0.3219 equal inputs 0.3113',
+  src:'CH10 s.32', slide:true, steps:2, blocks:[
+  {t:'eyebrow', text:'Module 6 · Worked example'},
+  {t:'title', text:'Worked example: the Z-channel (2/2)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:figZ,
+      caption:'Bottom: $I(X;Y)$ against $q$. Its peak is at $q=0.6$, above the value at $q=\\tfrac12$ (grey).'}
+  ], right:[
+    {t:'eq', label:'Step 3 · Set the derivative to zero', tex:'\\begin{aligned}\\frac{dI}{dq}&=\\log_2\\frac{1-p}{p}\\cdot\\Bigl(-\\frac12\\Bigr)+1=0,\\qquad p=\\frac{1-q}{2}\\\\\\log_2\\frac{1-p}{p}&=2\\ \\Rightarrow\\ \\frac{1-p}{p}=4\\ \\Rightarrow\\ p=\\frac15\\ \\Rightarrow\\ q^{*}=1-2p=0.6\\end{aligned}',
+      note:'Use $\\frac{d}{dp}H_b(p)=\\log_2\\frac{1-p}{p}$ and the chain rule with $dp/dq=-\\tfrac12$. The second derivative $-1/[(1-q^2)\\ln2]$ is negative, so this is the maximum.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 4 · The capacity', tex:'C=I(0.6)=H_b(0.2)-0.4=0.7219-0.4=0.3219=\\log_2\\tfrac54',
+        note:'$H_b(0.2)=0.2\\log_25+0.8\\log_2\\tfrac54=0.464+0.258$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Equal inputs give $I(0.5)=H_b(0.25)-0.5=0.3113$, not $C$. For this Z-channel, equal inputs do not reach capacity.'}]}
   ]}
 ]},
 
@@ -32567,11 +32814,11 @@ codeScene('m6-code-channel', 'Channels', 'Channels in code',
     given('m6-ex-symmetric', 'Three inputs, three outputs. Each row of the matrix is a shift of $0.6,0.2,0.2$.<div class="nsep"></div>Find $C$. Which input reaches it?',
       ['$x_0$ always','uniform','$0.6,0.2,0.2$'], 1, 'The rows are shifts of one another. Inputs of $\\tfrac13$ each make the outputs equal and $H(Y)$ as large as it can be.'),
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Method', tex:'C=\\log_2K-H(\\text{row})',
-        note:'$H(Y\\mid X)$ is the entropy of one row for every input. The uniform output gives $H(Y)=\\log_2K$.'}]},
+      {t:'eq', label:'Step 1 · The noise entropy', tex:'H(Y\\mid X)=H(0.6,0.2,0.2)=0.6\\log_2\\tfrac{1}{0.6}+2(0.2)\\log_2\\tfrac{1}{0.2}=0.442+0.929=1.371',
+        note:'Every row holds the same three numbers, so $H(Y\\mid X=x)$ is the same for every input, and so is its average.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'C=\\log_23-H(0.6,0.2,0.2)=1.585-1.371=0.2140',
-        note:'At least $1/0.214=4.67$ uses to carry one bit.'}]},
+      {t:'eq', label:'Step 2 · Uniform input, uniform output', tex:'\\begin{aligned}P(Y=y)&=\\tfrac13(0.6+0.2+0.2)=\\tfrac13\\ \\Rightarrow\\ H(Y)=\\log_23=1.585\\\\C&=H(Y)-H(Y\\mid X)=1.585-1.371=0.2140\\end{aligned}',
+        note:'Each column also holds $0.6,0.2,0.2$. $H(Y)$ cannot exceed $\\log_23$, and the uniform input reaches it. At least $1/0.214=4.67$ uses carry one bit.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'err', head:'Common error', html:'$\\log_23$ is the most any three-output channel carries, not its capacity. Subtract the row entropy.'}]}
   ]}
@@ -32761,9 +33008,11 @@ codeScene('m6-code-capacity', 'Capacity', 'Capacity in code',
     given('m6-ex-phone', 'A telephone line passes $300$ Hz to $3.4$ kHz at an SNR of $30$ dB.<div class="nsep"></div>Find $C$. What is $W$?',
       ['$3.1$ kHz','$3.4$ kHz','$3.7$ kHz'], 0, '$W=3400-300=3100$ Hz.'),
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Method', tex:'\\text{SNR}=10^{30/10}=1000,\\qquad C=W\\log_2(1+\\text{SNR})'}]},
+      {t:'eq', label:'Step 1 · SNR as a ratio', tex:'\\text{SNR}=10^{30/10}=10^{3}=1000,\\qquad C=W\\log_2(1+\\text{SNR})',
+        note:'The capacity formula needs the ratio, not decibels.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'C=3100\\log_2(1001)=3100\\times9.967=30.9\\ \\text{kb/s}'}]},
+      {t:'eq', label:'Step 2 · Substitute', tex:'\\log_2 1001=\\frac{\\ln1001}{\\ln2}=\\frac{6.9088}{0.69315}=9.967,\\qquad C=3100\\times9.967=30.9\\ \\text{kb/s}',
+        note:'Change the base with $\\log_2x=\\ln x/\\ln2$.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'err', head:'Common error', html:'$3100\\log_2(1+30)=15.4$ kb/s puts decibels inside the logarithm. Convert first.'}]}
   ]}
@@ -34353,8 +34602,8 @@ const SC = [
         }
       ],
       right:[
-        {t:'note', kind:'def', head:'Output spectrum', html:'For receiver noise, set $X(t)=w(t)$ and $Y(t)=n(t)$. The filter scales the PSD by $|H(f)|^2$.'},
-        {t:'eq', label:'LTI result', tex:'\\begin{aligned}S_Y(f)&=H(f)H^*(f)S_X(f)\\\\&=|H(f)|^2S_X(f)\\end{aligned}', note:'For a real filter and a WSS input, the output PSD is the input PSD times $|H(f)|^2$. Assume the output statistics exist.'},
+        {t:'eq', label:'Step 1 · Output autocorrelation', tex:'\\begin{aligned}R_Y(\\tau)&=E\\Bigl[\\int h(u)X(t-u)\\,du\\int h(v)X(t+\\tau-v)\\,dv\\Bigr]\\\\&=\\iint h(u)\\,h(v)\\,R_X(\\tau+u-v)\\,du\\,dv\\end{aligned}', note:'Write $Y=h*X$ twice and move $E$ inside: $h$ is not random. The two times differ by $\\tau+u-v$, and $X$ is WSS.'},
+        {t:'eq', label:'Step 2 · Transform both sides', tex:'\\begin{aligned}S_Y(f)&=\\underbrace{\\int h(u)\\,e^{j2\\pi fu}du}_{=H^*(f)}\\;\\underbrace{\\int h(v)\\,e^{-j2\\pi fv}dv}_{=H(f)}\\;\\underbrace{\\int R_X(s)\\,e^{-j2\\pi fs}ds}_{=S_X(f)}\\\\&=|H(f)|^{2}\\,S_X(f)\\end{aligned}', note:'Put $s=\\tau+u-v$, so $e^{-j2\\pi f\\tau}$ splits into three factors. $h$ is real, so the first is $H^*(f)$. For receiver noise, $X=w$ and $Y=n$.'},
         {
           t:'note',
           kind:'def',
@@ -34872,13 +35121,13 @@ CONTENT.SECTIONS = {
         'm2-real-random','m2-lab-t','m2-code-random'] },
     { n:'2.2', title:'The matched filter',             ids:[
         'm2-awgn','m2-filter-choice','m2-receiver','m2-split','m2-model','m2-noise-power','m2-schwarz','m2-bound',
-        'm2-matched','m2-mf-freq','m2-conv','m2-mf-correlator','m2-props','m2-props-snr','m2-sample-time','m2-sample-dist','m2-ex-mf','m2-real-matched','m2-lab-c','m2-code-matched'] },
+        'm2-matched','m2-mf-freq','m2-conv','m2-mf-correlator','m2-props','m2-props-snr','m2-sample-time','m2-sample-dist','m2-ex-mf','m2-ex-mf-b','m2-real-matched','m2-lab-c','m2-code-matched'] },
     { n:'2.3', title:'The demodulator',                ids:[
         'm2-basis','m2-antipodal','m2-space','m2-demod-mf','m2-demod-signal','m2-demod','m2-demod-shapes','m2-demod-train',
         'm2-corr-out','m2-correlator','m2-demod-noise','m2-demod-noise-var',
         'm2-demod-noise-hist','m2-demod-ppm','m2-real-demod','m2-lab-p','m2-code-demod'] },
     { n:'2.4', title:'The decision and its error',     ids:[
-        'm2-stat','m2-errors','m2-threshold','m2-threshold-b','m2-q','m2-pe','m2-ex-pe','m2-ex-pe-b','m2-real-decision','m2-lab-d','m2-code-decision'] },
+        'm2-stat','m2-errors','m2-threshold','m2-threshold-b','m2-q','m2-pe','m2-ex-pe','m2-ex-pe-b','m2-ex-pe-c','m2-real-decision','m2-lab-d','m2-code-decision'] },
     { n:'2.5', title:'Intersymbol interference',       ids:[
         'm2-isi-link','m2-isi-tx','m2-isi-channel','m2-isi','m2-isi-sample',
         'm2-eye','m2-eye-read','m2-eye-close','m2-eye-noise','m2-real-isi','m2-lab-q','m2-code-isi'] },
@@ -34894,10 +35143,10 @@ CONTENT.SECTIONS = {
         'm3-vectors','m3-ortho','m3-project','m3-inner','m3-analyzer','m3-energy','m3-ex-inspect',
         'm3-real-vectors','m3-lab-r','m3-code-vectors'] },
     { n:'3.2', title:'Constellations',                 ids:[
-        'm3-constellation','m3-binary','m3-passband','m3-ex-qpsk','m3-remarks','m3-psk',
+        'm3-constellation','m3-binary','m3-passband','m3-ex-qpsk','m3-ex-qpsk-b','m3-remarks','m3-psk',
         'm3-real-constellation','m3-lab-s','m3-code-constellation'] },
     { n:'3.3', title:'The Gram–Schmidt procedure',     ids:[
-        'm3-gs','m3-ex-gs','m3-ex-gs-c','m3-ex-gs-b','m3-ex-gs-psk','m3-ex-gs-psk-b','m3-ex-gs-psk-c','m3-basis-change','m3-real-gs','m3-lab-f','m3-code-gs'] },
+        'm3-gs','m3-ex-gs','m3-ex-gs-c','m3-ex-gs-b','m3-ex-gs-d','m3-ex-gs-psk','m3-ex-gs-psk-b','m3-ex-gs-psk-c','m3-basis-change','m3-real-gs','m3-lab-f','m3-code-gs'] },
     { n:'3.4', title:'Summary',                        ids:['m3-chain','m3-quick','m3-synth','m3-projects'] }
   ],
 
@@ -34907,12 +35156,12 @@ CONTENT.SECTIONS = {
         'm4-mary','m4-model','m4-corrbank','m4-mfbank','m4-vector','m4-irrelevant','m4-noisecorr','m4-noisepdf','m4-noise','m4-ex-pam4','m4-ex-orth',
         'm4-real-observe','m4-lab-u','m4-code-observe'] },
     { n:'4.2', title:'The decision rule',              ids:[
-        'm4-map','m4-mindist','m4-metric','m4-receiver','m4-optimal','m4-ex-map','m4-ex-receiver',
+        'm4-map','m4-mindist','m4-metric','m4-receiver','m4-optimal','m4-ex-map','m4-ex-map-b','m4-ex-receiver','m4-ex-receiver-b',
         'm4-real-rule','m4-lab-v','m4-code-rule'] },
     { n:'4.3', title:'Decision regions',               ids:[
         'm4-regions','m4-regions-priors','m4-binary','m4-binary-priors','m4-real-regions','m4-lab-g','m4-code-regions'] },
     { n:'4.4', title:'Error probability and the union bound', ids:[
-        'm4-pe','m4-union','m4-dmin','m4-chernoff','m4-intel','m4-nn','m4-ex-union','m4-ex-union-b',
+        'm4-pe','m4-union','m4-dmin','m4-chernoff','m4-intel','m4-nn','m4-ex-union','m4-ex-union-c','m4-ex-union-b','m4-ex-union-d',
         'm4-tightness','m4-real-union','m4-lab-w','m4-code-union'] },
     { n:'4.5', title:'Summary',                        ids:['m4-chain','m4-quick','m4-synth','m4-projects'] }
   ],
@@ -34926,13 +35175,13 @@ CONTENT.SECTIONS = {
         'm5-mpsk','m5-qpsk','m5-psk-detect','m5-mpsk-pe','m5-gray','m5-ex-psk','m5-phase-offset',
         'm5-dpsk','m5-dpsk-pe','m5-real-psk','m5-lab-gray','m5-code-psk'] },
     { n:'5.3', title:'Amplitude and quadrature',       ids:[
-        'm5-mask','m5-ex-ask4','m5-qam','m5-qam-pe','m5-qam-shapes','m5-ex-qam16','m5-qam-vs-psk',
+        'm5-mask','m5-ex-ask4','m5-qam','m5-qam-pe','m5-qam-shapes','m5-ex-qam16','m5-ex-qam16-b','m5-qam-vs-psk',
         'm5-real-qam','m5-lab-h','m5-code-qam'] },
     { n:'5.4', title:'Frequency-shift keying and orthogonal signals', ids:[
         'm5-mfsk','m5-orth-m','m5-noncoh','m5-real-fsk','m5-lab-fsk','m5-code-fsk'] },
     { n:'5.5', title:'Bandwidth and the choice of scheme', ids:[
         'm5-spectrum','m5-msk','m5-plane','m5-compare','m5-adaptive','m5-noise-floor','m5-budget',
-        'm5-ex-link','m5-real-choice','m5-lab-plane','m5-code-compare'] },
+        'm5-ex-link','m5-ex-link-b','m5-real-choice','m5-lab-plane','m5-code-compare'] },
     { n:'5.6', title:'Summary',                        ids:['m5-chain','m5-quick','m5-synth','m5-projects'] }
   ],
 
@@ -34942,7 +35191,7 @@ CONTENT.SECTIONS = {
         'm6-selfinfo','m6-questions','m6-entropy','m6-hb','m6-ex-rate','m6-extension',
         'm6-real-entropy','m6-lab-i','m6-code-entropy'] },
     { n:'6.2', title:'The limits of compression',      ids:[
-        'm6-coding','m6-typical','m6-source-thm','m6-prefix','m6-kraft','m6-bound','m6-rd',
+        'm6-coding','m6-typical','m6-source-thm','m6-prefix','m6-kraft','m6-kraft-b','m6-bound','m6-bound-b','m6-rd',
         'm6-real-codes','m6-lab-typical','m6-code-bound'] },
     { n:'6.3', title:'Huffman and Lempel–Ziv coding', ids:[
         'm6-huffman','m6-huffman-var','m6-huffman-ext','m6-arith','m6-lz','m6-lz-long',
@@ -34951,7 +35200,7 @@ CONTENT.SECTIONS = {
         'm6-dmc','m6-inputdist','m6-bsc','m6-joint','m6-condent','m6-mutual','m6-mutual-props',
         'm6-real-info','m6-lab-mi','m6-code-channel'] },
     { n:'6.5', title:'Channel capacity',               ids:[
-        'm6-capacity','m6-bsc-cap','m6-bec','m6-ex-zchannel','m6-ex-symmetric','m6-why-capacity',
+        'm6-capacity','m6-bsc-cap','m6-bec','m6-ex-zchannel','m6-ex-zchannel-b','m6-ex-symmetric','m6-why-capacity',
         'm6-repetition','m6-coding-thm','m6-codes-glimpse','m6-transmission','m6-real-capacity',
         'm6-lab-k','m6-code-capacity'] },
     { n:'6.6', title:'The Gaussian channel',           ids:[
@@ -35033,13 +35282,13 @@ CONTENT.BOOK = {
   'm2-rp-gauss':'5.3.1', 'm2-rp-sample':'5.3.1, 5.3.3', 'm2-real-random':'5.3', 'm2-lab-t':'5.2.5, 5.3.3',
   'm2-awgn':'5.3.2', 'm2-split':'8.3.2', 'm2-mf-freq':'8.3.2', 'm2-mf-correlator':'8.3.2', 'm2-sample-dist':'8.3.3', 'm2-noise-power':'8.3.2', 'm2-props-snr':'8.3.2',
   'm2-filter-choice':'8.3.2', 'm2-receiver':'8.3.2', 'm2-model':'8.3.2', 'm2-schwarz':'8.3.2', 'm2-bound':'8.3.2', 'm2-matched':'8.3.2', 'm2-conv':'8.3.2', 'm2-props':'8.3.2',
-  'm2-ex-mf':'8.3.2', 'm2-real-matched':'8.3.2', 'm2-lab-c':'8.3.2',
+  'm2-ex-mf':'8.3.2', 'm2-ex-mf-b':'8.3.2', 'm2-real-matched':'8.3.2', 'm2-lab-c':'8.3.2',
   'm2-basis':'8.2.1', 'm2-antipodal':'8.2.1', 'm2-space':'8.2.1', 'm2-demod-mf':'8.3.2', 'm2-demod-signal':'8.3.2', 'm2-demod':'8.3.2',
   'm2-demod-shapes':'8.3.2', 'm2-demod-train':'8.3.2', 'm2-corr-out':'8.3.1', 'm2-correlator':'8.3.1',
   'm2-demod-noise':'8.3.1', 'm2-demod-noise-var':'8.3.1',
   'm2-demod-noise-hist':'8.3.1', 'm2-demod-ppm':'8.3.1', 'm2-real-demod':'8.3.1', 'm2-lab-p':'8.3.1',
   'm2-stat':'8.3.3', 'm2-errors':'8.3.3', 'm2-threshold':'8.3.3', 'm2-threshold-b':'8.3.3', 'm2-q':'8.3.3', 'm2-pe':'8.3.3',
-  'm2-ex-pe':'8.3.3', 'm2-ex-pe-b':'8.3.3', 'm2-real-decision':'8.3.3', 'm2-lab-d':'8.3.3',
+  'm2-ex-pe':'8.3.3', 'm2-ex-pe-b':'8.3.3', 'm2-ex-pe-c':'8.3.3', 'm2-real-decision':'8.3.3', 'm2-lab-d':'8.3.3',
   'm2-isi-link':'10.1.1', 'm2-isi-tx':'10.1.1', 'm2-isi-channel':'10.1.1', 'm2-isi-sample':'10.1.1',
   'm2-isi':'10.1.1', 'm2-real-isi':'10.1.1', 'm2-lab-q':'10.1.1',
   'm2-nyq-sinc':'10.3.1', 'm2-nyq-sample':'10.3.1', 'm2-nyquist':'10.3.1', 'm2-nyq-channel':'10.3.1', 'm2-sinc-timing':'10.3.1',
@@ -35060,9 +35309,9 @@ CONTENT.BOOK = {
      the code pages carry no anchor beyond their section's, as in Module 2. */
   'm3-open':'8.1', 'm3-vectors':'8.1', 'm3-ortho':'8.1', 'm3-project':'8.1', 'm3-analyzer':'8.1',
   'm3-inner':'8.1', 'm3-energy':'8.1', 'm3-ex-inspect':'8.1', 'm3-real-vectors':'8.1', 'm3-lab-r':'8.1',
-  'm3-constellation':'8.1', 'm3-binary':'8.2', 'm3-passband':'8.6.1', 'm3-ex-qpsk':'8.6.1',
+  'm3-constellation':'8.1', 'm3-binary':'8.2', 'm3-passband':'8.6.1', 'm3-ex-qpsk':'8.6.1', 'm3-ex-qpsk-b':'8.6.1',
   'm3-remarks':'8.1', 'm3-psk':'8.6.1', 'm3-real-constellation':'8.6.1, 8.7.1', 'm3-lab-s':'8.1, 8.6.1',
-  'm3-gs':'8.1', 'm3-ex-gs':'8.1', 'm3-ex-gs-c':'8.1', 'm3-ex-gs-b':'8.1', 'm3-ex-gs-psk':'8.1, 8.6.1', 'm3-ex-gs-psk-b':'8.1, 8.6.1', 'm3-ex-gs-psk-c':'8.1, 8.6.1',
+  'm3-gs':'8.1', 'm3-ex-gs':'8.1', 'm3-ex-gs-c':'8.1', 'm3-ex-gs-b':'8.1', 'm3-ex-gs-d':'8.1', 'm3-ex-gs-psk':'8.1, 8.6.1', 'm3-ex-gs-psk-b':'8.1, 8.6.1', 'm3-ex-gs-psk-c':'8.1, 8.6.1',
   'm3-basis-change':'8.1', 'm3-real-gs':'8.1', 'm3-lab-f':'8.1',
   'm3-chain':'8.1', 'm3-quick':'8.1', 'm3-synth':'8.1', 'm3-projects':'8.1',
 
@@ -35082,11 +35331,11 @@ CONTENT.BOOK = {
   'm4-corrbank':'8.4.1', 'm4-vector':'8.4.1',
   'm4-ex-pam4':'8.4.1', 'm4-ex-orth':'8.4.1', 'm4-real-observe':'8.4.1', 'm4-lab-u':'8.4.1',
   'm4-map':'8.4.1', 'm4-mindist':'8.4.1', 'm4-metric':'8.4.1', 'm4-receiver':'8.4.1', 'm4-optimal':'8.4.1',
-  'm4-ex-map':'8.4.1', 'm4-ex-receiver':'8.4.1', 'm4-real-rule':'8.4.1', 'm4-lab-v':'8.4.1',
+  'm4-ex-map':'8.4.1', 'm4-ex-map-b':'8.4.1', 'm4-ex-receiver':'8.4.1', 'm4-ex-receiver-b':'8.4.1', 'm4-real-rule':'8.4.1', 'm4-lab-v':'8.4.1',
   'm4-regions':'8.4.1', 'm4-regions-priors':'8.4.1', 'm4-binary':'8.3.3, 8.4.2', 'm4-binary-priors':'8.3.3',
   'm4-real-regions':'8.4.1', 'm4-lab-g':'8.4.1',
   'm4-pe':'8.4.1, 8.4.2', 'm4-union':'8.4.2', 'm4-dmin':'8.4.2', 'm4-chernoff':'8.4.2',
-  'm4-ex-union':'8.4.2', 'm4-ex-union-b':'8.4.2', 'm4-tightness':'8.4.2', 'm4-real-union':'8.4.2', 'm4-lab-w':'8.4.2',
+  'm4-ex-union':'8.4.2', 'm4-ex-union-c':'8.4.2', 'm4-ex-union-b':'8.4.2', 'm4-ex-union-d':'8.4.2', 'm4-tightness':'8.4.2', 'm4-real-union':'8.4.2', 'm4-lab-w':'8.4.2',
   'm4-chain':'8.4', 'm4-quick':'8.4', 'm4-synth':'8.4', 'm4-projects':'8.4',
 
   /* Module 5 spans three chapters of the book: 8.5 for M-ary PAM, 8.6 for
@@ -35106,12 +35355,12 @@ CONTENT.BOOK = {
   'm5-dpsk':'8.6.4', 'm5-dpsk-pe':'8.6.5', 'm5-real-psk':'8.6.1, 8.6.4',
   'm5-lab-gray':'8.6.1, 8.6.3',
   'm5-mask':'8.5.3', 'm5-ex-ask4':'8.5.3', 'm5-qam':'8.7.1', 'm5-qam-pe':'8.7.3',
-  'm5-qam-shapes':'8.7.1, 8.7.3', 'm5-ex-qam16':'8.7.3', 'm5-qam-vs-psk':'8.7.3',
+  'm5-qam-shapes':'8.7.1, 8.7.3', 'm5-ex-qam16':'8.7.3', 'm5-ex-qam16-b':'8.7.3', 'm5-qam-vs-psk':'8.7.3',
   'm5-real-qam':'8.7.1', 'm5-lab-h':'8.5.3, 8.6.3, 8.7.3',
   'm5-mfsk':'9.5, 9.1.2', 'm5-orth-m':'9.1.1, 9.1.2', 'm5-noncoh':'9.5.2, 9.5.3',
   'm5-real-fsk':'9.5, 9.6.1', 'm5-lab-fsk':'9.1, 9.5',
   'm5-spectrum':'10.2, 9.7', 'm5-msk':'9.6.1, 9.6.2', 'm5-plane':'9.7', 'm5-compare':'9.7',
-  'm5-noise-floor':'6.4.1, 6.4.2', 'm5-budget':'14.5, 6.4.3', 'm5-ex-link':'14.5',
+  'm5-noise-floor':'6.4.1, 6.4.2', 'm5-budget':'14.5, 6.4.3', 'm5-ex-link':'14.5', 'm5-ex-link-b':'14.5',
   'm5-real-choice':'9.7', 'm5-lab-plane':'9.7',
   'm5-chain':'8.6, 8.7', 'm5-quick':'8.5, 8.6, 8.7, 9.7',
   'm5-synth':'8.5, 8.6, 8.7, 9.1, 9.5, 9.7', 'm5-projects':'8.6, 9.7',
@@ -35132,14 +35381,14 @@ CONTENT.BOOK = {
   'm6-selfinfo':'12.1.1', 'm6-entropy':'12.1.1', 'm6-hb':'12.1.1', 'm6-ex-rate':'12.1.1',
   'm6-extension':'12.1.2', 'm6-real-entropy':'12.1.1, 12.2', 'm6-lab-i':'12.1.1',
   'm6-coding':'12.2, 12.3.1', 'm6-typical':'12.2', 'm6-source-thm':'12.2',
-  'm6-prefix':'12.3.1', 'm6-bound':'12.3.1', 'm6-real-codes':'12.3.1', 'm6-lab-typical':'12.2',
+  'm6-prefix':'12.3.1', 'm6-bound':'12.3.1', 'm6-bound-b':'12.3.1', 'm6-real-codes':'12.3.1', 'm6-lab-typical':'12.2',
   'm6-huffman':'12.3.1', 'm6-huffman-var':'12.3.1', 'm6-huffman-ext':'12.3.1',
   'm6-lz':'12.3.2', 'm6-lz-long':'12.3.2', 'm6-real-compress':'12.3.1, 12.3.2',
   'm6-lab-j':'12.3.1',
   'm6-dmc':'12.4', 'm6-inputdist':'12.4', 'm6-bsc':'12.4', 'm6-joint':'12.1.2',
   'm6-condent':'12.1.2', 'm6-mutual':'12.1.3', 'm6-mutual-props':'12.1.3',
   'm6-real-info':'12.1.3', 'm6-lab-mi':'12.1.3, 12.4',
-  'm6-capacity':'12.5', 'm6-bsc-cap':'12.5', 'm6-bec':'12.5', 'm6-ex-zchannel':'12.5',
+  'm6-capacity':'12.5', 'm6-bsc-cap':'12.5', 'm6-bec':'12.5', 'm6-ex-zchannel':'12.5', 'm6-ex-zchannel-b':'12.5',
   'm6-ex-symmetric':'12.5', 'm6-why-capacity':'12.5', 'm6-coding-thm':'12.5',
   'm6-transmission':'12.6', 'm6-real-capacity':'12.5', 'm6-lab-k':'12.5',
   'm6-awgn':'12.4, 12.5.1', 'm6-shannon':'12.5.1', 'm6-ex-phone':'12.5.1',

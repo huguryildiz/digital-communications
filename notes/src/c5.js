@@ -926,7 +926,7 @@ window.C5 = [
  ['Given','A link receives $P=4\\times10^{-15}$ W at $R_b=100$ kb/s, with $N_0=4\\times10^{-21}$ W/Hz.'],
  ['Find','$P_b$ for BPSK and for BFSK.'],
  ['Method','Both error formulas depend only on $E_b/N_0$. The energy a bit is power times bit time, $E_b=P/R_b$. Divide it by $N_0$.'],
- ['Solution','$E_b=P/R_b=4\\times10^{-15}/10^{5}=4\\times10^{-20}$ J, so $E_b/N_0=10$, or $10$ dB. BPSK: $P_b=Q(\\sqrt{20})=3.87\\times10^{-6}$. BFSK: $P_b=Q(\\sqrt{10})=7.83\\times10^{-4}$.'],
+ ['Solution','$E_b=P/R_b=4\\times10^{-15}/10^{5}=4\\times10^{-20}$ J, so $E_b/N_0=10$, or $10$ dB. BPSK: $P_b=Q(\\sqrt{20})\\approx3.87\\times10^{-6}$. BFSK: $P_b=Q(\\sqrt{10})\\approx7.83\\times10^{-4}$.'],
  ['Check','BFSK needs twice the energy for the same distance. It would match BPSK at $8\\times10^{-15}$ W.']
 ]},
 {t:'box', kind:'err', hd:'Common error', html:'Use $E_b=P/R_b$, not $P$, over $N_0$. The ratio $P/N_0=10^{6}$ Hz is not a signal-to-noise ratio.'},
@@ -1005,7 +1005,7 @@ window.C5 = [
  ['Given','8-PSK with Gray labels at $E_b/N_0=10$ dB.'],
  ['Find','The symbol error $P_e$ and the bit error $P_b$.'],
  ['Method','Use the nearest-neighbour form, since each point has two neighbours at $d_{\\min}$. First turn $E_b/N_0$ into $E_s/N_0$. Then divide $P_e$ by $3$ for Gray labels.'],
- ['Solution','$10$ dB is a ratio of $10$, and each symbol carries $3$ bits, so $E_s/N_0=3(10)=30$. The argument of $Q$ is $x=\\sqrt{2(30)}\\,\\sin(\\pi/8)=2.96$. So $P_e\\approx2Q(2.96)=2(1.52\\times10^{-3})=3.0\\times10^{-3}$ and $P_b\\approx P_e/3=1.0\\times10^{-3}$.'],
+ ['Solution','$10$ dB is a ratio of $10$, and each symbol carries $3$ bits, so $E_s/N_0=3(10)=30$. The argument of $Q$ is $x=\\sqrt{2(30)}\\,\\sin(\\pi/8)=2.964$. So $P_e\\approx2Q(2.964)=2(1.517\\times10^{-3})=3.0\\times10^{-3}$ and $P_b\\approx P_e/3=1.0\\times10^{-3}$.'],
  ['Check','The sent point sits inside a wedge of $\\pm22.5^{\\circ}$. Each of its two neighbours, $d_{\\min}$ away, contributes one $Q$ term.']
 ]},
 {t:'box', kind:'err', hd:'Common error', html:'Use $E_s=3E_b$, not $E_b$, inside $Q$. With $E_b$ the argument is $1.71$ and $P_e$ comes out as $0.087$.'},
@@ -1120,7 +1120,7 @@ window.C5 = [
  ['Given','16-QAM with $d_{\\min}=2$ and $E_s/N_0=80$, about $19$ dB.'],
  ['Find','The energy $E_s$, the symbol error $P_e$ and the bit error $P_b$ with Gray labels.'],
  ['Method','Use the nearest-neighbour form of square QAM. Find $E_s$ from $d$, write $d_{\\min}^{2}/2N_0$ in terms of $E_s/N_0$, and divide $P_e$ by $4$ bits.'],
- ['Solution','$E_s=(M-1)d^{2}/6=15(4)/6=10$. Then $d_{\\min}^{2}/2N_0=3E_s/15N_0=E_s/5N_0=16$, and $\\bar N_{\\min}=3$. So $P_e\\approx3\\,Q(\\sqrt{16})=3\\,Q(4)=9.5\\times10^{-5}$ and $P_b\\approx P_e/4=2.4\\times10^{-5}$.'],
+ ['Solution','Each axis takes $\\pm1$ and $\\pm3$ equally often, so $E_s=2\\cdot(1+9)/2=10$, which is also $(M-1)d^{2}/6=15(4)/6$. Then $N_0=E_s/80=0.125$, and $d_{\\min}^{2}/2N_0=4/0.25=16=E_s/5N_0$. Four corners have $2$ neighbours, eight edge points $3$ and four inner points $4$, so $\\bar N_{\\min}=(8+24+16)/16=3$. So $P_e\\approx3\\,Q(\\sqrt{16})=3\\,Q(4)=9.5\\times10^{-5}$ and $P_b\\approx P_e/4=2.4\\times10^{-5}$.'],
  ['Check','The grid $\\pm1$, $\\pm3$ on both axes gives $E_s=5+5=10$ directly. The boundaries sit halfway between levels, at $0$ and $\\pm2$ on each axis.']
 ]},
 {t:'box', kind:'err', hd:'Common error', html:'Use $\\bar N_{\\min}=3$, not $4$. Only the four inner points have four neighbours.'},
