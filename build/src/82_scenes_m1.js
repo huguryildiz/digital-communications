@@ -2080,9 +2080,11 @@ REAL_SAMPLING,
       ask:{key:'m1-ex-nyquist', q:'Predict (a) first.', choices:['$40$ kHz','$80$ kHz','$90$ kHz'], answer:1,
         why:'The Nyquist rate is $2W=2(40)=80$ kHz. The guard band only enters in (b).'}},
     {t:'reveal', at:1, items:[
-      {t:'note', kind:'def', head:'Method', html:'<ol class="steps"><li>The Nyquist rate is $2W$.</li><li>A guard band $f_g$ adds to it: $f_s=2W+f_g$.</li></ol>'}]},
+      {t:'eq', label:'Step 1 · (a) The Nyquist rate', tex:'f_s-W\\ge W\\;\\Rightarrow\\;f_s\\ge 2W=2(40)=80\\ \\text{kHz}',
+        note:'The first copy of $X(f)$ starts at $f_s-W$. It must not reach below the message edge $W$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'\\text{(a)}\\;\\begin{aligned}f_s&=2W\\\\&=2(40)\\\\&=80\\ \\text{kHz}\\end{aligned}\\qquad\\text{(b)}\\;\\begin{aligned}f_s&=2W+f_g\\\\&=80+10\\\\&=90\\ \\text{kHz}\\end{aligned}'}]},
+      {t:'eq', label:'Step 2 · (b) Add the guard band', tex:'f_s-W=W+f_g\\;\\Rightarrow\\;f_s=2W+f_g=80+10=90\\ \\text{kHz}',
+        note:'Now the first copy must start $f_g=10$ kHz above $W$, leaving an empty gap for a real filter.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Check', html:'At $90$ kHz the first copy spans $f_s-W=50$ to $f_s+W=130$ kHz. The gap from $W=40$ to $50$ kHz is the $10$ kHz guard band.'}]}
   ]}
@@ -2112,10 +2114,11 @@ REAL_SAMPLING,
       ask:{key:'m1-ex-nyquist-b', choices:['$80$ kHz','$120$ kHz','$160$ kHz'], answer:2,
         why:'The carrier at $f_c=40$ kHz moves the band edge to $f_c+W=80$ kHz, so the rate is $2(80)=160$ kHz.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Modulation shifts the spectrum', tex:'\\begin{aligned}y(t)&=x(t)\\cos(2\\pi f_ct)\\\\&=\\tfrac12x(t)\\,e^{j2\\pi f_ct}+\\tfrac12x(t)\\,e^{-j2\\pi f_ct}\\\\Y(f)&=\\tfrac12X(f-f_c)+\\tfrac12X(f+f_c)\\end{aligned}',
+      {t:'eq', label:'Step 1 · Modulation shifts the spectrum', tex:'\\begin{aligned}y(t)&=x(t)\\cos(2\\pi f_ct)\\\\&=\\tfrac12x(t)\\,e^{j2\\pi f_ct}+\\tfrac12x(t)\\,e^{-j2\\pi f_ct}\\\\Y(f)&=\\tfrac12X(f-f_c)+\\tfrac12X(f+f_c)\\end{aligned}',
         note:'$2\\pi f_ct=80000\\pi t$ gives $f_c=40$ kHz, and $e^{\\pm j2\\pi f_ct}$ shifts by $\\pm f_c$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Solution', tex:'\\begin{aligned}f_{\\max}&=f_c+W\\\\&=40+40\\\\&=80\\ \\text{kHz}\\end{aligned}\\qquad\\begin{aligned}f_s&=2f_{\\max}\\\\&=2(80)\\\\&=160\\ \\text{kHz}\\end{aligned}'}]},
+      {t:'eq', label:'Step 2 · Highest frequency and rate', tex:'\\begin{aligned}f_{\\max}&=f_c+W\\\\&=40+40\\\\&=80\\ \\text{kHz}\\end{aligned}\\qquad\\begin{aligned}f_s&=2f_{\\max}\\\\&=2(80)\\\\&=160\\ \\text{kHz}\\end{aligned}',
+        note:'The upper copy reaches $f_c+W$.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'err', head:'Common error', html:'The rate $80$ kHz belongs to $x$. Modulation moves the highest frequency to $80$ kHz, so $y$ needs $160$ kHz.'}]}
   ]}
@@ -2374,12 +2377,12 @@ REAL_QUANT,
   ]}
 ]},
 
-{ id:'m1-ex-cos', module:'M1', nav:'Worked example · a sinusoid', title:'Worked example: SQNR of a sinusoid',
-  objective:'Find the step size and the SQNR of a full-scale sinusoid at three bits, and check them against the rule.',
-  keywords:'worked example sinusoid step size 1.25 power 12.5 sqnr 19.82 db alpha 1.76 measured 19.09 common error',
+{ id:'m1-ex-cos', module:'M1', nav:'Worked example · a sinusoid (1/2)', title:'Worked example: SQNR of a sinusoid (1/2)',
+  objective:'Find the step size of a three-bit quantizer and the power of a full-scale sinusoid.',
+  keywords:'worked example sinusoid levels step size 1.25 full range power 12.5 cos squared average common error',
   src:'CH7 s.23–24', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 1 · Worked example'},
-  {t:'title', text:'Worked example: SQNR of a sinusoid'},
+  {t:'title', text:'Worked example: SQNR of a sinusoid (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true,
       live:{controls:[{k:'R', label:'$R$', min:1, max:5, step:1, v:3, show:v=>'$'+v+'$ bit'+(v===1?'':'s')}]},
@@ -2391,21 +2394,45 @@ REAL_QUANT,
       ask:{key:'m1-ex-cos', q:'Predict the step size first.', choices:['$0.625$','$1.25$','$2.5$'], answer:1,
         why:'The range $[-5,5]$ is $10$ wide and $R=3$ gives $L=8$ levels, so $\\Delta=10/8=1.25$.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Solution', tex:'\\begin{aligned}P_M&=\\tfrac12(5)^{2}=12.5\\\\\\Delta&=\\frac{2(5)}{2^{3}}=1.25\\end{aligned}\\qquad\\begin{aligned}E[Q^{2}]&=\\frac{1.25^{2}}{12}=0.1302\\\\\\mathrm{SQNR}&=10\\log_{10}\\frac{12.5}{0.1302}=19.82\\ \\text{dB}\\end{aligned}',
-        note:'A sinusoid of peak $A$ has power $A^{2}/2$.'}]},
+      {t:'eq', label:'Step 1 · Levels and step size', tex:'\\begin{aligned}L&=2^{R}=2^{3}=8\\\\\\Delta&=\\frac{2m_{\\max}}{L}=\\frac{2(5)}{8}=1.25\\end{aligned}',
+        note:'The full range $[-5,5]$ is $10$ wide, split into $L$ equal steps.'}]},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'ok', head:'Check', html:'The rule gives the same: $\\alpha=10\\log_{10}1.5=1.76$ dB and $1.76+6.02(3)=19.82$ dB. Measured on the waveform the SQNR is $19.09$ dB, since three bits is a coarse quantizer.'}]},
+      {t:'eq', label:'Step 2 · Signal power', tex:'P_M=\\overline{m^{2}(t)}=25\\,\\overline{\\tfrac12\\bigl(1+\\cos2t\\bigr)}=\\tfrac{25}{2}=12.5',
+        note:'The bar is the time average. $\\cos^{2}t=\\tfrac12(1+\\cos2t)$, and $\\cos2t$ averages to zero.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'err', head:'Common error', html:'Use $\\Delta=2m_{\\max}/L$, not $m_{\\max}/L$. The full range is $2m_{\\max}=10$ V.'}]}
   ]}
 ]},
 
-{ id:'m1-ex-unif', module:'M1', nav:'Worked example · a uniform source', title:'Worked example: SQNR of a uniform source',
-  objective:'Compute the SQNR of a uniform source from the two powers and see why the model is exact for it.',
-  keywords:'worked example uniform distribution 256 levels signal power one third noise power 48.16 db exact model alpha zero',
+{ id:'m1-ex-cos-b', module:'M1', nav:'Worked example · a sinusoid (2/2)', title:'Worked example: SQNR of a sinusoid (2/2)',
+  objective:'Turn the step size into a noise power, form the SQNR of the sinusoid and check it against the rule.',
+  keywords:'worked example sinusoid noise power delta squared over twelve 0.1302 ratio 96 sqnr 19.82 db alpha 1.76 measured 19.09',
+  src:'CH7 s.23–24', slide:true, steps:2, blocks:[
+  {t:'eyebrow', text:'Module 1 · Worked example'},
+  {t:'title', text:'Worked example: SQNR of a sinusoid (2/2)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true,
+      live:{controls:[{k:'R', label:'$R$', min:1, max:5, step:1, v:3, show:v=>'$'+v+'$ bit'+(v===1?'':'s')}]},
+      svg:v=>figQuantError(v),
+      caption:'$m(t)=5\\cos t$ through an $R$-bit quantizer spanning $[-5,5]$, and the error below it. The error stays between $-\\Delta/2$ and $\\Delta/2$.'},
+    {t:'legend', items:[['in','$m(t)$'],['mid','$\\mathbb{Q}(m(t))$'],['err','$q(t)$']], at:'tc-row'}
+  ], right:[
+    {t:'eq', label:'Step 3 · Noise power', tex:'E[Q^{2}]\\approx\\frac{\\Delta^{2}}{12}=\\frac{1.5625}{12}=0.1302',
+      note:'Use the uniform-error model: the error is spread evenly over one step. This is a model, not exact, for a sinusoid.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 4 · The ratio in decibels', tex:'\\frac{P_M}{E[Q^{2}]}=\\frac{12.5}{1.5625/12}=96,\\qquad 10\\log_{10}96=19.82\\ \\text{dB}',
+        note:'Keep $\\Delta^{2}=1.5625$ exact. Rounding $0.1302$ first moves the last digit.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'note', kind:'ok', head:'Check', html:'The rule gives the same: $\\alpha=10\\log_{10}1.5=1.76$ dB and $1.76+6.02(3)=19.82$ dB. Measured on the waveform the SQNR is $19.09$ dB, since three bits is a coarse quantizer.'}]}
+  ]}
+]},
+
+{ id:'m1-ex-unif', module:'M1', nav:'Worked example · a uniform source (1/2)', title:'Worked example: SQNR of a uniform source (1/2)',
+  objective:'Find the step size of a 256-level quantizer and the power of a uniform source by integrating its density.',
+  keywords:'worked example uniform distribution 256 levels step size 1/128 signal power integral one third common error',
   src:'CH7 s.25–26', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 1 · Worked example'},
-  {t:'title', text:'Worked example: SQNR of a uniform source'},
+  {t:'title', text:'Worked example: SQNR of a uniform source (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figUniformSource,
       caption:'The $256$-level quantizer on $[-1,1]$. At full scale the steps are too fine to see. The inset enlarges the six around the origin.'}
@@ -2414,20 +2441,42 @@ REAL_QUANT,
       ask:{key:'m1-ex-unif', q:'Predict the step size first.', choices:['$1/256$','$1/128$','$1/64$'], answer:1,
         why:'The range $[-1,1]$ is $2$ wide, so $\\Delta=2/256=1/128$.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Solution', tex:'\\begin{aligned}P_M&=\\int_{-1}^{1}\\tfrac12m^{2}\\,dm=\\tfrac13\\\\E[Q^{2}]&=\\frac{(1/128)^{2}}{12}=\\frac{1}{196\\,608}\\end{aligned}\\qquad\\begin{aligned}\\mathrm{SQNR}&=\\tfrac13(196\\,608)\\\\&=65\\,536=2^{16}\\\\&=48.16\\ \\text{dB}\\end{aligned}'}]},
+      {t:'eq', label:'Step 1 · Step size', tex:'\\Delta=\\frac{2m_{\\max}}{L}=\\frac{2(1)}{256}=\\frac{1}{128}',
+        note:'The range $[-1,1]$ is $2$ wide, split into $256$ equal steps.'}]},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'ok', head:'Check', html:'Each region holds a flat piece of the input density, so the error is exactly $U(-\\Delta/2,\\Delta/2)$. The result is $6.02(8)$ dB, so $\\alpha=0$ for this source.'}]},
+      {t:'eq', label:'Step 2 · Signal power', tex:'P_M=\\int_{-1}^{1}\\tfrac12m^{2}\\,dm=\\tfrac12\\left[\\frac{m^{3}}{3}\\right]_{-1}^{1}=\\tfrac12\\cdot\\tfrac23=\\tfrac13',
+        note:'$P_M=E[M^{2}]$ with the density $f_M(m)=\\tfrac12$ on $[-1,1]$.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'err', head:'Common error', html:'Use $\\Delta=2/256$, not $1/256$. The range $[-1,1]$ is $2$ wide.'}]}
   ]}
 ]},
 
-{ id:'m1-ex-gauss', module:'M1', nav:'Worked example · a Gaussian source', title:'Worked example: SQNR of a Gaussian source',
-  objective:'Integrate the error of a coarse quantizer on a Gaussian source region by region and compare it with the uniform model.',
-  keywords:'worked example gaussian source psd five level quantizer signal power 400 noise power 188.17 sqnr 3.28 db model limit 10.8 db',
-  src:'CH7 s.27–28', slide:true, steps:3, blocks:[
+{ id:'m1-ex-unif-b', module:'M1', nav:'Worked example · a uniform source (2/2)', title:'Worked example: SQNR of a uniform source (2/2)',
+  objective:'Form the noise power and the SQNR of the uniform source, and see why the uniform-error model is exact for it.',
+  keywords:'worked example uniform source noise power 1/196608 ratio 65536 two to the sixteen 48.16 db exact model alpha zero',
+  src:'CH7 s.25–26', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 1 · Worked example'},
-  {t:'title', text:'Worked example: SQNR of a Gaussian source'},
+  {t:'title', text:'Worked example: SQNR of a uniform source (2/2)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:figUniformSource,
+      caption:'The $256$-level quantizer on $[-1,1]$. At full scale the steps are too fine to see. The inset enlarges the six around the origin.'}
+  ], right:[
+    {t:'eq', label:'Step 3 · Noise power', tex:'E[Q^{2}]=\\frac{\\Delta^{2}}{12}=\\frac{(1/128)^{2}}{12}=\\frac{1}{16\\,384\\cdot12}=\\frac{1}{196\\,608}',
+      note:'The error is spread evenly over one step, so its mean square is $\\Delta^{2}/12$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 4 · The ratio in decibels', tex:'\\begin{aligned}\\frac{P_M}{E[Q^{2}]}&=\\tfrac13(196\\,608)=65\\,536=2^{16}\\\\\\mathrm{SQNR}&=10\\log_{10}2^{16}=16(3.0103)=48.16\\ \\text{dB}\\end{aligned}',
+        note:'Dividing by $1/196\\,608$ is multiplying by $196\\,608$. Each factor of $2$ adds $10\\log_{10}2=3.0103$ dB.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'note', kind:'ok', head:'Check', html:'Each region holds a flat piece of the input density, so the error is exactly $U(-\\Delta/2,\\Delta/2)$. The result is $6.02(8)$ dB, so $\\alpha=0$ for this source.'}]}
+  ]}
+]},
+
+{ id:'m1-ex-gauss', module:'M1', nav:'Worked example · a Gaussian source (1/3)', title:'Worked example: SQNR of a Gaussian source (1/3)',
+  objective:'Find the power of a Gaussian source from its spectrum and write the noise power of a coarse quantizer region by region.',
+  keywords:'worked example gaussian source psd five level quantizer signal power 400 sigma 20 error integral regions symmetry',
+  src:'CH7 s.27–28', slide:true, steps:2, blocks:[
+  {t:'eyebrow', text:'Module 1 · Worked example'},
+  {t:'title', text:'Worked example: SQNR of a Gaussian source (1/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$S_X(f)$','$\\mathbb{Q}(x)$','$(x-\\mathbb{Q}(x))^{2}f_X(x)$']},
@@ -2438,11 +2487,53 @@ REAL_QUANT,
       ask:{key:'m1-ex-gauss', q:'Predict the signal power first.', choices:['$2$','$200$','$400$'], answer:2,
         why:'$P_X=\\int S_X(f)\\,df=2(200)=400$. The value $2$ is the height of $S_X$, not its area.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Signal power', tex:'P_X=\\int_{-\\infty}^{\\infty}S_X(f)\\,df=\\int_{-100}^{100}2\\,df=2(200)=400',
-        note:'The mean is zero, so $P_X=\\sigma^{2}=400$ and $f_X(x)$ is Gaussian with $\\sigma=20$.'}]},
+      {t:'eq', label:'Step 1 · Signal power', tex:'P_X=\\int_{-\\infty}^{\\infty}S_X(f)\\,df=\\int_{-100}^{100}2\\,df=2(200)=400',
+        note:'The power is the area under $S_X(f)$. The mean is zero, so $P_X=\\sigma^{2}=400$ and $f_X(x)$ is Gaussian with $\\sigma=20$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Noise power and SQNR', tex:'\\begin{aligned}P_Q&=\\int_{-20}^{20}x^{2}f_X(x)\\,dx+2\\int_{20}^{40}(x-10)^{2}f_X(x)\\,dx+2\\int_{40}^{\\infty}(x-30)^{2}f_X(x)\\,dx\\\\&=79.50+2(46.36)+2(7.98)=188.17\\\\\\mathrm{SQNR}&=10\\log_{10}\\frac{400}{188.17}=3.28\\ \\text{dB}\\end{aligned}',
-        note:'$f_X(x)$ is even, so each side region has a twin. The integrals are evaluated numerically.'}]},
+      {t:'eq', label:'Step 2 · Noise power, region by region', tex:'\\begin{aligned}P_Q&=E\\bigl[(X-\\mathbb{Q}(X))^{2}\\bigr]\\\\&=\\int_{-20}^{20}x^{2}f_X(x)\\,dx+2\\int_{20}^{40}(x-10)^{2}f_X(x)\\,dx+2\\int_{40}^{\\infty}(x-30)^{2}f_X(x)\\,dx\\end{aligned}',
+        note:'In each region the error is $x$ minus that region\'s level. $f_X(x)$ is even, so each region on the left has a twin on the right with the same integral.'}]}
+  ]}
+]},
+
+{ id:'m1-ex-gauss-b', module:'M1', nav:'Worked example · a Gaussian source (2/3)', title:'Worked example: SQNR of a Gaussian source (2/3)',
+  objective:'Rescale the error integrals to the unit Gaussian, derive the three integrals they need, and evaluate the inner region.',
+  keywords:'worked example gaussian source unit gaussian density phi q function substitution u equals x over sigma integration by parts inner region 79.50',
+  src:'CH7 s.27–28', slide:true, steps:2, blocks:[
+  {t:'eyebrow', text:'Module 1 · Worked example'},
+  {t:'title', text:'Worked example: SQNR of a Gaussian source (2/3)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:figGaussErr,
+      caption:'The error integrand $(x-\\mathbb{Q}(x))^{2}f_X(x)$. The inner region, from $-20$ to $20$, holds the largest area.'}
+  ], right:[
+    {t:'eq', label:'Step 3 · Rescale to the unit Gaussian', tex:'u=\\frac{x}{\\sigma}=\\frac{x}{20},\\qquad f_X(x)\\,dx=\\varphi(u)\\,du,\\qquad \\varphi(u)=\\frac{1}{\\sqrt{2\\pi}}\\,e^{-u^{2}/2}',
+      note:'The boundaries $\\pm20$ and $\\pm40$ become $u=\\pm1$ and $u=\\pm2$. $\\varphi$ is the Gaussian density with mean $0$ and variance $1$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 4 · Three integrals of $\\varphi$', tex:'\\begin{aligned}\\int_{a}^{b}\\varphi(u)\\,du&=Q(a)-Q(b)\\\\\\int_{a}^{b}u\\,\\varphi(u)\\,du&=\\varphi(a)-\\varphi(b)\\\\\\int_{a}^{b}u^{2}\\varphi(u)\\,du&=\\bigl[-u\\,\\varphi(u)\\bigr]_{a}^{b}+\\int_{a}^{b}\\varphi(u)\\,du\\\\&=Q(a)-Q(b)+a\\,\\varphi(a)-b\\,\\varphi(b)\\end{aligned}',
+        note:'$Q(z)=\\int_{z}^{\\infty}\\varphi(u)\\,du$ gives the first. $\\varphi\'(u)=-u\\,\\varphi(u)$ gives the second. The third is integration by parts with $u$ and $u\\,\\varphi(u)\\,du$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 5 · The inner region', tex:'\\begin{aligned}\\int_{-20}^{20}x^{2}f_X(x)\\,dx&=400\\int_{-1}^{1}u^{2}\\varphi(u)\\,du\\\\&=400\\bigl[1-2Q(1)-2\\varphi(1)\\bigr]\\\\&=400\\,(0.68269-0.48394)=79.50\\end{aligned}',
+        note:'$x^{2}=400u^{2}$. Use $Q(-1)=1-Q(1)$ and $\\varphi(-1)=\\varphi(1)$, with $Q(1)=0.15866$ and $\\varphi(1)=0.24197$.'}]}
+  ]}
+]},
+
+{ id:'m1-ex-gauss-c', module:'M1', nav:'Worked example · a Gaussian source (3/3)', title:'Worked example: SQNR of a Gaussian source (3/3)',
+  objective:'Evaluate the two outer regions with the same three integrals, add the five areas and compare the SQNR with the uniform model.',
+  keywords:'worked example gaussian source middle region 46.36 outer region 7.98 noise power 188.17 sqnr 3.28 db model limit 10.8 db',
+  src:'CH7 s.27–28', slide:true, steps:3, blocks:[
+  {t:'eyebrow', text:'Module 1 · Worked example'},
+  {t:'title', text:'Worked example: SQNR of a Gaussian source (3/3)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:figGaussErr,
+      caption:'The error integrand $(x-\\mathbb{Q}(x))^{2}f_X(x)$. The five areas add to the noise power $P_Q=188.17$.'}
+  ], right:[
+    {t:'eq', label:'Step 6 · The middle region', tex:'\\begin{aligned}\\int_{20}^{40}(x-10)^{2}f_X\\,dx&=\\int_{1}^{2}\\bigl(400u^{2}-400u+100\\bigr)\\varphi\\,du\\\\&=500\\bigl[Q(1)-Q(2)\\bigr]-400\\,\\varphi(2)\\\\&=67.953-21.596=46.36\\end{aligned}',
+      note:'Apply the three integrals of Step 4. $Q(2)=0.02275$, $\\varphi(2)=0.05399$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 7 · The outer region', tex:'\\begin{aligned}\\int_{40}^{\\infty}(x-30)^{2}f_X\\,dx&=\\int_{2}^{\\infty}\\bigl(400u^{2}-1200u+900\\bigr)\\varphi\\,du\\\\&=1300\\,Q(2)-400\\,\\varphi(2)\\\\&=29.575-21.596=7.98\\end{aligned}',
+        note:'At $b=\\infty$, both $Q(b)$ and $b\\,\\varphi(b)$ are $0$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 8 · Add the regions', tex:'P_Q=79.499+2(46.356)+2(7.979)=188.17,\\qquad 10\\log_{10}\\frac{400}{188.17}=3.28\\ \\text{dB}',
+        note:'Carry three decimals in the sum, so the rounding does not show.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'err', head:'Common error', html:'Using $\\Delta^{2}/12=33.3$ gives $10.8$ dB, $7.5$ dB too high. That model holds only for a small $\\Delta$ and an input inside the range.'}]}
   ]}
@@ -2654,12 +2745,12 @@ REAL_COMPANDING,
   ]}
 ]},
 
-{ id:'m1-ex-pcm', module:'M1', nav:'Worked example · PCM encoding', title:'Worked example: PCM encoding of a sinc pulse',
+{ id:'m1-ex-pcm', module:'M1', nav:'Worked example · PCM encoding (1/3)', title:'Worked example: PCM encoding of a sinc pulse (1/3)',
   objective:'Set up one signal for all three stages and find the step size and levels.',
   keywords:'worked example pcm sinc sampling quantizing step size levels',
   src:'CH7 s.36', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 1 · Worked example'},
-  {t:'title', text:'Worked example: PCM encoding of a sinc pulse'},
+  {t:'title', text:'Worked example: PCM encoding of a sinc pulse (1/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figPcmExample,
       caption:'The message (cyan), its samples every $0.6$ s, and the selected levels (violet). Each error is under half a step.'},
@@ -2669,37 +2760,39 @@ REAL_COMPANDING,
       ask:{key:'m1-ex-pcm', q:'Predict the step size first.', choices:['$0.5$ V','$1$ V','$2$ V'], answer:1,
         why:'The range $[0,8]$ is $8$ wide and there are $8$ levels, so $\\Delta=8/8=1$ V.'}},
     {t:'reveal', at:1, items:[
-      {t:'note', kind:'def', head:'Method', html:'<ol class="steps"><li>Take $\\Delta$ from the range and $L$.</li><li>Evaluate each sample.</li><li>Find the region of each sample, then its level and code word.</li></ol>'}]},
+      {t:'eq', label:'Step 1 · Step size', tex:'\\Delta=\\frac{m_{\\max}-m_{\\min}}{L}=\\frac{8-0}{8}=1\\ \\text{V}',
+        note:'The quantizer spans $[0,8]$ with $L=8$ equal steps. Three bits name eight levels, since $2^{3}=8$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Step and levels', tex:'\\begin{aligned}\\Delta&=\\frac{8-0}{8}=1\\ \\text{V}\\\\v_k&=\\bigl(k+\\tfrac12\\bigr)\\Delta,\\quad k=0,\\dots,7\\\\&=0.5,\\,1.5,\\,\\dots,\\,7.5\\ \\text{V}\\end{aligned}'}]}
+      {t:'eq', label:'Step 2 · The levels', tex:'v_k=\\bigl(k+\\tfrac12\\bigr)\\Delta=0.5,\\,1.5,\\,\\dots,\\,7.5\\ \\text{V},\\qquad k=0,\\dots,7',
+        note:'Each level sits in the middle of its step. The index $k$ becomes the three-bit code word.'}]}
   ]}
 ]},
 
-{ id:'m1-ex-pcm-s', module:'M1', nav:'Worked example · samples and code words', title:'Worked example: samples and code words',
+{ id:'m1-ex-pcm-s', module:'M1', nav:'Worked example · PCM encoding (2/3)', title:'Worked example: PCM encoding of a sinc pulse (2/3)',
   objective:'Evaluate the samples of the PCM example and read their code words.',
   keywords:'worked example pcm samples sinc levels code words natural binary index',
   src:'CH7 s.36', slide:true, steps:1, blocks:[
   {t:'eyebrow', text:'Module 1 · Worked example'},
-  {t:'title', text:'Worked example: samples and code words'},
+  {t:'title', text:'Worked example: PCM encoding of a sinc pulse (2/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figPcmExample,
       caption:'Each sample falls in one region and takes that region\'s level (violet). Each error is under half a step.'},
     {t:'legend', items:[['in','$m(t)$'],['in','samples','dot'],['mid','levels','dot']], at:'tl-axis-low'}
   ], right:[
-    {t:'eq', label:'Samples', tex:'\\begin{array}{c|ccccccc}t&0&0.6&1.2&1.8&2.4&3.0&3.6\\\\t-2&-2&-1.4&-0.8&-0.2&0.4&1&1.6\\\\\\hline m(t)&0&1.73&1.87&7.48&6.05&0&1.51\\end{array}',
+    {t:'eq', label:'Step 3 · Evaluate the samples', tex:'\\begin{array}{c|ccccccc}t&0&0.6&1.2&1.8&2.4&3.0&3.6\\\\t-2&-2&-1.4&-0.8&-0.2&0.4&1&1.6\\\\\\hline m(t)&0&1.73&1.87&7.48&6.05&0&1.51\\end{array}',
         note:'With $\\operatorname{sinc}(x)=\\sin(\\pi x)/(\\pi x)$: $m(0.6)=8\\,|\\sin(1.4\\pi)|/(1.4\\pi)=8(0.951)/4.398=1.73$.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Levels and code words', tex:'\\begin{array}{c|ccccccc}v&0.5&1.5&1.5&7.5&6.5&0.5&1.5\\\\k&0&1&1&7&6&0&1\\\\\\hline\\text{code}&000&001&001&111&110&000&001\\end{array}',
-        note:'The index is $k=v/\\Delta-\\tfrac12$, written in three bits.'}]}
+      {t:'eq', label:'Step 4 · Regions, levels and code words', tex:'\\begin{array}{c|ccccccc}v&0.5&1.5&1.5&7.5&6.5&0.5&1.5\\\\k&0&1&1&7&6&0&1\\\\\\hline\\text{code}&000&001&001&111&110&000&001\\end{array}',
+        note:'A sample in $[k\\Delta,(k+1)\\Delta)$ takes region $k$: $1.73$ lies in $[1,2)$, so $k=1$ and $v=1.5$. Write $k$ in three bits.'}]}
   ]}
 ]},
 
-{ id:'m1-ex-pcm-b', module:'M1', nav:'Worked example · bit rate', title:'Worked example: the bit rate of the PCM stream',
+{ id:'m1-ex-pcm-b', module:'M1', nav:'Worked example · PCM encoding (3/3)', title:'Worked example: PCM encoding of a sinc pulse (3/3)',
   objective:'Finish the PCM example: the bit rate, the bit duration and a check.',
   keywords:'worked example code words bit rate 5 b/s polar nrz check sinc zero',
   src:'CH7 s.36', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 1 · Worked example'},
-  {t:'title', text:'Worked example: the bit rate of the PCM stream'},
+  {t:'title', text:'Worked example: PCM encoding of a sinc pulse (3/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figPcmStream,
       caption:'The seven code words as one polar NRZ stream. The amber box steps one bit, $T_b$. The violet box steps one code word, $T_s=3T_b$.'}
@@ -2708,7 +2801,7 @@ REAL_COMPANDING,
       ask:{key:'m1-ex-pcm-b', choices:['$1.8$ b/s','$5$ b/s','$0.6$ b/s'], answer:1,
         why:'$R_b=R/T_s=3/0.6=5$ b/s.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Solution', tex:'\\begin{aligned}f_s&=\\frac{1}{T_s}=\\frac{1}{0.6}=1.667\\ \\text{samples/s}\\\\R_b&=R\\,f_s=\\frac{3}{0.6}=5\\ \\text{b/s}\\\\T_b&=\\frac{1}{R_b}=0.2\\ \\text{s}\\end{aligned}'}]},
+      {t:'eq', label:'Step 5 · Bit rate and bit duration', note:'Each sample carries $R=3$ bits, so bits arrive three times as fast as samples.', tex:'\\begin{aligned}f_s&=\\frac{1}{T_s}=\\frac{1}{0.6}=1.667\\ \\text{samples/s}\\\\R_b&=R\\,f_s=\\frac{3}{0.6}=5\\ \\text{b/s}\\\\T_b&=\\frac{1}{R_b}=0.2\\ \\text{s}\\end{aligned}'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Check', html:'At $t=3$ the sample is $8|\\operatorname{sinc}(1)|=0$ exactly, because $\\operatorname{sinc}$ vanishes at every non-zero integer.'}]}
   ]}

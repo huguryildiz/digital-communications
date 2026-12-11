@@ -61,7 +61,7 @@ CONTENT.SECTIONS = {
     { n:'1.3', title:'Quantization',                   ids:[
         'm1-quant','m1-quant-b','m1-quant-walk','m1-lloydmax','m1-overload','m1-real-quant','m1-lab-n','m1-code-quant'] },
     { n:'1.4', title:'Quantization noise and SQNR',    ids:[
-        'm1-prob-review','m1-qnoise','m1-qnoise-b','m1-qnoise-c','m1-sqnr','m1-sqnr-def','m1-ex-cos','m1-ex-unif','m1-ex-gauss','m1-sqnr-sources','m1-hear-bits','m1-real-sqnr','m1-lab-a','m1-code-sqnr'] },
+        'm1-prob-review','m1-qnoise','m1-qnoise-b','m1-qnoise-c','m1-sqnr','m1-sqnr-def','m1-ex-cos','m1-ex-cos-b','m1-ex-unif','m1-ex-unif-b','m1-ex-gauss','m1-ex-gauss-b','m1-ex-gauss-c','m1-sqnr-sources','m1-hear-bits','m1-real-sqnr','m1-lab-a','m1-code-sqnr'] },
     { n:'1.5', title:'Non-uniform quantization',       ids:[
         'm1-nonuniform','m1-compander','m1-companding','m1-hear-mu','m1-real-companding','m1-lab-o','m1-code-companding'] },
     { n:'1.6', title:'PCM, DPCM and delta modulation', ids:[
@@ -195,7 +195,7 @@ CONTENT.BOOK = {
   'm1-quant':'7.2.1', 'm1-quant-b':'7.2.1', 'm1-quant-walk':'7.2.1', 'm1-lloydmax':'7.2.1', 'm1-real-quant':'7.2.1', 'm1-lab-a':'7.2.1',
   'm1-lab-l':'7.1.1', 'm1-lab-m':'7.1.1', 'm1-lab-n':'7.2.1', 'm1-lab-o':'7.2.1',
   'm1-qnoise':'7.2.1', 'm1-qnoise-b':'7.2.1', 'm1-qnoise-c':'7.2.1', 'm1-sqnr':'7.2.1', 'm1-sqnr-def':'7.2.1', 'm1-real-sqnr':'7.2.1',
-  'm1-ex-cos':'7.2.1', 'm1-ex-unif':'7.2.1', 'm1-ex-gauss':'7.2.1', 'm1-sqnr-sources':'7.2.1',
+  'm1-ex-cos':'7.2.1', 'm1-ex-cos-b':'7.2.1', 'm1-ex-unif':'7.2.1', 'm1-ex-unif-b':'7.2.1', 'm1-ex-gauss':'7.2.1', 'm1-ex-gauss-b':'7.2.1', 'm1-ex-gauss-c':'7.2.1', 'm1-sqnr-sources':'7.2.1',
   'm1-nonuniform':'7.2.1', 'm1-compander':'7.2.1', 'm1-companding':'7.2.1', 'm1-real-companding':'7.2.1',
   'm1-overload':'7.2.1', 'm1-hear-mu':'7.4.1',
   /* Waveform coding beyond plain PCM, each read in the book: 7.4.1 closes on

@@ -27,6 +27,11 @@ completeness, elegance and rigour for its own sake.
   plainly. That is worth more than another example.
 - **One idea a scene.** A scene that needs a scale factor below 0.90 to fit is a scene carrying two
   ideas. `qa.js` prints those under `dense`; split them.
+- **Teach, do not summarise.** A scene reads like the lecture, not like a summary slide. Every result
+  is derived step by step, each step on its own line with the reason for it. Every worked example is
+  solved from the given data to the final number, with no step skipped. When an example does not fit
+  one scene, split it over two or three scenes titled "(1/3)", "(2/3)", "(3/3)"; each part ends at a
+  natural break (set-up, working, check).
 
 ## Editorial rules R1–R9 (inherited) and R10 (this course's own)
 
