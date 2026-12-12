@@ -1431,7 +1431,7 @@ function figIsiChannel(v){
   const i0 = Math.min(3, Math.floor(f)), t = CONV_T[i0] + (CONV_T[i0+1]-CONV_T[i0])*(f-i0);
   const tc = 1/(2*Math.PI*CONV_BT), hr = u => u < 0 ? 0 : Math.exp(-u/tc)/tc;
   const sF = nrz(ISI_B), x = rcTrain(ISI_B, CONV_BT);
-  const hA = big ? 310 : 250, hB = big ? 250 : 225;
+  const hA = big ? 310 : 215, hB = big ? 250 : 195;
   const a = P.Axes({w:560, h:hA, xr:[-0.4,6.6], yr:[-1.5,2.3], xlabel:'u', xunit:'T_b', ylabel:'s(u),\\ h(t-u)',
     pad:{l:56,r:26,t:big ? 96 : 52,b:40}, xticksOverride:[0,1,2,3,4,5,6], yticksOverride:[-1,0,1]});
   a.curve(sF, {color:C.in, width:1.6, dash:'5 5', n:1400});
@@ -1517,7 +1517,7 @@ function figIsiSample(v){
   const f = frameOf(v, 3), u = k => clamp01(f-k), big = P.labelScale() > 1;
   const bt = v && v.bt!=null ? v.bt : 0.25, r = rcResp(bt), ti = 5, pt = isiParts(bt);
   const y = rcTrain(SMP_B, bt), oth = t => y(t) - r(t-4);
-  const Ht = big ? 290 : 250, Hb = big ? 200 : 176;
+  const Ht = big ? 290 : 196, Hb = big ? 200 : 140;
   const a = P.Axes({w:600, h:Ht, xr:[-0.4,5.6], yr:[-1.6,2.2], xlabel:'t', xunit:'T_b', ylabel:'y(t)',
     pad:{l:52,r:20,t:22,b:40}, xticksOverride:[0,1,2,3,4,5], yticksOverride:[-1,0,1]});
   bitDigits(a, SMP_B, 1.7);
@@ -1596,12 +1596,12 @@ const EYE_PAT = [0,1,2,3,4,5,6,7].map(n=>[n&1, (n>>1)&1, (n>>2)&1]);
 function figEyePatterns(v){
   P.hOverride = null;
   const f = Math.max(0, Math.min(8, frameOf(v, 8))), cur = Math.ceil(f-1e-9), p = ease(clamp01(f-(cur-1)));
-  const bt = 0.5, RH = 54, T0 = 34, T1 = 190, EX = 226, W = 560, Y0 = 60, H = Y0+8*RH+6;
+  const bt = 0.5, RH = 44, T0 = 34, T1 = 190, EX = 226, W = 560, Y0 = 60, H = Y0+8*RH+6;
   const e = P.Axes({w:W-EX, h:H, xr:[-1,1], yr:[-1.5,1.5], xlabel:'t-t_k', xunit:'T_b', ylabel:'y(t)',
     pad:{l:56,r:20,t:Y0,b:42}, xticksOverride:[-1,-0.5,0,0.5,1], yticksOverride:[-1,0,1], ytickfmt:()=>''});
   e.vline(0, {color:C.ink, dash:'6 4', opacity:0.8});
   leftTicks(e, [-1,1], String);
-  const tx = uu => T0 + (uu+1.5)/3*(T1-T0), ty = (j, yy) => Y0 + j*RH + 34 - 14*yy;
+  const tx = uu => T0 + (uu+1.5)/3*(T1-T0), ty = (j, yy) => Y0 + j*RH + 30 - 9*yy;
   const ex = uu => EX + e.sx(uu), ey = yy => e.sy(yy);
   const d = pts => 'M'+pts.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join('L');
   const line = (pts, c, w, op=1, dash='') => `<path d="${d(pts)}" fill="none" stroke="${c}" stroke-width="${w}" opacity="${op}"${dash?` stroke-dasharray="${dash}"`:''} stroke-linejoin="round"/>`;
@@ -1610,7 +1610,7 @@ function figEyePatterns(v){
   let left = '', arrows = '', eye = '';
   EYE_PAT.forEach((bits, j)=>{
     const tr = gTrain(bits, bt), y = uu => tr(1+uu), k = j+1, on = k <= cur, now = k === cur, top = Y0 + j*RH;
-    left += `<rect x="${tx(-1)}" y="${top+19}" width="${tx(1)-tx(-1)}" height="32" fill="${C.dec.mid}"/>`;
+    left += `<rect x="${tx(-1)}" y="${top+20}" width="${tx(1)-tx(-1)}" height="20" fill="${C.dec.mid}"/>`;
     left += line([[T0, ty(j,0)], [T1, ty(j,0)]], C.grid, 1);
     bits.forEach((b,i)=>{ left += `<text x="${tx(i-1).toFixed(1)}" y="${top+13}" font-size="14" font-weight="600" text-anchor="middle" fill="${now ? C.mid : C.ink}">${b}</text>`; });
     left += line(span(-1.5, 1.5, 90).map(uu=>[tx(uu), ty(j, y(uu))]), on ? C.out : C.muted, 1.6, on ? 1 : 0.5);

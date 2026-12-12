@@ -234,7 +234,7 @@ function figProject(v){
    coordinates back out of it. Both are drawn on the same canvas, so the frames
    change the diagram and not its place. */
 function figSynthAnalyze(v){
-  const W = 600, H = 480, ys = [60, 210, 360], nm = ['1','2','N'], r = 16;
+  const W = 600, H = 410, ys = [50, 180, 310], YM = ys[1], nm = ['1','2','N'], r = 16;
   /* a circle drawn as a path, since blocks() has no node of its own */
   const ring = (x,y,rr) => ({t:'line', d:'M'+(x-rr)+','+y+' a'+rr+','+rr+' 0 1,0 '+(2*rr)+',0 a'+rr+','+rr+' 0 1,0 '+(-2*rr)+',0'});
   /* a TeX glyph centred in a ring: texName lays the label out above the given
@@ -242,8 +242,8 @@ function figSynthAnalyze(v){
   const glyph = (x,y,label,fs) => ({t:'text',x:x,y:y-3+0.636*fs,label:label,tex:true,fs:fs});
   const mult = (x,y) => [ring(x,y,r), glyph(x,y,'\\times',17)];
   /* each multiplier takes its basis function from below */
-  const feed = (x,y,k) => [{t:'arrow',x1:x,y1:y+70,x2:x,y2:y+r+6,color:C.h},
-    {t:'text',x:x,y:y+94,label:'\\psi_'+nm[k]+'(t)',tex:true,fs:16,color:C.h}];
+  const feed = (x,y,k) => [{t:'arrow',x1:x,y1:y+58,x2:x,y2:y+r+6,color:C.h},
+    {t:'text',x:x,y:y+80,label:'\\psi_'+nm[k]+'(t)',tex:true,fs:16,color:C.h}];
   const it = [];
   if(frameOf(v, 1) < 0.5){
     /* synthesizer: s_ij scales psi_j(t), and the N products are added */
@@ -255,20 +255,20 @@ function figSynthAnalyze(v){
       /* every product runs right to the column of the adder and then turns into
          it, so the three arrowheads meet the circle on three different sides
          instead of piling up on its left edge */
-      if(y === 210){ it.push({t:'arrow',x1:cx+r+2,y1:y,x2:sx-sr-4,y2:y}); }
-      else { const dir = y < 210 ? 1 : -1;
+      if(y === YM){ it.push({t:'arrow',x1:cx+r+2,y1:y,x2:sx-sr-4,y2:y}); }
+      else { const dir = y < YM ? 1 : -1;
         it.push({t:'line',d:'M'+(cx+r+2)+','+y+' H'+sx},
-          {t:'arrow',x1:sx,y1:y,x2:sx,y2:210-dir*(sr+4)}); } });
-    it.push({t:'text',x:cx,y:330,label:'\\smash{\\vdots}',tex:true,fs:16},
-      ring(sx,210,sr), glyph(sx,210,'\\Sigma',18),
-      {t:'arrow',x1:sx+sr+2,y1:210,x2:505,y2:210,color:C.in},
-      {t:'text',x:515,y:216,label:'s_i(t)',tex:true,fs:17,anchor:'start',color:C.in});
+          {t:'arrow',x1:sx,y1:y,x2:sx,y2:YM-dir*(sr+4)}); } });
+    it.push({t:'text',x:cx,y:YM+104,label:'\\smash{\\vdots}',tex:true,fs:16},
+      ring(sx,YM,sr), glyph(sx,YM,'\\Sigma',18),
+      {t:'arrow',x1:sx+sr+2,y1:YM,x2:505,y2:YM,color:C.in},
+      {t:'text',x:515,y:YM+6,label:'s_i(t)',tex:true,fs:17,anchor:'start',color:C.in});
   } else {
     /* analyzer: the waveform meets each basis function, and each product is
        integrated over the symbol interval */
     const cx = 130;
-    it.push({t:'text',x:8,y:188,label:'s_i(t)',tex:true,fs:17,anchor:'start',color:C.in},
-      {t:'arrow',x1:8,y1:210,x2:56,y2:210,color:C.in}, {t:'line',d:'M58,60 V360',color:C.in});
+    it.push({t:'text',x:8,y:YM-22,label:'s_i(t)',tex:true,fs:17,anchor:'start',color:C.in},
+      {t:'arrow',x1:8,y1:YM,x2:56,y2:YM,color:C.in}, {t:'line',d:'M58,'+ys[0]+' V'+ys[2],color:C.in});
     ys.forEach((y,k)=>{
       it.push({t:'arrow',x1:58,y1:y,x2:cx-r-4,y2:y,color:C.in});
       it.push(...mult(cx,y), ...feed(cx,y,k));
@@ -276,9 +276,9 @@ function figSynthAnalyze(v){
         {t:'box',x:190,y:y-28,w:160,h:56,label:'\\int_0^T(\\cdot)\\,dt',tex:true,fs:16},
         {t:'arrow',x1:350,y1:y,x2:410,y2:y},
         {t:'text',x:440,y:y+6,label:'s_{i'+nm[k]+'}',tex:true,fs:16,color:C.in}); });
-    it.push({t:'text',x:cx,y:330,label:'\\smash{\\vdots}',tex:true,fs:16},
-      {t:'line',d:'M478,60 H494 V360 H478'}, {t:'arrow',x1:494,y1:210,x2:528,y2:210,color:C.in},
-      {t:'text',x:540,y:217,label:'\\mathbf{s}_i',tex:true,fs:17,anchor:'start',color:C.in});
+    it.push({t:'text',x:cx,y:YM+104,label:'\\smash{\\vdots}',tex:true,fs:16},
+      {t:'line',d:'M478,'+ys[0]+' H494 V'+ys[2]+' H478'}, {t:'arrow',x1:494,y1:YM,x2:528,y2:YM,color:C.in},
+      {t:'text',x:540,y:YM+7,label:'\\mathbf{s}_i',tex:true,fs:17,anchor:'start',color:C.in});
   }
   return P.blocks({w:W, h:H, items:it});
 }

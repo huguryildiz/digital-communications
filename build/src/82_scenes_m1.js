@@ -346,21 +346,21 @@ function figQuantError(v){
   const R = v && v.R!=null ? v.R : 3, L = 2**R, mmax = 5, D = 2*mmax/L;
   const q = m => Math.max(-mmax+D/2, Math.min(mmax-D/2, (Math.floor(m/D)+0.5)*D));
   const m = t => mmax*Math.cos(t);
-  const a = P.Axes({w:600,h:310,xr:[0,2*Math.PI],yr:[-6,6.4],
+  const a = P.Axes({w:600,h:260,xr:[0,2*Math.PI],yr:[-6,6.4],
     xlabel:'t',ylabel:'\\text{amplitude}',pad:{l:54,r:26,t:24,b:40},
     xtarget:5,ytarget:4});
   a.curve(m,{color:C.in});
   const pts=[]; for(let i=0;i<=900;i++){ const t=2*Math.PI*i/900; pts.push([t,q(m(t))]); }
   a.poly(pts,{color:C.mid,width:2.0});
   const E = 1.8*D/2;
-  const b = P.Axes({w:600,h:280,xr:[0,2*Math.PI],yr:[-E,E],
+  const b = P.Axes({w:600,h:235,xr:[0,2*Math.PI],yr:[-E,E],
     xlabel:'t',ylabel:'\\text{amplitude}',pad:{l:54,r:26,t:26,b:40},
     xtarget:5,ytarget:4});
   b.hline(D/2,{color:C.err,dash:'4 4'}); b.hline(-D/2,{color:C.err,dash:'4 4'});
   b.curve(t=>m(t)-q(m(t)),{color:C.err,width:1.7,n:1400});
   b.note(2*Math.PI-0.1, D/2+0.3*D, '+\\Delta/2', {tex:true,fs:13,color:C.err,anchor:'end'});
   const nest = (svg, y, h) => svg.replace('<svg ', `<svg x="0" y="${y}" width="600" height="${h}" `);
-  return `<svg viewBox="0 0 600 590" xmlns="http://www.w3.org/2000/svg" role="img">${nest(a.svg(),0,310)}${nest(b.svg(),310,280)}</svg>`;
+  return `<svg viewBox="0 0 600 495" xmlns="http://www.w3.org/2000/svg" role="img">${nest(a.svg(),0,260)}${nest(b.svg(),260,235)}</svg>`;
 }
 
 /* The time-average SQNR of a noisy sinusoid under sliders on the window T

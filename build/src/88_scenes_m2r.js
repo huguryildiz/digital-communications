@@ -553,7 +553,7 @@ function figWssShift(v){
 const SS_N = 3000, SS_TAU = 1, SS_BW = 0.5, SS_LO = -3.25;
 const SS_P = AC_P.concat([...Array(SS_N-3).keys()].map(i=>ou(gauss(20260601+i, 301, 1), AC_DT, AC_TC)));
 function figSssShift(v){
-  const t0 = val(v, 't', 1), hA = TOPH()+50, hB = 270 + extraHeight(hA+270);
+  const t0 = val(v, 't', 1), hA = TOPH()+10, hB = 230 + extraHeight(hA+230);
   const a = P.Axes({w:560, h:hA, xr:[0,6], yr:[-2.4,4.2], xlabel:'t\\;(\\text{ms})', ylabel:'X(t)',
     pad:{l:56,r:26,t:22,b:40}, xticksOverride:[0,1,2,3,4,5,6], yticksOverride:[-2,0,2,4]});
   AC_P.forEach((x,i)=>a.curve(path(x, AC_DT, 6), {color:[C.in, C.h, C.err][i], width:1.6, n:700}));
