@@ -976,12 +976,12 @@ const REAL_SAMPLING = realGallery({ id:'m1-real-sampling', nav:'Sampling rates a
     [()=>{ const a=P.Axes(EXO({xr:[-70,70],yr:[-0.1,1.3],xlabel:'f\\;(\\text{kHz})',ylabel:'G_\\delta(f)',
         xticksOverride:[-44.1,-20,20,44.1],ytickfmt:()=>''}));
       for(const c of [-44.1,0,44.1]) copy(a,c,20,1,{color:C.mid,width:2.2});
-      return a.svg(); }, 'CD audio is sampled at $44.1$ kHz. Hearing ends near $20$ kHz, so a $4.1$ kHz guard band remains.'],
+      return a.svg(); }, 'CD audio is sampled at $44.1$ kHz. Hearing ends near $20$ kHz.'],
     [()=>{ const a=P.Axes(EXO({xr:[-12,12],yr:[-0.1,1.3],xlabel:'f\\;(\\text{kHz})',ylabel:'G_\\delta(f)',
         xticksOverride:[-8,-3.4,3.4,8],ytickfmt:()=>''}));
       const band = c => [1,-1].forEach(s=>a.poly([[c+0.3*s,0],[c+0.9*s,1],[c+2.2*s,0.62],[c+3.4*s,0]],{color:C.mid,width:2.2}));
       for(const c of [-16,-8,0,8,16]) band(c);
-      return a.svg(); }, 'Telephone speech is filtered to $3.4$ kHz and sampled at $8$ kHz, which leaves a $1.2$ kHz guard band.',
+      return a.svg(); }, 'Telephone speech is filtered to $3.4$ kHz and sampled at $8$ kHz.',
       {items:[
         {label:'$f_s=8$ kHz', sound:()=>speech('apollo11', 1)},
         {label:'$f_s=2$ kHz, no filter', sound:()=>speech('apollo11', 4)},
@@ -992,12 +992,12 @@ const REAL_SAMPLING = realGallery({ id:'m1-real-sampling', nav:'Sampling rates a
       const pts=[]; for(let i=0;i<=1200;i++){ const f=60*i/1200; pts.push([f, f-24*Math.round(f/24)]); }
       for(let i=1;i<pts.length;i++) if(Math.abs(pts[i][1]-pts[i-1][1])<5) a.poly([pts[i-1],pts[i]],{color:C.mid,width:2.2});
       a.point(20,-4,{color:C.err,r:4.5});
-      return a.svg(); }, 'Film samples at $24$ frames a second. A spoke pattern repeating $20$ times a second appears to turn backwards at $4$ a second.'],
+      return a.svg(); }, 'At $24$ frames a second, spokes repeating at $20$ Hz appear to turn backwards at $4$ Hz.'],
     [()=>{ const beat = t => { const u=((t%0.8)+0.8)%0.8, G=(c,w,h)=>h*Math.exp(-(((u-c)/w)**2));
         return G(0.10,0.025,0.12)+G(0.20,0.010,-0.10)+G(0.23,0.012,1.0)+G(0.26,0.012,-0.22)+G(0.45,0.040,0.30); };
       const a=P.Axes(EXO({xr:[0,1.6],yr:[-0.4,1.2],xlabel:'t\\;(\\text{s})',ylabel:'v(t)\\;(\\text{mV})',xtarget:5}));
       a.curve(beat,{color:C.in,n:1600});
-      return a.svg(); }, 'An electrocardiograph samples at $500$ Hz. The diagnostic band ends near $150$ Hz, below $f_s/2=250$ Hz.']
+      return a.svg(); }, 'An electrocardiograph samples at $500$ Hz. Its band ends near $150$ Hz.']
   ],
   notes:[
     {t:'note', kind:'def', head:'Rate from the band', html:'Each system samples above twice its highest frequency. A filter before the sampler removes anything above $f_s/2$.'},

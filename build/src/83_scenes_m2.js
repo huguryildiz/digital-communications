@@ -2786,7 +2786,7 @@ REAL_MATCHED,
       note:'Both bits use the same shape. The number $s_m$ carries the bit.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Polar NRZ', tex:'\\begin{aligned}s_1(t)&=+A\\sqrt{T_b}\\cdot\\frac{1}{\\sqrt{T_b}}=+A\\\\[4pt]s_0(t)&=-A\\sqrt{T_b}\\cdot\\frac{1}{\\sqrt{T_b}}=-A\\end{aligned}',
-        note:'Take $s_1=+A\\sqrt{T_b}$ and $s_0=-A\\sqrt{T_b}$. The $\\sqrt{T_b}$ cancels. One waveform is the negative of the other: the signalling is antipodal.'}]},
+        note:'The $\\sqrt{T_b}$ cancels. One waveform is the negative of the other, so the signalling is antipodal.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Energy per bit', tex:'\\begin{aligned}E_b&=\\int_0^{T_b}s_1^{2}(t)\\,dt=\\int_0^{T_b}A^{2}\\,dt\\\\&=A^{2}T_b\\end{aligned}',
         note:'So $A\\sqrt{T_b}=\\sqrt{E_b}$, and the two numbers are $s_1=+\\sqrt{E_b}$ and $s_0=-\\sqrt{E_b}$.'}]},
@@ -2881,13 +2881,13 @@ REAL_MATCHED,
       caption:'One noisy bit with $s_m=+1$. Step through the input, the output and its sample at $t=T_b$. The dashed line is the signal part. Raise $N_0$ and $n$ grows as $\\sqrt{N_0}$.'}
   ], right:[
     {t:'eq', label:'Step 1 · sample at $t=T_b$', tex:'y(T_b)=\\int_0^{T_b}s_m\\psi(\\tau)\\,\\psi(\\tau)\\,d\\tau+n(T_b)',
-      note:'Put $t=T_b$. Then $\\psi\\bigl(T_b-(T_b-\\tau)\\bigr)=\\psi(\\tau)$: the reversal and the delay cancel.'},
+      note:'At $t=T_b$, $\\psi\\bigl(T_b-(T_b-\\tau)\\bigr)=\\psi(\\tau)$. The reversal and the delay cancel.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 2 · use unit energy', tex:'\\begin{aligned}y(T_b)&=s_m\\underbrace{\\int_0^{T_b}\\psi^{2}(\\tau)\\,d\\tau}_{=1}+n(T_b)\\\\&=s_m\\cdot1+n(T_b)\\end{aligned}',
-        note:'$s_m$ leaves the integral. The rest is the energy of $\\psi$, which is $1$.'}]},
+        note:'$s_m$ leaves the integral, and the energy of $\\psi$ is $1$.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Key result · the demodulator output', key:true, result:true, tex:'y=s_m+n,\\qquad n=\\int_0^{T_b}w(\\tau)\\,\\psi(\\tau)\\,d\\tau',
-        note:'The waveform has become one number. $n=n(T_b)$ is random, with a new value on every bit.'}]},
+        note:'The waveform is now one number. $n=n(T_b)$ changes from bit to bit.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'$E_b=4$ mJ, bit $0$, $n=0.01$.<div class="nsep"></div>What is $y$?',
         ask:{key:'m2-demod', choices:['$-0.073$','$-0.053$','$+0.053$'], answer:1,
@@ -3031,13 +3031,13 @@ REAL_MATCHED,
       caption:'Step through: the band where white noise is correlated narrows to the line $t=u$. On that line $\\psi(t)\\psi(u)=\\psi^{2}(t)=1/T_b$, whatever the sign pattern of $\\psi$.'}
   ], right:[
     {t:'eq', label:'Step 3 · white noise', tex:'\\begin{aligned}E[w(t)w(u)]&=R_w(t-u)\\\\&=\\frac{N_0}{2}\\,\\delta(t-u)\\end{aligned}',
-      note:'The mean of $w(t)w(u)$ is the autocorrelation of $w$. For white noise it is an impulse at $t=u$.'},
+      note:'For white noise the autocorrelation is an impulse at $t=u$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 4 · sift and use unit energy', tex:'\\begin{aligned}E[n^{2}]&=\\int_0^{T_b}\\psi(t)\\int_0^{T_b}\\frac{N_0}{2}\\,\\delta(t-u)\\,\\psi(u)\\,du\\,dt\\\\&=\\frac{N_0}{2}\\int_0^{T_b}\\psi(t)\\underbrace{\\int_0^{T_b}\\psi(u)\\,\\delta(u-t)\\,du}_{=\\psi(t)}\\,dt\\\\&=\\frac{N_0}{2}\\underbrace{\\int_0^{T_b}\\psi^{2}(t)\\,dt}_{=1}\\\\&=\\frac{N_0}{2}\\end{aligned}',
-        note:'$\\delta$ is even, so $\\delta(t-u)=\\delta(u-t)$. The impulse sifts out $\\psi(t)$, and unit energy gives $N_0/2$.'}]},
+        note:'$\\delta$ is even. It sifts out $\\psi(t)$, and unit energy gives $N_0/2$.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Key result · the noise value', key:true, result:true, tex:'n\\sim\\mathcal{N}\\Bigl(0,\\ \\frac{N_0}{2}\\Bigr),\\qquad y\\sim\\mathcal{N}\\Bigl(s_m,\\ \\frac{N_0}{2}\\Bigr)',
-        note:'A linear operation on Gaussian noise gives a Gaussian value. Adding $s_m$ moves the mean only.'}]}
+        note:'A linear operation keeps noise Gaussian. Adding $s_m$ moves the mean only.'}]}
   ]}
 ]},
 
@@ -3147,10 +3147,10 @@ REAL_DEMOD,
   ], right:[
     {t:'eq', label:'Gaussian tail: $X\\sim\\mathcal{N}(\\mu,\\sigma^{2})$', key:true, tex:'\\begin{aligned}P(X>\\lambda)&=Q\\!\\left(\\frac{\\lambda-\\mu}{\\sigma}\\right)\\\\P(X<\\lambda)&=1-P(X>\\lambda)=1-Q\\!\\left(\\frac{\\lambda-\\mu}{\\sigma}\\right)\\\\Q(x)&=1-Q(-x)\\end{aligned}'},
     {t:'eq', label:'Case I: $s_0$ sent, $y>\\lambda$', tex:'\\begin{aligned}P(\\text{err}\\mid s_0)=P(y>\\lambda\\mid s_0)&=\\int_{\\lambda}^{\\infty}f_Y(y\\mid s_0)\\,dy\\\\&=\\int_{\\lambda}^{\\infty}\\frac{1}{\\sqrt{\\pi N_0}}\\,e^{-(y+\\sqrt{E_b})^{2}/N_0}\\,dy\\\\&=Q\\!\\left(\\frac{\\lambda-\\mu_0}{\\sigma}\\right)=Q\\!\\left(\\frac{\\lambda+\\sqrt{E_b}}{\\sigma}\\right)\\end{aligned}',
-      note:'The receiver decides $s_1$ when $y>\\lambda$. Given $s_0$, $y$ is Gaussian with mean $\\mu_0=-\\sqrt{E_b}$ and deviation $\\sigma=\\sqrt{N_0/2}$. The Gaussian tail rule gives $Q\\bigl((\\lambda-\\mu_0)/\\sigma\\bigr)$.'},
+      note:'Given $s_0$, $y$ is Gaussian with mean $\\mu_0=-\\sqrt{E_b}$ and deviation $\\sigma=\\sqrt{N_0/2}$. Apply the Gaussian tail.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Case II: $s_1$ sent, $y<\\lambda$', tex:'\\begin{aligned}P(\\text{err}\\mid s_1)=P(y<\\lambda\\mid s_1)&=\\int_{-\\infty}^{\\lambda}f_Y(y\\mid s_1)\\,dy\\\\&=1-Q\\!\\left(\\frac{\\lambda-\\mu_1}{\\sigma}\\right)=1-Q\\!\\left(\\frac{\\lambda-\\sqrt{E_b}}{\\sigma}\\right)\\end{aligned}',
-        note:'The receiver decides $s_0$ when $y<\\lambda$. Given $s_1$ the mean is $\\mu_1=+\\sqrt{E_b}$. The tail below $\\lambda$ is $1-Q\\bigl((\\lambda-\\mu_1)/\\sigma\\bigr)$.'}]}
+        note:'Given $s_1$ the mean is $\\mu_1=+\\sqrt{E_b}$. The tail below $\\lambda$ is one minus the tail above it.'}]}
   ]}
 ]},
 

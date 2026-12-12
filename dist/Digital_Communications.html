@@ -17663,12 +17663,12 @@ const REAL_SAMPLING = realGallery({ id:'m1-real-sampling', nav:'Sampling rates a
     [()=>{ const a=P.Axes(EXO({xr:[-70,70],yr:[-0.1,1.3],xlabel:'f\\;(\\text{kHz})',ylabel:'G_\\delta(f)',
         xticksOverride:[-44.1,-20,20,44.1],ytickfmt:()=>''}));
       for(const c of [-44.1,0,44.1]) copy(a,c,20,1,{color:C.mid,width:2.2});
-      return a.svg(); }, 'CD audio is sampled at $44.1$ kHz. Hearing ends near $20$ kHz, so a $4.1$ kHz guard band remains.'],
+      return a.svg(); }, 'CD audio is sampled at $44.1$ kHz. Hearing ends near $20$ kHz.'],
     [()=>{ const a=P.Axes(EXO({xr:[-12,12],yr:[-0.1,1.3],xlabel:'f\\;(\\text{kHz})',ylabel:'G_\\delta(f)',
         xticksOverride:[-8,-3.4,3.4,8],ytickfmt:()=>''}));
       const band = c => [1,-1].forEach(s=>a.poly([[c+0.3*s,0],[c+0.9*s,1],[c+2.2*s,0.62],[c+3.4*s,0]],{color:C.mid,width:2.2}));
       for(const c of [-16,-8,0,8,16]) band(c);
-      return a.svg(); }, 'Telephone speech is filtered to $3.4$ kHz and sampled at $8$ kHz, which leaves a $1.2$ kHz guard band.',
+      return a.svg(); }, 'Telephone speech is filtered to $3.4$ kHz and sampled at $8$ kHz.',
       {items:[
         {label:'$f_s=8$ kHz', sound:()=>speech('apollo11', 1)},
         {label:'$f_s=2$ kHz, no filter', sound:()=>speech('apollo11', 4)},
@@ -17679,12 +17679,12 @@ const REAL_SAMPLING = realGallery({ id:'m1-real-sampling', nav:'Sampling rates a
       const pts=[]; for(let i=0;i<=1200;i++){ const f=60*i/1200; pts.push([f, f-24*Math.round(f/24)]); }
       for(let i=1;i<pts.length;i++) if(Math.abs(pts[i][1]-pts[i-1][1])<5) a.poly([pts[i-1],pts[i]],{color:C.mid,width:2.2});
       a.point(20,-4,{color:C.err,r:4.5});
-      return a.svg(); }, 'Film samples at $24$ frames a second. A spoke pattern repeating $20$ times a second appears to turn backwards at $4$ a second.'],
+      return a.svg(); }, 'At $24$ frames a second, spokes repeating at $20$ Hz appear to turn backwards at $4$ Hz.'],
     [()=>{ const beat = t => { const u=((t%0.8)+0.8)%0.8, G=(c,w,h)=>h*Math.exp(-(((u-c)/w)**2));
         return G(0.10,0.025,0.12)+G(0.20,0.010,-0.10)+G(0.23,0.012,1.0)+G(0.26,0.012,-0.22)+G(0.45,0.040,0.30); };
       const a=P.Axes(EXO({xr:[0,1.6],yr:[-0.4,1.2],xlabel:'t\\;(\\text{s})',ylabel:'v(t)\\;(\\text{mV})',xtarget:5}));
       a.curve(beat,{color:C.in,n:1600});
-      return a.svg(); }, 'An electrocardiograph samples at $500$ Hz. The diagnostic band ends near $150$ Hz, below $f_s/2=250$ Hz.']
+      return a.svg(); }, 'An electrocardiograph samples at $500$ Hz. Its band ends near $150$ Hz.']
   ],
   notes:[
     {t:'note', kind:'def', head:'Rate from the band', html:'Each system samples above twice its highest frequency. A filter before the sampler removes anything above $f_s/2$.'},
@@ -22845,7 +22845,7 @@ REAL_MATCHED,
       note:'Both bits use the same shape. The number $s_m$ carries the bit.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Polar NRZ', tex:'\\begin{aligned}s_1(t)&=+A\\sqrt{T_b}\\cdot\\frac{1}{\\sqrt{T_b}}=+A\\\\[4pt]s_0(t)&=-A\\sqrt{T_b}\\cdot\\frac{1}{\\sqrt{T_b}}=-A\\end{aligned}',
-        note:'Take $s_1=+A\\sqrt{T_b}$ and $s_0=-A\\sqrt{T_b}$. The $\\sqrt{T_b}$ cancels. One waveform is the negative of the other: the signalling is antipodal.'}]},
+        note:'The $\\sqrt{T_b}$ cancels. One waveform is the negative of the other, so the signalling is antipodal.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Energy per bit', tex:'\\begin{aligned}E_b&=\\int_0^{T_b}s_1^{2}(t)\\,dt=\\int_0^{T_b}A^{2}\\,dt\\\\&=A^{2}T_b\\end{aligned}',
         note:'So $A\\sqrt{T_b}=\\sqrt{E_b}$, and the two numbers are $s_1=+\\sqrt{E_b}$ and $s_0=-\\sqrt{E_b}$.'}]},
@@ -22940,13 +22940,13 @@ REAL_MATCHED,
       caption:'One noisy bit with $s_m=+1$. Step through the input, the output and its sample at $t=T_b$. The dashed line is the signal part. Raise $N_0$ and $n$ grows as $\\sqrt{N_0}$.'}
   ], right:[
     {t:'eq', label:'Step 1 · sample at $t=T_b$', tex:'y(T_b)=\\int_0^{T_b}s_m\\psi(\\tau)\\,\\psi(\\tau)\\,d\\tau+n(T_b)',
-      note:'Put $t=T_b$. Then $\\psi\\bigl(T_b-(T_b-\\tau)\\bigr)=\\psi(\\tau)$: the reversal and the delay cancel.'},
+      note:'At $t=T_b$, $\\psi\\bigl(T_b-(T_b-\\tau)\\bigr)=\\psi(\\tau)$. The reversal and the delay cancel.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 2 · use unit energy', tex:'\\begin{aligned}y(T_b)&=s_m\\underbrace{\\int_0^{T_b}\\psi^{2}(\\tau)\\,d\\tau}_{=1}+n(T_b)\\\\&=s_m\\cdot1+n(T_b)\\end{aligned}',
-        note:'$s_m$ leaves the integral. The rest is the energy of $\\psi$, which is $1$.'}]},
+        note:'$s_m$ leaves the integral, and the energy of $\\psi$ is $1$.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Key result · the demodulator output', key:true, result:true, tex:'y=s_m+n,\\qquad n=\\int_0^{T_b}w(\\tau)\\,\\psi(\\tau)\\,d\\tau',
-        note:'The waveform has become one number. $n=n(T_b)$ is random, with a new value on every bit.'}]},
+        note:'The waveform is now one number. $n=n(T_b)$ changes from bit to bit.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'$E_b=4$ mJ, bit $0$, $n=0.01$.<div class="nsep"></div>What is $y$?',
         ask:{key:'m2-demod', choices:['$-0.073$','$-0.053$','$+0.053$'], answer:1,
@@ -23090,13 +23090,13 @@ REAL_MATCHED,
       caption:'Step through: the band where white noise is correlated narrows to the line $t=u$. On that line $\\psi(t)\\psi(u)=\\psi^{2}(t)=1/T_b$, whatever the sign pattern of $\\psi$.'}
   ], right:[
     {t:'eq', label:'Step 3 · white noise', tex:'\\begin{aligned}E[w(t)w(u)]&=R_w(t-u)\\\\&=\\frac{N_0}{2}\\,\\delta(t-u)\\end{aligned}',
-      note:'The mean of $w(t)w(u)$ is the autocorrelation of $w$. For white noise it is an impulse at $t=u$.'},
+      note:'For white noise the autocorrelation is an impulse at $t=u$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 4 · sift and use unit energy', tex:'\\begin{aligned}E[n^{2}]&=\\int_0^{T_b}\\psi(t)\\int_0^{T_b}\\frac{N_0}{2}\\,\\delta(t-u)\\,\\psi(u)\\,du\\,dt\\\\&=\\frac{N_0}{2}\\int_0^{T_b}\\psi(t)\\underbrace{\\int_0^{T_b}\\psi(u)\\,\\delta(u-t)\\,du}_{=\\psi(t)}\\,dt\\\\&=\\frac{N_0}{2}\\underbrace{\\int_0^{T_b}\\psi^{2}(t)\\,dt}_{=1}\\\\&=\\frac{N_0}{2}\\end{aligned}',
-        note:'$\\delta$ is even, so $\\delta(t-u)=\\delta(u-t)$. The impulse sifts out $\\psi(t)$, and unit energy gives $N_0/2$.'}]},
+        note:'$\\delta$ is even. It sifts out $\\psi(t)$, and unit energy gives $N_0/2$.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Key result · the noise value', key:true, result:true, tex:'n\\sim\\mathcal{N}\\Bigl(0,\\ \\frac{N_0}{2}\\Bigr),\\qquad y\\sim\\mathcal{N}\\Bigl(s_m,\\ \\frac{N_0}{2}\\Bigr)',
-        note:'A linear operation on Gaussian noise gives a Gaussian value. Adding $s_m$ moves the mean only.'}]}
+        note:'A linear operation keeps noise Gaussian. Adding $s_m$ moves the mean only.'}]}
   ]}
 ]},
 
@@ -23206,10 +23206,10 @@ REAL_DEMOD,
   ], right:[
     {t:'eq', label:'Gaussian tail: $X\\sim\\mathcal{N}(\\mu,\\sigma^{2})$', key:true, tex:'\\begin{aligned}P(X>\\lambda)&=Q\\!\\left(\\frac{\\lambda-\\mu}{\\sigma}\\right)\\\\P(X<\\lambda)&=1-P(X>\\lambda)=1-Q\\!\\left(\\frac{\\lambda-\\mu}{\\sigma}\\right)\\\\Q(x)&=1-Q(-x)\\end{aligned}'},
     {t:'eq', label:'Case I: $s_0$ sent, $y>\\lambda$', tex:'\\begin{aligned}P(\\text{err}\\mid s_0)=P(y>\\lambda\\mid s_0)&=\\int_{\\lambda}^{\\infty}f_Y(y\\mid s_0)\\,dy\\\\&=\\int_{\\lambda}^{\\infty}\\frac{1}{\\sqrt{\\pi N_0}}\\,e^{-(y+\\sqrt{E_b})^{2}/N_0}\\,dy\\\\&=Q\\!\\left(\\frac{\\lambda-\\mu_0}{\\sigma}\\right)=Q\\!\\left(\\frac{\\lambda+\\sqrt{E_b}}{\\sigma}\\right)\\end{aligned}',
-      note:'The receiver decides $s_1$ when $y>\\lambda$. Given $s_0$, $y$ is Gaussian with mean $\\mu_0=-\\sqrt{E_b}$ and deviation $\\sigma=\\sqrt{N_0/2}$. The Gaussian tail rule gives $Q\\bigl((\\lambda-\\mu_0)/\\sigma\\bigr)$.'},
+      note:'Given $s_0$, $y$ is Gaussian with mean $\\mu_0=-\\sqrt{E_b}$ and deviation $\\sigma=\\sqrt{N_0/2}$. Apply the Gaussian tail.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Case II: $s_1$ sent, $y<\\lambda$', tex:'\\begin{aligned}P(\\text{err}\\mid s_1)=P(y<\\lambda\\mid s_1)&=\\int_{-\\infty}^{\\lambda}f_Y(y\\mid s_1)\\,dy\\\\&=1-Q\\!\\left(\\frac{\\lambda-\\mu_1}{\\sigma}\\right)=1-Q\\!\\left(\\frac{\\lambda-\\sqrt{E_b}}{\\sigma}\\right)\\end{aligned}',
-        note:'The receiver decides $s_0$ when $y<\\lambda$. Given $s_1$ the mean is $\\mu_1=+\\sqrt{E_b}$. The tail below $\\lambda$ is $1-Q\\bigl((\\lambda-\\mu_1)/\\sigma\\bigr)$.'}]}
+        note:'Given $s_1$ the mean is $\\mu_1=+\\sqrt{E_b}$. The tail below $\\lambda$ is one minus the tail above it.'}]}
   ]}
 ]},
 
@@ -24380,8 +24380,8 @@ function figInner(v){
   if(o1 > 0.5){ b.note(2.12, 1.1, '\\mathbf{x}=(2,1)', {tex:true, fs:15, color:C.in, anchor:'start'});
     b.note(1.12, -1.2, '\\mathbf{y}=(1,-1)', {tex:true, fs:15, color:C.in, anchor:'start'}); }
   if(op(2) > 0.5) b.note(2.4, 0.4, '\\mathbf{x}\\cdot\\mathbf{y}=2-1=1', {tex:true, fs:15, color:C.mid, anchor:'start'});
-  return stack(560, [[row(135, [[small(X,'x(t)',C.in,[-1.5,2.5],[-1,1,2],135),280],[small(Y,'y(t)',C.in,[-1.5,2.5],[-1,1,2],135),280]]),135],
-    [row(120, [[small(HALF1,'\\psi_1(t)',C.h,[-0.4,1.5],[0,1],120,true),280],[small(HALF2,'\\psi_2(t)',C.h,[-0.4,1.5],[0,1],120,true),280]]),120],[b.svg(),200]]);
+  return stack(560, [[row(122, [[small(X,'x(t)',C.in,[-1.5,2.5],[-1,1,2],122),280],[small(Y,'y(t)',C.in,[-1.5,2.5],[-1,1,2],122),280]]),122],
+    [row(108, [[small(HALF1,'\\psi_1(t)',C.h,[-0.4,1.5],[0,1],108,true),280],[small(HALF2,'\\psi_2(t)',C.h,[-0.4,1.5],[0,1],108,true),280]]),108],[b.svg(),200]]);
 }
 
 /* Two points of energy 2: s1 fixed at (1,1), s2 turned by the slider. */

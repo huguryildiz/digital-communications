@@ -306,8 +306,8 @@ function figInner(v){
   if(o1 > 0.5){ b.note(2.12, 1.1, '\\mathbf{x}=(2,1)', {tex:true, fs:15, color:C.in, anchor:'start'});
     b.note(1.12, -1.2, '\\mathbf{y}=(1,-1)', {tex:true, fs:15, color:C.in, anchor:'start'}); }
   if(op(2) > 0.5) b.note(2.4, 0.4, '\\mathbf{x}\\cdot\\mathbf{y}=2-1=1', {tex:true, fs:15, color:C.mid, anchor:'start'});
-  return stack(560, [[row(135, [[small(X,'x(t)',C.in,[-1.5,2.5],[-1,1,2],135),280],[small(Y,'y(t)',C.in,[-1.5,2.5],[-1,1,2],135),280]]),135],
-    [row(120, [[small(HALF1,'\\psi_1(t)',C.h,[-0.4,1.5],[0,1],120,true),280],[small(HALF2,'\\psi_2(t)',C.h,[-0.4,1.5],[0,1],120,true),280]]),120],[b.svg(),200]]);
+  return stack(560, [[row(122, [[small(X,'x(t)',C.in,[-1.5,2.5],[-1,1,2],122),280],[small(Y,'y(t)',C.in,[-1.5,2.5],[-1,1,2],122),280]]),122],
+    [row(108, [[small(HALF1,'\\psi_1(t)',C.h,[-0.4,1.5],[0,1],108,true),280],[small(HALF2,'\\psi_2(t)',C.h,[-0.4,1.5],[0,1],108,true),280]]),108],[b.svg(),200]]);
 }
 
 /* Two points of energy 2: s1 fixed at (1,1), s2 turned by the slider. */
