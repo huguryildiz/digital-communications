@@ -202,7 +202,7 @@ def build():
   </div>
   <p class="bignum">7</p>
  </div>
- <div class="cv-band"><p><b>Lecture Notes</b> &nbsp;·&nbsp; sampling, quantization, PCM and line codes</p></div>
+ <div class="cv-band"><p><b>Dr. Huseyin Ugur Yildiz</b> &nbsp;·&nbsp; sampling, quantization, PCM and line codes</p></div>
  <aside>Cover of the Chapter 7 deck.</aside>
 </section>
 ''')

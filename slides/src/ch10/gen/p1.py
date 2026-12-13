@@ -14,7 +14,7 @@ def build():
   </div>
   <p class="bignum">10</p>
  </div>
- <div class="cv-band"><p><b>Lecture Slides</b> &nbsp;·&nbsp; entropy, source coding, channel capacity and the Shannon limit</p></div>
+ <div class="cv-band"><p><b>Dr. Huseyin Ugur Yildiz</b> &nbsp;·&nbsp; entropy, source coding, channel capacity and the Shannon limit</p></div>
  <aside>Cover of the Chapter 10 deck.</aside>
 </section>
 ''')

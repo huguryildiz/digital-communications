@@ -5,7 +5,7 @@ Published Claude Slides deck: one cover slide that links to the five chapter dec
 | Field | Value |
 | --- | --- |
 | Slug | `48f1f151-6a28-45d0-9439-e55edc5f770a` |
-| Version | `1797188433-6216` |
+| Version | `1797193313-bf1c` |
 | URL | https://claude.ai/artifact/A1SU6bqohaGZ3PVU58izXb |
 | Slides | 1 |
 | Files | 3 (`project/deck.json`, `project/deck.css`, `project/slides/cover.html`) |
