@@ -1,0 +1,127 @@
+
+<section class="slide" data-p="">
+ <div class="hd" data-s="Binary Modulation" data-t="Binary phase-shift keying (BPSK)"></div>
+ <div class="stage">
+  <p class="lead">BPSK sends bit 1 as a burst of carrier and bit 0 as the same burst shifted by half a cycle, a phase of π.</p>
+  <div class="tile M f" style="font-size:42px;margin:30px 0 14px">s_1(t)=\sqrt{\frac{2E_b}{T_b}}\cos(2\pi f_c t),\qquad 0\le t\le T_b</div>
+  <div class="tile M f" style="font-size:42px;margin:0 0 26px">s_0(t)=\sqrt{\frac{2E_b}{T_b}}\cos(2\pi f_c t+\B{\pi})=-\sqrt{\frac{2E_b}{T_b}}\cos(2\pi f_c t)</div>
+  <div class="f"><div class="M" style="font-size:34px;margin:0">E_b:\ \text{energy per bit}\qquad T_b:\ \text{bit duration}\qquad f_c:\ \text{carrier frequency},\ f_cT_b=1,2,\dots</div>
+  <p class="ann" style="margin-top:10px">a phase shift of π only flips the sign: the two signals are negatives of each other</p></div>
+ </div>
+ <aside>BPSK signal pair. The second form of s0 uses cos(x + π) = −cos x.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd" data-s="Binary Modulation" data-t="Energy of a carrier burst" data-st="Derivation: why a whole number of carrier cycles is chosen"></div>
+ <div class="stage">
+  <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:38px;margin:0">\int_0^{T_b}s_1^2(t)\,dt=\frac{2E_b}{T_b}\int_0^{T_b}\cos^2(2\pi f_c t)\,dt</div><p class="ann" style="margin-top:6px">energy is the integral of the squared signal over one bit</p></div></div>
+  <div class="nstep f" style="margin-top:12px"><span class="n">2</span><div><div class="M" style="font-size:38px;margin:0">=\frac{2E_b}{T_b}\left[\frac{T_b}{2}+\frac{1}{2}\int_0^{T_b}\cos(4\pi f_c t)\,dt\right]</div><p class="ann" style="margin-top:6px">identity cos²x = (1 + cos 2x)/2</p></div></div>
+  <div class="nstep f" style="margin-top:12px"><span class="n">3</span><div><div class="M" style="font-size:38px;margin:0">\int_0^{T_b}\cos(4\pi f_c t)\,dt=\frac{\sin(4\pi f_cT_b)}{4\pi f_c}=0\quad\text{when } f_cT_b=1,2,\dots</div><p class="ann" style="margin-top:6px">the sine of a whole multiple of 2π is zero</p></div></div>
+  <div class="nstep f" style="margin-top:12px"><span class="n">4</span><div><div class="M" style="font-size:38px;margin:0">\int_0^{T_b}s_1^2(t)\,dt=\frac{2E_b}{T_b}\cdot\frac{T_b}{2}=\R{E_b}</div><p class="ann" style="margin-top:6px">the amplitude √(2E<sub>b</sub>/T<sub>b</sub>) is chosen so that each bit carries energy E<sub>b</sub>; the same holds for s₀</p></div></div>
+ </div>
+ <aside>Derivation, added. The double-frequency term vanishes whenever 2 f_c T_b is an integer; otherwise it is at most 1/(4 pi f_c), negligible when f_c is much larger than 1/T_b.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd" data-s="Binary Modulation" data-t="BPSK waveform"></div>
+ <div class="stage" style="align-items:center">
+  <svg data-fig="bpskWave" width="1640" height="350" viewBox="0 0 1640 350" aria-label="BPSK waveform for bits 1 0 1 0: the carrier phase flips by pi at each change of bit"></svg>
+  <p class="ann" style="margin-top:20px;font-size:34px">Bits 1 0 1 0, three carrier cycles per bit, amplitude normalized to 1. Each change of bit flips the carrier upside down; the amplitude never changes.</p>
+ </div>
+ <aside>BPSK waveform for the bit sequence 1 0 1 0.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd" data-s="Binary Modulation" data-t="BPSK in signal space"></div>
+ <div class="stage" style="justify-content:flex-start">
+  <div style="display:flex;gap:60px;align-items:center">
+   <p class="lead" style="font-size:36px;flex:none">One basis function:</p>
+   <div class="tile M" style="font-size:36px;margin:0">\psi(t)=\sqrt{\frac{2}{T_b}}\cos(2\pi f_c t),\quad 0\le t\le T_b</div>
+  </div>
+  <div class="M f" style="font-size:40px;margin:26px 0 0">s_1(t)=+\sqrt{E_b}\,\psi(t),\qquad s_0(t)=-\sqrt{E_b}\,\psi(t),\qquad d=\lVert \bar{s}_1-\bar{s}_0\rVert=\R{2\sqrt{E_b}}</div>
+  <div class="f" style="display:grid;grid-template-columns:1100px 1fr;gap:40px;align-items:center;margin-top:24px">
+   <svg data-fig="bpskConst" width="1100" height="230" viewBox="0 0 1100 230" aria-label="BPSK constellation: s0 at minus square root of Eb, s1 at plus square root of Eb, decision line at zero"></svg>
+   <div><p class="lead" style="font-size:34px">Correlator output r = ∫ r(t)ψ(t) dt over one bit. Equal priors: the threshold is the midpoint, 0.</p>
+   <p class="ann" style="margin-top:10px">r &gt; 0: decide s₁ (bit 1)<br>r &lt; 0: decide s₀ (bit 0)</p></div>
+  </div>
+ </div>
+ <aside>BPSK constellation: two antipodal points on one axis.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd" data-s="Binary Modulation" data-t="Error probability of BPSK" data-st="Derivation"></div>
+ <div class="stage">
+  <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:36px;margin:0">P(e\,|\,s_0)=P\big(-\sqrt{E_b}+n>0\big)=P\big(n>\sqrt{E_b}\big)</div><p class="ann" style="margin-top:4px">r = −√E<sub>b</sub> + n; an error happens when r crosses the threshold 0</p></div></div>
+  <div class="nstep f" style="margin-top:16px"><span class="n">2</span><div><div class="M" style="font-size:36px;margin:0">=Q\!\left(\frac{\sqrt{E_b}}{\sqrt{N_0/2}}\right)=Q\!\left(\sqrt{\frac{2E_b}{N_0}}\right)</div><p class="ann" style="margin-top:4px">n ~ N(0, N₀/2): divide the distance to the threshold by the standard deviation</p></div></div>
+  <div class="nstep f" style="margin-top:16px"><span class="n">3</span><div><div class="M" style="font-size:36px;margin:0">P(e\,|\,s_1)=P\big(n<-\sqrt{E_b}\big)=Q\!\left(\sqrt{\frac{2E_b}{N_0}}\right)</div><p class="ann" style="margin-top:4px">the Gaussian density is symmetric: P(n &lt; −a) = P(n &gt; a)</p></div></div>
+  <div class="nstep f" style="margin-top:16px"><span class="n">4</span><div><div class="M" style="font-size:36px;margin:0">P_e=\tfrac12 P(e|s_0)+\tfrac12 P(e|s_1)=\R{Q\!\left(\sqrt{\frac{2E_b}{N_0}}\right)}</div><p class="ann" style="margin-top:4px">equal priors; check: d²/(2N₀) = 2E<sub>b</sub>/N₀, the two-point rule. Binary antipodal pulse-amplitude modulation (PAM) has the same P<sub>e</sub>.</p></div></div>
+ </div>
+ <aside>Derivation of the BPSK error probability from the Gaussian tail.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd" data-s="Binary Modulation" data-t="Where the BPSK errors come from"></div>
+ <div class="stage" style="align-items:center">
+  <svg data-fig="bpskPdf" width="1180" height="460" viewBox="0 0 1180 460" aria-label="Two Gaussian densities of the correlator output centred at minus and plus square root of Eb, threshold at zero, the tails beyond zero shaded as error probabilities"></svg>
+  <p class="ann" style="margin-top:16px;font-size:32px">Each shaded tail is one conditional error probability. A larger E<sub>b</sub>/N₀ moves the peaks apart or narrows them, and both tails shrink.</p>
+  <p class="ann f" style="margin-top:8px;font-size:32px">Limit case: as E<sub>b</sub>/N₀ → 0, P<sub>e</sub> → Q(0) = 1/2, the same as guessing.</p>
+ </div>
+ <aside>Picture of the two conditional densities and the threshold.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd" data-s="Binary Modulation" data-t="BPSK transmitter and receiver"></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:960px 1fr;gap:40px;align-items:center">
+   <svg data-fig="bpskTRx" width="960" height="500" viewBox="0 0 960 500" aria-label="BPSK transmitter: bits to a polar non-return-to-zero (NRZ) encoder, multiplied by the carrier. Receiver: received signal multiplied by the carrier, integrated over one bit, compared with zero"></svg>
+   <div>
+    <p class="lead f" style="font-size:32px">The receiver needs a copy of the carrier with the <span class="term">same phase</span>: <b>coherent detection</b>.</p>
+    <div class="M f" style="font-size:34px;margin:18px 0 6px">r(t)=\pm\sqrt{\tfrac{2E_b}{T_b}}\cos(2\pi f_ct+\theta)+n(t)</div>
+    <p class="ann f">θ: phase offset from the propagation delay or poor synchronization</p>
+    <div class="M f" style="font-size:34px;margin:18px 0 6px">r=\pm\sqrt{E_b}\,\cos\theta+n</div>
+    <p class="ann f">correlating with the local carrier scales the distance by |cos θ|; at θ = 90° the bits cannot be told apart, and for cos θ &lt; 0 the decisions flip, so P<sub>e</sub> = Q(√(2E<sub>b</sub>/N₀) cos θ) &gt; ½</p>
+   </div>
+  </div>
+ </div>
+ <aside>BPSK transmitter and coherent correlator receiver. The cos θ step uses the same product-to-sum identity as the energy derivation.</aside>
+</section>
+
+<section class="slide tint" data-p="">
+ <div class="hd" data-s="Binary Modulation" data-t="A BPSK link with units" data-st="Extra example"></div>
+ <div class="ex">
+  <div class="panel">
+   <div class="ph"><p class="gt">EXTRA EXAMPLE</p></div>
+   <p class="gx">A BPSK signal reaches the receiver with carrier amplitude 1 mV (on a 1 Ω load). The bit rate is 1 Mb/s and the noise has N₀ = 5 × 10⁻¹⁴ W/Hz.</p>
+   <p class="q on"><b>(a)</b> Find the energy per bit.</p>
+   <p class="q on"><b>(b)</b> Find E<sub>b</sub>/N₀ in dB.</p>
+   <p class="q on"><b>(c)</b> Find the bit error probability.</p>
+  </div>
+  <div class="solv">
+   <div class="srow"><p>SOLUTION</p></div>
+   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:38px;margin:0">E_b=\frac{a^2T_b}{2}=\frac{(10^{-3})^2(10^{-6})}{2}=5\times10^{-13}\ \text{J}</div><p class="ann" style="margin-top:4px">amplitude a = √(2E<sub>b</sub>/T<sub>b</sub>); T<sub>b</sub> = 1/R<sub>b</sub> = 1 μs</p></div></div>
+   <div class="nstep f" style="margin-top:22px"><span class="n">2</span><div><div class="M" style="font-size:38px;margin:0">\frac{E_b}{N_0}=\frac{5\times10^{-13}}{5\times10^{-14}}=10\ \to\ 10\ \text{dB}</div><p class="ann" style="margin-top:4px">J divided by W/Hz = W·s is a pure number</p></div></div>
+   <div class="nstep f" style="margin-top:22px"><span class="n">3</span><div><div class="M" style="font-size:38px;margin:0">P_e=Q(\sqrt{20})=Q(4.47)\approx\R{3.9\times10^{-6}}</div><p class="ann" style="margin-top:4px">BPSK result; about 4 wrong bits in every million</p></div></div>
+  </div>
+ </div>
+ <aside>Extra example, added. Q(4.472) = 3.87e-6.</aside>
+</section>
+
+<section class="slide tint" data-p="">
+ <div class="hd" data-s="Binary Modulation" data-t="SNR needed for a target error rate" data-st="Extra example"></div>
+ <div class="ex">
+  <div class="panel">
+   <div class="ph"><p class="gt">EXTRA EXAMPLE</p></div>
+   <p class="gx">A BPSK link must reach a bit error probability of 10⁻⁶.</p>
+   <p class="q on"><b>(a)</b> Find the smallest E<sub>b</sub>/N₀, as a ratio and in dB.</p>
+   <p class="q on"><b>(b)</b> How much more E<sub>b</sub>/N₀ does 10⁻⁶ need than 10⁻⁵?</p>
+  </div>
+  <div class="solv">
+   <div class="srow"><p>SOLUTION</p></div>
+   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:38px;margin:0">Q(x)=10^{-6}\ \Rightarrow\ x\approx4.753</div><p class="ann" style="margin-top:4px">invert the Q-function (table or calculator)</p></div></div>
+   <div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><div class="M" style="font-size:38px;margin:0">\frac{E_b}{N_0}=\frac{4.753^2}{2}=11.3\ \to\ \R{10.5\ \text{dB}}</div><p class="ann" style="margin-top:4px">√(2E<sub>b</sub>/N₀) = 4.753: square, divide by 2, then 10 log₁₀</p></div></div>
+   <div class="nstep f" style="margin-top:18px"><span class="n">3</span><div><div class="M" style="font-size:38px;margin:0">10^{-5}:\ x\approx4.265,\ \ \frac{E_b}{N_0}=9.09\to9.6\ \text{dB}</div><p class="ann" style="margin-top:4px">factor 11.3/9.09 ≈ 1.24, only 0.9 dB for ten times fewer errors</p></div></div>
+   <p class="ann f" style="margin-top:14px;color:#C8102E">Common error: setting Q(E<sub>b</sub>/N₀) = 10⁻⁶. The argument is √(2E<sub>b</sub>/N₀), a ratio, not dB.</p>
+  </div>
+ </div>
+ <aside>Extra example, added. Inverse Q values 4.7534 and 4.2649.</aside>
+</section>

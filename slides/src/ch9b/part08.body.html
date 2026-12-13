@@ -1,0 +1,201 @@
+
+<section class="slide dark" data-p="">
+ <div class="op" data-n="6" data-t="Quadrature Amplitude Modulation" data-g="Signal set|Average energy|Error probability, two ways|16-QAM example"></div>
+ <aside>Section 6: M-QAM.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd" data-s="M-QAM" data-t="The M-QAM signal set"></div>
+ <div class="stage" style="justify-content:flex-start">
+  <p class="lead" style="font-size:34px">M-QAM keys the amplitudes of two carriers in quadrature (90° apart: cos and sin) at the same time.</p>
+  <div class="result M f" style="font-size:38px;margin:18px 0 12px">s_i(t)=\sqrt{\frac{2E_0}{T_s}}\,a_i\cos(2\pi f_ct)+\sqrt{\frac{2E_0}{T_s}}\,b_i\sin(2\pi f_ct),\quad 0\le t\le T_s</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start">
+   <div class="f">
+    <div class="M" style="font-size:32px;margin:0">a_i,\,b_i\in\{\pm1,\pm3,\dots,\pm(L-1)\},\qquad L=\sqrt{M}</div>
+    <p class="ann" style="margin-top:6px">square QAM: L even (M = 4, 16, 64, …); a<sub>i</sub> and b<sub>i</sub> are chosen independently, every pair occurs once, M = L² points</p>
+    <p class="ann" style="margin-top:6px">E₀ sets the scale: √E₀ is half the spacing of neighbouring coordinates (often E₀ = 1)</p>
+    <p class="ann" style="margin-top:6px">f<sub>c</sub>T<sub>s</sub> is an integer</p>
+   </div>
+   <div class="f">
+    <div class="M" style="font-size:30px;margin:0">\text{4-QAM: }\begin{bmatrix}(-1,1)&(1,1)\\(-1,-1)&(1,-1)\end{bmatrix}</div>
+    <div class="M" style="font-size:26px;margin:10px 0 0">\text{16-QAM: }\begin{bmatrix}(-3,3)&(-1,3)&(1,3)&(3,3)\\(-3,1)&(-1,1)&(1,1)&(3,1)\\(-3,-1)&(-1,-1)&(1,-1)&(3,-1)\\(-3,-3)&(-1,-3)&(1,-3)&(3,-3)\end{bmatrix}</div>
+   </div>
+  </div>
+  <p class="lead f" style="font-size:30px;margin-top:14px;color:#C8102E">Each axis is an L-ary ASK: M-QAM is a two-dimensional ASK.</p>
+ </div>
+ <aside>M-QAM signal set, the coordinate pairs for 4- and 16-QAM.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd" data-s="M-QAM" data-t="M-QAM in signal space"></div>
+ <div class="stage" style="align-items:center">
+  <div style="display:flex;gap:30px;align-items:center">
+   <div class="tile M" style="font-size:34px;margin:0">\psi_1=\sqrt{\tfrac{2}{T_s}}\cos(2\pi f_ct),\ \ \psi_2=\sqrt{\tfrac{2}{T_s}}\sin(2\pi f_ct)</div>
+   <div class="tile M f" style="font-size:34px;margin:0">\bar{s}_i=\big[\sqrt{E_0}\,a_i,\ \sqrt{E_0}\,b_i\big]</div>
+  </div>
+  <svg class="f" data-fig="qamConst" width="1640" height="600" viewBox="0 0 1640 600" style="width:1400px;height:512px;margin-top:4px" aria-label="Square constellations of 4-, 16- and 64-QAM with decision lines halfway between neighbouring coordinates, Gray labels on 4- and 16-QAM"></svg>
+  <p class="ann f" style="margin-top:2px">green: decision lines; ticks in units of √E₀; Gray labels: first bits from the column, last bits from the row. Uses: 16-QAM in telephone modems, 64-QAM in IEEE 802.11a/g (54 Mb/s), cable modems and LTE.</p>
+ </div>
+ <aside>M-QAM constellations. 16-QAM is used in telephone modems; 64-QAM in IEEE 802.11a/g, cable modems and LTE. Labels are Gray coded: first bits by column, last bits by row.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd" data-s="M-QAM" data-t="Average energy of M-QAM" data-st="Derivation by counting coordinates"></div>
+ <div class="stage">
+  <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:36px;margin:0">E_i=\lVert\bar{s}_i\rVert^2=E_0\,(a_i^2+b_i^2)\ \Rightarrow\ E_{s,\mathrm{av}}=\frac{E_0}{M}\Big[\sum_{i=1}^{M}a_i^2+\sum_{i=1}^{M}b_i^2\Big]</div><p class="ann" style="margin-top:4px">energy is the squared length; average over the M equally likely points</p></div></div>
+  <div class="nstep f" style="margin-top:10px"><span class="n">2</span><div><div class="M" style="font-size:36px;margin:0">\sum_{i=1}^{M}a_i^2=\sum_{i=1}^{M}b_i^2=L\cdot 2\sum_{k=1}^{L/2}(2k-1)^2</div><p class="ann" style="margin-top:4px">a fixed value of a<sub>i</sub> appears once in every row (L points), a fixed b<sub>i</sub> once in every column; ± counts twice</p></div></div>
+  <div class="nstep f" style="margin-top:10px"><span class="n">3</span><div><div class="M" style="font-size:36px;margin:0">E_{s,\mathrm{av}}=\frac{4L\,E_0}{L^2}\sum_{k=1}^{L/2}(2k-1)^2=\frac{4E_0}{L}\cdot\frac{L(L^2-1)}{6}</div><p class="ann" style="margin-top:4px">M = L²; the sum of odd squares is L(L² − 1)/6 (next slide)</p></div></div>
+  <div class="nstep f" style="margin-top:10px"><span class="n">4</span><div><div class="M" style="font-size:36px;margin:0">E_{s,\mathrm{av}}=\frac{2E_0(L^2-1)}{3}=\R{\frac{2(M-1)E_0}{3}}</div><p class="ann" style="margin-top:4px">the same result comes from one quadrant: it holds M/4 points and the same average</p></div></div>
+ </div>
+ <aside>Derivation of the average energy of M-QAM by counting how often each coordinate value occurs.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd" data-s="M-QAM" data-t="Sum of the first odd squares" data-st="Derivation"></div>
+ <div class="stage">
+  <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:38px;margin:0">\sum_{k=1}^{\alpha}(2k-1)^2=4\sum_{k=1}^{\alpha}k^2-4\sum_{k=1}^{\alpha}k+\sum_{k=1}^{\alpha}1,\qquad \alpha=\tfrac{L}{2}</div><p class="ann" style="margin-top:4px">expand (2k − 1)² = 4k² − 4k + 1</p></div></div>
+  <div class="nstep f" style="margin-top:16px"><span class="n">2</span><div><div class="M" style="font-size:38px;margin:0">=\frac{4\alpha(\alpha+1)(2\alpha+1)}{6}-\frac{4\alpha(\alpha+1)}{2}+\alpha=\frac{2\alpha(\alpha+1)(2\alpha+1)-6\alpha(\alpha+1)+3\alpha}{3}</div><p class="ann" style="margin-top:4px">the three standard sums, over a common denominator 3</p></div></div>
+  <div class="nstep f" style="margin-top:16px"><span class="n">3</span><div><div class="M" style="font-size:38px;margin:0">=\frac{\alpha\,\big[4\alpha^2+6\alpha+2-6\alpha-6+3\big]}{3}=\frac{\alpha(4\alpha^2-1)}{3}</div><p class="ann" style="margin-top:4px">take α out and multiply out the bracket</p></div></div>
+  <div class="nstep f" style="margin-top:16px"><span class="n">4</span><div><div class="M" style="font-size:38px;margin:0">=\frac{(L/2)(L^2-1)}{3}=\R{\frac{L(L^2-1)}{6}}</div><p class="ann" style="margin-top:4px">put α = L/2; check L = 4: 1 + 9 = 10 = 4 · 15/6</p></div></div>
+ </div>
+ <aside>Derivation of the sum of odd squares used for the QAM energy.</aside>
+</section>
+
+<section class="slide tint" data-p="">
+ <div class="hd" data-s="M-QAM" data-t="Average energy of 4-QAM and 16-QAM" data-st="Example"></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:540px 1fr;gap:40px;align-items:center">
+   <svg data-fig="qamRing" width="540" height="560" viewBox="0 0 540 560" aria-label="16-QAM points labelled with their energies: 2 E0 for the four inner points, 10 E0 for the eight edge points, 18 E0 for the four corners"></svg>
+   <div>
+    <div class="panel" style="padding:20px 30px;margin-bottom:18px"><div class="ph"><p class="gt">EXAMPLE</p></div><p class="gx">Find E<sub>s,av</sub> of 4-QAM and 16-QAM point by point and compare with 2(M − 1)E₀/3.</p></div>
+    <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:34px;margin:0">\text{4-QAM: }E_i=(1^2+1^2)E_0=2E_0\ \forall i\Rightarrow E_{s,\mathrm{av}}=2E_0=\tfrac{2\cdot3}{3}E_0</div><p class="ann" style="margin-top:4px">all four points lie at (±√E₀, ±√E₀), written (±1, ±1) in units of √E₀</p></div></div>
+    <div class="nstep f" style="margin-top:14px"><span class="n">2</span><div><div class="M" style="font-size:34px;margin:0">\text{16-QAM: }4\times2E_0,\ \ 8\times10E_0,\ \ 4\times18E_0</div><p class="ann" style="margin-top:4px">inner (±1, ±1), edge (±1, ±3) and (±3, ±1), corner (±3, ±3)</p></div></div>
+    <div class="nstep f" style="margin-top:14px"><span class="n">3</span><div><div class="M" style="font-size:34px;margin:0">E_{s,\mathrm{av}}=\frac{8+80+72}{16}E_0=\R{10E_0}=\frac{2\cdot15}{3}E_0</div><p class="ann" style="margin-top:4px">both agree with the formula; one quadrant gives the same: (2 + 10 + 10 + 18)/4 = 10</p></div></div>
+   </div>
+  </div>
+ </div>
+ <aside>Point-by-point energies of 4-QAM and 16-QAM.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd" data-s="M-QAM" data-t="Three kinds of points" data-st="Neighbour counts for the error probability"></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:620px 1fr;gap:40px;align-items:center">
+   <svg data-fig="qamNbr" width="620" height="580" viewBox="0 0 620 580" aria-label="16-QAM with corner points in red carrying 2 neighbours, edge points in blue carrying 3, interior points in green carrying 4"></svg>
+   <div>
+    <div class="tile f" style="margin-bottom:16px;border-left-color:#c8102e"><p class="lead" style="font-size:32px"><b style="color:#c8102e">4 corner points:</b> 2 neighbours at d<sub>min</sub></p></div>
+    <div class="tile f" style="margin-bottom:16px;border-left-color:#1f6fb8"><p class="lead" style="font-size:32px"><b style="color:#1f6fb8">4(L − 2) edge points:</b> 3 neighbours</p></div>
+    <div class="tile f" style="margin-bottom:16px;border-left-color:#0b7a4b"><p class="lead" style="font-size:32px"><b style="color:#0b7a4b">(L − 2)² interior points:</b> 4 neighbours</p></div>
+    <div class="M f" style="font-size:36px;margin:10px 0 0">d_{\min}=2\sqrt{E_0},\qquad \frac{d_{\min}^2}{2N_0}=\frac{2E_0}{N_0}</div>
+    <p class="ann f" style="margin-top:6px">check the count: 4 + 4(L − 2) + (L − 2)² = L² = M</p>
+   </div>
+  </div>
+ </div>
+ <aside>Classes of QAM points and their nearest-neighbour counts; the numbers on the figure are the counts.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd" data-s="M-QAM" data-t="Error probability by counting neighbours" data-st="Derivation, route 1"></div>
+ <div class="stage">
+  <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:36px;margin:0">P_{e,c}\approx2Q(\cdot),\quad P_{e,\mathrm{edge}}\approx3Q(\cdot),\quad P_{e,\mathrm{int}}\approx4Q(\cdot),\qquad Q(\cdot)=Q\Big(\sqrt{\tfrac{2E_0}{N_0}}\Big)</div><p class="ann" style="margin-top:4px">nearest-neighbour approximation for each class</p></div></div>
+  <div class="nstep f" style="margin-top:16px"><span class="n">2</span><div><div class="M" style="font-size:36px;margin:0">P_e\approx\frac1M\Big[4\cdot2+4(L-2)\cdot3+(L-2)^2\cdot4\Big]Q(\cdot)</div><p class="ann" style="margin-top:4px">average over equally likely points: number of points × neighbours</p></div></div>
+  <div class="nstep f" style="margin-top:16px"><span class="n">3</span><div><div class="M" style="font-size:36px;margin:0">8+12(L-2)+4(L-2)^2=4(L-2)(L+1)+8=4L^2-4L=4L(L-1)</div><p class="ann" style="margin-top:4px">take 4(L − 2) out of the last two terms, then multiply out</p></div></div>
+  <div class="nstep f" style="margin-top:16px"><span class="n">4</span><div><div class="M" style="font-size:36px;margin:0">P_e\approx\frac{4L(L-1)}{L^2}\,Q(\cdot)=\R{\frac{4(\sqrt M-1)}{\sqrt M}\,Q\Big(\sqrt{\tfrac{2E_0}{N_0}}\Big)}</div><p class="ann" style="margin-top:4px">M = L², L = √M</p></div></div>
+ </div>
+ <aside>Derivation of the M-QAM symbol error probability by counting nearest neighbours.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd" data-s="M-QAM" data-t="M-QAM error probability in terms of energy" data-st="Derivation"></div>
+ <div class="stage">
+  <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:36px;margin:0">E_{s,\mathrm{av}}=\frac{2(M-1)E_0}{3}\ \Rightarrow\ \frac{2E_0}{N_0}=\frac{3}{M-1}\cdot\frac{E_{s,\mathrm{av}}}{N_0}</div><p class="ann" style="margin-top:4px">solve the energy result for E₀</p></div></div>
+  <div class="nstep f" style="margin-top:12px"><span class="n">2</span><div><div class="M" style="font-size:36px;margin:0">P_e\approx\R{\frac{4(\sqrt M-1)}{\sqrt M}\,Q\!\left(\sqrt{\frac{3}{M-1}\,\frac{E_{s,\mathrm{av}}}{N_0}}\right)}</div><p class="ann" style="margin-top:4px">substitute into route 1</p></div></div>
+  <div class="nstep f" style="margin-top:12px"><span class="n">3</span><div><div class="M" style="font-size:36px;margin:0">P_e\approx\frac{4(\sqrt M-1)}{\sqrt M}\,Q\!\left(\sqrt{\frac{3\log_2M}{M-1}\,\frac{E_{b,\mathrm{av}}}{N_0}}\right)</div><p class="ann" style="margin-top:4px">E<sub>s,av</sub> = log₂M · E<sub>b,av</sub></p></div></div>
+  <div class="nstep f" style="margin-top:12px"><span class="n">4</span><div><div class="M" style="font-size:36px;margin:0">M=4:\ \ 2\,Q\Big(\sqrt{\tfrac{3\cdot2}{3}\tfrac{E_b}{N_0}}\Big)=2\,Q\Big(\sqrt{\tfrac{2E_b}{N_0}}\Big)</div><p class="ann" style="margin-top:4px">limit case: 4-QAM and QPSK are the same square, with the same P<sub>e</sub></p></div></div>
+ </div>
+ <aside>The M-QAM error probability per symbol and per bit, with the 4-QAM check.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd" data-s="M-QAM" data-t="Two independent PAM decisions" data-st="Derivation, route 2"></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:540px 1fr;gap:40px;align-items:center">
+   <svg data-fig="qamPam" width="540" height="610" viewBox="0 0 540 610" style="height:560px;width:496px" aria-label="16-QAM with one row and one column highlighted: the in-phase and quadrature coordinates are decided separately by two 4-PAM decisions"></svg>
+   <div>
+    <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:32px;margin:0">P'=\frac{2(L-1)}{L}\,Q\Big(\sqrt{\tfrac{d^2}{2N_0}}\Big),\quad d=2\sqrt{E_0}</div><p class="ann" style="margin-top:2px">P′: error probability of one coordinate; the regions are rectangles, so each coordinate is an L-ary PAM decision</p></div></div>
+    <div class="nstep f" style="margin-top:12px"><span class="n">2</span><div><div class="M" style="font-size:32px;margin:0">P_c=(1-P')^2,\qquad P_e=1-(1-P')^2=2P'-P'^2</div><p class="ann" style="margin-top:2px">P<sub>c</sub>: probability of a correct symbol; the noise coordinates are independent and both decisions must be right</p></div></div>
+    <div class="nstep f" style="margin-top:12px"><span class="n">3</span><div><div class="M" style="font-size:32px;margin:0">(1+x)^a\approx1+ax\ \ (|ax|\ll1)\ \Rightarrow\ P_e\approx1-(1-2P')=2P'</div><p class="ann" style="margin-top:2px">binomial approximation with x = −P′, a = 2</p></div></div>
+    <div class="nstep f" style="margin-top:12px"><span class="n">4</span><div><div class="M" style="font-size:32px;margin:0">P_e\approx\frac{4(\sqrt M-1)}{\sqrt M}\,Q\Big(\sqrt{\tfrac{3}{M-1}\tfrac{E_{s,\mathrm{av}}}{N_0}}\Big)</div><p class="ann" style="margin-top:2px">2P′ with L = √M and d²/(2N₀) = 2E₀/N₀: route 1 again</p></div></div>
+   </div>
+  </div>
+ </div>
+ <aside>Second derivation of the M-QAM error probability: two independent √M-ary PAM decisions.</aside>
+</section>
+
+<section class="slide tint" data-p="">
+ <div class="hd" data-s="M-QAM" data-t="16-QAM error probability" data-st="Example"></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:44px">
+   <div>
+    <div class="panel" style="padding:20px 30px;margin-bottom:16px"><div class="ph"><p class="gt">EXAMPLE</p></div><p class="gx">16-QAM with √E₀ = 1 and equally likely symbols. Use the nearest-neighbour approximation to find P<sub>e</sub> in terms of E<sub>s,av</sub>/N₀, then compare with the formula.</p></div>
+    <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:34px;margin:0">\bar N_{d_{\min}}=\frac{4\cdot2+8\cdot3+4\cdot4}{16}=\frac{48}{16}=3</div><p class="ann" style="margin-top:2px">4 corners, 8 edge points, 4 interior points</p></div></div>
+    <div class="nstep f" style="margin-top:12px"><span class="n">2</span><div><div class="M" style="font-size:34px;margin:0">d_{\min}=2,\qquad E_{s,\mathrm{av}}=10</div><p class="ann" style="margin-top:2px">spacing 2√E₀; energy from the previous example</p></div></div>
+   </div>
+   <div>
+    <div class="nstep f"><span class="n">3</span><div><div class="M" style="font-size:34px;margin:0">\begin{aligned}P_e&\approx3\,Q\Big(\sqrt{\tfrac{2^2}{2N_0}}\Big)=3\,Q\Big(\sqrt{\tfrac{2}{N_0}}\Big)\\&=\R{3\,Q\Big(\sqrt{\tfrac15\tfrac{E_{s,\mathrm{av}}}{N_0}}\Big)}\end{aligned}</div><p class="ann" style="margin-top:2px">2 = E<sub>s,av</sub>/5</p></div></div>
+    <div class="nstep f" style="margin-top:16px"><span class="n">4</span><div><div class="M" style="font-size:34px;margin:0">\frac{4(\sqrt{16}-1)}{\sqrt{16}}\,Q\Big(\sqrt{\tfrac{3}{15}\tfrac{E_{s,\mathrm{av}}}{N_0}}\Big)=3\,Q\Big(\sqrt{\tfrac15\tfrac{E_{s,\mathrm{av}}}{N_0}}\Big)</div><p class="ann" style="margin-top:2px">general formula with M = 16: the same</p></div></div>
+    <div class="nstep f" style="margin-top:16px"><span class="n">5</span><div><div class="M" style="font-size:34px;margin:0">E_{s,\mathrm{av}}=4E_{b,\mathrm{av}}\ \Rightarrow\ P_e\approx3\,Q\Big(\sqrt{\tfrac45\tfrac{E_{b,\mathrm{av}}}{N_0}}\Big)</div><p class="ann" style="margin-top:2px">per bit: log₂16 = 4</p></div></div>
+   </div>
+  </div>
+ </div>
+ <aside>16-QAM example with the nearest-neighbour approximation and the general formula.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd" data-s="M-QAM" data-t="M-QAM error curves"></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:980px 1fr;gap:40px;align-items:center">
+   <svg data-fig="qamPe" width="980" height="540" viewBox="0 0 980 540" aria-label="Symbol error probability of 4-, 16- and 64-QAM against Eb/N0"></svg>
+   <div>
+    <p class="lead f" style="font-size:31px">4-QAM: 2 bits, 16-QAM: 4 bits, 64-QAM: 6 bits per symbol.</p>
+    <p class="lead f" style="font-size:31px;margin-top:16px">E<sub>b,av</sub>/N₀ for P<sub>e</sub> = 10⁻⁵: 9.9, 14.0, 18.6 dB.</p>
+    <p class="ann f" style="margin-top:16px">two more bits per symbol cost about 4 to 5 dB here; for large M the cost tends to 3 dB per added bit</p>
+    <p class="ann f" style="margin-top:12px">curves: exact 1 − (1 − P′)²; 4-QAM and QPSK have the same error performance</p>
+   </div>
+  </div>
+ </div>
+ <aside>Error curves of M-QAM. Required values computed: 9.89, 14.04, 18.58 dB.</aside>
+</section>
+
+<section class="slide tint" data-p="">
+ <div class="hd" data-s="M-QAM" data-t="How good is the approximation 2P′?" data-st="Extra example"></div>
+ <div class="ex">
+  <div class="panel">
+   <div class="ph"><p class="gt">EXTRA EXAMPLE</p></div>
+   <p class="gx">16-QAM runs at E<sub>b,av</sub>/N₀ = 10 dB.</p>
+   <p class="q on"><b>(a)</b> Find P′ of one 4-PAM decision.</p>
+   <p class="q on"><b>(b)</b> Find the exact P<sub>e</sub> = 1 − (1 − P′)² and the approximation 2P′.</p>
+  </div>
+  <div class="solv">
+   <div class="srow"><p>SOLUTION</p></div>
+   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:32px;margin:0">\frac{3\cdot4}{15}\cdot10=8,\ \ Q(\sqrt8)=2.339\times10^{-3}</div><p class="ann" style="margin-top:4px">argument of Q in the per-bit formula</p></div></div>
+   <div class="nstep f" style="margin-top:16px"><span class="n">2</span><div><div class="M" style="font-size:36px;margin:0">P'=\tfrac{2\cdot3}{4}\,Q(\sqrt8)=3.508\times10^{-3}</div><p class="ann" style="margin-top:4px">L-ary PAM with L = 4</p></div></div>
+   <div class="nstep f" style="margin-top:16px"><span class="n">3</span><div><div class="M" style="font-size:36px;margin:0">\begin{aligned}1-(1-P')^2&=7.004\times10^{-3}\\2P'&=7.017\times10^{-3}\end{aligned}</div><p class="ann" style="margin-top:4px">the dropped term P′² = 1.2 × 10⁻⁵ changes the result by 0.2 %</p></div></div>
+  </div>
+ </div>
+ <aside>Extra example, added. Q(2.8284) = 2.3389e-3.</aside>
+</section>
+
+<section class="slide dark" data-p="">
+ <div class="hd" data-s="M-QAM" data-t="Summary" data-st="Quadrature amplitude modulation"></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">
+   <div class="card"><h3>Points</h3><div class="M" style="font-size:34px;margin:0">\bar{s}_i=\sqrt{E_0}[a_i,b_i],\ \ d_{\min}=2\sqrt{E_0}</div></div>
+   <div class="card"><h3>Average energy</h3><div class="M" style="font-size:34px;margin:0">E_{s,\mathrm{av}}=2(M-1)E_0/3</div></div>
+   <div class="card"><h3>Two PAM decisions</h3><div class="M" style="font-size:34px;margin:0">P_e=1-(1-P')^2\approx2P'</div></div>
+   <div class="card"><h3>Symbol error probability</h3><div class="M" style="font-size:34px;margin:0">P_e\approx\tfrac{4(\sqrt M-1)}{\sqrt M}Q\big(\sqrt{\tfrac{3E_{s,\mathrm{av}}}{(M-1)N_0}}\big)</div></div>
+  </div>
+  <p class="ann" style="margin-top:22px;font-size:32px;color:#C8102E">Common error: taking E₀ as the energy of the weakest point. The weakest points (±1, ±1) have energy 2E₀.</p>
+ </div>
+ <aside>Summary of M-QAM.</aside>
+</section>

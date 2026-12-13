@@ -1,0 +1,228 @@
+
+<section class="slide dark" data-p="">
+ <div class="op" data-n="2" data-t="M-ary Transmission" data-g="Symbols|Symbol rate|Bits per symbol"></div>
+ <aside>Section 2: sending more than one bit per signal.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd" data-s="M-ary Transmission" data-t="From bits to symbols"></div>
+ <div class="stage">
+  <ul class="b" style="font-size:36px">
+   <li>Binary: one of <b>2</b> signals in each bit interval T<sub>b</sub>.</li>
+   <li class="f">M-ary: one of <b>M</b> signals in each signalling interval T<sub>s</sub>. Each signal is a <span class="term">symbol</span>.</li>
+   <li class="f">Usually M = 2<sup>n</sup>: a symbol carries n = log₂M bits, so T<sub>s</sub> = nT<sub>b</sub> (the <span class="term">symbol duration</span>).</li>
+   <li class="f">The <span class="term">symbol rate</span>, or <span class="term">baud rate</span>, is the number of symbols per second.</li>
+  </ul>
+  <div class="f" style="display:flex;gap:40px;margin-top:10px;align-items:center">
+   <div class="result M" style="font-size:40px;margin:0;flex:0 0 auto">R_s=\frac{1}{T_s},\ \ R_b=\frac{\log_2 M}{T_s}=R_s\log_2M</div>
+   <p class="ann" style="font-size:30px">BPSK, BFSK, BASK grow into M-PSK, M-FSK, M-ASK; keying the amplitudes of two carriers together gives M-QAM</p>
+  </div>
+ </div>
+ <aside>M-ary data transmission: symbols, symbol duration and baud rate.</aside>
+</section>
+
+<section class="slide tint" data-p="">
+ <div class="hd" data-s="M-ary Transmission" data-t="Symbol rate and bit rate" data-st="Extra example"></div>
+ <div class="ex">
+  <div class="panel">
+   <div class="ph"><p class="gt">EXTRA EXAMPLE</p></div>
+   <p class="gx">A modem sends 12 Mb/s with a 16-ary signal set.</p>
+   <p class="q on"><b>(a)</b> Find the bits per symbol and the symbol rate.</p>
+   <p class="q on"><b>(b)</b> Find the symbol duration and the bit duration.</p>
+  </div>
+  <div class="solv">
+   <div class="srow"><p>SOLUTION</p></div>
+   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:40px;margin:0">n=\log_2 16=4\ \text{bits per symbol}</div><p class="ann" style="margin-top:4px">M = 2ⁿ</p></div></div>
+   <div class="nstep f" style="margin-top:20px"><span class="n">2</span><div><div class="M" style="font-size:40px;margin:0">R_s=\frac{R_b}{n}=\frac{12\ \text{Mb/s}}{4}=\R{3\ \text{Mbaud}}</div><p class="ann" style="margin-top:4px">R<sub>b</sub> = R<sub>s</sub> log₂M, solved for R<sub>s</sub></p></div></div>
+   <div class="nstep f" style="margin-top:20px"><span class="n">3</span><div><div class="M" style="font-size:40px;margin:0">T_s=\frac{1}{3\times10^{6}}=333\ \text{ns},\ \ T_b=\frac{T_s}{4}=83.3\ \text{ns}</div><p class="ann" style="margin-top:4px">check: T<sub>b</sub> = 1/R<sub>b</sub> = 1/(12 × 10⁶) = 83.3 ns</p></div></div>
+  </div>
+ </div>
+ <aside>Extra example, added.</aside>
+</section>
+
+<section class="slide dark" data-p="">
+ <div class="op" data-n="3" data-t="M-ary Phase-Shift Keying" data-g="Signal set|Constellation|Minimum distance|Error probability"></div>
+ <aside>Section 3: M-PSK.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd" data-s="M-PSK" data-t="The M-PSK signal set"></div>
+ <div class="stage">
+  <p class="lead">M-PSK keeps the amplitude and frequency fixed and gives the carrier one of M equally spaced phases. M = 4 is QPSK, quadrature phase-shift keying.</p>
+  <div class="result M f" style="font-size:48px;margin:30px 0 26px">s_i(t)=\sqrt{\frac{2E_s}{T_s}}\cos\!\Big(2\pi f_ct+\frac{2\pi(i-1)}{M}\Big),\quad 0\le t\le T_s,\ \ i=1,\dots,M</div>
+  <div class="f" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px">
+   <div class="tile"><p class="lead" style="font-size:30px">phase of symbol i: 2π(i − 1)/M, a step of 2π/M</p></div>
+   <div class="tile"><p class="lead" style="font-size:30px">E<sub>s</sub>: energy per symbol, the same for every symbol</p></div>
+   <div class="tile"><p class="lead" style="font-size:30px">f<sub>c</sub>T<sub>s</sub> is an integer: whole carrier cycles per symbol</p></div>
+  </div>
+ </div>
+ <aside>M-PSK signal set.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd" data-s="M-PSK" data-t="M-PSK in signal space" data-st="Derivation"></div>
+ <div class="stage">
+  <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:36px;margin:0">s_i(t)=\sqrt{\tfrac{2E_s}{T_s}}\cos\!\big(\tfrac{2\pi(i-1)}{M}\big)\cos(2\pi f_ct)-\sqrt{\tfrac{2E_s}{T_s}}\sin\!\big(\tfrac{2\pi(i-1)}{M}\big)\sin(2\pi f_ct)</div><p class="ann" style="margin-top:4px">cos(a + b) = cos a cos b − sin a sin b</p></div></div>
+  <div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><div class="M" style="font-size:36px;margin:0">\psi_1(t)=\sqrt{\tfrac{2}{T_s}}\cos(2\pi f_ct),\qquad \psi_2(t)=\sqrt{\tfrac{2}{T_s}}\sin(2\pi f_ct),\qquad 0\le t\le T_s</div><p class="ann" style="margin-top:4px">two orthonormal functions: unit energy as for BPSK; cos and sin over whole cycles are orthogonal</p></div></div>
+  <div class="nstep f" style="margin-top:18px"><span class="n">3</span><div><div class="M" style="font-size:36px;margin:0">s_i(t)=\sqrt{E_s}\cos\!\big(\tfrac{2\pi(i-1)}{M}\big)\psi_1(t)-\sqrt{E_s}\sin\!\big(\tfrac{2\pi(i-1)}{M}\big)\psi_2(t)</div><p class="ann" style="margin-top:4px">√(2E<sub>s</sub>/T<sub>s</sub>) = √E<sub>s</sub> · √(2/T<sub>s</sub>)</p></div></div>
+  <div class="nstep f" style="margin-top:18px"><span class="n">4</span><div><div class="M" style="font-size:36px;margin:0">\R{\bar{s}_i=\Big[\sqrt{E_s}\cos\tfrac{2\pi(i-1)}{M},\ -\sqrt{E_s}\sin\tfrac{2\pi(i-1)}{M}\Big]},\quad i=1,\dots,M</div><p class="ann" style="margin-top:4px">all points lie on a circle of radius √E<sub>s</sub>; the minus sign puts them clockwise</p></div></div>
+ </div>
+ <aside>Derivation of the M-PSK signal vectors. Two dimensions for M of 3 or more; for M = 2 the second coordinate is zero.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd" data-s="M-PSK" data-t="M-PSK constellations"></div>
+ <div class="stage" style="align-items:center">
+  <svg data-fig="pskConst" width="1640" height="520" viewBox="0 0 1640 520" aria-label="Constellations of BPSK, QPSK, 8-PSK and 16-PSK on a circle, with decision boundaries as rays from the origin and Gray code labels"></svg>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:10px;width:100%">
+   <div class="tile f"><p class="lead" style="font-size:28px"><b>Gray labels:</b> neighbouring points differ in one bit, so the most likely error costs one bit.</p></div>
+   <div class="tile f"><p class="lead" style="font-size:28px"><b>In use:</b> differential BPSK and QPSK (802.11b at 1 and 2 Mb/s), QPSK (3G). Above M = 8, PSK is used less: at fixed E<sub>s</sub> the points get too close.</p></div>
+  </div>
+ </div>
+ <aside>Constellations for M = 2, 4, 8 and 16 with Gray-coded labels. Each region is a wedge of angle 2π/M.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd" data-s="M-PSK" data-t="Minimum distance of M-PSK" data-st="Derivation"></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:600px 1fr;gap:40px;align-items:center">
+   <svg data-fig="pskTri" width="600" height="420" viewBox="0 0 600 420" aria-label="Two neighbouring M-PSK points at distance square root of Es from the origin, separated by the angle 2 pi over M, and the distance dmin between them"></svg>
+   <div>
+    <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:34px;margin:0">d_{mn}^2=E_s+E_s-2E_s\cos\tfrac{2\pi(m-n)}{M}</div><p class="ann" style="margin-top:4px">cosine law: two sides √E<sub>s</sub>, angle 2π(m − n)/M between points m and n</p></div></div>
+    <div class="nstep f" style="margin-top:16px"><span class="n">2</span><div><div class="M" style="font-size:34px;margin:0">d_{mn}^2=2E_s\Big(1-\cos\tfrac{2\pi(m-n)}{M}\Big)</div><p class="ann" style="margin-top:4px">grows as the angle grows toward π, so the smallest angle gives d<sub>min</sub></p></div></div>
+    <div class="nstep f" style="margin-top:16px"><span class="n">3</span><div><div class="M" style="font-size:34px;margin:0">d_{\min}^2=2E_s\Big(1-\cos\tfrac{2\pi}{M}\Big)=4E_s\sin^2\tfrac{\pi}{M}</div><p class="ann" style="margin-top:4px">smallest nonzero angle is 2π/M (neighbours); 1 − cos 2a = 2 sin²a</p></div></div>
+    <div class="nstep f" style="margin-top:16px"><span class="n">4</span><div><div class="M" style="font-size:36px;margin:0">d_{\min}=\R{2\sqrt{E_s}\,\sin\frac{\pi}{M}}</div><p class="ann" style="margin-top:4px">square root; sin(π/M) &gt; 0 for M ≥ 2</p></div></div>
+   </div>
+  </div>
+ </div>
+ <aside>Derivation of the minimum distance of M-PSK by the cosine law.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd" data-s="M-PSK" data-t="Symbol error probability of M-PSK" data-st="Derivation"></div>
+ <div class="stage">
+  <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:38px;margin:0">N_{d_{\min}}(k)=2\ \text{for every }k\ \Rightarrow\ \bar N_{d_{\min}}=\frac{1}{M}\sum_{k=1}^{M}2=2</div><p class="ann" style="margin-top:4px">each point has two closest neighbours, one on each side on the circle (M ≥ 3)</p></div></div>
+  <div class="nstep f" style="margin-top:12px"><span class="n">2</span><div><div class="M" style="font-size:38px;margin:0">P_e\approx 2\,Q\!\left(\sqrt{\frac{4E_s\sin^2(\pi/M)}{2N_0}}\right)=\R{2\,Q\!\left(\sqrt{\frac{2E_s}{N_0}}\,\sin\frac{\pi}{M}\right)}</div><p class="ann" style="margin-top:4px">nearest-neighbour approximation with d²<sub>min</sub> = 4E<sub>s</sub> sin²(π/M)</p></div></div>
+  <div class="nstep f" style="margin-top:12px"><span class="n">3</span><div><div class="M" style="font-size:38px;margin:0">E_s=\log_2M\cdot E_b\ \Rightarrow\ P_e\approx 2\,Q\!\left(\sqrt{\frac{2\log_2M\,E_b}{N_0}}\,\sin\frac{\pi}{M}\right)</div><p class="ann" style="margin-top:4px">a symbol carries log₂M bits; E<sub>b</sub>/N₀ is the SNR per bit, the fair axis for comparing M</p></div></div>
+  <p class="ann f" style="margin-top:12px;font-size:30px">At high SNR an error almost always picks a neighbour of the point sent: the approximation is good when P<sub>e</sub> is small. The symbol error probability is also called the symbol error rate (SER).</p>
+ </div>
+ <aside>Nearest-neighbour approximation for the M-PSK symbol error probability, written against Es/N0 and against Eb/N0.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd" data-s="M-PSK" data-t="M-PSK error curves"></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:980px 1fr;gap:40px;align-items:center">
+   <svg data-fig="pskPe" width="980" height="540" viewBox="0 0 980 540" aria-label="Symbol error probability against Eb/N0 for BPSK, QPSK, 8-PSK and 16-PSK; BPSK and QPSK lie close together, 8-PSK and 16-PSK further right"></svg>
+   <div>
+    <p class="lead f" style="font-size:32px">At a fixed SNR per bit, a larger M gives a larger P<sub>e</sub>.</p>
+    <p class="ann f" style="margin-top:8px">BPSK: exact Q(√(2E<sub>b</sub>/N₀)); M ≥ 4: the approximation</p>
+    <p class="lead f" style="font-size:32px;margin-top:20px">For a fixed P<sub>e</sub>, a larger M needs more SNR per bit.</p>
+    <p class="ann f" style="margin-top:20px">E<sub>b</sub>/N₀ for P<sub>e</sub> = 10⁻⁵: QPSK 9.9 dB, 8-PSK 13.5 dB, 16-PSK 18.1 dB</p>
+    <p class="ann f" style="margin-top:12px">large M: sin(π/M) ≈ π/M halves when M doubles, so E<sub>s</sub> must grow 4 times (6 dB); per bit the step is a little less, about 4.6 dB from 8 to 16</p>
+   </div>
+  </div>
+ </div>
+ <aside>Error curves of M-PSK. Required values computed from the approximation: QPSK 9.89, 8-PSK 13.46, 16-PSK 18.07 dB.</aside>
+</section>
+
+<section class="slide tint" data-p="">
+ <div class="hd" data-s="M-PSK" data-t="QPSK: two bounds and an approximation (1/2)" data-st="Example"></div>
+ <div class="ex">
+  <div class="panel">
+   <div class="ph"><p class="gt">EXAMPLE</p></div>
+   <p class="gx">For QPSK with equally likely symbols, find P<sub>e</sub> with (a) the union bound, (b) the intelligent union bound, (c) the nearest-neighbour approximation.</p>
+   <svg data-fig="qpsk" width="600" height="560" viewBox="0 0 600 560" style="width:390px;height:364px;margin:0 auto;display:block" aria-label="QPSK constellation with s1 on the positive psi1 axis; distances square root of 2Es to s2 and s4, 2 root Es to s3"></svg>
+  </div>
+  <div class="solv">
+   <div class="srow"><p>SOLUTION (a)</p></div>
+   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:34px;margin:0">P(e|s_1)\le Q\Big(\sqrt{\tfrac{d_{12}^2}{2N_0}}\Big)+Q\Big(\sqrt{\tfrac{d_{13}^2}{2N_0}}\Big)+Q\Big(\sqrt{\tfrac{d_{14}^2}{2N_0}}\Big)</div><p class="ann" style="margin-top:4px">union bound: one pairwise term for every other point</p></div></div>
+   <div class="nstep f" style="margin-top:16px"><span class="n">2</span><div><div class="M" style="font-size:34px;margin:0">\begin{aligned}&d_{12}^2=d_{14}^2=2E_s,\ \ d_{13}^2=4E_s\\&P(e|s_1)\le2Q\Big(\sqrt{\tfrac{E_s}{N_0}}\Big)+Q\Big(\sqrt{\tfrac{2E_s}{N_0}}\Big)\end{aligned}</div><p class="ann" style="margin-top:4px">read the distances from the figure</p></div></div>
+   <div class="nstep f" style="margin-top:16px"><span class="n">3</span><div><div class="M" style="font-size:34px;margin:0">P_e\le \R{2Q\Big(\sqrt{\tfrac{2E_b}{N_0}}\Big)+Q\Big(\sqrt{\tfrac{4E_b}{N_0}}\Big)}</div><p class="ann" style="margin-top:4px">symmetry: every P(e|s<sub>k</sub>) is the same; E<sub>s</sub> = 2E<sub>b</sub></p></div></div>
+  </div>
+ </div>
+ <aside>QPSK bounds example, part (a).</aside>
+</section>
+
+<section class="slide tint" data-p="">
+ <div class="hd" data-s="M-PSK" data-t="QPSK: two bounds and an approximation (2/2)" data-st="Example"></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:1fr 640px;gap:50px">
+   <div>
+    <div class="srow"><p>SOLUTION (b)</p></div>
+    <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:34px;margin:0">\begin{aligned}P(e|s_1)&\le Q\Big(\sqrt{\tfrac{d_{12}^2}{2N_0}}\Big)+Q\Big(\sqrt{\tfrac{d_{14}^2}{2N_0}}\Big)\\&=2Q\Big(\sqrt{\tfrac{2E_b}{N_0}}\Big)\ \Rightarrow\ P_e\le2Q\Big(\sqrt{\tfrac{2E_b}{N_0}}\Big)\end{aligned}</div><p class="ann" style="margin-top:4px">N<sub>ML</sub>(1): the neighbours whose bisectors bound the region of s₁, here s₂ and s₄; all P(e|s<sub>k</sub>) are equal</p></div></div>
+    <div class="srow" style="margin-top:26px"><p>SOLUTION (c)</p></div>
+    <div class="nstep f"><span class="n">2</span><div><div class="M" style="font-size:34px;margin:0">\begin{aligned}&\bar N_{d_{\min}}=2,\ \ d_{\min}^2=2E_s=4E_b\\&P_e\approx2Q\Big(\sqrt{\tfrac{2E_b}{N_0}}\Big)\end{aligned}</div><p class="ann" style="margin-top:4px">the same as the M-PSK formula at M = 4: sin(π/4) = 1/√2</p></div></div>
+   </div>
+   <div class="f">
+    <p class="lead" style="font-size:32px;margin-bottom:14px">Numbers at E<sub>b</sub>/N₀ = 8 dB:</p>
+    <table class="tbl" style="font-size:32px">
+     <tr><th>method</th><th>value</th></tr>
+     <tr><td>union bound</td><td>3.821 × 10⁻⁴</td></tr>
+     <tr><td>intelligent union bound</td><td>3.818 × 10⁻⁴</td></tr>
+     <tr><td>nearest neighbour</td><td>3.818 × 10⁻⁴</td></tr>
+     <tr><td>exact, 2q − q²</td><td>3.818 × 10⁻⁴</td></tr>
+    </table>
+    <p class="ann" style="margin-top:12px">q = Q(√(2E<sub>b</sub>/N₀)) = 1.909 × 10⁻⁴; the far point s₃ adds only 2.5 × 10⁻⁷. The exact value: turn the decision axes by 45° and QPSK becomes two independent BPSK decisions (Section 6).</p>
+   </div>
+  </div>
+ </div>
+ <aside>QPSK bounds example, parts (b) and (c), with numbers.</aside>
+</section>
+
+<section class="slide tint" data-p="">
+ <div class="hd" data-s="M-PSK" data-t="8-PSK on a 12 dB link" data-st="Extra example"></div>
+ <div class="ex">
+  <div class="panel">
+   <div class="ph"><p class="gt">EXTRA EXAMPLE</p></div>
+   <p class="gx">An 8-PSK link runs at E<sub>b</sub>/N₀ = 12 dB.</p>
+   <p class="q on"><b>(a)</b> Find E<sub>s</sub>/N₀.</p>
+   <p class="q on"><b>(b)</b> Find the symbol error probability.</p>
+   <p class="q on"><b>(c)</b> Compare with QPSK at the same E<sub>b</sub>/N₀.</p>
+  </div>
+  <div class="solv">
+   <div class="srow"><p>SOLUTION</p></div>
+   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:36px;margin:0">\tfrac{E_b}{N_0}=10^{1.2}=15.85,\quad \tfrac{E_s}{N_0}=3\times15.85=47.5</div><p class="ann" style="margin-top:4px">log₂8 = 3 bits per symbol</p></div></div>
+   <div class="nstep f" style="margin-top:16px"><span class="n">2</span><div><div class="M" style="font-size:36px;margin:0">\sqrt{2\cdot47.5}\,\sin\tfrac{\pi}{8}=9.75\times0.383=3.73</div><p class="ann" style="margin-top:4px">the argument of Q</p></div></div>
+   <div class="nstep f" style="margin-top:16px"><span class="n">3</span><div><div class="M" style="font-size:36px;margin:0">P_e\approx2Q(3.73)=2\times9.5\times10^{-5}=\R{1.9\times10^{-4}}</div><p class="ann" style="margin-top:4px">M-PSK formula</p></div></div>
+   <div class="nstep f" style="margin-top:16px"><span class="n">4</span><div><div class="M" style="font-size:36px;margin:0">\text{QPSK: }2Q(\sqrt{2\times15.85})=2Q(5.63)\approx1.8\times10^{-8}</div><p class="ann" style="margin-top:4px">one more bit per symbol costs about four orders of magnitude here</p></div></div>
+  </div>
+ </div>
+ <aside>Extra example, added. Q(3.7318) = 9.507e-5; Q(5.630) = 9.0e-9.</aside>
+</section>
+
+<section class="slide tint" data-p="">
+ <div class="hd" data-s="M-PSK" data-t="The M-PSK formula at M = 2 and M = 4" data-st="Extra example · limit cases"></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px">
+   <div class="card f"><h3>M = 4: a square</h3>
+    <div class="M" style="font-size:34px;margin:0 0 8px">d_{\min}=2\sqrt{E_s}\sin\tfrac{\pi}{4}=\sqrt{2E_s}</div>
+    <p class="ann">the side of a square inscribed in a circle of radius √E<sub>s</sub>: correct</p>
+    <div class="M" style="font-size:34px;margin:14px 0 8px">P_e\approx2Q\Big(\sqrt{\tfrac{E_s}{N_0}}\Big)=2Q\Big(\sqrt{\tfrac{2E_b}{N_0}}\Big)</div>
+    <p class="ann">agrees with the QPSK example</p>
+   </div>
+   <div class="card f"><h3>M = 2: BPSK</h3>
+    <div class="M" style="font-size:34px;margin:0 0 8px">d_{\min}=2\sqrt{E_s}\sin\tfrac{\pi}{2}=2\sqrt{E_b}</div>
+    <p class="ann">the BPSK distance: correct</p>
+    <div class="M" style="font-size:34px;margin:14px 0 8px">2Q\Big(\sqrt{\tfrac{2E_b}{N_0}}\Big)\ \text{vs exact}\ \ Q\Big(\sqrt{\tfrac{2E_b}{N_0}}\Big)</div>
+    <p class="ann">the "two neighbours" of a BPSK point are the same point: N̄ = 1, not 2</p>
+   </div>
+  </div>
+  <p class="ann f" style="margin-top:22px;font-size:32px;color:#C8102E">Common error: using N̄ = 2 for BPSK. The count of 2 holds for M ≥ 3; at M = 2 use the exact Q(√(2E<sub>b</sub>/N₀)).</p>
+ </div>
+ <aside>Extra example, added: special cases of the M-PSK approximation.</aside>
+</section>
+
+<section class="slide dark" data-p="">
+ <div class="hd" data-s="M-PSK" data-t="Summary" data-st="M-ary phase-shift keying"></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">
+   <div class="card"><h3>Signal vectors</h3><div class="M" style="font-size:36px;margin:0">\bar{s}_i=\sqrt{E_s}\big[\cos\tfrac{2\pi(i-1)}{M},\,-\sin\tfrac{2\pi(i-1)}{M}\big]</div></div>
+   <div class="card"><h3>Minimum distance</h3><div class="M" style="font-size:36px;margin:0">d_{\min}=2\sqrt{E_s}\sin(\pi/M)</div></div>
+   <div class="card"><h3>Symbol error probability, M ≥ 3, high SNR</h3><div class="M" style="font-size:36px;margin:0">P_e\approx2Q\big(\sqrt{2E_s/N_0}\,\sin(\pi/M)\big)</div></div>
+   <div class="card"><h3>Per bit</h3><div class="M" style="font-size:36px;margin:0">E_s=\log_2M\,E_b</div></div>
+  </div>
+  <p class="ann" style="margin-top:22px;font-size:32px;color:#C8102E">Common error: comparing values of M at the same E<sub>s</sub>/N₀ when asking about energy efficiency. A larger M puts more bits in each symbol; compare at the same E<sub>b</sub>/N₀.</p>
+ </div>
+ <aside>Summary of M-PSK.</aside>
+</section>

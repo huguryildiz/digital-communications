@@ -1,0 +1,65 @@
+
+<section class="slide cover" data-p="">
+ <div style="flex:1;display:grid;grid-template-columns:1fr auto;align-items:center">
+  <div>
+   <p class="cv-eb">EE 413 &nbsp;•&nbsp; Digital Communications</p>
+   <svg width="200" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 52px"><rect width="200" height="8" fill="#C8102E"/></svg>
+   <p class="cv-ch">CHAPTER 9B</p>
+   <p class="cv-t" style="margin-top:18px">Digital Modulation<br>Methods</p>
+  </div>
+  <p class="bignum">9B</p>
+ </div>
+ <div class="cv-band"><p><b>Lecture Slides</b> &nbsp;·&nbsp; bandpass transmission: BPSK, BFSK, BASK, M-PSK, M-FSK, M-ASK, M-QAM</p></div>
+ <aside>Cover of the Chapter 9B deck.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd" data-s="Contents" data-t="What this chapter covers"></div>
+ <div class="stage">
+  <div class="toc" style="display:grid;grid-template-columns:1fr 1fr;gap:0 80px">
+   <div><p><b>1</b>Binary modulation: BPSK, BFSK, BASK</p><p><b>2</b>M-ary transmission</p><p><b>3</b>M-ary phase-shift keying</p><p><b>4</b>M-ary frequency-shift keying</p></div>
+   <div><p><b>5</b>M-ary amplitude-shift keying</p><p><b>6</b>Quadrature amplitude modulation</p><p><b>7</b>Comparison, bit errors, simulations</p></div>
+  </div>
+ </div>
+ <aside>Sections of Chapter 9B.</aside>
+</section>
+
+<section class="slide tint" data-p="">
+ <div class="hd" data-s="Recall" data-t="Tools from signal space" data-st="Results of Chapter 9A used in this chapter"></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+   <div class="card"><h3>Signal vector</h3><div class="M" style="font-size:34px;margin:0">s_i(t)=\sum_{k=1}^{K}s_{ik}\,\psi_k(t),\quad \bar{s}_i=[s_{i1},\dots,s_{iK}]</div><p class="ann" style="margin-top:8px">orthonormal basis functions; energy = squared length of the vector</p></div>
+   <div class="card"><h3>Received vector</h3><div class="M" style="font-size:40px;margin:0">\bar{r}=\bar{s}_i+\bar{n},\qquad n_k\sim\mathcal{N}\!\left(0,\tfrac{N_0}{2}\right)</div><p class="ann" style="margin-top:8px">white Gaussian noise of two-sided power spectral density N₀/2 gives independent Gaussian coordinates</p></div>
+   <div class="card"><h3>Optimum rule, equal priors</h3><div class="M" style="font-size:40px;margin:0">\hat{s}=\arg\min_{s_i}\ \lVert\bar{r}-\bar{s}_i\rVert</div><p class="ann" style="margin-top:8px">maximum likelihood (ML) = minimum distance; boundaries are perpendicular bisectors</p></div>
+   <div class="card"><h3>Gaussian tail</h3><div class="M" style="font-size:40px;margin:0">Q(x)=\frac{1}{\sqrt{2\pi}}\int_x^{\infty}e^{-t^2/2}\,dt</div><p class="ann" style="margin-top:8px">if X ~ N(μ, σ²), then P(X &gt; x) = Q((x − μ)/σ)</p></div>
+  </div>
+ </div>
+ <aside>One-line recall of the 9A results the chapter uses.</aside>
+</section>
+
+<section class="slide tint" data-p="">
+ <div class="hd" data-s="Recall" data-t="Error probability from distances" data-st="Results of Chapter 9A used in this chapter"></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+   <div class="card" style="padding:14px 26px"><h3>Two points at distance d, equal priors</h3><div class="M" style="font-size:31px;margin:0">P(\text{error})=Q\!\left(\sqrt{\frac{d^{2}}{2N_0}}\right)</div><p class="ann" style="margin-top:6px">the noise must cross d/2; its standard deviation is √(N₀/2)</p></div>
+   <div class="card" style="padding:14px 26px"><h3>Union bound, simplified</h3><div class="M" style="font-size:31px;margin:0">P_e\le (M-1)\,Q\!\left(\sqrt{\frac{d_{\min}^{2}}{2N_0}}\right)</div><p class="ann" style="margin-top:6px">d<sub>min</sub>: smallest distance between points. Summing only over the neighbours N<sub>ML</sub>(k) that bound the region gives the intelligent union bound.</p></div>
+   <div class="card" style="padding:14px 26px"><h3>Nearest-neighbour approximation</h3><div class="M" style="font-size:31px;margin:0">P_e\approx \bar N_{d_{\min}}\,Q\!\left(\sqrt{\frac{d_{\min}^{2}}{2N_0}}\right)</div><p class="ann" style="margin-top:6px">only the closest points count; accurate at high SNR</p></div>
+   <div class="card" style="padding:14px 26px"><h3>Average neighbour count</h3><div class="M" style="font-size:31px;margin:0">\bar N_{d_{\min}}=\frac{1}{M}\sum_{k=1}^{M}N_{d_{\min}}(k)</div><p class="ann" style="margin-top:6px">N<sub>dmin</sub>(k): points at distance d<sub>min</sub> from point k</p></div>
+  </div>
+ </div>
+ <aside>One-line recall of the 9A error-probability results. In this chapter each modulation method only needs its own d_min and neighbour count.</aside>
+</section>
+
+<section class="slide dark" data-p="">
+ <div class="op" data-n="1" data-t="Binary Modulation" data-g="Keying|BPSK|BFSK|BASK|Comparison"></div>
+ <aside>Section 1: three ways to send one bit on a carrier.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd" data-s="Binary Modulation" data-t="Keying a carrier"></div>
+ <div class="stage" style="justify-content:flex-start">
+  <p class="lead" style="font-size:36px">A bandpass channel passes only a band around a carrier frequency. To send bits, we switch (<span class="term">key</span>) one feature of a sinusoidal carrier at each bit.</p>
+  <svg data-fig="keying" width="1640" height="560" viewBox="0 0 1640 560" style="margin-top:24px" aria-label="Bits 1 0 1 1 0 sent by amplitude-shift keying, frequency-shift keying and phase-shift keying"></svg>
+ </div>
+ <aside>The three basic digital modulation techniques: amplitude, frequency and phase keying.</aside>
+</section>

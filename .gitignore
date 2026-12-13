@@ -83,3 +83,10 @@ TODO.md
 
 # --- Promotional video, its sources and raw scene recordings (large, local only) ---
 assets/promo/
+
+# --- Lecture slides: generated decks and the local lists of source errors ---
+slides/out/
+slides/pdf/
+slides/src/c*.body.html
+slides/NOTE_ERRORS.md
+slides/src/ch*/NOTE_ERRORS.md

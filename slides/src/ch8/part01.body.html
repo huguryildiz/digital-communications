@@ -1,0 +1,257 @@
+<section class="slide cover" data-p="">
+ <div style="flex:1;display:grid;grid-template-columns:1fr auto;align-items:center">
+  <div>
+   <p class="cv-eb">EE 413 &nbsp;•&nbsp; Digital Communications</p>
+   <svg width="200" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 52px"><rect width="200" height="8" fill="#C8102E"/></svg>
+   <p class="cv-ch">CHAPTER 8</p>
+   <p class="cv-t" style="margin-top:18px">Baseband Transmission<br>of Digital Signals</p>
+  </div>
+  <p class="bignum">8</p>
+ </div>
+ <div class="cv-band"><p><b>Lecture slides</b> &nbsp;·&nbsp; matched filter, error probability, intersymbol interference, Nyquist pulses</p></div>
+ <aside>Cover of the Chapter 8 deck.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Contents</p></div><h2>What this chapter covers</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div class="toc" style="display:grid;grid-template-columns:1fr 1fr;gap:0 80px">
+   <div><p><b>1</b>Additive Gaussian Noise</p><p><b>2</b>The Matched Filter</p><p><b>3</b>Matched-Filter Demodulator</p><p><b>4</b>Correlator Demodulator</p><p><b>5</b>Probability of Error</p></div>
+   <div><p><b>6</b>Intersymbol Interference</p><p><b>7</b>Eye Diagram</p><p><b>8</b>Nyquist Criterion</p><p><b>9</b>Ideal Nyquist Channel</p><p><b>10</b>Raised-Cosine Spectrum</p></div>
+  </div>
+ </div>
+ <aside>Sections of Chapter 8, in lecture order.</aside>
+</section>
+
+<!-- ============ 1 Additive Gaussian noise ============ -->
+<section class="slide dark" data-p="S2">
+ <div class="hd"><p class="eb" style="display:none">Additive Gaussian Noise</p></div>
+ <div style="flex:1;display:grid;grid-template-columns:1fr auto;align-items:center">
+  <div>
+   <p class="op-eb">CHAPTER 8 &nbsp;•&nbsp; Baseband Transmission of Digital Signals</p>
+   <svg width="180" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 48px"><rect width="180" height="8" fill="#C8102E"/></svg>
+   <p class="op-n">Section 1</p>
+   <p class="op-t" style="margin-top:20px">Additive Gaussian Noise</p>
+   <div class="gvs" style="margin-top:44px"><span class="gv">Received signal</span><span class="gv">White noise</span><span class="gv">Gaussian samples</span><span class="gv">Noise power</span></div>
+  </div>
+  <p class="bignum">1</p>
+ </div>
+ <aside>Slide 2, notes p.13.</aside>
+</section>
+
+<section class="slide" data-p="S2">
+ <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Additive Gaussian Noise</p></div><h2>Pulses buried in noise</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage" style="justify-content:flex-start">
+  <p class="lead" style="font-size:38px;margin:0 0 14px">Bits <span class="m">1,0,1,0,1</span> sent as polar NRZ pulses (non-return-to-zero: <span class="m">+1</span> for bit 1, <span class="m">-1</span> for bit 0, held over the whole bit time <span class="m">T_b</span>). The channel adds noise of growing strength <span class="m">\sigma</span>.</p>
+  <svg id="c8-noise" width="1500" height="560" aria-label="Polar NRZ waveform for bits 1 0 1 0 1 over five bit intervals, and three noisy copies with noise standard deviation 0.1, 0.5 and 1"></svg>
+ </div>
+ <aside>Slide 2. With sigma = 1 the bits can no longer be read by eye from the waveform. The chapter builds a receiver that still reads them.</aside>
+</section>
+
+<section class="slide" data-p="S3 · N13">
+ <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Additive Gaussian Noise</p></div><h2>The additive white Gaussian noise model</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <p class="lead">The received signal in one bit interval of length <span class="m">T</span>:</p>
+  <div class="result M" style="font-size:54px;margin:24px 0 30px">x(t)=\underbrace{g(t)}_{\B{\text{pulse}}}+\underbrace{w(t)}_{\B{\text{noise}}},\qquad 0\le t\le T</div>
+  <div class="f" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px">
+   <div class="card"><h3>Additive</h3><p class="lead" style="font-size:34px">The noise adds to the pulse. It does not depend on which bit was sent.</p></div>
+   <div class="card"><h3>White</h3><p class="lead" style="font-size:34px">The PSD is flat: equal bandwidths hold equal noise power. Two-sided PSD <span class="m">N_0/2</span>.</p></div>
+   <div class="card"><h3>Gaussian</h3><p class="lead" style="font-size:34px">Each sample <span class="m">w(t_0)</span> is a Gaussian random variable with zero mean.</p></div>
+  </div>
+ </div>
+ <aside>Slide 3, notes p.13. g(t) is the waveform of symbol 0 or 1; T is the bit duration. PSD: power spectral density, two-sided throughout the chapter.</aside>
+</section>
+
+<section class="slide tint" data-p="S2">
+ <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Additive Gaussian Noise</p></div><h2>Sample SNR of the noisy waveforms</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
+   <p class="gx">A sample of polar NRZ is <span class="m">\pm A</span> with <span class="m">A=1\ \text{V}</span>. Gaussian noise of standard deviation <span class="m">\sigma</span> is added. The sample SNR is <span class="m">A^2/\sigma^2</span>.</p>
+   <p class="q on"><b>(a)</b> Find the sample SNR in dB for <span class="m">\sigma=0.1,\ 0.5,\ 1\ \text{V}</span>.</p>
+   <p class="q on"><b>(b)</b> Which waveform of the previous figure is hardest to read?</p>
+  </div>
+  <div class="solv">
+   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:42px;margin:0">\text{SNR}_{\text{dB}}=10\log_{10}\frac{A^2}{\sigma^2}</div><p class="ann">volts squared over volts squared: no unit</p></div></div>
+   <div class="nstep f" style="margin-top:28px"><span class="n">2</span><div><div class="M" style="font-size:42px;margin:0">\begin{aligned}\sigma=0.1:&amp;\ \ 10\log_{10}100=\R{20\ \text{dB}}\\ \sigma=0.5:&amp;\ \ 10\log_{10}4=\R{6.0\ \text{dB}}\\ \sigma=1:&amp;\ \ 10\log_{10}1=\R{0\ \text{dB}}\end{aligned}</div></div></div>
+   <div class="nstep f" style="margin-top:28px"><span class="n">3</span><div><p class="lead" style="font-size:36px">(b) <span class="m">\sigma=1</span>: noise and pulse are equally strong.</p></div></div>
+  </div>
+ </div>
+ <aside>Extra example, added. Common error: dividing amplitudes instead of powers; SNR uses A squared over sigma squared.</aside>
+</section>
+
+<section class="slide tint" data-p="S3">
+ <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Additive Gaussian Noise</p></div><h2>Noise power in a band</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="ex">
+  <div class="panel">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
+   <p class="gx">White noise with two-sided PSD <span class="m">N_0/2=10^{-9}\ \text{W/Hz}</span> passes an ideal low-pass filter that keeps <span class="m">|f|\le B</span>, with <span class="m">B=1\ \text{MHz}</span>.</p>
+   <p class="q on"><b>(a)</b> Find the noise power at the filter output.</p>
+   <p class="q on"><b>(b)</b> What happens to it when <span class="m">B</span> doubles?</p>
+  </div>
+  <div class="solv">
+   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
+   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:42px;margin:0">P=\int_{-\infty}^{\infty}S(f)\,df=\int_{-B}^{B}\frac{N_0}{2}\,df</div><p class="ann">power is the area under the PSD (earlier course)</p></div></div>
+   <div class="nstep f" style="margin-top:28px"><span class="n">2</span><div><div class="M" style="font-size:42px;margin:0">\begin{aligned}P&amp;=\frac{N_0}{2}\cdot 2B=N_0B\\&amp;=(2\times10^{-9})(10^{6})=\R{2\ \text{mW}}\end{aligned}</div><p class="ann">both the negative and the positive frequencies count</p></div></div>
+   <div class="nstep f" style="margin-top:28px"><span class="n">3</span><div><p class="lead" style="font-size:36px">(b) <span class="m">P=N_0B</span> grows with <span class="m">B</span>: it doubles to <span class="m">4\ \text{mW}</span>.</p></div></div>
+  </div>
+ </div>
+ <aside>Extra example, added. Common error: P = (N0/2)B, which forgets the negative frequencies of a two-sided PSD (a 3 dB error).</aside>
+</section>
+
+<section class="slide dark" data-p="S2–S3">
+ <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Additive Gaussian Noise</p></div><h2>Summary</h2><p class="st">Additive white Gaussian noise</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px">
+   <div class="card"><h3>Received signal</h3><p class="Mt" style="font-size:46px;margin:0;text-align:left;line-height:1.5;white-space:nowrap"><span class="m">x(t)=g(t)+w(t),\ \ 0\le t\le T</span></p></div>
+   <div class="card"><h3>White noise</h3><p class="lead" style="font-size:36px">zero mean, Gaussian, two-sided PSD <span class="m">N_0/2</span></p></div>
+   <div class="card"><h3>Noise power in a band</h3><div class="M" style="font-size:46px;margin:0">P=\int_{-B}^{B}\tfrac{N_0}{2}\,df=N_0B</div></div>
+   <div class="card"><h3>Sample SNR</h3><p class="Mt" style="font-size:46px;margin:0;text-align:left;line-height:1.5;white-space:nowrap"><span class="m">A^2/\sigma^2,\ \text{in dB: }10\log_{10}(\cdot)</span></p></div>
+  </div>
+  <p class="note" style="margin-top:34px;font-size:32px"><b>Common error:</b> mixing the two-sided PSD <span class="m">N_0/2</span> with the one-sided <span class="m">N_0</span>. Both give <span class="m">N_0B</span> in a band <span class="m">B</span>; pick one and integrate over its frequencies.</p>
+ </div>
+ <aside>Summary of the noise model.</aside>
+</section>
+
+<!-- ============ 2 The matched filter ============ -->
+<section class="slide dark" data-p="S3">
+ <div class="hd"><p class="eb" style="display:none">The Matched Filter</p></div>
+ <div style="flex:1;display:grid;grid-template-columns:1fr auto;align-items:center">
+  <div>
+   <p class="op-eb">CHAPTER 8 &nbsp;•&nbsp; Baseband Transmission of Digital Signals</p>
+   <svg width="180" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 48px"><rect width="180" height="8" fill="#C8102E"/></svg>
+   <p class="op-n">Section 2</p>
+   <p class="op-t" style="margin-top:20px">The Matched Filter</p>
+   <div class="gvs" style="margin-top:44px"><span class="gv">Peak pulse SNR</span><span class="gv">White noise</span><span class="gv">Schwarz inequality</span><span class="gv">h(t) = k g(T − t)</span><span class="gv">2E/N₀</span></div>
+  </div>
+  <p class="bignum">2</p>
+ </div>
+ <aside>Slides 3–13, notes p.13–16.</aside>
+</section>
+
+<section class="slide" data-p="S3 · N13">
+ <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">The Matched Filter</p></div><h2>Receiver model</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <p class="lead">The receiver filters the noisy pulse and takes <b>one sample</b> at the end of the bit.</p>
+  <svg id="c8-rx" width="1460" height="300" aria-label="Receiver model: pulse g(t) plus white noise w(t) gives x(t), a linear time-invariant filter h(t) gives y(t), which is sampled at t = T" style="margin:30px 0 10px"></svg>
+  <ul class="b f" style="font-size:38px">
+   <li>One number <span class="m">y(T)</span> per bit decides whether 0 or 1 was sent.</li>
+   <li>Question: which <span class="m">h(t)</span> makes the pulse stand out most from the noise at <span class="m">t=T</span>?</li>
+  </ul>
+ </div>
+ <aside>Slide 3, notes p.13. The output of the filter is y(t) = x(t) * h(t).</aside>
+</section>
+
+<section class="slide" data-p="S4 · N13">
+ <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">The Matched Filter</p></div><h2>Signal part and noise part of the output</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <p class="lead">Convolution is linear, so the filter treats pulse and noise separately:</p>
+  <div class="nstep f" style="margin-top:30px"><span class="n">1</span><div><p class="Mt" style="font-size:46px;margin:0;text-align:left;line-height:1.5;white-space:nowrap"><span class="m">y(t)=x(t)*h(t)=\big(g(t)+w(t)\big)*h(t)</span></p><p class="ann">definition of the filter output</p></div></div>
+  <div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><div class="M" style="font-size:46px;margin:0">y(t)=\underbrace{g(t)*h(t)}_{\R{g_0(t)}\text{: deterministic}}+\underbrace{w(t)*h(t)}_{\R{n(t)}\text{: random}}</div><p class="ann">convolution distributes over a sum</p></div></div>
+  <p class="lead f" style="margin-top:34px"><span class="m">g_0(t)</span> is the filtered pulse; <span class="m">n(t)</span> is the filtered noise.</p>
+ </div>
+ <aside>Slide 4, notes p.13.</aside>
+</section>
+
+<section class="slide" data-p="S4 · N13">
+ <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">The Matched Filter</p></div><h2>Peak pulse SNR</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <p class="lead">Let the filtered pulse <span class="m">g_0(t)</span> reach its peak at the sampling time <span class="m">t=T</span>.</p>
+  <div class="result M" style="font-size:56px;margin:34px 0">(\text{SNR})_o=\frac{|g_0(T)|^2}{E[n^2(t)]}\quad\begin{aligned}&amp;\B{\leftarrow\text{ power of the signal sample}}\\ &amp;\B{\leftarrow\text{ average power of the noise}}\end{aligned}</div>
+  <div class="tbox f"><p class="tab">Aim</p><div class="tbody"><p>Find the filter <span class="m">h(t)</span> that makes <span class="m">(\text{SNR})_o</span> as large as possible.</p></div></div>
+ </div>
+ <aside>Slide 4, notes p.13. "Peak pulse SNR": instantaneous power of the output pulse at T over average output noise power.</aside>
+</section>
+
+<section class="slide" data-p="S4–S5 · N13">
+ <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">The Matched Filter</p></div><h2>Signal power at the sampling time</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <p class="lead">Write the numerator with the spectrum <span class="m">G(f)</span> of the pulse.</p>
+  <div class="nstep f" style="margin-top:26px"><span class="n">1</span><div><div class="M" style="font-size:44px;margin:0">G_0(f)=\mathcal{F}\{g(t)*h(t)\}=G(f)H(f)</div><p class="ann">convolution in time is a product in frequency</p></div></div>
+  <div class="nstep f" style="margin-top:26px"><span class="n">2</span><div><div class="M" style="font-size:44px;margin:0">g_0(t)=\int_{-\infty}^{\infty}G(f)H(f)\,e^{j2\pi ft}\,df</div><p class="ann">inverse Fourier transform</p></div></div>
+  <div class="nstep f" style="margin-top:26px"><span class="n">3</span><div><div class="M" style="font-size:44px;margin:0">\R{|g_0(T)|^2=\left|\int_{-\infty}^{\infty}G(f)H(f)\,e^{j2\pi fT}\,df\right|^2}</div><p class="ann">set <span class="m">t=T</span> and square the magnitude</p></div></div>
+ </div>
+ <aside>Slides 4–5, notes p.13.</aside>
+</section>
+
+<section class="slide" data-p="S5 · N13–N14">
+ <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">The Matched Filter</p></div><h2>White noise</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:1fr 860px;gap:40px;align-items:center">
+   <div>
+    <p class="lead" style="font-size:38px">White: the PSD is flat. Samples at two different times are uncorrelated.</p>
+    <div class="M f" style="font-size:44px;margin:24px 0 0">R_w(\tau)=E[w(t)w(t+\tau)]=\frac{N_0}{2}\,\delta(\tau)</div>
+    <div class="M f" style="font-size:44px;margin:20px 0 0">S_w(f)=\mathcal{F}\{R_w(\tau)\}=\frac{N_0}{2}\ \ \text{W/Hz}</div>
+    <p class="ann f" style="margin-top:6px">Wiener–Khinchin, with <span class="m">\mathcal{F}\{\delta(\tau)\}=1</span></p>
+   </div>
+   <svg id="c8-white" class="f" width="860" height="320" aria-label="Autocorrelation of white noise: an impulse of weight N0/2 at tau = 0; its power spectral density: a flat line at N0/2 for all f"></svg>
+  </div>
+  <div class="f" style="margin-top:30px;display:flex;gap:40px;align-items:center"><p class="Mt" style="font-size:44px;margin:0;text-align:left;line-height:1.5;white-space:nowrap"><span class="m">N_0=kT_e</span></p><p class="lead" style="font-size:34px"><span class="m">k=1.38\times10^{-23}\ \text{J/K}</span> (Boltzmann), <span class="m">T_e</span>: equivalent noise temperature in kelvin</p></div>
+ </div>
+ <aside>Slide 5, notes p.13–14. N0 is the noise power in a 1 Hz bandwidth (one-sided); the two-sided PSD is N0/2.</aside>
+</section>
+
+<section class="slide" data-p="S6 · N14">
+ <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">The Matched Filter</p></div><h2>Noise power at the filter output</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div style="display:flex;gap:40px;align-items:center"><p class="lead">The white noise passes the same filter:</p><svg id="c8-filt" width="560" height="104" aria-label="w(t) into the filter h(t), out comes n(t)"></svg></div>
+  <div class="nstep f" style="margin-top:24px"><span class="n">1</span><div><div class="M" style="font-size:44px;margin:0">S_N(f)=S_w(f)\,|H(f)|^2=\frac{N_0}{2}|H(f)|^2</div><p class="ann">PSD at the output of an LTI filter (earlier course)</p></div></div>
+  <div class="nstep f" style="margin-top:24px"><span class="n">2</span><div><div class="M" style="font-size:44px;margin:0">E[n^2(t)]=R_N(0)=\int_{-\infty}^{\infty}S_N(f)\,df</div><p class="ann">average power is the autocorrelation at zero, the area under the PSD</p></div></div>
+  <div class="nstep f" style="margin-top:24px"><span class="n">3</span><div><div class="M" style="font-size:44px;margin:0">\R{E[n^2(t)]=\frac{N_0}{2}\int_{-\infty}^{\infty}|H(f)|^2\,df}</div><p class="ann">substitute step 1</p></div></div>
+ </div>
+ <aside>Slide 6, notes p.14.</aside>
+</section>
+
+<section class="slide" data-p="S6 · N14">
+ <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">The Matched Filter</p></div><h2>The optimization problem</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <p class="lead">Put the two results into the definition of the peak pulse SNR:</p>
+  <div class="result M" style="font-size:54px;margin:34px 0">(\text{SNR})_o=\frac{\left|\int_{-\infty}^{\infty}G(f)H(f)\,e^{j2\pi fT}\,df\right|^2}{\dfrac{N_0}{2}\displaystyle\int_{-\infty}^{\infty}|H(f)|^2\,df}</div>
+  <div class="tbox f"><p class="tab">Optimization problem</p><div class="tbody"><p>The pulse <span class="m">G(f)</span> is given. Choose <span class="m">H(f)</span> to maximize this ratio.</p></div></div>
+ </div>
+ <aside>Slide 6, notes p.14. The tool for this is the Schwarz inequality.</aside>
+</section>
+
+<section class="slide" data-p="S7 · N14">
+ <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">The Matched Filter</p></div><h2>Schwarz inequality</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <p class="lead">Let <span class="m">\phi_1(x)</span> and <span class="m">\phi_2(x)</span> be complex functions with finite energy: <span class="m">\int|\phi_1|^2dx&lt;\infty</span>, <span class="m">\int|\phi_2|^2dx&lt;\infty</span>.</p>
+  <div class="result M" style="font-size:52px;margin:34px 0">\left|\int_{-\infty}^{\infty}\phi_1(x)\phi_2(x)\,dx\right|^2\le\int_{-\infty}^{\infty}|\phi_1(x)|^2dx\int_{-\infty}^{\infty}|\phi_2(x)|^2dx</div>
+  <div class="tbox green f"><p class="tab">Equality</p><div class="tbody"><p>For <span class="m">\phi_2\ne0</span>, the two sides are equal if and only if <span class="m">\phi_1(x)=k\,\phi_2^*(x)</span>, with <span class="m">k</span> any constant and <span class="m">*</span> the complex conjugate.</p></div></div>
+ </div>
+ <aside>Slide 7, notes p.14. The inequality always holds; the condition is the condition for equality. Proof on the next two slides.</aside>
+</section>
+
+<section class="slide" data-p="S7">
+ <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">The Matched Filter</p></div><h2>Proof of the Schwarz inequality (1/2)</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <p class="lead" style="font-size:38px">Short names: <span class="m">a=\int|\phi_1|^2dx</span>, <span class="m">b=\int|\phi_2|^2dx&gt;0</span>, <span class="m">c=\int\phi_1\phi_2\,dx</span>. Take any complex number <span class="m">\lambda</span>.</p>
+  <div class="nstep f" style="margin-top:26px"><span class="n">1</span><div><div class="M" style="font-size:42px;margin:0">0\le\int\big|\phi_1-\lambda\phi_2^*\big|^2dx</div><p class="ann">the integral of a squared magnitude is never negative</p></div></div>
+  <div class="nstep f" style="margin-top:26px"><span class="n">2</span><div><p class="Mt" style="font-size:42px;margin:0;text-align:left;line-height:1.5;white-space:nowrap"><span class="m">\big|\phi_1-\lambda\phi_2^*\big|^2=|\phi_1|^2-\lambda^*\phi_1\phi_2-\lambda\phi_1^*\phi_2^*+|\lambda|^2|\phi_2|^2</span></p><p class="ann">expand <span class="m">(\phi_1-\lambda\phi_2^*)(\phi_1^*-\lambda^*\phi_2)</span></p></div></div>
+  <div class="nstep f" style="margin-top:26px"><span class="n">3</span><div><p class="Mt" style="font-size:42px;margin:0;text-align:left;line-height:1.5;white-space:nowrap"><span class="m">0\le a-\lambda^*c-\lambda c^*+|\lambda|^2b</span></p><p class="ann">integrate term by term; <span class="m">\int\phi_1^*\phi_2^*dx=c^*</span></p></div></div>
+ </div>
+ <aside>Added derivation: both sources state the inequality without proof.</aside>
+</section>
+
+<section class="slide" data-p="S7">
+ <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">The Matched Filter</p></div><h2>Proof of the Schwarz inequality (2/2)</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <p class="lead" style="font-size:38px">Step 3 holds for every <span class="m">\lambda</span>. Choose the one that makes it tightest: <span class="m">\lambda=c/b</span>.</p>
+  <div class="nstep f" style="margin-top:26px"><span class="n">4</span><div><div class="M" style="font-size:42px;margin:0">0\le a-\frac{c^*c}{b}-\frac{c\,c^*}{b}+\frac{|c|^2}{b^2}\,b=a-\frac{|c|^2}{b}</div><p class="ann">substitute <span class="m">\lambda=c/b</span>, <span class="m">\lambda^*=c^*/b</span></p></div></div>
+  <div class="nstep f" style="margin-top:26px"><span class="n">5</span><div><p class="Mt" style="font-size:42px;margin:0;text-align:left;line-height:1.5;white-space:nowrap"><span class="m">\R{|c|^2\le a\,b}</span></p><p class="ann">multiply by <span class="m">b&gt;0</span>: this is the Schwarz inequality</p></div></div>
+  <div class="nstep f" style="margin-top:26px"><span class="n">6</span><div><p class="lead" style="font-size:36px">Equality means <span class="m">\int|\phi_1-\lambda\phi_2^*|^2dx=0</span>, so <span class="m">\phi_1=\lambda\phi_2^*</span>: the form <span class="m">k\phi_2^*</span>.</p><p class="ann">a non-negative function with zero area is zero (except at isolated points)</p></div></div>
+ </div>
+ <aside>Added derivation. If b = 0 then phi2 = 0, c = 0 and the inequality is 0 &lt;= 0.</aside>
+</section>
+
+<section class="slide" data-p="S7 · N14">
+ <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">The Matched Filter</p></div><h2>Bound on the signal power</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <p class="lead">Apply the inequality with <span class="m">x\to f</span>, <span class="m">\phi_1(f)=H(f)</span> and <span class="m">\phi_2(f)=G(f)e^{j2\pi fT}</span>.</p>
+  <div class="nstep f" style="margin-top:28px"><span class="n">1</span><div><div class="M" style="font-size:42px;margin:0">\left|\int G(f)H(f)e^{j2\pi fT}df\right|^2\le\int|H(f)|^2df\int\big|G(f)e^{j2\pi fT}\big|^2df</div><p class="ann">Schwarz inequality</p></div></div>
+  <div class="nstep f" style="margin-top:28px"><span class="n">2</span><div><div class="M" style="font-size:42px;margin:0">\big|G(f)e^{j2\pi fT}\big|^2=|G(f)|^2\,\underbrace{|e^{j2\pi fT}|^2}_{\B{=1}}=|G(f)|^2</div><p class="ann">a complex exponential has magnitude 1</p></div></div>
+  <div class="nstep f" style="margin-top:28px"><span class="n">3</span><div><div class="M" style="font-size:42px;margin:0">\R{|g_0(T)|^2\le\int|H(f)|^2df\int|G(f)|^2df}</div><p class="ann">the left side is the numerator of <span class="m">(\text{SNR})_o</span></p></div></div>
+ </div>
+ <aside>Slide 7, notes p.14. All integrals run over the whole real line.</aside>
+</section>
