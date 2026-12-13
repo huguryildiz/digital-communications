@@ -26,7 +26,7 @@ def fig_min_dist(r=(0.3, -0.8)):
     for u, v, nm in pts:
         s += dot(*a.P(u, v), 13) + T(a.X(u) + (16 if u > 0 else -16), a.Y(v) - 18, nm, 30, 'start' if u > 0 else 'end', BLUE)
     s += dot(*a.P(*r), 11, RED) + T(a.X(r[0]) - 14, a.Y(r[1]) + 6, 'r̄', 32, 'end', RED)
-    return svg(400, 350, 'Received point r = (0.3, −0.8) and the four points of Example 1; the shortest distance (green) is to s2', s, top=-10)
+    return svg(400, 350, 'Received point r = (0.3, −0.8) and the four points of Example 1; the shortest distance (green) is to s2', s, top=-10, style='width:320px;height:280px')
 
 
 def fig_five():
@@ -182,8 +182,8 @@ def build():
     A(example(S6, 'Minimum-distance decision in two dimensions', 'Extra example', 'EXTRA EXAMPLE',
               'Equally likely signals of Example 1: $(1,1)$, $(1,-1)$, $(-1,1)$, $(-1,-1)$. The receiver observes $\\bar r=(0.3,-0.8)$.',
               [('a', 'Find the four squared distances.'), ('b', 'Decide.')], 'ab', 'SOLUTION',
-              step(1, r"\begin{aligned}\lVert\bar r-\bar s_1\rVert^2&=0.7^2+1.8^2=3.73\\ \lVert\bar r-\bar s_2\rVert^2&=0.7^2+0.2^2=0.53\\ \lVert\bar r-\bar s_3\rVert^2&=1.3^2+1.8^2=4.93\\ \lVert\bar r-\bar s_4\rVert^2&=1.3^2+0.2^2=1.73\end{aligned}", 'D² = (r_1 − s_i1)² + (r_2 − s_i2)²', 38, 0)
-              + step(2, r"\R{\hat s=s_2}", 'smallest distance; the signs of r_1 and r_2 point to the same quadrant', 42),
+              step(1, r"\begin{aligned}\lVert\bar r-\bar s_1\rVert^2&=0.7^2+1.8^2=3.73\\ \lVert\bar r-\bar s_2\rVert^2&=0.7^2+0.2^2=0.53\\ \lVert\bar r-\bar s_3\rVert^2&=1.3^2+1.8^2=4.93\\ \lVert\bar r-\bar s_4\rVert^2&=1.3^2+0.2^2=1.73\end{aligned}", 'D² = (r_1 − s_i1)² + (r_2 − s_i2)²', 34, 0)
+              + step(2, r"\R{\hat s=s_2}", 'smallest distance; the signs of r_1 and r_2 point to the same quadrant', 36),
               'Extra example, added.', extra_panel=f'<div style="margin-top:14px">{fig_min_dist()}</div>', panel_w=600))
     A(summary(S6, 'Decision rules',
               [('MAP', r"\hat s=\arg\max P(s_i)f_{\bar r}(\bar r\mid s_i)"),
@@ -203,7 +203,7 @@ def build():
             note='Correlation form of the MAP rule.'))
     A(slide(S7, 'Correlation metric and bias', f'''
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:50px">
-   {card('Correlation metric', M(r"\bar r\cdot\bar s_i=\int_0^T r(t)\,s_i(t)\,dt", 40) + ann('key property: r(t) = Σ r_k ψ_k + n_0(t), and n_0 is orthogonal to s_i, so ∫ r s_i dt = Σ r_k s_ik'))}
+   {card('Correlation metric', M(r"\bar r\cdot\bar s_i=\int_0^T r(t)\,s_i(t)\,dt", 40) + ann('key property: r(t) = Σ r_k ψ_k(t) + n_0(t), and n_0(t) is orthogonal to s_i(t), so ∫ r(t) s_i(t) dt = Σ r_k s_ik'))}
    {card('Bias', M(r"a_i=\frac{N_0}{2}\ln P(s_i)-\frac{E_i}{2}", 40) + ann('energy penalty and prior reward'))}
   </div>
   <div class="f" style="margin-top:30px">{ul(['Select the largest correlation metric plus bias.',
@@ -272,14 +272,14 @@ def build():
    <div class="f" style="margin-top:120px">{fig_ml2()}</div>
   </div>''', st='Solution (1/4)', cls='tint', note='Example 5: ML receiver.'))
     A(slide(S7, 'Example 5 · the test statistic', f'''
-  {step(4, r"\int_0^T r\,(s_1-s_2)\,dt=\underbrace{\int_0^T s_1(s_1-s_2)\,dt}_{\B{\text{signal part}}}+\underbrace{\int_0^T n\,(s_1-s_2)\,dt}_{\B{n}}", 'if s_1 is sent, r = s_1 + n', 40, 0)}
-  {step(5, r"\int_0^T\frac{At}{T}\Big(\frac{2At}{T}-A\Big)dt=A^2T\int_0^1(2u^2-u)\,du=A^2T\Big(\frac23-\frac12\Big)=\R{\frac{A^2T}{6}}", 's_1 − s_2 = 2At/T − A; substitute u = t/T, dt = T du', 40)}
+  {step(4, r"\int_0^T r(t)\,(s_1(t)-s_2(t))\,dt=\underbrace{\int_0^T s_1(t)\big(s_1(t)-s_2(t)\big)\,dt}_{\B{\text{signal part}}}+\underbrace{\int_0^T n(t)\,(s_1(t)-s_2(t))\,dt}_{\B{n}}", 'if s_1 is sent, r(t) = s_1(t) + n(t)', 40, 0)}
+  {step(5, r"\int_0^T\frac{At}{T}\Big(\frac{2At}{T}-A\Big)dt=A^2T\int_0^1(2u^2-u)\,du=A^2T\Big(\frac23-\frac12\Big)=\R{\frac{A^2T}{6}}", 's_1(t) − s_2(t) = 2At/T − A; substitute u = t/T, dt = T du', 40)}
   {step(6, r"\R{\frac{A^2T}{6}+n\ \underset{s_2}{\overset{s_1}{\gtrless}}\ 0}", 'the receiver decides s_1 when this is positive', 42)}''',
             st='Solution (2/4)', cls='tint', note='Example 5: test statistic when s1 is sent.'))
     A(slide(S7, 'Example 5 · noise variance', f'''
   {step(7, r"\sigma_n^2=E[n^2]=\int_0^T\!\!\int_0^T\underbrace{E[n(\tau)n(u)]}_{\B{\frac{N_0}{2}\delta(\tau-u)}}\big[s_1(\tau)-s_2(\tau)\big]\big[s_1(u)-s_2(u)\big]d\tau\,du", 'n is zero-mean Gaussian', 38, 0)}
   {step(8, r"=\frac{N_0}{2}\int_0^T\big[s_1(t)-s_2(t)\big]^2dt=\frac{N_0}{2}A^2T\int_0^1(2x-1)^2dx", 'sifting, then x = t/T', 40)}
-  {step(9, r"=\frac{N_0}{2}\cdot\frac{A^2T}{3}=\R{\frac{N_0A^2T}{6}}", '∫₀¹ (2x − 1)² dx = 1/3; the same as N₀E/2 with E = ∫(s_1 − s_2)²', 40)}''',
+  {step(9, r"=\frac{N_0}{2}\cdot\frac{A^2T}{3}=\R{\frac{N_0A^2T}{6}}", '∫₀¹ (2x − 1)² dx = 1/3; the same as N₀E/2 with E = ∫(s_1(t) − s_2(t))² dt', 40)}''',
             st='Solution (3/4)', cls='tint', note='Example 5: variance of the noise term.'))
     A(slide(S7, 'Example 5 · error probability', f'''
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:44px">
@@ -288,7 +288,7 @@ def build():
     {step(11, r"=Q\Big(\frac{A^2T/6}{\sqrt{N_0A^2T/6}}\Big)=\R{Q\Big(\sqrt{\frac{A^2T}{6N_0}}\Big)}", 'P(X < −x) = Q(x/σ) for X ~ N(0, σ²); simplify', 36)}
    </div>
    <div class="f">
-    {step(12, r"\int_0^T s_2(s_1-s_2)\,dt=-\frac{A^2T}{6}", 'if s_2 is sent: A²T∫₀¹(1 − u)(2u − 1)du, the sign flips', 36, 0)}
+    {step(12, r"\int_0^T s_2(t)\big(s_1(t)-s_2(t)\big)\,dt=-\frac{A^2T}{6}", 'if s_2 is sent: A²T∫₀¹(1 − u)(2u − 1)du, the sign flips', 36, 0)}
     {step(13, r"P(e\mid s_2)=P\Big(n>\frac{A^2T}{6}\Big)=Q\Big(\sqrt{\frac{A^2T}{6N_0}}\Big)", 'symmetry of the zero-mean Gaussian', 34)}
    </div>
   </div>
@@ -299,7 +299,7 @@ def build():
               [('a', 'Find $P_e$.'), ('b', 'Find $T$ for $P_e=10^{-3}$.'), ('c', 'Check with distance.')], 'abc', 'SOLUTION',
               step(1, r"\frac{A^2T}{6N_0}=\frac{10^{-3}}{6\times10^{-4}}=1.667,\quad P_e=Q(1.291)=\R{0.098}", 'A²T = 10⁻³ J', 38, 0)
               + step(2, r"Q(x)=10^{-3}\Rightarrow x=3.090,\quad T=\frac{6N_0x^2}{A^2}=\R{5.73\ \text{ms}}", 'invert Q, then solve x² = A²T/(6N₀) for T', 38)
-              + step(3, r"d^2=\int(s_1-s_2)^2dt=\frac{A^2T}{3}\Rightarrow Q\Big(\sqrt{\tfrac{d^2}{2N_0}}\Big)=Q\Big(\sqrt{\tfrac{A^2T}{6N_0}}\Big)\ \checkmark", 'the same Q argument, from the distance alone (section 9)', 36),
+              + step(3, r"d^2=\int(s_1(t)-s_2(t))^2dt=\frac{A^2T}{3}\Rightarrow Q\Big(\sqrt{\tfrac{d^2}{2N_0}}\Big)=Q\Big(\sqrt{\tfrac{A^2T}{6N_0}}\Big)\ \checkmark", 'the same Q argument, from the distance alone (section 9)', 36),
               'Extra example, added. Q(1.291) = 0.0984.'))
     A(example(S7, 'Unequal energies change the bias', 'Extra example', 'EXTRA EXAMPLE',
               'Equally likely, one-dimensional: $\\bar s_1=(1)$, $\\bar s_2=(3)$. The receiver observes $r=1.8$.',

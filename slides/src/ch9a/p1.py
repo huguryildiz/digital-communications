@@ -120,7 +120,7 @@ def fig_projection():
     s += a.curve(lambda t: t, 0, 2, 2, BLUE) + T(a.X(1.95) + 4, a.Y(2) - 8, 'x(t)', 30, 'end', BLUE)
     s += path([a.P(0, 0), a.P(0, .5), a.P(1, .5), a.P(1, 1.5), a.P(2, 1.5), a.P(2, 0)], RED, 4, dash='12 7')
     s += T(a.X(1.55), a.Y(1.5) + 36, 'x̂(t)', 30, 'middle', RED)
-    return svg(600, 360, 'The ramp x(t) = t on 0 to 2 in blue and its projection, the staircase 1/2 then 3/2, dashed red', s)
+    return svg(600, 360, 'The ramp x(t) = t on 0 to 2 in blue and its projection, the staircase 1/2 then 3/2, dashed red', s, style='width:450px;height:270px')
 
 
 # ---------- slides ----------
@@ -137,7 +137,7 @@ def build():
   </div>
   <p class="bignum">9A</p>
  </div>
- <div class="cv-band"><p><b>Lecture Slides</b> &nbsp;·&nbsp; Bandpass transmission of digital signals, part A</p></div>
+ <div class="cv-band"><p><b>Dr. Huseyin Ugur Yildiz</b> &nbsp;·&nbsp; Bandpass transmission of digital signals, part A</p></div>
  <aside>Cover of the Chapter 9A deck.</aside>
 </section>
 ''')
@@ -158,7 +158,7 @@ def build():
    <div>{lead('Bit “0” is sent as $s_0(t)$ and bit “1” as $s_1(t)$, each lasting $T$ seconds.')}
     <div style="margin-top:20px">{fig_two_waves()}</div></div>
    <div>
-    {step(1, r"\begin{aligned}\int_0^T s_0s_1\,dt&=\tfrac{A^2T}{4}(-1+1-1+1)\\&=0\end{aligned}", 'four quarters of the bit; the signs of the products alternate', 40, 0)}
+    {step(1, r"\begin{aligned}\int_0^T s_0(t)s_1(t)\,dt&=\tfrac{A^2T}{4}(-1+1-1+1)\\&=0\end{aligned}", 'four quarters of the bit; the signs of the products alternate', 40, 0)}
     {step(2, r"s_1(t)\neq c\,s_0(t)\ \text{for every } c", 'the two waveforms are orthogonal, so neither is a scaled copy of the other', 40)}
    </div>
   </div>
@@ -205,14 +205,14 @@ def build():
     A(example(S1, 'The quadrant of the phase', 'Extra example', 'EXTRA EXAMPLE',
               'A bandpass signal is $s(t)=-\\cos(2\\pi f_ct)-\\sqrt3\\,\\sin(2\\pi f_ct)$.',
               [('a', 'Find $a$ and $\\theta$.'), ('b', 'Check the result.')], 'ab', 'SOLUTION',
-              step(1, r"x_I=-1,\qquad x_Q=\sqrt3", 'match with x_I cos − x_Q sin', 42, 0)
-              + step(2, r"a=\sqrt{1+3}=\R{2}", 'magnitude', 42)
-              + step(3, r"\tan^{-1}\tfrac{\sqrt3}{-1}=-60^\circ\ \text{(wrong quadrant)}", 'x_I < 0: the calculator angle points the wrong way', 42)
-              + step(4, r"\theta=180^\circ-60^\circ=\R{120^\circ}", 'x_I + j x_Q lies in the second quadrant', 42)
-              + step(5, r"2\cos120^\circ=-1\ \checkmark,\quad 2\sin120^\circ=\sqrt3\ \checkmark", 'check against x_I and x_Q', 42),
+              step(1, r"x_I=-1,\qquad x_Q=\sqrt3", 'match with x_I cos − x_Q sin', 36, 0)
+              + step(2, r"a=\sqrt{1+3}=\R{2}", 'magnitude', 36)
+              + step(3, r"\tan^{-1}\tfrac{\sqrt3}{-1}=-60^\circ\ \text{(wrong quadrant)}", 'x_I < 0: the calculator angle points the wrong way', 36)
+              + step(4, r"\theta=180^\circ-60^\circ=\R{120^\circ}", 'x_I + j x_Q lies in the second quadrant', 36)
+              + step(5, r"2\cos120^\circ=-1\ \checkmark,\quad 2\sin120^\circ=\sqrt3\ \checkmark", 'check against x_I and x_Q', 36),
               'Extra example, added.'))
     A(summary(S1, 'Why signal space',
-              [('Orthogonal waveforms', r"s_0,s_1\neq0,\ \int_0^T s_0s_1\,dt=0\Rightarrow N=2"),
+              [('Orthogonal waveforms', r"s_0,s_1\neq0,\ \int_0^T s_0(t)s_1(t)\,dt=0\Rightarrow N=2"),
                ('Magnitude–phase', r"s=a\cos(2\pi f_ct+\theta)"),
                ('Quadrature', r"s=x_I\cos(2\pi f_ct)-x_Q\sin(2\pi f_ct)"),
                ('Complex envelope', r"s=\operatorname{Re}\{(x_I+jx_Q)e^{j2\pi f_ct}\}")],
@@ -257,23 +257,23 @@ def build():
     {lead('$x_k$ is the <span class="term">projection</span> of $x(t)$ on $\\psi_k(t)$. How do we find it?', 'font-size:36px;margin-top:22px')}
    </div>
    <div>
-    {step(1, r"\int x\,\psi_j\,dt=\int\Big(\sum_k x_k\psi_k\Big)\psi_j\,dt", 'multiply both sides by ψ_j(t) and integrate', 40, 0)}
-    {step(2, r"=\sum_k x_k\underbrace{\int\psi_k\psi_j\,dt}_{\B{1\ \text{if}\ k=j,\ 0\ \text{else}}}", 'swap the sum and the integral', 40)}
+    {step(1, r"\int x(t)\,\psi_j(t)\,dt=\int\Big(\sum_k x_k\psi_k(t)\Big)\psi_j(t)\,dt", 'multiply both sides by ψ_j(t) and integrate', 40, 0)}
+    {step(2, r"=\sum_k x_k\underbrace{\int\psi_k(t)\psi_j(t)\,dt}_{\B{1\ \text{if}\ k=j,\ 0\ \text{else}}}", 'swap the sum and the integral', 40)}
     {step(3, r"\R{x_j=\int_{-\infty}^{\infty}x(t)\,\psi_j(t)\,dt}", 'only the term k = j survives (orthonormality)', 42)}
    </div>
   </div>''', note='Derivation of the projection formula, added.'))
     A(slide(S2, 'Key property: inner products carry over', f'''
-  {lead('Let $x(t)=\\sum_k x_k\\psi_k(t)$ and $y(t)=\\sum_j y_j\\psi_j(t)$ with the same orthonormal basis. Then the integral of their product equals the inner product of their vectors.', 'font-size:38px')}
-  {step(1, r"\int x(t)y(t)\,dt=\int\Big(\sum_{k=1}^N x_k\psi_k\Big)\Big(\sum_{j=1}^N y_j\psi_j\Big)dt", 'substitute both expansions', 42)}
-  {step(2, r"=\sum_{k=1}^N\sum_{j=1}^N x_ky_j\underbrace{\int\psi_k(t)\psi_j(t)\,dt}_{\B{1\ \text{if}\ j=k,\ 0\ \text{else}}}", 'move the constants out of the integral', 42)}
-  {step(3, r"=\sum_{k=1}^N x_ky_k=\R{\bar x\cdot\bar y}", 'only j = k survives', 44)}''',
+  {lead('Let $x(t)=\\sum_k x_k\\psi_k(t)$ and $y(t)=\\sum_j y_j\\psi_j(t)$ with the same orthonormal basis. Then the integral of their product equals the inner product of their vectors.', 'font-size:31px')}
+  {step(1, r"\int x(t)y(t)\,dt=\int\Big(\sum_{k=1}^N x_k\psi_k(t)\Big)\Big(\sum_{j=1}^N y_j\psi_j(t)\Big)dt", 'substitute both expansions', 33)}
+  {step(2, r"=\sum_{k=1}^N\sum_{j=1}^N x_ky_j\underbrace{\int\psi_k(t)\psi_j(t)\,dt}_{\B{1\ \text{if}\ j=k,\ 0\ \text{else}}}", 'move the constants out of the integral', 33)}
+  {step(3, r"=\sum_{k=1}^N x_ky_k=\R{\bar x\cdot\bar y}", 'only j = k survives', 35)}''',
             note='Key property: the time-domain inner product equals the vector inner product.'))
     A(slide(S2, 'Energy is the squared length', f'''
-  {lead('Put $y(t)=x(t)$ in the key property.', 'font-size:40px')}
-  {step(1, r"E_x=\int_{-\infty}^{\infty}x^2(t)\,dt", 'energy of a real signal', 42)}
-  {step(2, r"=\bar x\cdot\bar x", 'key property with y = x', 42)}
-  {step(3, r"=\sum_{k=1}^N x_k^2=\R{\lVert\bar x\rVert^2}", 'definition of the norm', 42)}
-  <div class="f" style="margin-top:18px">{tbox('Meaning', lead('An integral over time becomes a sum of $N$ squares. We compute energies from coordinates, not from waveforms.', 'font-size:36px'))}</div>''',
+  {lead('Put $y(t)=x(t)$ in the key property.', 'font-size:35px')}
+  {step(1, r"E_x=\int_{-\infty}^{\infty}x^2(t)\,dt", 'energy of a real signal', 36)}
+  {step(2, r"=\bar x\cdot\bar x", 'key property with y = x', 36)}
+  {step(3, r"=\sum_{k=1}^N x_k^2=\R{\lVert\bar x\rVert^2}", 'definition of the norm', 36)}
+  <div class="f" style="margin-top:18px">{tbox('Meaning', lead('An integral over time becomes a sum of $N$ squares. We compute energies from coordinates, not from waveforms.', 'font-size:32px'))}</div>''',
             note='Energy equals the squared norm of the signal vector.'))
     A(slide(S2, 'Basis functions for a signal set', f'''
   {lead('Take $M$ signals (the $M$-ary symbols) $s_i(t)$, $i=1,\\dots,M$, each with finite energy: $\\int s_i^2(t)\\,dt<\\infty$.', 'font-size:38px')}
@@ -298,11 +298,11 @@ def build():
     A(slide(S2, 'Example 1 · basis by inspection', f'''
   <div style="display:grid;grid-template-columns:760px 1fr;gap:50px;align-items:start">
    <div>{fig_ex1_basis()}
-    {step(1, r"\int\psi_1^2\,dt=\int\psi_2^2\,dt=1", 'each pulse has height 1 and width 1: unit energy', 40, 10)}
-    {step(2, r"\int\psi_1\psi_2\,dt=0", 'the two pulses never overlap: orthogonal', 40)}
+    {step(1, r"\int\psi_1^2(t)\,dt=\int\psi_2^2(t)\,dt=1", 'each pulse has height 1 and width 1: unit energy', 40, 10)}
+    {step(2, r"\int\psi_1(t)\psi_2(t)\,dt=0", 'the two pulses never overlap: orthogonal', 40)}
    </div>
    <div>
-    {step(3, r"\begin{aligned}s_1&=\psi_1+\psi_2 & s_2&=\psi_1-\psi_2\\ s_3&=-\psi_1+\psi_2 & s_4&=-\psi_1-\psi_2\end{aligned}", 'read each waveform interval by interval', 40, 0)}
+    {step(3, r"\begin{aligned}s_1(t)&=\psi_1(t)+\psi_2(t) & s_2(t)&=\psi_1(t)-\psi_2(t)\\ s_3(t)&=-\psi_1(t)+\psi_2(t) & s_4(t)&=-\psi_1(t)-\psi_2(t)\end{aligned}", 'read each waveform interval by interval', 40, 0)}
     {step(4, r"\begin{aligned}\bar s_1&=(1,1) & \bar s_2&=(1,-1)\\ \bar s_3&=(-1,1) & \bar s_4&=(-1,-1)\end{aligned}", 'coordinates are the weights', 40)}
     {step(5, r"\R{M=4,\quad N=2}", 'four signals live in a two-dimensional space', 42)}
    </div>
@@ -310,22 +310,22 @@ def build():
     A(example(S2, 'Inner product and energy two ways', 'Extra example', 'EXTRA EXAMPLE',
               'Use the basis of Example 1. Let $x(t)=2\\psi_1(t)-\\psi_2(t)$ and $y(t)=\\psi_1(t)+3\\psi_2(t)$.',
               [('a', 'Find $\\int x(t)y(t)\\,dt$ from the vectors.'), ('b', 'Check it with the waveforms.'), ('c', 'Find $E_x$ both ways.')], 'abc', 'SOLUTION',
-              step(1, r"\bar x\cdot\bar y=(2)(1)+(-1)(3)=\R{-1}", 'key property', 42, 0)
-              + step(2, r"\begin{aligned}x&=2,\ y=1 \text{ on } [0,1)\\ x&=-1,\ y=3 \text{ on } [1,2)\end{aligned}", 'read the waveforms from the pulses', 40)
-              + step(3, r"\int xy\,dt=(2)(1)(1)+(-1)(3)(1)=-1\ \checkmark", 'height × height × width, per interval', 40)
-              + step(4, r"E_x=2^2+(-1)^2=\R{5}=\int x^2\,dt=4+1\ \checkmark", 'squared length, then the integral', 40),
+              step(1, r"\bar x\cdot\bar y=(2)(1)+(-1)(3)=\R{-1}", 'key property', 36, 0)
+              + step(2, r"\begin{aligned}x&=2,\ y=1 \text{ on } [0,1)\\ x&=-1,\ y=3 \text{ on } [1,2)\end{aligned}", 'read the waveforms from the pulses', 35)
+              + step(3, r"\int xy\,dt=(2)(1)(1)+(-1)(3)(1)=-1\ \checkmark", 'height × height × width, per interval', 35)
+              + step(4, r"E_x=2^2+(-1)^2=\R{5}=\int x^2(t)\,dt=4+1\ \checkmark", 'squared length, then the integral', 35),
               'Extra example, added.'))
     A(example(S2, 'A signal outside the span', 'Extra example', 'EXTRA EXAMPLE',
               'Project $x(t)=t$, $0\\le t\\le2$, onto the basis of Example 1.',
               [('a', 'Find $x_1$, $x_2$.'), ('b', 'Compare $\\lVert\\bar x\\rVert^2$ with $E_x$.'), ('c', 'Explain the gap.')], 'abc', 'SOLUTION',
-              step(1, r"x_1=\int_0^1 t\,dt=\tfrac12,\quad x_2=\int_1^2 t\,dt=\tfrac32", 'projection formula', 40, 0)
-              + step(2, r"\lVert\bar x\rVert^2=\tfrac14+\tfrac94=\tfrac52,\quad E_x=\int_0^2t^2dt=\tfrac83", 'the two numbers differ', 40)
-              + step(3, r"\tfrac83-\tfrac52=\tfrac16=\int_0^1(t-\tfrac12)^2dt+\int_1^2(t-\tfrac32)^2dt", 'energy of the residual x − x̂: 1/12 + 1/12', 38)
-              + step(4, r"\R{x(t)\notin\text{span}\{\psi_1,\psi_2\}}", 'the projection keeps only the part inside the space', 40),
+              step(1, r"x_1=\int_0^1 t\,dt=\tfrac12,\quad x_2=\int_1^2 t\,dt=\tfrac32", 'projection formula', 35, 0)
+              + step(2, r"\lVert\bar x\rVert^2=\tfrac14+\tfrac94=\tfrac52,\quad E_x=\int_0^2t^2dt=\tfrac83", 'the two numbers differ', 35)
+              + step(3, r"\tfrac83-\tfrac52=\tfrac16=\int_0^1(t-\tfrac12)^2dt+\int_1^2(t-\tfrac32)^2dt", 'energy of the residual x − x̂: 1/12 + 1/12', 34)
+              + step(4, r"\R{x(t)\notin\text{span}\{\psi_1,\psi_2\}}", 'the projection keeps only the part inside the space', 35),
               'Extra example, added. The residual is orthogonal to both basis functions; the same idea removes most of the noise later.',
               extra_panel=f'<div style="margin-top:20px">{fig_projection()}</div>'))
     A(summary(S2, 'Vectors and orthonormal bases',
-              [('Orthonormal', r"\int\psi_j\psi_k\,dt=\begin{cases}1,&j=k\\0,&j\ne k\end{cases}"),
+              [('Orthonormal', r"\int\psi_j(t)\psi_k(t)\,dt=\begin{cases}1,&j=k\\0,&j\ne k\end{cases}"),
                ('Projection', r"x_k=\int x(t)\psi_k(t)\,dt"),
                ('Key property', r"\int x(t)y(t)\,dt=\bar x\cdot\bar y"),
                ('Energy', r"E_x=\lVert\bar x\rVert^2=\textstyle\sum_k x_k^2")],
@@ -348,12 +348,12 @@ def build():
     A(slide(S3, 'Energy and squared Euclidean distance', f'''
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:56px">
    <div>{sub('Energy of a symbol')}
-    {step(1, r"\begin{aligned}E_i&=\int_0^T s_i^2(t)\,dt\\&=\int\Big(\sum_j s_{ij}\psi_j\Big)\Big(\sum_k s_{ik}\psi_k\Big)dt\end{aligned}", 'expand both factors', 36, 10)}
-    {step(2, r"\begin{aligned}&=\sum_j\sum_k s_{ij}s_{ik}\int\psi_j\psi_k\,dt\\&=\R{\sum_{j=1}^N s_{ij}^2=\lVert\bar s_i\rVert^2}\end{aligned}", 'orthonormality keeps j = k', 36)}
+    {step(1, r"\begin{aligned}E_i&=\int_0^T s_i^2(t)\,dt\\&=\int\Big(\sum_j s_{ij}\psi_j(t)\Big)\Big(\sum_k s_{ik}\psi_k(t)\Big)dt\end{aligned}", 'expand both factors', 36, 10)}
+    {step(2, r"\begin{aligned}&=\sum_j\sum_k s_{ij}s_{ik}\int\psi_j(t)\psi_k(t)\,dt\\&=\R{\sum_{j=1}^N s_{ij}^2=\lVert\bar s_i\rVert^2}\end{aligned}", 'orthonormality keeps j = k', 36)}
    </div>
    <div>{sub('Distance between two symbols')}
     {step(3, r"s_i(t)-s_k(t)=\sum_j(s_{ij}-s_{kj})\psi_j(t)", 'the difference has the vector s̄_i − s̄_k', 36, 10)}
-    {step(4, r"d_{ik}^2=\int(s_i-s_k)^2dt=\R{\lVert\bar s_i-\bar s_k\rVert^2}", 'energy result applied to the difference', 36)}
+    {step(4, r"d_{ik}^2=\int(s_i(t)-s_k(t))^2dt=\R{\lVert\bar s_i-\bar s_k\rVert^2}", 'energy result applied to the difference', 36)}
     {step(5, r"d_{14}^2=(1+1)^2+(1+1)^2=8", 'Example 1: s̄_1 = (1, 1), s̄_4 = (−1, −1)', 36)}
    </div>
   </div>''', note='Energy (the squared L2 norm) and squared Euclidean distance, derived.'))
@@ -363,16 +363,16 @@ def build():
   {lead('Determine the orthonormal basis and plot the signal constellation.', 'font-size:40px;margin-top:26px')}''',
             st='Problem', cls='tint', note='Example 2.'))
     A(slide(S3, 'Example 2 · the basis is orthogonal', f'''
-  {lead('By inspection: $\\psi_1(t)=\\sqrt{2/T}\\cos(2\\pi f_ct)$ and $\\psi_2(t)=\\sqrt{2/T}\\sin(2\\pi f_ct)$ on $0\\le t\\le T$.', 'font-size:38px')}
-  {step(1, r"\int_0^T\psi_1\psi_2\,dt=\frac2T\int_0^T\cos(2\pi f_ct)\sin(2\pi f_ct)\,dt", 'substitute', 42)}
-  {step(2, r"=\frac2T\int_0^T\tfrac12\big[\sin(4\pi f_ct)+\sin 0\big]dt", 'sin A cos B = ½[sin(A + B) + sin(A − B)]', 42)}
-  {step(3, r"=\frac1T\Big[\frac{-\cos(4\pi f_ct)}{4\pi f_c}\Big]_0^T=\frac{1-\cos(4\pi f_cT)}{4\pi f_cT}", 'antiderivative of sin, evaluated at both limits', 42)}
-  {step(4, r"=\R{0}", 'f_c T is an integer, so cos(4π f_c T) = 1', 42)}''',
+  {lead('By inspection: $\\psi_1(t)=\\sqrt{2/T}\\cos(2\\pi f_ct)$ and $\\psi_2(t)=\\sqrt{2/T}\\sin(2\\pi f_ct)$ on $0\\le t\\le T$.', 'font-size:34px')}
+  {step(1, r"\int_0^T\psi_1(t)\psi_2(t)\,dt=\frac2T\int_0^T\cos(2\pi f_ct)\sin(2\pi f_ct)\,dt", 'substitute', 36)}
+  {step(2, r"=\frac2T\int_0^T\tfrac12\big[\sin(4\pi f_ct)+\sin 0\big]dt", 'sin A cos B = ½[sin(A + B) + sin(A − B)]', 36)}
+  {step(3, r"=\frac1T\Big[\frac{-\cos(4\pi f_ct)}{4\pi f_c}\Big]_0^T=\frac{1-\cos(4\pi f_cT)}{4\pi f_cT}", 'antiderivative of sin, evaluated at both limits', 36)}
+  {step(4, r"=\R{0}", 'f_c T is an integer, so cos(4π f_c T) = 1', 36)}''',
             st='Solution (1/2)', cls='tint', note='Example 2: orthogonality of the two carriers.'))
     A(slide(S3, 'Example 2 · unit energy and constellation', f'''
   <div style="display:grid;grid-template-columns:1fr 470px;gap:40px;align-items:start">
    <div>
-    {step(5, r"\int_0^T\psi_1^2dt=\frac2T\int_0^T\tfrac12\big[1+\cos(4\pi f_ct)\big]dt", 'cos² x = ½(1 + cos 2x)', 40, 0)}
+    {step(5, r"\int_0^T\psi_1^2(t)dt=\frac2T\int_0^T\tfrac12\big[1+\cos(4\pi f_ct)\big]dt", 'cos² x = ½(1 + cos 2x)', 40, 0)}
     {step(6, r"=1+\frac{\sin(4\pi f_cT)}{4\pi f_cT}=\R{1}", 'sin(4π f_c T) = 0 for integer f_c T; ψ_2 the same way with sin² x = ½(1 − cos 2x)', 40)}
     {step(7, r"\begin{aligned}\bar s_1&=(-1,1) & \bar s_2&=(1,1)\\ \bar s_3&=(-1,-1) & \bar s_4&=(1,-1)\end{aligned}", 'read the weights of ψ_1 and ψ_2', 40)}
     {ann('N = 2, M = 4: quadrature phase-shift keying (QPSK), used in many wireless links', 'margin-top:16px')}
@@ -393,8 +393,8 @@ def build():
               [('a', 'Find $d_{12}$, $d_{13}$, $d_{14}$ and $d_{\\min}$.'), ('b', 'Check $d_{12}$ with the waveforms.')], 'ab', 'SOLUTION',
               step(1, r"d_{12}=\lVert(-2,0)\rVert=2,\quad d_{13}=\lVert(0,2)\rVert=2", 'subtract the vectors', 40, 0)
               + step(2, r"d_{14}=\lVert(-2,2)\rVert=2\sqrt2,\qquad \R{d_{\min}=2}", 'the diagonal pair is farthest', 40)
-              + step(3, r"s_1-s_2=-2\sqrt{2/T}\cos(2\pi f_ct)=-2\psi_1(t)", 'the sine parts cancel', 40)
-              + step(4, r"\int_0^T(s_1-s_2)^2dt=4\int_0^T\psi_1^2\,dt=4=d_{12}^2\ \checkmark", 'unit energy of ψ_1', 40),
+              + step(3, r"s_1(t)-s_2(t)=-2\sqrt{2/T}\cos(2\pi f_ct)=-2\psi_1(t)", 'the sine parts cancel', 40)
+              + step(4, r"\int_0^T(s_1(t)-s_2(t))^2dt=4\int_0^T\psi_1^2(t)\,dt=4=d_{12}^2\ \checkmark", 'unit energy of ψ_1', 40),
               'Extra example, added.'))
     A(example(S3, 'Average energy of an unequal-energy set', 'Extra example', 'EXTRA EXAMPLE',
               'Four equally likely points: $(1,0),\\ (-1,0),\\ (0,2),\\ (0,-2)$.',
@@ -406,8 +406,8 @@ def build():
               'Extra example, added.'))
     A(summary(S3, 'Constellation, energy and distance',
               [('Energy', r"E_i=\lVert\bar s_i\rVert^2=\textstyle\sum_j s_{ij}^2"),
-               ('Distance', r"d_{ik}^2=\int(s_i-s_k)^2dt=\lVert\bar s_i-\bar s_k\rVert^2"),
-               ('QPSK basis', r"\psi_{1,2}=\sqrt{2/T}\,\{\cos,\sin\}(2\pi f_ct)"),
+               ('Distance', r"d_{ik}^2=\int(s_i(t)-s_k(t))^2dt=\lVert\bar s_i-\bar s_k\rVert^2"),
+               ('QPSK basis', r"\psi_{1,2}(t)=\sqrt{2/T}\,\{\cos,\sin\}(2\pi f_ct)"),
                ('Condition', r"f_cT\in\mathbb Z\ \Rightarrow\ \text{orthonormal}")],
               'drop the factor $\\sqrt{2/T}$ from $\\psi_k$; each basis function then has energy $T/2$, not 1, and every correlator output is scaled by $\\sqrt{T/2}$.',
               'Summary of section 3.'))

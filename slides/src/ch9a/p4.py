@@ -287,8 +287,8 @@ def build():
     A(slide(S9, 'Three messages · basis and regions', f'''
   <div style="display:grid;grid-template-columns:1fr 500px;gap:30px;align-items:start">
    <div>
-    {step(1, r"\int_0^T s_1s_2\,dt=\tfrac T2-\tfrac T2=0,\ \ s_3=-s_2\ \Rightarrow\ \R{N=2}", 's_1 ⊥ s_2; s_3 adds no direction', 36, 0)}
-    {step(2, r"\psi_1=\tfrac{s_1}{\sqrt T},\ \psi_2=\tfrac{s_2}{\sqrt T};\ \ \bar s_1=(\sqrt T,0),\ \bar s_2=(0,\sqrt T),\ \bar s_3=(0,-\sqrt T)", 'both have energy T; normalize', 34)}
+    {step(1, r"\int_0^T s_1(t)s_2(t)\,dt=\tfrac T2-\tfrac T2=0,\ \ s_3(t)=-s_2(t)\ \Rightarrow\ \R{N=2}", 's_1 ⊥ s_2; s_3 adds no direction', 36, 0)}
+    {step(2, r"\psi_1(t)=\tfrac{s_1(t)}{\sqrt T},\ \psi_2(t)=\tfrac{s_2(t)}{\sqrt T};\ \ \bar s_1=(\sqrt T,0),\ \bar s_2=(0,\sqrt T),\ \bar s_3=(0,-\sqrt T)", 'both have energy T; normalize', 34)}
     {step(3, r"\bar r\cdot\bar s_1=\sqrt T\,r_1,\quad \bar r\cdot\bar s_2=\sqrt T\,r_2,\quad \bar r\cdot\bar s_3=-\sqrt T\,r_2", 'equal priors and energies: largest correlation', 34)}
     {step(4, r"R_1:\ r_1>|r_2|;\quad R_2:\ r_2>r_1,\ r_2>0;\quad R_3:\ -r_2>r_1,\ r_2<0", 'compare the three correlations pairwise', 34)}
    </div>
@@ -418,7 +418,7 @@ def build():
               'read the union bound as the error probability; it is only an upper bound, and at low SNR it can even exceed 1.',
               'Summary of section 10.'))
     A(summary('Chapter summary', 'Chapter 9A',
-              [('Signal vector', r"s_{ik}=\int_0^T s_i\psi_k\,dt,\ \ E_i=\lVert\bar s_i\rVert^2"),
+              [('Signal vector', r"s_{ik}=\int_0^T s_i(t)\psi_k(t)\,dt,\ \ E_i=\lVert\bar s_i\rVert^2"),
                ('Vector channel', r"\bar r=\bar s_i+\bar n,\ \ n_k\sim\mathcal N(0,N_0/2)"),
                ('MAP receiver', r"\hat s=\arg\max\{\bar r\cdot\bar s_i+\tfrac{N_0}{2}\ln P(s_i)-\tfrac{E_i}{2}\}"),
                ('Performance', r"P_e\approx\bar N_{d_{\min}}Q\big(\sqrt{d_{\min}^2/2N_0}\big)\ \ \text{(equal priors, high SNR)}")],
