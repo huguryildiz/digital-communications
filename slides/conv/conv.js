@@ -98,7 +98,8 @@ function tex2u(src) {                            // returns HTML, or null when n
   }
   let out = '';                                   // spacing as TeX sets it, roughly
   parts.forEach((p, k) => {
-    const prev = parts[k - 1];
+    let k0 = k - 1; while (k0 >= 0 && parts[k0].s.trim() === '') k0--;   // explicit spaces (\ \; \quad) do not change what a sign is
+    const prev = parts[k0];
     const unary = !prev || prev.kind === 'bin' || prev.kind === 'open' || prev.kind === 'pm' || prev.kind === 'comma';
     if (p.kind === 'bin') out += ' ' + p.s + ' ';
     else if (p.kind === 'pm') out += unary ? p.s : ' ' + p.s + ' ';

@@ -245,7 +245,7 @@ def build():
    <div class="f" style="margin-top:18px">{sub('Method II: four correlators')}{lead('Correlate with $s_1(t),\\dots,s_4(t)$ and add $\\tfrac{N_0}{2}\\ln P(s_i)$ to each output.', 'font-size:32px')}
     {ann('two correlators instead of four: Method I uses fewer correlators when $N<M$', 'margin-top:16px')}</div>
   </div>
-  <div class="f" style="margin-top:24px">{tbox('Check with the extra example of section 6', lead('Equal priors, $\\bar r=(0.3,-0.8)$: the sums are $-0.5,\\ 1.1,\\ -1.1,\\ 0.5$. The largest is $\\bar r\\cdot\\bar s_2=1.1$, so $\\hat s=s_2$, as minimum distance gave.', 'font-size:32px'))}</div>''',
+  <div class="f" style="margin-top:24px">{tbox('Check with the extra example of section 6', lead('Equal priors, $\\bar r=(0.3,-0.8)$: the sums are $-0.5,\\ 1.1,\\ {-}1.1,\\ 0.5$. The largest is $\\bar r\\cdot\\bar s_2=1.1$, so $\\hat s=s_2$, as minimum distance gave.', 'font-size:32px'))}</div>''',
             st='Solution', cls='tint', note='Example 4: receiver structures and a numeric check.'))
     A(slide(S7, 'Example 4 · receiver diagrams', f'''
   <div style="display:grid;grid-template-columns:910px 700px;gap:54px;align-items:start">
