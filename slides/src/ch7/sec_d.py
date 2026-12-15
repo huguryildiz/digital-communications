@@ -316,7 +316,7 @@ def build():
 
 
     out.append(summary_slide(EB8, 'Image quantization', [
-        ('Pixel quantizer', M('\\mathbb{Q}(x)=x_{\\min}+q\\big(\\min(\\lfloor (x-x_{\\min})/q\\rfloor,L-1)+\\tfrac12\\big)', 30)),
+        ('Pixel quantizer', M('\\mathbb{Q}(x)=\\left\\lfloor\\frac{x-x_{\\min}}{q}\\right\\rfloor q+\\frac q2+x_{\\min}', 34)),
         ('Step', M('q=(x_{\\max}-x_{\\min})/L', 42)),
         ('Storage', M('N_{\\text{pixels}}\\times\\lceil\\log_2L\\rceil\\ \\text{bits}', 42)),
         ('Effect', '<p class="lead" style="font-size:34px">Few levels: flat bands and false contours.</p>')],
