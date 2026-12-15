@@ -1,16 +1,22 @@
 /* ==========================================================================
    Practice questions — Module 5.
 
-   Thirty questions. Twenty-four are in the shape of the final examination's
+   Thirty questions. Fourteen are in the shape of the final examination's
    modulation question: a set of equally likely carrier waveforms is given,
    the student draws the constellation with its optimal decision regions, and
    then writes the nearest-neighbour approximation of the symbol error
-   probability as a function of E_s,avg/N0. Sixteen keep that shape with new
-   sets (offset and odd-M PSK, PAM with a zero or asymmetric point, QAM,
-   rings, a zero signal, a point off the circle, two-frequency sets). Eight
-   turn it round: the regions are given and the waveforms are asked for, the
-   error expression is given and the set is asked for, or two sets are
-   compared at equal energy.
+   probability as a function of E_s,avg/N0. Six keep that shape with new sets
+   (offset and odd-M PSK, PAM, a rectangular grid, a drawn waveform set, two
+   frequencies). Eight turn it round: the regions are given and the waveforms
+   are asked for, the error expression is given and the set is asked for, or
+   two sets are compared at equal energy.
+
+   Ten take the shape of an in-class exercise instead: the constellation itself
+   is drawn on a unit grid (gfig), and the student reads the points off it,
+   draws the regions, finds E_s,avg, d_min and the neighbour counts, and writes
+   the approximation. They are D5-03, D5-05, D5-06, D5-07, D5-10, D5-12, D5-13,
+   D5-19, D5-21 and D5-22, and each replaced a waveform question in the plain
+   examination shape that another question still covers.
 
    Six take their shape from a textbook problem (named in its src field) and keep
    the id of the question they replaced, the closest duplicate of one that
@@ -131,6 +137,7 @@ function texW(s, fs){
    o.dTex        value written after d_min
    o.oneD        a one-dimensional set: no psi2 axis
    o.hide        draw the regions and boundaries only (a given, not an answer)
+   o.given       draw the points and their names only, on a unit grid (a given)
    o.regionNames names written inside the regions instead of at the points
    o.nn=false    no nearest-neighbour marking
    o.title       a short TeX title at the top right of the data area
@@ -160,7 +167,8 @@ function cfig(pts, o){
   const eps = 1e-7*(span*span+1);
   const edges = [];
   const adj = pts.map(()=>[]);
-  for(let i=0;i<M;i++) for(let j=i+1;j<M;j++){
+  /* a given constellation has no regions drawn, so no boundary enters the layout */
+  if(!o.given) for(let i=0;i<M;i++) for(let j=i+1;j<M;j++){
     const e = sharedEdge(polys, pts, i, j, eps);
     if(e){ edges.push(e); adj[i].push(j); adj[j].push(i); }
   }
@@ -170,7 +178,7 @@ function cfig(pts, o){
   const tk = r => { const t=[]; for(let v=Math.ceil(r[0]/step-1e-9)*step; v<=r[1]+1e-9; v+=step) if(Math.abs(v)>1e-9) t.push(+v.toFixed(6)); return t; };
   const LS0 = P.labelScale();
   const nnSegs = [];
-  if(o.nn !== false && !o.hide) for(let i=0;i<M;i++) for(let j=i+1;j<M;j++)
+  if(o.nn !== false && !o.hide && !o.given) for(let i=0;i<M;i++) for(let j=i+1;j<M;j++)
     if(Math.abs(Math.hypot(pts[i][0]-pts[j][0], pts[i][1]-pts[j][1]) - dmin) < 1e-6*(1+dmin)) nnSegs.push([pts[i],pts[j]]);
   const clear = rr => !edges.concat(nnSegs).some(e=>segHitsRect(e, rr)) &&
     (o.hide || !pts.some(p=>p[0]>rr[0]-7/kpx && p[0]<rr[2]+7/kpx && p[1]>rr[1]-7/kpx && p[1]<rr[3]+7/kpx));
@@ -214,7 +222,7 @@ function cfig(pts, o){
   })();
   /* fills */
   polys.forEach((pg,i)=>{
-    if(pg.length<3) return;
+    if(pg.length<3 || o.given) return;
     const d = 'M'+pg.map(v=>X(v[0]).toFixed(2)+','+Y(v[1]).toFixed(2)).join('L')+'Z';
     a.under(`<path d="${d}" fill="${C.dec[SYM[col[i]]]}" stroke="none"/>`);
   });
@@ -237,7 +245,7 @@ function cfig(pts, o){
   const pairs = [];
   for(let i=0;i<M;i++) for(let j=i+1;j<M;j++)
     if(Math.abs(Math.hypot(pts[i][0]-pts[j][0], pts[i][1]-pts[j][1]) - dmin) < 1e-6*(1+dmin)) pairs.push([i,j]);
-  const showNN = o.nn !== false && !o.hide;
+  const showNN = o.nn !== false && !o.hide && !o.given;
   if(showNN) pairs.forEach(([i,j])=>{
     const ps = o.pairStyle ? o.pairStyle(i,j) : {};
     a.poly([pts[i],pts[j]], {color:ps.color||C.coral, width:ps.width||2.4, dash:ps.dash});
@@ -245,7 +253,9 @@ function cfig(pts, o){
   });
   /* points */
   const rp = 6.2;
-  if(!o.hide) pts.forEach((p,i)=>a.point(p[0],p[1],{color:C[SYM[col[i]]], r:rp, ring:C.plate, ringw:1.6}));
+  /* a given set is drawn in the transmitted colour alone: no region decides it yet */
+  const pcol = i => o.given ? C.in : C[SYM[col[i]]];
+  if(!o.hide) pts.forEach((p,i)=>a.point(p[0],p[1],{color:pcol(i), r:rp, ring:C.plate, ringw:1.6}));
   /* obstacles for the labels */
   const ob = { box:[a.x0+2, a.y1+2, a.x1-2, a.y0-2], segs, rects:[],
     circ: o.hide ? [] : pts.map(p=>[X(p[0]), Y(p[1]), rp*1.25+3]) };
@@ -255,6 +265,13 @@ function cfig(pts, o){
   xt.forEach(v=>{ const s=P.fmt(v,3), tw=CW*String(s).length*LS; const yb=(oneD?Y(0):(yr[0]<=0&&yr[1]>=0?Y(0):a.y0));
     ob.rects.push([X(v)-tw/2-2, yb+6, X(v)+tw/2+2, yb+20*LS+5]); });
   if(zeroLab) ob.rects.push([X(0)-6, Y(0)+6, X(0)+6, Y(0)+20*LS+5]);
+  /* on a given grid a name beside a tick number reads as a coordinate, so the
+     whole row of numbers under the psi1 axis and the column left of the psi2
+     axis are kept free of names */
+  if(o.given){
+    ob.rects.push([a.x0, Y(0)+4, a.x1, Y(0)+20*LS+7]);
+    ob.rects.push([X(0)-12-CW*3*LS, a.y1, X(0)-4, a.y0]);
+  }
   xtSide.forEach(v=>{ const tw=CW*P.fmt(v,3).length*LS; ob.rects.push([X(v)+3, Y(0)+SIDE-14*LS, X(v)+7+tw, Y(0)+SIDE+5]); });
   yt.forEach(v=>{ const s=P.fmt(v,3), tw=CW*String(s).length*LS; const xb=(xr[0]<=0&&xr[1]>=0?X(0):a.x0);
     ob.rects.push([xb-10-tw-2, Y(v)-TS*0.75, xb-6, Y(v)+TS*0.5]); });
@@ -294,7 +311,7 @@ function cfig(pts, o){
     }
     /* a name belongs inside its own region, so it cannot be read as a neighbour's */
     const pg = polys[i];
-    const own = c => { const xd = xr[0]+(c[0]-a.x0)/kpx, yd = yr[0]+(a.y0-c[1])/kpx;
+    const own = c => { if(o.given) return 0; const xd = xr[0]+(c[0]-a.x0)/kpx, yd = yr[0]+(a.y0-c[1])/kpx;
       for(let q=0;q<pg.length;q++){ const A=pg[q], B=pg[(q+1)%pg.length];
         if((B[0]-A[0])*(yd-A[1])-(B[1]-A[1])*(xd-A[0]) < -1e-9) return 25; }
       return 0; };
@@ -305,7 +322,7 @@ function cfig(pts, o){
     /* a point on an axis whose wedge is too narrow beside it may set its name
        across the axis line (o.onAxis), clear of the boundaries either side */
     const obi = (o.onAxis||[]).includes(i) && LS > 1 ? Object.assign({}, ob, {segs:ob.segs.filter(sg=>sg[2]!==8)}) : ob;
-    texAt(names[i], place(cands, lwU, lh, obi, own), C[SYM[col[i]]]);
+    texAt(names[i], place(cands, lwU, lh, obi, own), pcol(i));
   });
   /* region names for a figure that gives the regions */
   if(o.regionNames) polys.forEach((pg,i)=>{
@@ -553,11 +570,25 @@ const AWGN = ' These signals are planned to be transmitted over a standard AWGN 
 const PDRAW = 'Draw the signal constellation and the optimal decision regions for this signal constellation.';
 const PNN = 'Determine the nearest-neighbour approximation of the average symbol error probability as a function of $E_{s,\\text{avg}}/N_0$, where $E_{s,\\text{avg}}$ is the average symbol energy.';
 
+/* the in-class exercise wording, for a constellation given as a figure */
+const GIVEN = 'Consider an $M$-ary data transmission scheme employing the constellation in the figure for transmission over a standard AWGN channel with power spectral density $N_0/2$. All symbols are equally probable. The points are drawn on the orthonormal basis $\\psi_1(t)=\\sqrt2\\cos(2000\\pi t)$, $\\psi_2(t)=-\\sqrt2\\sin(2000\\pi t)$, $0\\le t\\le1$, and the grid lines are one unit apart.';
+const PREG = 'Draw the optimal decision regions on the constellation.';
+const PDER = 'Derive the nearest-neighbour approximation of the average symbol error probability as a function of $E_{s,\\text{avg}}/N_0$.';
+const GMETHOD = '<b>Method.</b> Equally likely symbols in AWGN are detected best by the minimum-distance rule. So each region is bounded by perpendicular bisectors of close pairs. '
+  +'Read every point off the grid, average the squared lengths, and count the neighbours at $d_{\\min}$ point by point. Then $P_e\\approx\\bar N_{\\min}Q\\big(\\sqrt{d_{\\min}^{2}/2N_0}\\big)$.<br>';
+
 /* sets used by more than one question */
 const onCircle = (r, angles) => angles.map(t=>[r*Math.cos(t), r*Math.sin(t)]);
 const range = (a,b) => Array.from({length:b-a+1},(_,i)=>a+i);
 const grid = (xs, ys) => [].concat(...ys.map(y=>xs.map(x=>[x,y])));
 const gridNames = (nx, ny) => [].concat(...range(1,ny).reverse().map(n=>range(1,nx).map(mm=>'s_{'+mm+n+'}')));
+/* a given constellation: the points and their names on a unit grid, no regions */
+const gfig = pts => {
+  const xs = pts.map(p=>p[0]), ys = pts.map(p=>p[1]);
+  const xt = range(Math.min(0,...xs)-1, Math.max(0,...xs)+1).filter(v=>v);
+  const yt = range(Math.min(0,...ys)-1, Math.max(0,...ys)+1).filter(v=>v);
+  return cfig(pts, {given:true, xticks:xt, yticks:yt, margin:1.4});
+};
 
 /* ======================================================================
    The taxonomy: the shapes the modulation question takes.
@@ -578,7 +609,7 @@ CONTENT.DRILLTYPES.M5 = [
     go:'m5-mask' },
 
   { k:'qam', name:'Amplitude-and-phase sets',
-    asks:'A square or rectangular grid, two rings, a set with a zero signal, or a set with one point off the circle. Draw it with its regions and give $P_e$ with the neighbour count averaged.',
+    asks:'A square or rectangular grid, two rings, a set with a zero signal, or a constellation drawn on a grid. Draw it with its regions and give $P_e$ with the neighbour count averaged.',
     method:['Write each waveform as $a_k\\sqrt{2/T}\\cos-b_k\\sqrt{2/T}\\sin$ and read $(a_k,b_k)$ off it, or convert amplitude and phase with $\\cos(x+\\theta)=\\cos\\theta\\cos x-\\sin\\theta\\sin x$.',
             'Draw the perpendicular bisector of every close pair. Each region is the part of the plane nearer its own point than any other.',
             'Find $d_{\\min}$ from the distance table, then count for each point how many others sit at exactly $d_{\\min}$. $N_{\\min}$ is the average, and it need not be a whole number.'],
@@ -694,27 +725,34 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
   teach:'Three points on a circle are the smallest odd PSK set. The regions are three wedges, and the answer carries a non-integer bit count.',
   figSol:()=>cfig(onCircle(Math.sqrt(12), [Math.PI/6, 5*Math.PI/6, 3*Math.PI/2]), {dTex:'6', tick:2}) },
 
-{ id:'D5-03', module:'M5', type:'psk', src:'Final Q3',
-  stem:'Consider an $M$-ary modulation scheme where the equally probable symbols have the following waveforms: $$s_k(t)=2\\cos\\!\\Big(4000\\pi t+\\frac{(2k-1)\\pi}{8}\\Big),\\quad k\\in\\{1,\\ldots,8\\},\\quad0\\le t\\le2.$$ These signals are planned to be transmitted over a standard AWGN channel with $\\mathcal{N}(0,N_0/2)$.',
-  parts:['Find $E_{s,\\text{avg}}$, the number of bits per symbol and the average energy per bit $E_b$.',
-         'Draw the signal constellation and the optimal decision regions for this signal constellation.',
-         'Determine the nearest-neighbour approximation of the average symbol error probability as a function of $E_{s,\\text{avg}}/N_0$, and then as a function of $E_b/N_0$.'],
-  sol:'<b>Given.</b> Eight equally likely waveforms of amplitude $2$ at $f_c=2000$ Hz, now on $0\\le t\\le2$. The phases are $\\theta_k=(2k-1)\\pi/8$.<br>'
-     +'<b>Find.</b> $E_{s,\\text{avg}}$, bits per symbol, $E_b$, the constellation, and $P_e$ against both energies.<br>'
-     +'<b>Method.</b> With $T=2$ the orthonormal pair is $\\psi_1(t)=\\sqrt{2/2}\\cos(4000\\pi t)=\\cos(4000\\pi t)$ and $\\psi_2(t)=-\\sin(4000\\pi t)$. A symbol of amplitude $A$ then has radius $A\\sqrt{T/2}=A$.<br>'
-     +'<b>Solution — (a).</b> Integrate the squared waveform over the longer interval:'
-     +'$$\\begin{aligned}E_k&=\\int_0^2 4\\cos^2(4000\\pi t+\\theta_k)\\,dt\\\\&=2\\int_0^2\\big[1+\\cos(8000\\pi t+2\\theta_k)\\big]dt\\\\&=2\\Big[t+\\frac{\\sin(8000\\pi t+2\\theta_k)}{8000\\pi}\\Big]_0^2\\\\&=2(2-0)=4.\\end{aligned}$$'
-     +'The sine term is equal at $t=0$ and $t=2$, since $16000\\pi$ is a whole number of periods. So $E_{s,\\text{avg}}=4$. One symbol carries $\\log_2 8=3$ bits, so $E_b=4/3=1.333$.<br>'
-     +'<b>Solution — (b).</b> The points are $\\mathbf{s}_k=(2\\cos\\theta_k,\\,2\\sin\\theta_k)$ at $22.5^{\\circ},67.5^{\\circ},\\ldots,337.5^{\\circ}$ on a circle of radius $2$. Each region is a $45^{\\circ}$ wedge centred on its point. The boundaries are the rays at $0^{\\circ},45^{\\circ},90^{\\circ},\\ldots,315^{\\circ}$, which include both axes.<br>'
-     +'<b>Solution — (c).</b> The chord between neighbours is'
-     +'$$\\begin{aligned}d_{\\min}^{2}&=4E_{s,\\text{avg}}\\sin^{2}\\frac{\\pi}{8}\\\\&=4E_{s,\\text{avg}}(0.1464)\\\\&=0.5858\\,E_{s,\\text{avg}}.\\end{aligned}$$'
-     +'With $E_{s,\\text{avg}}=4$, $d_{\\min}=\\sqrt{2.343}=1.531$. Each point has two neighbours, so $N_{\\min}=2$:'
-     +'$$\\begin{aligned}P_e&\\approx2Q\\Big(\\sqrt{\\frac{0.5858E_{s,\\text{avg}}}{2N_0}}\\Big)\\\\&=2Q\\Big(\\sqrt{0.2929\\frac{E_{s,\\text{avg}}}{N_0}}\\Big)\\\\&=2Q\\Big(\\sqrt{0.8787\\frac{E_b}{N_0}}\\Big),\\end{aligned}$$'
-     +'where the last line uses $E_{s,\\text{avg}}=3E_b$.<br>'
-     +'<b>Check.</b> The cosine rule gives $d_{\\min}^{2}=4+4-2(4)\\cos45^{\\circ}=8-5.657=2.343$. This equals $0.5858\\times4=2.343$.',
-  err:'Using $A^{2}/2=2$ as the energy. That is the energy over one second, and this symbol lasts two seconds. The radius is $A\\sqrt{T/2}$, not $A/\\sqrt2$.',
-  teach:'The interval length is the twist. The energy doubles with $T$, and the orthonormal functions change with it, but the ratio $d_{\\min}^{2}/E_{s,\\text{avg}}$ does not.',
-  figSol:()=>cfig(onCircle(2, range(1,8).map(k=>(2*k-1)*Math.PI/8)), {dTex:'1.531', tick:1}) },
+{ id:'D5-03', module:'M5', type:'qam', src:'ALE 2 Q1',
+  stem:GIVEN,
+  figure:()=>gfig([[-4,0],[-3,1],[-1,3],[0,4],[1,3],[3,1],[4,0],[3,-1],[1,-3],[0,-4],[-1,-3],[-3,-1]]),
+  parts:[PREG, 'Find $E_{s,\\text{avg}}$, $d_{\\min}$ and the number of nearest neighbours of each point.', PDER,
+         'Evaluate the approximation of part (c) at $E_{s,\\text{avg}}/N_0=48$.'],
+  sol:'<b>Given.</b> Twelve equally likely points read off the grid. Four sit on the axes: $\\mathbf{s}_1=(-4,0)$, $\\mathbf{s}_4=(0,4)$, $\\mathbf{s}_7=(4,0)$ and $\\mathbf{s}_{10}=(0,-4)$. The other eight are $(\\pm3,\\pm1)$ and $(\\pm1,\\pm3)$.<br>'
+     +'<b>Find.</b> The regions, $E_{s,\\text{avg}}$, $d_{\\min}$, the neighbour counts, $P_e$ against $E_{s,\\text{avg}}/N_0$, and its value at $48$.<br>'
+     +GMETHOD
+     +'<b>Solution — (a).</b> The diagonals $\\psi_2=\\psi_1$ and $\\psi_2=-\\psi_1$ are bisectors of pairs such as $\\mathbf{s}_2=(-3,1)$ and $\\mathbf{s}_3=(-1,3)$. They split the plane into four quarters, one around each axis. '
+     +'Take the left quarter. The bisector of $\\mathbf{s}_1=(-4,0)$ and $\\mathbf{s}_2=(-3,1)$ passes through their midpoint $(-3.5,0.5)$ at right angles to $(1,1)$:'
+     +'$$\\psi_2=-(\\psi_1+3).$$'
+     +'Its mirror image $\\psi_2=\\psi_1+3$ separates $\\mathbf{s}_1$ from $\\mathbf{s}_{12}=(-3,-1)$. So $D_1$ is the $90^{\\circ}$ wedge with its corner at $(-3,0)$, opening to the left. '
+     +'The rest of the left quarter is split by the axis $\\psi_2=0$, with $D_2$ above it and $D_{12}$ below it. The other three quarters are the same picture turned by $90^{\\circ}$, $180^{\\circ}$ and $270^{\\circ}$.<br>'
+     +'<b>Solution — (b).</b> The energy of a point is its squared length. The axis points have $16$ and the other eight have $9+1=10$:'
+     +'$$\\begin{aligned}E_{s,\\text{avg}}&=\\frac{4(16)+8(10)}{12}\\\\&=\\frac{144}{12}=12.\\end{aligned}$$'
+     +'An axis point and its two neighbours on the frame are closest. For $\\mathbf{s}_1$ and $\\mathbf{s}_2$,'
+     +'$$\\begin{aligned}d_{12}^{2}&=(-4+3)^{2}+(0-1)^{2}\\\\&=2.\\end{aligned}$$'
+     +'The other pairs are farther: $\\mathbf{s}_2$ and $\\mathbf{s}_{12}$ are $2$ apart, and $\\mathbf{s}_2$ and $\\mathbf{s}_3$ are $2\\sqrt2$ apart. So $d_{\\min}=\\sqrt2$. '
+     +'Each axis point has two neighbours at $d_{\\min}$. Each of the other eight has one, the axis point beside it.<br>'
+     +'<b>Solution — (c).</b> Average the counts over the twelve points:'
+     +'$$\\bar N_{\\min}=\\frac{4(2)+8(1)}{12}=\\frac43.$$'
+     +'Write $d_{\\min}^{2}=2=E_{s,\\text{avg}}/6$ and substitute:'
+     +'$$\\begin{aligned}P_e&\\approx\\frac43\\,Q\\Big(\\sqrt{\\frac{E_{s,\\text{avg}}/6}{2N_0}}\\Big)\\\\&=\\frac43\\,Q\\Big(\\sqrt{\\frac{E_{s,\\text{avg}}}{12N_0}}\\Big).\\end{aligned}$$<br>'
+     +'<b>Solution — (d).</b> The argument is $\\sqrt{48/12}=\\sqrt4=2.00$. The table gives $Q(2.00)=0.02275$. So $P_e\\approx\\frac43(0.02275)=3.03\\times10^{-2}$.<br>'
+     +'<b>Check.</b> Count pairs instead of points. Eight pairs sit at $d_{\\min}$, two beside each axis point. Each pair gives two neighbour relations, so $\\bar N_{\\min}=2(8)/12=4/3$, as in part (c).',
+  err:'Taking $d_{\\min}=2$ from the vertical pair $(-3,1)$, $(-3,-1)$. The axis point beside them is closer to both, at $\\sqrt2$.',
+  teach:'The frame-shaped set of the in-class exercise, with new points. Every point has its nearest neighbour $\\sqrt2$ away, but only the axis points have two of them.',
+  figSol:()=>cfig([[-4,0],[-3,1],[-1,3],[0,4],[1,3],[3,1],[4,0],[3,-1],[1,-3],[0,-4],[-1,-3],[-3,-1]], {dTex:'\\sqrt{2}', tick:2, margin:1.4}) },
 
 { id:'D5-04', module:'M5', type:'pam', src:'Final Q3',
   stem:OPEN+'$$s_k(t)=2(2k-5)\\cos(5000\\pi t),\\quad k\\in\\{1,2,3,4\\},\\quad0\\le t\\le1.$$'+AWGN,
@@ -737,68 +775,86 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
   teach:'The examination shape on four amplitude levels. The fractional $N_{\\min}=1.5$ is the point to press.',
   figSol:()=>cfig([-3,-1,1,3].map(c=>[c*R2,0]), {oneD:true, dTex:'2\\sqrt{2}', margin:2.4, xticks:[-3,-1,1,3].map(c=>+(c*R2).toFixed(3))}) },
 
-{ id:'D5-05', module:'M5', type:'pam', src:'Final Q3',
-  stem:OPEN+'$$s_k(t)=3\\sqrt2\\,(k-1)\\cos(3000\\pi t),\\quad k\\in\\{1,2,3\\},\\quad0\\le t\\le1.$$'+AWGN,
-  parts:[PDRAW, PNN, 'The set is shifted so that its points are symmetric about the origin, with the same $d_{\\min}$. Find the saving in $E_{s,\\text{avg}}$ in decibels.'],
-  sol:'<b>Given.</b> Three equally likely waveforms $0$, $3\\sqrt2\\cos(3000\\pi t)$ and $6\\sqrt2\\cos(3000\\pi t)$ on $0\\le t\\le1$.<br>'
-     +'<b>Find.</b> The constellation and thresholds, $P_e$ against $E_{s,\\text{avg}}/N_0$, and the energy a symmetric set would save.<br>'
-     +'<b>Method.</b> Use $\\psi_1(t)=\\sqrt2\\cos(3000\\pi t)$. The waveform $3\\sqrt2(k-1)\\cos(3000\\pi t)$ equals $3(k-1)\\psi_1(t)$. The set is one-dimensional and not centred on the origin.<br>'
-     +'<b>Solution — (a).</b> The points are $0$, $3$ and $6$ on the $\\psi_1$ axis. The thresholds are the midpoints $1.5$ and $4.5$. Region $D_1$ is $\\psi_1<1.5$, $D_2$ is $1.5<\\psi_1<4.5$ and $D_3$ is $\\psi_1>4.5$.<br>'
-     +'<b>Solution — (b).</b> Average the squared coordinates:'
-     +'$$\\begin{aligned}E_{s,\\text{avg}}&=\\frac{0^{2}+3^{2}+6^{2}}{3}\\\\&=\\frac{45}{3}=15.\\end{aligned}$$'
-     +'Neighbours are $d_{\\min}=3$ apart, so $d_{\\min}^{2}=9=0.6E_{s,\\text{avg}}$. The end points have one neighbour and the middle point two, so $N_{\\min}=4/3$. Then'
-     +'$$\\begin{aligned}P_e&\\approx\\frac43\\,Q\\Big(\\sqrt{\\frac{0.6E_{s,\\text{avg}}}{2N_0}}\\Big)\\\\&=\\frac43\\,Q\\Big(\\sqrt{0.3\\frac{E_{s,\\text{avg}}}{N_0}}\\Big).\\end{aligned}$$<br>'
-     +'<b>Solution — (c).</b> The symmetric set with the same spacing is $\\{-3,0,3\\}$. Its average energy is $(9+0+9)/3=6$. The saving is'
-     +'$$10\\log_{10}\\frac{15}{6}=3.98\\ \\text{dB}.$$'
-     +'Its approximation becomes $\\frac43Q\\big(\\sqrt{0.75E_{s,\\text{avg}}/N_0}\\big)$, with the same $N_{\\min}$.<br>'
-     +'<b>Check.</b> An average energy is the spread about the mean plus the squared mean. The mean point is $3$ and the spread is $(9+0+9)/3=6$, so $6+3^{2}=15$. This agrees with part (b).',
-  err:'Saying the shift changes the error probability at fixed $N_0$. It does not: the distances stay the same. What changes is the energy spent to get them.',
-  teach:'This is the examination shape with an asymmetric set. Part (c) asks the question the asymmetry raises.',
-  figSol:()=>cfig([[0,0],[3,0],[6,0]], {oneD:true, dTex:'3', margin:3, tick:1.5}) },
+{ id:'D5-05', module:'M5', type:'qam', src:'ALE 2 Q1',
+  stem:GIVEN,
+  figure:()=>gfig([[-1,1],[1,1],[3,1],[1,-1],[-1,-1]]),
+  parts:[PREG, 'Find $E_{s,\\text{avg}}$, $d_{\\min}$ and the number of nearest neighbours of each point. Write the waveform $s_3(t)$.', PDER,
+         'The whole set is shifted so that its mean point is the origin. Find the saving in $E_{s,\\text{avg}}$ in decibels.'],
+  sol:'<b>Given.</b> Five equally likely points: $\\mathbf{s}_1=(-1,1)$, $\\mathbf{s}_2=(1,1)$, $\\mathbf{s}_3=(3,1)$, $\\mathbf{s}_4=(1,-1)$ and $\\mathbf{s}_5=(-1,-1)$.<br>'
+     +'<b>Find.</b> The regions, $E_{s,\\text{avg}}$, $d_{\\min}$, the neighbour counts, $s_3(t)$, $P_e$, and the saving of a centred set.<br>'
+     +GMETHOD
+     +'<b>Solution — (a).</b> Four points form a square, and $\\mathbf{s}_3$ sticks out to the right of $\\mathbf{s}_2$. The axes are bisectors of the square\'s sides, so they part $D_1$, $D_2$, $D_4$ and $D_5$ near the origin. '
+     +'The bisector of $\\mathbf{s}_2$ and $\\mathbf{s}_3$ is the line $\\psi_1=2$, above the $\\psi_1$ axis. The bisector of $\\mathbf{s}_3=(3,1)$ and $\\mathbf{s}_4=(1,-1)$ passes through $(2,0)$ at right angles to $(2,2)$:'
+     +'$$\\psi_1+\\psi_2=2.$$'
+     +'So $D_3$ lies right of $\\psi_1=2$ above the axis and right of $\\psi_1+\\psi_2=2$ below it. $D_2$ is the strip $0<\\psi_1<2$ above the axis. $D_4$ is the part of the fourth quadrant left of $\\psi_1+\\psi_2=2$. $D_1$ and $D_5$ are the second and third quadrants.<br>'
+     +'<b>Solution — (b).</b> The square points have energy $2$ and $\\mathbf{s}_3$ has $9+1=10$:'
+     +'$$\\begin{aligned}E_{s,\\text{avg}}&=\\frac{4(2)+10}{5}\\\\&=\\frac{18}{5}=3.6.\\end{aligned}$$'
+     +'The square\'s sides and the step from $\\mathbf{s}_2$ to $\\mathbf{s}_3$ are $2$ long. Every other pair is farther, so $d_{\\min}=2$. The counts are $2,3,1,2,2$ for $\\mathbf{s}_1,\\ldots,\\mathbf{s}_5$. '
+     +'The point $(3,1)$ reads $\\sqrt2[3\\cos(2000\\pi t)-\\sin(2000\\pi t)]$. Its amplitude is $\\sqrt2\\sqrt{10}=\\sqrt{20}$ and its phase is $\\arctan(1/3)=18.43^{\\circ}$:'
+     +'$$s_3(t)=\\sqrt{20}\\cos(2000\\pi t+18.43^{\\circ}).$$<br>'
+     +'<b>Solution — (c).</b> Average the counts, $\\bar N_{\\min}=(2+3+1+2+2)/5=2$. Write $d_{\\min}^{2}=4=\\frac{10}{9}E_{s,\\text{avg}}$ and substitute:'
+     +'$$\\begin{aligned}P_e&\\approx2Q\\Big(\\sqrt{\\frac{10E_{s,\\text{avg}}/9}{2N_0}}\\Big)\\\\&=2Q\\Big(\\sqrt{\\frac{5E_{s,\\text{avg}}}{9N_0}}\\Big).\\end{aligned}$$<br>'
+     +'<b>Solution — (d).</b> The mean point is'
+     +'$$\\bar{\\mathbf{s}}=\\Big(\\frac{-1+1+3+1-1}{5},\\frac{1+1+1-1-1}{5}\\Big)=(0.6,\\,0.2).$$'
+     +'An average energy is the spread about the mean plus the squared length of the mean. The shift removes the second part, $0.36+0.04=0.4$. So the centred set has $3.6-0.4=3.2$, and the saving is'
+     +'$$10\\log_{10}\\frac{3.6}{3.2}=0.51\\ \\text{dB}.$$<br>'
+     +'<b>Check.</b> Subtract $(0.6,0.2)$ from each point and sum the new squared lengths. The point $(-1.6,0.8)$ gives $3.20$, $(0.4,0.8)$ gives $0.80$, $(2.4,0.8)$ gives $6.40$, $(0.4,-1.2)$ gives $1.60$ and $(-1.6,-1.2)$ gives $4.00$. The sum is $16.0$, and the average $3.2$ agrees with part (d).',
+  err:'Giving $\\mathbf{s}_2$ two neighbours because it is a corner of the square. It also touches $\\mathbf{s}_3$ at $d_{\\min}$, so it has three.',
+  teach:'A square with one point added outside it. The neighbour counts differ point by point and still average to a whole number. Part (d) prices the asymmetry.',
+  figSol:()=>cfig([[-1,1],[1,1],[3,1],[1,-1],[-1,-1]], {dTex:'2', tick:1, margin:1.4}) },
 
-{ id:'D5-06', module:'M5', type:'pam', src:'Final Q3',
-  stem:OPEN+'$$s_k(t)=2(k-3)\\cos(4000\\pi t),\\quad k\\in\\{1,\\ldots,5\\},\\quad0\\le t\\le0.5.$$'+AWGN,
-  parts:['Find $E_{s,\\text{avg}}$ and the number of bits carried by one symbol.',
-         PDRAW,
-         'Determine the nearest-neighbour approximation of the average symbol error probability as a function of $E_{s,\\text{avg}}/N_0$. Evaluate it at $E_{s,\\text{avg}}/N_0=36$.'],
-  sol:'<b>Given.</b> Five equally likely amplitudes $2(k-3)\\in\\{-4,-2,0,2,4\\}$ on a $2000$ Hz carrier. The symbol lasts $T=0.5$.<br>'
-     +'<b>Find.</b> $E_{s,\\text{avg}}$, bits per symbol, the constellation, and $P_e$ with its value at $36$.<br>'
-     +'<b>Method.</b> With $T=0.5$ the unit-energy carrier is $\\psi_1(t)=\\sqrt{2/T}\\cos(4000\\pi t)=2\\cos(4000\\pi t)$. So $2(k-3)\\cos(4000\\pi t)=(k-3)\\psi_1(t)$.<br>'
-     +'<b>Solution — (a).</b> Integrate one squared waveform over $0\\le t\\le0.5$:'
-     +'$$\\begin{aligned}E_k&=\\int_0^{0.5}4(k-3)^{2}\\cos^{2}(4000\\pi t)\\,dt\\\\&=2(k-3)^{2}\\Big[t+\\frac{\\sin(8000\\pi t)}{8000\\pi}\\Big]_0^{0.5}\\\\&=2(k-3)^{2}(0.5)=(k-3)^{2}.\\end{aligned}$$'
-     +'The sine is zero at both limits. Averaging $4,1,0,1,4$ gives $E_{s,\\text{avg}}=10/5=2$. One symbol carries $\\log_2 5=2.322$ bits.<br>'
-     +'<b>Solution — (b).</b> The points are $-2,-1,0,1,2$ on the $\\psi_1$ axis. The thresholds are $-1.5,-0.5,0.5,1.5$. The outer regions run to $\\pm\\infty$.<br>'
-     +'<b>Solution — (c).</b> The spacing is $d_{\\min}=1$, so $d_{\\min}^{2}=1=0.5E_{s,\\text{avg}}$. Two end points have one neighbour and three inner points have two:'
-     +'$$N_{\\min}=\\frac{1+2+2+2+1}{5}=1.6.$$'
-     +'Substitute:'
-     +'$$\\begin{aligned}P_e&\\approx1.6\\,Q\\Big(\\sqrt{\\frac{0.5E_{s,\\text{avg}}}{2N_0}}\\Big)\\\\&=1.6\\,Q\\Big(\\sqrt{\\frac{E_{s,\\text{avg}}}{4N_0}}\\Big).\\end{aligned}$$'
-     +'At $36$ the argument is $\\sqrt{9}=3.00$, so $P_e\\approx1.6(0.001350)=2.16\\times10^{-3}$.<br>'
-     +'<b>Check.</b> The family formula gives $d_{\\min}^{2}=12E_{s,\\text{avg}}/(M^{2}-1)=24/24=1$. The neighbour count is also $2(M-1)/M=8/5=1.6$.',
-  err:'Using $A^{2}/2$ for the energy. That rule holds for a one-second symbol. Here $T=0.5$, so the energy is $A^{2}T/2=A^{2}/4$.',
-  teach:'The half-second interval changes the unit-energy carrier to $2\\cos(\\cdot)$. Students who keep $\\sqrt2\\cos(\\cdot)$ get every coordinate wrong by $\\sqrt2$.',
-  figSol:()=>cfig([-2,-1,0,1,2].map(c=>[c,0]), {oneD:true, dTex:'1', margin:1.3, tick:0.5}) },
+{ id:'D5-06', module:'M5', type:'qam', src:'ALE 2 Q1',
+  stem:GIVEN,
+  figure:()=>gfig([[-2,1],[0,2],[2,1],[2,-1],[0,-2],[-2,-1]]),
+  parts:[PREG, 'Find $E_{s,\\text{avg}}$, $d_{\\min}$ and the number of nearest neighbours of each point. Write the waveforms $s_2(t)$ and $s_3(t)$.', PDER,
+         'Evaluate the approximation of part (c) at $E_{s,\\text{avg}}/N_0=21$.'],
+  sol:'<b>Given.</b> Six equally likely points: $\\mathbf{s}_1=(-2,1)$, $\\mathbf{s}_2=(0,2)$, $\\mathbf{s}_3=(2,1)$, $\\mathbf{s}_4=(2,-1)$, $\\mathbf{s}_5=(0,-2)$ and $\\mathbf{s}_6=(-2,-1)$.<br>'
+     +'<b>Find.</b> The regions, $E_{s,\\text{avg}}$, $d_{\\min}$, the counts, two waveforms, $P_e$, and its value at $21$.<br>'
+     +GMETHOD
+     +'<b>Solution — (a).</b> The set is symmetric about the $\\psi_1$ axis, so $\\psi_2=0$ separates the upper three points from the lower three. '
+     +'The bisector of $\\mathbf{s}_1=(-2,1)$ and $\\mathbf{s}_2=(0,2)$ passes through $(-1,1.5)$ at right angles to $(2,1)$:'
+     +'$$2\\psi_1+\\psi_2=-0.5.$$'
+     +'It meets the axis at $(-0.25,0)$. In the same way the bisector of $\\mathbf{s}_2$ and $\\mathbf{s}_3$ is $2\\psi_1-\\psi_2=0.5$, which meets the axis at $(0.25,0)$. '
+     +'These two rays rise from the axis and split $D_1$, $D_2$ and $D_3$. Their mirror images in the axis, $2\\psi_1-\\psi_2=-0.5$ and $2\\psi_1+\\psi_2=0.5$, split $D_6$, $D_5$ and $D_4$. '
+     +'Between $(-0.25,0)$ and $(0.25,0)$ the axis separates $D_2$ from $D_5$.<br>'
+     +'<b>Solution — (b).</b> Four points have energy $4+1=5$ and two have $4$:'
+     +'$$\\begin{aligned}E_{s,\\text{avg}}&=\\frac{4(5)+2(4)}{6}\\\\&=\\frac{28}{6}=\\frac{14}{3}=4.667.\\end{aligned}$$'
+     +'The vertical pairs $\\mathbf{s}_3,\\mathbf{s}_4$ and $\\mathbf{s}_1,\\mathbf{s}_6$ are $2$ apart. The slanted pairs such as $\\mathbf{s}_2,\\mathbf{s}_3$ are $\\sqrt{4+1}=\\sqrt5$ apart. So $d_{\\min}=2$. '
+     +'The four side points have one neighbour each, and $\\mathbf{s}_2$ and $\\mathbf{s}_5$ have none. '
+     +'A point $(c_1,c_2)$ is the waveform $\\sqrt2[c_1\\cos(2000\\pi t)-c_2\\sin(2000\\pi t)]$. So'
+     +'$$\\begin{aligned}s_2(t)&=-2\\sqrt2\\sin(2000\\pi t),\\\\s_3(t)&=\\sqrt2\\big[2\\cos(2000\\pi t)-\\sin(2000\\pi t)\\big]\\\\&=\\sqrt{10}\\cos(2000\\pi t+26.57^{\\circ}).\\end{aligned}$$<br>'
+     +'<b>Solution — (c).</b> Average the counts, $\\bar N_{\\min}=(1+0+1+1+0+1)/6=2/3$. Write $d_{\\min}^{2}=4=\\frac67E_{s,\\text{avg}}$ and substitute:'
+     +'$$\\begin{aligned}P_e&\\approx\\frac23\\,Q\\Big(\\sqrt{\\frac{6E_{s,\\text{avg}}/7}{2N_0}}\\Big)\\\\&=\\frac23\\,Q\\Big(\\sqrt{\\frac{3E_{s,\\text{avg}}}{7N_0}}\\Big).\\end{aligned}$$<br>'
+     +'<b>Solution — (d).</b> The argument is $\\sqrt{3(21)/7}=\\sqrt9=3.00$. So $P_e\\approx\\frac23(0.001350)=9.00\\times10^{-4}$.<br>'
+     +'<b>Check.</b> The point $(-0.25,0)$ should be equally far from $\\mathbf{s}_1$, $\\mathbf{s}_2$ and $\\mathbf{s}_6$. Its squared distances are $1.75^{2}+1=4.0625$, $0.0625+4=4.0625$ and $1.75^{2}+1=4.0625$. All three agree.',
+  err:'Giving $\\mathbf{s}_2$ the two side points as neighbours because the region boundaries touch. A shared boundary does not make a neighbour at $d_{\\min}$. Those points are $\\sqrt5$ away.',
+  teach:'Two points of the six have no neighbour at $d_{\\min}$, so $\\bar N_{\\min}$ falls below one. The waveform part keeps the expansion skill alive.',
+  figSol:()=>cfig([[-2,1],[0,2],[2,1],[2,-1],[0,-2],[-2,-1]], {dTex:'2', tick:1, margin:1.3}) },
 
-{ id:'D5-07', module:'M5', type:'qam', src:'Final Q3',
-  stem:OPEN+'$$\\begin{aligned}s_1(t)&=0,\\\\s_k(t)&=2\\sqrt2\\cos\\!\\Big(2000\\pi t+\\frac{\\pi}{2}+\\frac{2\\pi(k-2)}{3}\\Big),\\quad k\\in\\{2,3,4\\},\\end{aligned}$$ all on $0\\le t\\le1$.'+AWGN,
-  parts:[PDRAW, PNN, 'Evaluate the approximation of part (b) at $E_{s,\\text{avg}}/N_0=6$.'],
-  sol:'<b>Given.</b> A zero signal and three waveforms of amplitude $2\\sqrt2$ at $1000$ Hz with phases $90^{\\circ},210^{\\circ},330^{\\circ}$.<br>'
-     +'<b>Find.</b> The constellation and regions, $P_e$ against $E_{s,\\text{avg}}/N_0$, and its value at $6$.<br>'
-     +'<b>Method.</b> Use $\\psi_1(t)=\\sqrt2\\cos(2000\\pi t)$ and $\\psi_2(t)=-\\sqrt2\\sin(2000\\pi t)$. The waveform $A\\cos(2000\\pi t+\\theta)$ has coordinates $\\frac{A}{\\sqrt2}(\\cos\\theta,\\sin\\theta)$.<br>'
-     +'<b>Solution — (a).</b> The radius is $2\\sqrt2/\\sqrt2=2$. So $\\mathbf{s}_1=(0,0)$, $\\mathbf{s}_2=(0,2)$, $\\mathbf{s}_3=(-\\sqrt3,-1)$ and $\\mathbf{s}_4=(\\sqrt3,-1)$. '
-     +'The bisector between $\\mathbf{s}_1$ and an outer point is the line at distance $1$ from the origin, perpendicular to that point. The three such lines form a triangle around the origin, which is $D_1$. '
-     +'The outer regions are separated by the bisectors of the outer pairs, the rays at $30^{\\circ}$, $150^{\\circ}$ and $270^{\\circ}$ from the triangle corners.<br>'
-     +'<b>Solution — (b).</b> Average the energies $0,4,4,4$:'
-     +'$$E_{s,\\text{avg}}=\\frac{0+4+4+4}{4}=3.$$'
-     +'The distances are $2$ from the centre to each outer point and $2\\sqrt3=3.464$ between outer points. So $d_{\\min}=2$ and $d_{\\min}^{2}=4=\\frac43E_{s,\\text{avg}}$. '
-     +'The centre has three neighbours at $d_{\\min}$ and each outer point has one:'
-     +'$$N_{\\min}=\\frac{3+1+1+1}{4}=1.5.$$'
-     +'Then'
-     +'$$\\begin{aligned}P_e&\\approx1.5\\,Q\\Big(\\sqrt{\\frac{4E_{s,\\text{avg}}/3}{2N_0}}\\Big)\\\\&=1.5\\,Q\\Big(\\sqrt{\\frac{2E_{s,\\text{avg}}}{3N_0}}\\Big).\\end{aligned}$$<br>'
-     +'<b>Solution — (c).</b> The argument is $\\sqrt{2(6)/3}=\\sqrt4=2.00$. With $Q(2.00)=0.02275$, $P_e\\approx1.5(0.02275)=3.41\\times10^{-2}$.<br>'
-     +'<b>Check.</b> Count pairs instead of points. Three pairs sit at $d_{\\min}$, and each pair gives two neighbour relations, so $N_{\\min}=2\\times3/4=1.5$.',
-  err:'Taking $E_{s,\\text{avg}}=4$, the energy of the outer points. The zero signal costs nothing, and it is one of four equally likely symbols.',
-  teach:'The examination shape with a zero signal, as in the original, but with a three-point outer ring. The centre region is a triangle, not a square.',
-  figSol:()=>cfig([[0,0]].concat(onCircle(2,[Math.PI/2, 7*Math.PI/6, 11*Math.PI/6])), {dTex:'2', tick:1}) },
+{ id:'D5-07', module:'M5', type:'qam', src:'ALE 2 Q1',
+  stem:GIVEN,
+  figure:()=>gfig([[0,0],[2,0],[1,2],[-1,2],[-2,0],[-1,-2],[1,-2]]),
+  parts:[PREG, 'Find $E_{s,\\text{avg}}$, $d_{\\min}$ and the number of nearest neighbours of each point.', PDER,
+         'Evaluate the approximation of part (c) at $E_{s,\\text{avg}}/N_0=18$.'],
+  sol:'<b>Given.</b> Seven equally likely points: the zero signal $\\mathbf{s}_1=(0,0)$, $\\mathbf{s}_2=(2,0)$, $\\mathbf{s}_3=(1,2)$, $\\mathbf{s}_4=(-1,2)$, $\\mathbf{s}_5=(-2,0)$, $\\mathbf{s}_6=(-1,-2)$ and $\\mathbf{s}_7=(1,-2)$.<br>'
+     +'<b>Find.</b> The regions, $E_{s,\\text{avg}}$, $d_{\\min}$, the counts, $P_e$, and its value at $18$.<br>'
+     +GMETHOD
+     +'<b>Solution — (a).</b> Every outer region shares a boundary with $D_1$, so $D_1$ is closed. Its sides are $\\psi_1=\\pm1$, the bisectors with $\\mathbf{s}_2$ and $\\mathbf{s}_5$. '
+     +'The bisector of $\\mathbf{s}_1$ and $\\mathbf{s}_3=(1,2)$ passes through $(0.5,1)$ at right angles to $(1,2)$:'
+     +'$$\\psi_1+2\\psi_2=2.5.$$'
+     +'With the three similar lines this makes $D_1$ a hexagon with corners $(0,\\pm1.25)$ and $(\\pm1,\\pm0.75)$. '
+     +'Outside it, $\\psi_1=0$ separates $\\mathbf{s}_3$ from $\\mathbf{s}_4$ above $(0,1.25)$. The bisector of $\\mathbf{s}_2$ and $\\mathbf{s}_3$ is $-\\psi_1+2\\psi_2=0.5$, a ray from the corner $(1,0.75)$. The other outer boundaries are its mirror images.<br>'
+     +'<b>Solution — (b).</b> The axis points have energy $4$ and the four others $1+4=5$:'
+     +'$$\\begin{aligned}E_{s,\\text{avg}}&=\\frac{0+2(4)+4(5)}{7}\\\\&=\\frac{28}{7}=4.\\end{aligned}$$'
+     +'The centre is $2$ from $\\mathbf{s}_2$ and $\\mathbf{s}_5$, and $\\sqrt5$ from the other four. The pairs $\\mathbf{s}_3,\\mathbf{s}_4$ and $\\mathbf{s}_6,\\mathbf{s}_7$ are $2$ apart. So $d_{\\min}=2$. '
+     +'The centre has two neighbours at $d_{\\min}$ and each outer point has one.<br>'
+     +'<b>Solution — (c).</b> Average the counts, $\\bar N_{\\min}=(2+6(1))/7=8/7$. Here $d_{\\min}^{2}=4=E_{s,\\text{avg}}$, so'
+     +'$$\\begin{aligned}P_e&\\approx\\frac87\\,Q\\Big(\\sqrt{\\frac{E_{s,\\text{avg}}}{2N_0}}\\Big).\\end{aligned}$$<br>'
+     +'<b>Solution — (d).</b> The argument is $\\sqrt{18/2}=3.00$. So $P_e\\approx\\frac87(0.001350)=1.54\\times10^{-3}$.<br>'
+     +'<b>Check.</b> The corner $(1,0.75)$ should be equally far from $\\mathbf{s}_1$, $\\mathbf{s}_2$ and $\\mathbf{s}_3$. Its squared distances are $1+0.5625=1.5625$, $1+0.5625=1.5625$ and $0+1.5625=1.5625$. All three agree.',
+  err:'Giving the centre six neighbours because six regions touch $D_1$. Only $\\mathbf{s}_2$ and $\\mathbf{s}_5$ are at $d_{\\min}$. The other four are $\\sqrt5$ away.',
+  teach:'A zero signal inside a ring of six, as in the in-class exercise, but here the centre does have neighbours at $d_{\\min}$.',
+  figSol:()=>cfig([[0,0],[2,0],[1,2],[-1,2],[-2,0],[-1,-2],[1,-2]], {dTex:'2', tick:1, margin:1.3}) },
 
 { id:'D5-08', module:'M5', type:'qam', src:'Final Q3',
   stem:OPEN+'$$s_{mn}(t)=\\sqrt2\\big[(2m-5)\\cos(3000\\pi t)-(2n-3)\\sin(3000\\pi t)\\big],$$ with $m\\in\\{1,2,3,4\\}$, $n\\in\\{1,2\\}$ and $0\\le t\\le1$.'+AWGN,
@@ -859,26 +915,31 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
   teach:'One band shared by two constellations, with the power bill of each. Work part (c) two ways: by $E_s$ at equal symbol rate, and by $E_b$ plus the bit rate. The neighbour counts, $2$ for QPSK and $3$ for 16-QAM, move the answer by a fraction of a decibel.',
   figSol:()=>pair(figBands(), figRate()) },
 
-{ id:'D5-10', module:'M5', type:'qam', src:'Final Q3',
-  stem:OPEN+'$$s_k(t)=A_k\\cos\\!\\Big(2000\\pi t+\\frac{(k-1)\\pi}{4}\\Big),\\quad k\\in\\{1,\\ldots,8\\},\\quad0\\le t\\le1,$$ where $A_k=\\sqrt2$ for odd $k$ and $A_k=4$ for even $k$.'+AWGN,
-  parts:[PDRAW, PNN, 'Which symbols have no neighbour at $d_{\\min}$? Evaluate the approximation at $E_{s,\\text{avg}}/N_0=40.5$.'],
-  sol:'<b>Given.</b> Eight waveforms at $1000$ Hz with phases $0,45^{\\circ},\\ldots,315^{\\circ}$. The odd ones have amplitude $\\sqrt2$ and the even ones amplitude $4$.<br>'
-     +'<b>Find.</b> The constellation and regions, $P_e$ against $E_{s,\\text{avg}}/N_0$, and the points without a nearest neighbour.<br>'
-     +'<b>Method.</b> Use $\\psi_1(t)=\\sqrt2\\cos(2000\\pi t)$ and $\\psi_2(t)=-\\sqrt2\\sin(2000\\pi t)$. The radius of a point is $A_k/\\sqrt2$ and its angle is its phase.<br>'
-     +'<b>Solution — (a).</b> The odd points lie on a circle of radius $1$ at $0^{\\circ},90^{\\circ},180^{\\circ},270^{\\circ}$: $\\mathbf{s}_1=(1,0)$, $\\mathbf{s}_3=(0,1)$, $\\mathbf{s}_5=(-1,0)$, $\\mathbf{s}_7=(0,-1)$. '
-     +'The even points lie on a circle of radius $4/\\sqrt2=2\\sqrt2$ at $45^{\\circ},135^{\\circ},\\ldots$: $\\mathbf{s}_2=(2,2)$, $\\mathbf{s}_4=(-2,2)$, $\\mathbf{s}_6=(-2,-2)$, $\\mathbf{s}_8=(2,-2)$. '
-     +'Each inner region is bounded by the diagonals $\\psi_2=\\pm\\psi_1$ and by the bisectors with its two outer neighbours. The bisector of $\\mathbf{s}_1$ and $\\mathbf{s}_2$ is $2\\psi_1+4\\psi_2=7$.<br>'
-     +'<b>Solution — (b).</b> Average the energies:'
-     +'$$E_{s,\\text{avg}}=\\frac{4(1)+4(8)}{8}=4.5.$$'
-     +'The three kinds of distance are'
-     +'$$\\begin{aligned}d_{13}&=\\sqrt{1^{2}+1^{2}}=\\sqrt2=1.414,\\\\d_{12}&=\\sqrt{1^{2}+2^{2}}=\\sqrt5=2.236,\\\\d_{24}&=4.\\end{aligned}$$'
-     +'So $d_{\\min}=\\sqrt2$ and $d_{\\min}^{2}=2=\\frac49E_{s,\\text{avg}}$. Each inner point has two neighbours at $d_{\\min}$ and each outer point none: $N_{\\min}=(4\\cdot2+4\\cdot0)/8=1$. Then'
-     +'$$\\begin{aligned}P_e&\\approx Q\\Big(\\sqrt{\\frac{4E_{s,\\text{avg}}/9}{2N_0}}\\Big)\\\\&=Q\\Big(\\sqrt{\\frac{2E_{s,\\text{avg}}}{9N_0}}\\Big).\\end{aligned}$$<br>'
-     +'<b>Solution — (c).</b> The outer points $\\mathbf{s}_2,\\mathbf{s}_4,\\mathbf{s}_6,\\mathbf{s}_8$ have no neighbour at $d_{\\min}$. At $40.5$ the argument is $\\sqrt{2(40.5)/9}=\\sqrt9=3.00$, so $P_e\\approx Q(3.00)=1.35\\times10^{-3}$.<br>'
-     +'<b>Check.</b> Evaluate the bisector at the midpoint of $\\mathbf{s}_1$ and $\\mathbf{s}_2$, which is $(1.5,1)$: $2(1.5)+4(1)=7$. The line passes through it, as a bisector must.',
-  err:'Counting the outer points as having neighbours at $\\sqrt5$. Only points at exactly $d_{\\min}$ enter $N_{\\min}$. The outer points contribute zero, and the average is $1$.',
-  teach:'Two rings rotated by $45^{\\circ}$. Half the points have no nearest neighbour, which is the lesson of the count.',
-  figSol:()=>cfig(range(1,8).map(k=>{ const r = k%2 ? 1 : 2*R2, t=(k-1)*Math.PI/4; return [r*Math.cos(t), r*Math.sin(t)]; }), {dTex:'\\sqrt{2}', tick:1, margin:1.4}) },
+{ id:'D5-10', module:'M5', type:'qam', src:'ALE 2 Q1',
+  stem:GIVEN,
+  figure:()=>gfig([[1,1],[-1,1],[-1,-1],[1,-1],[3,0],[0,3],[-3,0],[0,-3]]),
+  parts:[PREG, 'Find $E_{s,\\text{avg}}$, $d_{\\min}$ and the number of nearest neighbours of each point. Which symbols have no neighbour at $d_{\\min}$?', PDER,
+         'Evaluate the approximation of part (c) at $E_{s,\\text{avg}}/N_0=11$.'],
+  sol:'<b>Given.</b> Eight equally likely points: an inner square $\\mathbf{s}_1=(1,1)$, $\\mathbf{s}_2=(-1,1)$, $\\mathbf{s}_3=(-1,-1)$, $\\mathbf{s}_4=(1,-1)$ and four axis points $\\mathbf{s}_5=(3,0)$, $\\mathbf{s}_6=(0,3)$, $\\mathbf{s}_7=(-3,0)$, $\\mathbf{s}_8=(0,-3)$.<br>'
+     +'<b>Find.</b> The regions, $E_{s,\\text{avg}}$, $d_{\\min}$, the counts, $P_e$, and its value at $11$.<br>'
+     +GMETHOD
+     +'<b>Solution — (a).</b> The axes bisect the inner square\'s sides, so they part the four inner regions near the origin. '
+     +'The bisector of $\\mathbf{s}_1=(1,1)$ and $\\mathbf{s}_5=(3,0)$ passes through $(2,0.5)$ at right angles to $(2,-1)$:'
+     +'$$2\\psi_1-\\psi_2=3.5.$$'
+     +'The bisector of $\\mathbf{s}_1$ and $\\mathbf{s}_6$ is its mirror image $2\\psi_2-\\psi_1=3.5$. Both pass through $(3.5,3.5)$. '
+     +'So $D_1$ is the closed four-sided region with corners $(0,0)$, $(1.75,0)$, $(3.5,3.5)$ and $(0,1.75)$. The other inner regions are its turns by $90^{\\circ}$. '
+     +'Beyond the corners $(\\pm3.5,\\pm3.5)$ the diagonals $\\psi_2=\\pm\\psi_1$ separate the axis points.<br>'
+     +'<b>Solution — (b).</b> The inner points have energy $2$ and the axis points $9$:'
+     +'$$\\begin{aligned}E_{s,\\text{avg}}&=\\frac{4(2)+4(9)}{8}\\\\&=\\frac{44}{8}=5.5.\\end{aligned}$$'
+     +'The square\'s sides are $2$ long. An axis point is $\\sqrt{4+1}=\\sqrt5$ from the two nearest inner points. So $d_{\\min}=2$. '
+     +'Each inner point has two neighbours at $d_{\\min}$. The four axis points $\\mathbf{s}_5,\\ldots,\\mathbf{s}_8$ have none.<br>'
+     +'<b>Solution — (c).</b> Average the counts, $\\bar N_{\\min}=4(2)/8=1$. Write $d_{\\min}^{2}=4=\\frac{8}{11}E_{s,\\text{avg}}$ and substitute:'
+     +'$$\\begin{aligned}P_e&\\approx Q\\Big(\\sqrt{\\frac{8E_{s,\\text{avg}}/11}{2N_0}}\\Big)\\\\&=Q\\Big(\\sqrt{\\frac{4E_{s,\\text{avg}}}{11N_0}}\\Big).\\end{aligned}$$<br>'
+     +'<b>Solution — (d).</b> The argument is $\\sqrt{4(11)/11}=2.00$. So $P_e\\approx0.02275=2.28\\times10^{-2}$.<br>'
+     +'<b>Check.</b> The corner $(1.75,0)$ should be equally far from $\\mathbf{s}_1$, $\\mathbf{s}_4$ and $\\mathbf{s}_5$. Its squared distances are $0.5625+1=1.5625$, $0.5625+1=1.5625$ and $1.25^{2}=1.5625$. All three agree.',
+  err:'Drawing the inner regions as the open quadrants. Each axis point cuts a wedge out of two of them, so every inner region is closed.',
+  teach:'A star-shaped set. Half the points have no neighbour at $d_{\\min}$, so the approximation leans on the inner square alone.',
+  figSol:()=>cfig([[1,1],[-1,1],[-1,-1],[1,-1],[3,0],[0,3],[-3,0],[0,-3]], {dTex:false, tick:1, margin:1.6, title:'d_{\\min}=2'}) },
 
 { id:'D5-11', module:'M5', type:'qam', src:'Final Q3',
   stem:'Consider an $M$-ary modulation scheme where the four equally probable symbols have the waveforms drawn below, each on $0\\le t\\le1$. Each waveform is zero or a sinusoid at $2$ Hz. The peak value is $\\sqrt2$ for $s_2$ and $s_3$ and $2$ for $s_4$.'+AWGN,
@@ -914,46 +975,54 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
   teach:'The examination shape with the waveforms given as a drawing. Reading the phase from the starting value and the first slope is the new skill.',
   figSol:()=>cfig([[0,0],[1,0],[0,1],[1,1]], {dTex:'1', tick:0.5, margin:1.2}) },
 
-{ id:'D5-12', module:'M5', type:'psk', src:'Final Q3',
-  stem:OPEN+'$$s_k(t)=2\\sqrt3\\cos\\!\\Big(2000\\pi t+\\frac{\\pi}{6}+\\frac{(k-1)\\pi}{2}\\Big),\\quad k\\in\\{1,2,3,4\\},\\quad0\\le t\\le1.$$'+AWGN,
-  parts:[PDRAW, PNN,
-         'With Gray labelling, one symbol error costs about one bit error. Find $E_b$, then compare the bit error probability with binary PSK at $E_b/N_0=4.5$.'],
-  sol:'<b>Given.</b> Four waveforms of amplitude $2\\sqrt3$ at $1000$ Hz with phases $30^{\\circ},120^{\\circ},210^{\\circ},300^{\\circ}$.<br>'
-     +'<b>Find.</b> The constellation and regions, $P_e$ against $E_{s,\\text{avg}}/N_0$, and the per-bit comparison with binary PSK.<br>'
-     +'<b>Method.</b> Use $\\psi_1(t)=\\sqrt2\\cos(2000\\pi t)$ and $\\psi_2(t)=-\\sqrt2\\sin(2000\\pi t)$. The radius is $2\\sqrt3/\\sqrt2=\\sqrt6$.<br>'
-     +'<b>Solution — (a).</b> The points are $\\sqrt6(\\cos\\theta_k,\\sin\\theta_k)$: $\\mathbf{s}_1=(2.121,1.225)$, $\\mathbf{s}_2=(-1.225,2.121)$, $\\mathbf{s}_3=(-2.121,-1.225)$, $\\mathbf{s}_4=(1.225,-2.121)$. '
-     +'Each region is a $90^{\\circ}$ wedge centred on its point. The boundaries are the rays at $75^{\\circ},165^{\\circ},255^{\\circ},345^{\\circ}$, so the regions are the quadrants turned by $30^{\\circ}$.<br>'
-     +'<b>Solution — (b).</b> All energies are $E_{s,\\text{avg}}=6$. Neighbours are $90^{\\circ}$ apart:'
-     +'$$\\begin{aligned}d_{\\min}^{2}&=6+6-2(6)\\cos90^{\\circ}\\\\&=12=2E_{s,\\text{avg}}.\\end{aligned}$$'
-     +'Each point has two neighbours, so'
-     +'$$\\begin{aligned}P_e&\\approx2\\,Q\\Big(\\sqrt{\\frac{2E_{s,\\text{avg}}}{2N_0}}\\Big)\\\\&=2\\,Q\\Big(\\sqrt{\\frac{E_{s,\\text{avg}}}{N_0}}\\Big).\\end{aligned}$$<br>'
-     +'<b>Solution — (c).</b> Each symbol carries $2$ bits, so $E_b=6/2=3$ and $E_{s,\\text{avg}}=2E_b$. Then $P_e\\approx2Q\\big(\\sqrt{2E_b/N_0}\\big)$. '
-     +'At $E_b/N_0=4.5$ the argument is $\\sqrt9=3.00$, so $P_e\\approx2.70\\times10^{-3}$ and $P_b\\approx P_e/2=1.35\\times10^{-3}$. '
-     +'Binary PSK gives $P_b=Q\\big(\\sqrt{2E_b/N_0}\\big)=Q(3.00)=1.35\\times10^{-3}$. The two agree.<br>'
-     +'<b>Check.</b> Subtract coordinates: $\\mathbf{s}_1-\\mathbf{s}_2=(3.346,-0.896)$, and $3.346^{2}+0.896^{2}=11.20+0.80=12.0$. This matches $d_{\\min}^{2}=12$.',
-  err:'Comparing the symbol error probability of the four-point set with the bit error probability of binary PSK. The symbol error is twice as large, but each symbol carries two bits.',
-  teach:'A four-point PSK set with a $30^{\\circ}$ offset, followed by the classic per-bit comparison. The offset changes nothing but the drawing.',
-  figSol:()=>cfig(onCircle(Math.sqrt(6), range(1,4).map(k=>Math.PI/6+(k-1)*Math.PI/2)), {dTex:'2\\sqrt{3}', tick:1}) },
+{ id:'D5-12', module:'M5', type:'qam', src:'ALE 2 Q1',
+  stem:GIVEN,
+  figure:()=>gfig([[0,0],[2,0],[0,2],[-1,-1]]),
+  parts:[PREG, 'Find $E_{s,\\text{avg}}$, $d_{\\min}$ and the number of nearest neighbours of each point.', PDER,
+         'Evaluate the approximation of part (c) at $E_{s,\\text{avg}}/N_0=22.5$.'],
+  sol:'<b>Given.</b> Four equally likely points: $\\mathbf{s}_1=(0,0)$, $\\mathbf{s}_2=(2,0)$, $\\mathbf{s}_3=(0,2)$ and $\\mathbf{s}_4=(-1,-1)$.<br>'
+     +'<b>Find.</b> The regions, $E_{s,\\text{avg}}$, $d_{\\min}$, the counts, $P_e$, and its value at $22.5$.<br>'
+     +GMETHOD
+     +'<b>Solution — (a).</b> The zero signal has the three others around it, so $D_1$ is closed. Its sides are the bisectors with $\\mathbf{s}_2$, $\\mathbf{s}_3$ and $\\mathbf{s}_4$:'
+     +'$$\\psi_1=1,\\qquad\\psi_2=1,\\qquad\\psi_1+\\psi_2=-1.$$'
+     +'So $D_1$ is the triangle with corners $(1,1)$, $(1,-2)$ and $(-2,1)$. '
+     +'From the corner $(1,1)$ the diagonal $\\psi_2=\\psi_1$ separates $D_2$ from $D_3$. The bisector of $\\mathbf{s}_2=(2,0)$ and $\\mathbf{s}_4=(-1,-1)$ passes through $(0.5,-0.5)$ at right angles to $(3,1)$:'
+     +'$$3\\psi_1+\\psi_2=1.$$'
+     +'It leaves the corner $(1,-2)$. Its mirror image $\\psi_1+3\\psi_2=1$ leaves $(-2,1)$ and separates $D_3$ from $D_4$.<br>'
+     +'<b>Solution — (b).</b> The energies are $0$, $4$, $4$ and $2$:'
+     +'$$E_{s,\\text{avg}}=\\frac{0+4+4+2}{4}=2.5.$$'
+     +'The closest pair is $\\mathbf{s}_1$ and $\\mathbf{s}_4$, at $\\sqrt2$. The next are $\\mathbf{s}_1$ with $\\mathbf{s}_2$ or $\\mathbf{s}_3$, at $2$. So $d_{\\min}=\\sqrt2$. '
+     +'Only $\\mathbf{s}_1$ and $\\mathbf{s}_4$ have a neighbour at $d_{\\min}$, one each.<br>'
+     +'<b>Solution — (c).</b> Average the counts, $\\bar N_{\\min}=(1+0+0+1)/4=0.5$. Write $d_{\\min}^{2}=2=0.8E_{s,\\text{avg}}$ and substitute:'
+     +'$$\\begin{aligned}P_e&\\approx0.5\\,Q\\Big(\\sqrt{\\frac{0.8E_{s,\\text{avg}}}{2N_0}}\\Big)\\\\&=0.5\\,Q\\Big(\\sqrt{0.4\\frac{E_{s,\\text{avg}}}{N_0}}\\Big).\\end{aligned}$$<br>'
+     +'<b>Solution — (d).</b> The argument is $\\sqrt{0.4(22.5)}=\\sqrt9=3.00$. So $P_e\\approx0.5(0.001350)=6.75\\times10^{-4}$.<br>'
+     +'<b>Check.</b> The corner $(1,-2)$ should be equally far from $\\mathbf{s}_1$, $\\mathbf{s}_2$ and $\\mathbf{s}_4$. Its squared distances are $1+4=5$, $1+4=5$ and $4+1=5$. All three agree.',
+  err:'Writing $N_{\\min}=1$ because one pair sits at $d_{\\min}$. The count is per point and then averaged: two points have one neighbour, two have none.',
+  teach:'Four points with a single mirror line, $\\psi_2=\\psi_1$. The only close pair sets both $d_{\\min}$ and $\\bar N_{\\min}=0.5$.',
+  figSol:()=>cfig([[0,0],[2,0],[0,2],[-1,-1]], {dTex:'\\sqrt{2}', tick:1, margin:1.3}) },
 
-{ id:'D5-13', module:'M5', type:'pam', src:'Final Q3',
-  stem:OPEN+'$$s_k(t)=\\sqrt2\\,(2k-9)\\cos(2000\\pi t),\\quad k\\in\\{1,\\ldots,8\\},\\quad0\\le t\\le1.$$'+AWGN,
-  parts:['Find $E_{s,\\text{avg}}$, the number of bits per symbol and the average energy per bit $E_b$.',
-         PDRAW,
-         'Determine the nearest-neighbour approximation as a function of $E_{s,\\text{avg}}/N_0$ and of $E_b/N_0$. Find the $E_b/N_0$ in decibels that makes the $Q$ argument $3.00$, and the resulting $P_e$.'],
-  sol:'<b>Given.</b> Eight equally likely amplitudes $\\sqrt2(2k-9)$ on one $1000$ Hz carrier, $0\\le t\\le1$.<br>'
-     +'<b>Find.</b> $E_{s,\\text{avg}}$, bits, $E_b$, the line constellation, $P_e$ in both energies, and the $E_b/N_0$ for a $Q$ argument of $3.00$.<br>'
-     +'<b>Method.</b> With $\\psi_1(t)=\\sqrt2\\cos(2000\\pi t)$ each waveform is $(2k-9)\\psi_1(t)$. The points are $\\pm1,\\pm3,\\pm5,\\pm7$.<br>'
-     +'<b>Solution — (a).</b> Average the squared coordinates. By symmetry, average the four positive ones:'
-     +'$$\\begin{aligned}E_{s,\\text{avg}}&=\\frac{1+9+25+49}{4}\\\\&=\\frac{84}{4}=21.\\end{aligned}$$'
-     +'One symbol carries $\\log_2 8=3$ bits, so $E_b=21/3=7$.<br>'
-     +'<b>Solution — (b).</b> The eight points sit on the $\\psi_1$ axis at odd integers. The thresholds are $0,\\pm2,\\pm4,\\pm6$. The two end regions run to $\\pm\\infty$.<br>'
-     +'<b>Solution — (c).</b> The spacing is $d_{\\min}=2$, so $d_{\\min}^{2}=4=\\frac{4}{21}E_{s,\\text{avg}}$. Two end points have one neighbour and six inner points two, so $N_{\\min}=14/8=1.75$. Substitute, then use $E_{s,\\text{avg}}=3E_b$:'
-     +'$$\\begin{aligned}P_e&\\approx1.75\\,Q\\Big(\\sqrt{\\frac{4E_{s,\\text{avg}}/21}{2N_0}}\\Big)\\\\&=1.75\\,Q\\Big(\\sqrt{\\frac{2E_{s,\\text{avg}}}{21N_0}}\\Big)\\\\&=1.75\\,Q\\Big(\\sqrt{\\frac{2E_b}{7N_0}}\\Big).\\end{aligned}$$'
-     +'For an argument of $3.00$, solve $2E_b/(7N_0)=9$. This gives $E_b/N_0=31.5$, or $10\\log_{10}31.5=14.98$ dB. Then $P_e\\approx1.75(0.001350)=2.36\\times10^{-3}$.<br>'
-     +'<b>Check.</b> The family formula gives $E_{s,\\text{avg}}=A^{2}(M^{2}-1)/3=1\\cdot63/3=21$ with half-spacing $A=1$. The neighbour count $2(M-1)/M=14/8$ also agrees.',
-  err:'Converting $31.5$ to decibels with $20\\log_{10}$. An energy ratio takes $10\\log_{10}$. The factor $20$ belongs to amplitude ratios.',
-  teach:'Eight amplitude levels in the examination shape. The required $15$ dB per bit shows why amplitude-only sets stop at small $M$.',
-  figSol:()=>cfig([-7,-5,-3,-1,1,3,5,7].map(c=>[c,0]), {oneD:true, dTex:'2', margin:2.4, tick:2}) },
+{ id:'D5-13', module:'M5', type:'qam', src:'ALE 2 Q1',
+  stem:GIVEN,
+  figure:()=>gfig(grid([-2,0,2],[2,0,-2])),
+  parts:[PREG, 'Find $E_{s,\\text{avg}}$, $d_{\\min}$ and the number of nearest neighbours of each point. How many bits does one symbol carry?', PDER,
+         'Evaluate the approximation of part (c) at $E_{s,\\text{avg}}/N_0=24$.'],
+  sol:'<b>Given.</b> Nine equally likely points on a $3\\times3$ grid, with both coordinates in $\\{-2,0,2\\}$. They are numbered row by row from the top left, so $\\mathbf{s}_5=(0,0)$.<br>'
+     +'<b>Find.</b> The regions, $E_{s,\\text{avg}}$, $d_{\\min}$, the counts, bits per symbol, $P_e$, and its value at $24$.<br>'
+     +GMETHOD
+     +'<b>Solution — (a).</b> Neighbouring columns are split by their midlines $\\psi_1=\\pm1$, and neighbouring rows by $\\psi_2=\\pm1$. '
+     +'These four lines cut the plane into nine pieces. $D_5$ is the square $|\\psi_1|<1$, $|\\psi_2|<1$. The edge regions are half-strips and the corner regions are quarter-planes.<br>'
+     +'<b>Solution — (b).</b> The average energy adds the averages on each axis. Each axis carries $-2,0,2$ with equal weight:'
+     +'$$\\begin{aligned}E_{s,\\text{avg}}&=\\frac{4+0+4}{3}+\\frac{4+0+4}{3}\\\\&=\\frac83+\\frac83=\\frac{16}{3}=5.333.\\end{aligned}$$'
+     +'Points next to each other in a row or a column are $2$ apart, so $d_{\\min}=2$. The four corners have two neighbours, the four edge points three, and the centre four. One symbol carries $\\log_2 9=3.17$ bits.<br>'
+     +'<b>Solution — (c).</b> Average the counts:'
+     +'$$\\bar N_{\\min}=\\frac{4(2)+4(3)+4}{9}=\\frac{24}{9}=\\frac83.$$'
+     +'Write $d_{\\min}^{2}=4=\\frac34E_{s,\\text{avg}}$ and substitute:'
+     +'$$\\begin{aligned}P_e&\\approx\\frac83\\,Q\\Big(\\sqrt{\\frac{3E_{s,\\text{avg}}/4}{2N_0}}\\Big)\\\\&=\\frac83\\,Q\\Big(\\sqrt{\\frac{3E_{s,\\text{avg}}}{8N_0}}\\Big).\\end{aligned}$$<br>'
+     +'<b>Solution — (d).</b> The argument is $\\sqrt{3(24)/8}=\\sqrt9=3.00$. So $P_e\\approx\\frac83(0.001350)=3.60\\times10^{-3}$.<br>'
+     +'<b>Check.</b> List the energies point by point: four corners at $8$, four edge points at $4$ and the centre at $0$. The average is $(32+16+0)/9=48/9=16/3$, as in part (b).',
+  err:'Giving every point four neighbours, as in an infinite grid. Only the centre has four. The edge points have three and the corners two.',
+  teach:'Nine-point QAM drawn as in the in-class exercise. The fractional $\\bar N_{\\min}=8/3$ comes straight from counting point by point.',
+  figSol:()=>cfig(grid([-2,0,2],[2,0,-2]), {dTex:'2', tick:1, margin:1.3}) },
 
 { id:'D5-14', module:'M5', type:'spacing', src:'Madhow P4.18',
   stem:'Two tones are sent on $0\\le t\\le T$ with $T=2$ ms: $$s_0(t)=A\\cos(2\\pi f_0t+\\varphi_0),\\qquad s_1(t)=A\\cos(2\\pi f_1t+\\varphi_1),$$ with $f_0=20$ kHz and $f_1=f_0+\\Delta f$, $\\Delta f>0$. Both tones have energy $E=A^{2}T/2$. Neglect every term at the sum frequency $f_0+f_1$. The correlation coefficient is $\\rho=\\langle s_0,s_1\\rangle/E$.',
@@ -1153,25 +1222,29 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
   teach:'A biorthogonal set from two frequencies. It has the geometry of four-point PSK, so the comparison is a tie in energy and a loss in bandwidth.',
   figSol:()=>cfig([[R2,0],[-R2,0],[0,R2],[0,-R2]], {dTex:'2', tick:1, margin:1.5}) },
 
-{ id:'D5-19', module:'M5', type:'fsk', src:'Final Q3',
-  stem:OPEN+'$$s_1(t)=0,\\qquad s_2(t)=3\\cos(4000\\pi t),\\qquad s_3(t)=3\\cos(5000\\pi t),\\qquad0\\le t\\le2.$$'+AWGN,
-  parts:[PDRAW, PNN, 'Evaluate the approximation of part (b) at $E_{s,\\text{avg}}/N_0=12$.'],
-  sol:'<b>Given.</b> The zero signal and two cosines of amplitude $3$ at $2000$ Hz and $2500$ Hz, $0\\le t\\le2$.<br>'
-     +'<b>Find.</b> The constellation and regions, $P_e$ against $E_{s,\\text{avg}}/N_0$, and its value at $12$.<br>'
-     +'<b>Method.</b> The two cosines differ by $500$ Hz, a multiple of $1/(2T)=0.25$ Hz, so they are orthogonal on $0\\le t\\le2$. With $T=2$ the unit-energy functions are $\\psi_1(t)=\\cos(4000\\pi t)$ and $\\psi_2(t)=\\cos(5000\\pi t)$.<br>'
-     +'<b>Solution — (a).</b> Check the unit energy of $\\psi_1$:'
-     +'$$\\int_0^2\\cos^{2}(4000\\pi t)\\,dt=\\frac12\\Big[t+\\frac{\\sin(8000\\pi t)}{8000\\pi}\\Big]_0^2=1.$$'
-     +'So $\\mathbf{s}_1=(0,0)$, $\\mathbf{s}_2=(3,0)$ and $\\mathbf{s}_3=(0,3)$. $D_1$ is the square corner $\\psi_1<1.5$, $\\psi_2<1.5$. $D_2$ lies right of $\\psi_1=1.5$ and below the diagonal $\\psi_2=\\psi_1$. $D_3$ lies above $\\psi_2=1.5$ and above the diagonal.<br>'
-     +'<b>Solution — (b).</b> Average the energies:'
-     +'$$E_{s,\\text{avg}}=\\frac{0+9+9}{3}=6.$$'
-     +'The distances are $3$ from $\\mathbf{s}_1$ to each other point and $3\\sqrt2$ between $\\mathbf{s}_2$ and $\\mathbf{s}_3$. So $d_{\\min}=3$ and $d_{\\min}^{2}=9=1.5E_{s,\\text{avg}}$. '
-     +'$\\mathbf{s}_1$ has two neighbours and the others one each: $N_{\\min}=4/3$. Then'
-     +'$$\\begin{aligned}P_e&\\approx\\frac43\\,Q\\Big(\\sqrt{\\frac{1.5E_{s,\\text{avg}}}{2N_0}}\\Big)\\\\&=\\frac43\\,Q\\Big(\\sqrt{0.75\\frac{E_{s,\\text{avg}}}{N_0}}\\Big).\\end{aligned}$$<br>'
-     +'<b>Solution — (c).</b> The argument is $\\sqrt{0.75\\times12}=3.00$, so $P_e\\approx\\frac43(0.001350)=1.80\\times10^{-3}$.<br>'
-     +'<b>Check.</b> Compute $d_{23}^{2}$ from the waveforms: $\\int_0^2 9\\big[\\cos(4000\\pi t)-\\cos(5000\\pi t)\\big]^{2}dt=9+9-0=18$. So $d_{23}=3\\sqrt2$, larger than $d_{\\min}$.',
-  err:'Using $\\sqrt2\\cos$ as the basis. That has unit energy only on a one-second interval. On $0\\le t\\le2$ the unit-energy carrier is $\\cos$ itself.',
-  teach:'On-off keying and frequency keying in one set. The zero signal has two neighbours, so its region is the corner square.',
-  figSol:()=>cfig([[0,0],[3,0],[0,3]], {dTex:'3', tick:1, margin:1.6}) },
+{ id:'D5-19', module:'M5', type:'qam', src:'ALE 2 Q1',
+  stem:GIVEN,
+  figure:()=>gfig([[3,0],[2,2],[0,3],[-2,2],[-3,0],[-2,-2],[0,-3],[2,-2]]),
+  parts:[PREG, 'Find $E_{s,\\text{avg}}$, $d_{\\min}$ and the number of nearest neighbours of each point.', PDER,
+         'Evaluate the approximation of part (c) at $E_{s,\\text{avg}}/N_0=30.6$.'],
+  sol:'<b>Given.</b> Eight equally likely points: $\\mathbf{s}_1=(3,0)$, $\\mathbf{s}_2=(2,2)$, $\\mathbf{s}_3=(0,3)$, $\\mathbf{s}_4=(-2,2)$, $\\mathbf{s}_5=(-3,0)$, $\\mathbf{s}_6=(-2,-2)$, $\\mathbf{s}_7=(0,-3)$ and $\\mathbf{s}_8=(2,-2)$.<br>'
+     +'<b>Find.</b> The regions, $E_{s,\\text{avg}}$, $d_{\\min}$, the counts, $P_e$, and its value at $30.6$.<br>'
+     +GMETHOD
+     +'<b>Solution — (a).</b> The points lie on two different circles, radius $3$ on the axes and $2\\sqrt2=2.83$ on the diagonals. So the regions are not equal wedges. '
+     +'The bisector of $\\mathbf{s}_1=(3,0)$ and $\\mathbf{s}_2=(2,2)$ passes through $(2.5,1)$ at right angles to $(1,-2)$:'
+     +'$$\\psi_1-2\\psi_2=0.5.$$'
+     +'It meets the $\\psi_1$ axis at $(0.5,0)$, not at the origin. Its mirror image $\\psi_1+2\\psi_2=0.5$ also starts there. So $D_1$ is the wedge between these two rays, with its corner at $(0.5,0)$. '
+     +'Near the origin the diagonal points meet: $D_2$ and $D_8$ share the segment of the $\\psi_1$ axis from $(0,0)$ to $(0.5,0)$. The other three axis points repeat this picture by symmetry.<br>'
+     +'<b>Solution — (b).</b> The axis points have energy $9$ and the diagonal points $8$:'
+     +'$$\\begin{aligned}E_{s,\\text{avg}}&=\\frac{4(9)+4(8)}{8}\\\\&=\\frac{68}{8}=8.5.\\end{aligned}$$'
+     +'Neighbours around the ring are $\\sqrt{1+4}=\\sqrt5$ apart. Two diagonal points are $4$ apart, and opposite points farther. So $d_{\\min}=\\sqrt5=2.236$, and every point has two neighbours at $d_{\\min}$.<br>'
+     +'<b>Solution — (c).</b> So $\\bar N_{\\min}=2$. Write $d_{\\min}^{2}=5=\\frac{10}{17}E_{s,\\text{avg}}$ and substitute:'
+     +'$$\\begin{aligned}P_e&\\approx2Q\\Big(\\sqrt{\\frac{10E_{s,\\text{avg}}/17}{2N_0}}\\Big)\\\\&=2Q\\Big(\\sqrt{\\frac{5E_{s,\\text{avg}}}{17N_0}}\\Big).\\end{aligned}$$<br>'
+     +'<b>Solution — (d).</b> The argument is $\\sqrt{5(30.6)/17}=\\sqrt9=3.00$. So $P_e\\approx2(0.001350)=2.70\\times10^{-3}$.<br>'
+     +'<b>Check.</b> The corner $(0.5,0)$ should be equally far from $\\mathbf{s}_1$, $\\mathbf{s}_2$ and $\\mathbf{s}_8$. Its squared distances are $2.5^{2}=6.25$, $1.5^{2}+4=6.25$ and $1.5^{2}+4=6.25$. All three agree.',
+  err:'Drawing the eight $45^{\\circ}$ wedges of 8-PSK. The points are not on one circle, so the region of each axis point starts $0.5$ from the origin.',
+  teach:'An almost-PSK set. The regions look like wedges until the centre is drawn to scale. The error expression is the easy part.',
+  figSol:()=>cfig([[3,0],[2,2],[0,3],[-2,2],[-3,0],[-2,-2],[0,-3],[2,-2]], {dTex:'\\sqrt{5}', tick:1, margin:1.3}) },
 
 { id:'D5-20', module:'M5', type:'sens', src:'Madhow P6.35',
   stem:'A receiver is given a carrier channel of bandwidth $B=6$ MHz. The pulses are raised cosines with roll-off $\\alpha=0.2$, so $B=(1+\\alpha)R_s$, where $R_s$ is the symbol rate. The receiver noise figure is $\\text{NF}=6$ dB, and thermal noise at room temperature is $kT_0=-174$ dBm/Hz. The target bit error probability is $P_b=10^{-6}$. Three schemes with Gray labels are compared: QPSK, 8-PSK and 16-QAM. Use the nearest-neighbour form $$P_b\\approx\\frac{\\bar N_{\\min}}{\\log_2M}\\,Q\\Big(\\sqrt{\\frac{d_{\\min}^{2}}{2N_0}}\\Big)$$ and the values $Q(4.753)=1.00\\times10^{-6}$, $Q(4.695)=1.33\\times10^{-6}$ and $Q(4.671)=1.50\\times10^{-6}$.',
@@ -1211,47 +1284,60 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
   teach:'From a band to a sensitivity for three schemes. Part (d) separates $E_b/N_0$ from the signal-to-noise ratio in the band.',
   figSol:()=>pair(figPb35(), figSens35()) },
 
-{ id:'D5-21', module:'M5', type:'qam', src:'Final Q3',
-  stem:OPEN+'$$\\begin{aligned}s_k(t)&=2\\cos\\!\\Big(2000\\pi t+\\frac{(k-1)\\pi}{2}\\Big),\\quad k\\in\\{1,2,3\\},\\\\s_4(t)&=4\\cos\\!\\Big(2000\\pi t+\\frac{3\\pi}{2}\\Big),\\end{aligned}$$ all on $0\\le t\\le1$.'+AWGN,
-  parts:[PDRAW, PNN, 'Compare with a regular four-point PSK set of the same $E_{s,\\text{avg}}$, in decibels.'],
-  sol:'<b>Given.</b> Three waveforms of amplitude $2$ at phases $0,90^{\\circ},180^{\\circ}$, and a fourth of amplitude $4$ at $270^{\\circ}$. The carrier is $1000$ Hz, $0\\le t\\le1$.<br>'
-     +'<b>Find.</b> The constellation and regions, $P_e$ against $E_{s,\\text{avg}}/N_0$, and the loss against regular four-point PSK.<br>'
-     +'<b>Method.</b> Use $\\psi_1(t)=\\sqrt2\\cos(2000\\pi t)$ and $\\psi_2(t)=-\\sqrt2\\sin(2000\\pi t)$. The radii are $2/\\sqrt2=\\sqrt2$ and $4/\\sqrt2=2\\sqrt2$.<br>'
-     +'<b>Solution — (a).</b> The points are $\\mathbf{s}_1=(\\sqrt2,0)$, $\\mathbf{s}_2=(0,\\sqrt2)$, $\\mathbf{s}_3=(-\\sqrt2,0)$ and $\\mathbf{s}_4=(0,-2\\sqrt2)$. '
-     +'The diagonals separate $\\mathbf{s}_2$ from $\\mathbf{s}_1$ and $\\mathbf{s}_3$. The bisector of $\\mathbf{s}_1$ and $\\mathbf{s}_4$ is $\\psi_1+2\\psi_2=-3/\\sqrt2$, and its mirror image separates $\\mathbf{s}_3$ from $\\mathbf{s}_4$. The region of $\\mathbf{s}_4$ is pushed down with its point.<br>'
-     +'<b>Solution — (b).</b> Average the energies:'
-     +'$$E_{s,\\text{avg}}=\\frac{2+2+2+8}{4}=3.5.$$'
-     +'The distances are $d_{12}=d_{23}=2$, $d_{13}=2\\sqrt2$, $d_{14}=d_{34}=\\sqrt{2+8}=\\sqrt{10}$ and $d_{24}=3\\sqrt2$. So $d_{\\min}=2$ and $d_{\\min}^{2}=4=\\frac87E_{s,\\text{avg}}$. '
-     +'$\\mathbf{s}_2$ has two neighbours, $\\mathbf{s}_1$ and $\\mathbf{s}_3$ one, and $\\mathbf{s}_4$ none: $N_{\\min}=4/4=1$. Then'
-     +'$$\\begin{aligned}P_e&\\approx Q\\Big(\\sqrt{\\frac{8E_{s,\\text{avg}}/7}{2N_0}}\\Big)\\\\&=Q\\Big(\\sqrt{\\frac{4E_{s,\\text{avg}}}{7N_0}}\\Big).\\end{aligned}$$<br>'
-     +'<b>Solution — (c).</b> Regular four-point PSK has $d_{\\min}^{2}=2E_{s,\\text{avg}}$. The loss is'
-     +'$$10\\log_{10}\\frac{2}{8/7}=10\\log_{10}1.75=2.43\\ \\text{dB}.$$'
-     +'Moving $\\mathbf{s}_4$ out cost energy and gave no distance, because $d_{\\min}$ is set by the three near points.<br>'
-     +'<b>Check.</b> The midpoint of $\\mathbf{s}_1$ and $\\mathbf{s}_4$ is $(0.707,-1.414)$. Then $0.707+2(-1.414)=-2.121=-3/\\sqrt2$, so the bisector passes through it.',
-  err:'Keeping the PSK answer $N_{\\min}=2$. The point off the circle has no neighbour at $d_{\\min}$, and $\\mathbf{s}_1$, $\\mathbf{s}_3$ lose one each.',
-  teach:'One point off the circle breaks the symmetry. The neighbour count must be done point by point.',
-  figSol:()=>cfig([[R2,0],[0,R2],[-R2,0],[0,-2*R2]], {dTex:'2', tick:1, margin:1.5}) },
+{ id:'D5-21', module:'M5', type:'qam', src:'ALE 2 Q1',
+  stem:GIVEN,
+  figure:()=>gfig([[1,1],[-1,1],[-1,-1],[1,-1],[2,0],[0,2],[-2,0],[0,-2]]),
+  parts:[PREG, 'Find $E_{s,\\text{avg}}$, $d_{\\min}$ and the number of nearest neighbours of each point.', PDER,
+         'One symbol carries three bits. Rewrite the result of part (c) as a function of $E_b/N_0$, and evaluate it at $E_b/N_0=9$.'],
+  sol:'<b>Given.</b> Eight equally likely points: a square $\\mathbf{s}_1=(1,1)$, $\\mathbf{s}_2=(-1,1)$, $\\mathbf{s}_3=(-1,-1)$, $\\mathbf{s}_4=(1,-1)$ and four axis points $\\mathbf{s}_5=(2,0)$, $\\mathbf{s}_6=(0,2)$, $\\mathbf{s}_7=(-2,0)$, $\\mathbf{s}_8=(0,-2)$.<br>'
+     +'<b>Find.</b> The regions, $E_{s,\\text{avg}}$, $d_{\\min}$, the counts, $P_e$ against $E_{s,\\text{avg}}/N_0$ and $E_b/N_0$, and its value at $E_b/N_0=9$.<br>'
+     +GMETHOD
+     +'<b>Solution — (a).</b> The axes separate the four square points from each other. The bisector of $\\mathbf{s}_1=(1,1)$ and $\\mathbf{s}_5=(2,0)$ passes through $(1.5,0.5)$ at right angles to $(1,-1)$:'
+     +'$$\\psi_1-\\psi_2=1.$$'
+     +'The bisector of $\\mathbf{s}_1$ and $\\mathbf{s}_6$ is $\\psi_2-\\psi_1=1$. So $D_1$ is the strip $|\\psi_1-\\psi_2|<1$ inside the first quadrant, open along the diagonal. '
+     +'$D_5$ is the wedge $\\psi_1-\\psi_2>1$, $\\psi_1+\\psi_2>1$, with its corner at $(1,0)$. The other regions are turns of these two by $90^{\\circ}$.<br>'
+     +'<b>Solution — (b).</b> The square points have energy $2$ and the axis points $4$:'
+     +'$$\\begin{aligned}E_{s,\\text{avg}}&=\\frac{4(2)+4(4)}{8}\\\\&=\\frac{24}{8}=3.\\end{aligned}$$'
+     +'An axis point is $\\sqrt{1+1}=\\sqrt2$ from the two square points beside it. The square\'s sides are $2$ long. So $d_{\\min}=\\sqrt2$, and every point has two neighbours at $d_{\\min}$.<br>'
+     +'<b>Solution — (c).</b> So $\\bar N_{\\min}=2$. Write $d_{\\min}^{2}=2=\\frac23E_{s,\\text{avg}}$ and substitute:'
+     +'$$\\begin{aligned}P_e&\\approx2Q\\Big(\\sqrt{\\frac{2E_{s,\\text{avg}}/3}{2N_0}}\\Big)\\\\&=2Q\\Big(\\sqrt{\\frac{E_{s,\\text{avg}}}{3N_0}}\\Big).\\end{aligned}$$<br>'
+     +'<b>Solution — (d).</b> Three bits a symbol give $E_{s,\\text{avg}}=3E_b$. So'
+     +'$$P_e\\approx2Q\\Big(\\sqrt{\\frac{3E_b}{3N_0}}\\Big)=2Q\\Big(\\sqrt{\\frac{E_b}{N_0}}\\Big).$$'
+     +'At $E_b/N_0=9$ the argument is $3.00$, so $P_e\\approx2(0.001350)=2.70\\times10^{-3}$.<br>'
+     +'<b>Check.</b> Count pairs. Each axis point closes two pairs at $d_{\\min}$, which makes eight pairs. Each pair gives two neighbour relations, so $\\bar N_{\\min}=2(8)/8=2$.',
+  err:'Taking $d_{\\min}=2$ from the square. The axis points lie outside the square, and each is $\\sqrt2$ from two of its corners.',
+  teach:'Eight points on two rings, turned $45^{\\circ}$ apart. Every point has two neighbours, but they are all on the other ring.',
+  figSol:()=>cfig([[1,1],[-1,1],[-1,-1],[1,-1],[2,0],[0,2],[-2,0],[0,-2]], {dTex:'\\sqrt{2}', tick:1, margin:1.3}) },
 
-{ id:'D5-22', module:'M5', type:'qam', src:'Final Q3',
-  stem:OPEN+'$$s_{1,2}(t)=\\pm\\sqrt2\\cos(3000\\pi t),\\qquad s_{3,4}(t)=2\\sqrt2\\cos\\!\\Big(3000\\pi t\\pm\\frac{\\pi}{2}\\Big),\\qquad0\\le t\\le1.$$'+AWGN,
-  parts:[PDRAW, PNN,
-         'The next distance is only slightly larger than $d_{\\min}$. Add its terms to the approximation and evaluate both at $E_{s,\\text{avg}}/N_0=11.25$.'],
-  sol:'<b>Given.</b> $\\pm\\sqrt2\\cos(3000\\pi t)$, and two waveforms of amplitude $2\\sqrt2$ at phases $\\pm90^{\\circ}$, on $0\\le t\\le1$.<br>'
-     +'<b>Find.</b> The constellation and regions, $P_e$ against $E_{s,\\text{avg}}/N_0$, and the effect of the second distance.<br>'
-     +'<b>Method.</b> Use $\\psi_1(t)=\\sqrt2\\cos(3000\\pi t)$ and $\\psi_2(t)=-\\sqrt2\\sin(3000\\pi t)$. Note $\\cos(x+\\pi/2)=-\\sin x$, so $s_3=2\\psi_2$ and $s_4=-2\\psi_2$.<br>'
-     +'<b>Solution — (a).</b> The points are $\\mathbf{s}_1=(1,0)$, $\\mathbf{s}_2=(-1,0)$, $\\mathbf{s}_3=(0,2)$ and $\\mathbf{s}_4=(0,-2)$, a rhombus. '
-     +'The $\\psi_2$ axis separates $\\mathbf{s}_1$ from $\\mathbf{s}_2$ near the origin. The bisector of $\\mathbf{s}_1$ and $\\mathbf{s}_3$ is $-2\\psi_1+4\\psi_2=3$, and its mirror images bound the other pairs.<br>'
-     +'<b>Solution — (b).</b> Average the energies:'
-     +'$$E_{s,\\text{avg}}=\\frac{1+1+4+4}{4}=2.5.$$'
-     +'The distances are $d_{12}=2$, $d_{34}=4$ and $\\sqrt{1+4}=\\sqrt5=2.236$ for the four mixed pairs. So $d_{\\min}=2$ and $d_{\\min}^{2}=4=1.6E_{s,\\text{avg}}$. Only $\\mathbf{s}_1$ and $\\mathbf{s}_2$ have a neighbour at $d_{\\min}$: $N_{\\min}=2/4=0.5$. Then'
-     +'$$\\begin{aligned}P_e&\\approx0.5\\,Q\\Big(\\sqrt{\\frac{1.6E_{s,\\text{avg}}}{2N_0}}\\Big)\\\\&=0.5\\,Q\\Big(\\sqrt{0.8\\frac{E_{s,\\text{avg}}}{N_0}}\\Big).\\end{aligned}$$<br>'
-     +'<b>Solution — (c).</b> The four mixed pairs have $d^{2}=5=2E_{s,\\text{avg}}$. Each point is in two of them, so they add $2Q\\big(\\sqrt{E_{s,\\text{avg}}/N_0}\\big)$. At $11.25$,'
-     +'$$\\begin{aligned}0.5\\,Q(\\sqrt{9})&=0.5(0.001350)=6.75\\times10^{-4},\\\\2\\,Q(\\sqrt{11.25})&=2\\,Q(3.35)=2(0.0004041)=8.08\\times10^{-4}.\\end{aligned}$$'
-     +'The second term is larger than the first. The estimate with both is $1.48\\times10^{-3}$, more than twice the nearest-neighbour value.<br>'
-     +'<b>Check.</b> The midpoint of $\\mathbf{s}_1$ and $\\mathbf{s}_3$ is $(0.5,1)$. Then $-2(0.5)+4(1)=3$, so the bisector passes through it.',
-  err:'Trusting the nearest-neighbour form when the second distance is close to $d_{\\min}$. With $N_{\\min}=0.5$ and four pairs at $1.12d_{\\min}$, the dropped terms dominate.',
-  teach:'The examination shape where the approximation misleads. Part (c) makes the student test the approximation instead of trusting it.',
-  figSol:()=>cfig([[1,0],[-1,0],[0,2],[0,-2]], {dTex:'2', tick:1, margin:1.4}) },
+{ id:'D5-22', module:'M5', type:'qam', src:'ALE 2 Q1',
+  stem:GIVEN,
+  figure:()=>gfig([[2,4],[1,2],[3,2],[0,0],[2,0],[4,0]]),
+  parts:[PREG, 'Find $E_{s,\\text{avg}}$, $d_{\\min}$ and the number of nearest neighbours of each point.', PDER,
+         'The whole set is shifted so that its mean point is the origin. Find the new $E_{s,\\text{avg}}$, the saving in decibels, and the new approximation.'],
+  sol:'<b>Given.</b> Six equally likely points in a triangle: $\\mathbf{s}_1=(2,4)$, $\\mathbf{s}_2=(1,2)$, $\\mathbf{s}_3=(3,2)$, $\\mathbf{s}_4=(0,0)$, $\\mathbf{s}_5=(2,0)$ and $\\mathbf{s}_6=(4,0)$.<br>'
+     +'<b>Find.</b> The regions, $E_{s,\\text{avg}}$, $d_{\\min}$, the counts, $P_e$, and the effect of centring the set.<br>'
+     +GMETHOD
+     +'<b>Solution — (a).</b> In the bottom row the bisectors are $\\psi_1=1$ and $\\psi_1=3$. The bisector of $\\mathbf{s}_2=(1,2)$ and $\\mathbf{s}_5=(2,0)$ passes through $(1.5,1)$ at right angles to $(-1,2)$:'
+     +'$$-\\psi_1+2\\psi_2=0.5.$$'
+     +'With the bisector of $\\mathbf{s}_3$ and $\\mathbf{s}_5$, $\\psi_1+2\\psi_2=4.5$, it closes $D_5$ at the top. $D_5$ is the strip $1<\\psi_1<3$ under a roof with corners $(1,0.75)$, $(2,1.25)$ and $(3,0.75)$. '
+     +'Between $\\mathbf{s}_2$ and $\\mathbf{s}_3$ the line $\\psi_1=2$ runs from $(2,1.25)$ to $(2,2.75)$. Above $(2,2.75)$ the region $D_1$ opens upwards between $\\psi_1+2\\psi_2=7.5$ and $-\\psi_1+2\\psi_2=3.5$. '
+     +'On the left, $\\psi_1+2\\psi_2=2.5$ runs out from $(1,0.75)$ and separates $D_2$ from $D_4$. On the right its mirror image $-\\psi_1+2\\psi_2=-1.5$ separates $D_3$ from $D_6$.<br>'
+     +'<b>Solution — (b).</b> The energies are $20$, $5$, $13$, $0$, $4$ and $16$:'
+     +'$$\\begin{aligned}E_{s,\\text{avg}}&=\\frac{20+5+13+0+4+16}{6}\\\\&=\\frac{58}{6}=\\frac{29}{3}=9.667.\\end{aligned}$$'
+     +'Points next to each other in a row are $2$ apart. The slanted pairs, such as $\\mathbf{s}_2$ and $\\mathbf{s}_5$, are $\\sqrt5$ apart. So $d_{\\min}=2$. '
+     +'The counts are $0,1,1,1,2,1$ for $\\mathbf{s}_1,\\ldots,\\mathbf{s}_6$.<br>'
+     +'<b>Solution — (c).</b> Average the counts, $\\bar N_{\\min}=6/6=1$. Write $d_{\\min}^{2}=4=\\frac{12}{29}E_{s,\\text{avg}}$ and substitute:'
+     +'$$\\begin{aligned}P_e&\\approx Q\\Big(\\sqrt{\\frac{12E_{s,\\text{avg}}/29}{2N_0}}\\Big)\\\\&=Q\\Big(\\sqrt{\\frac{6E_{s,\\text{avg}}}{29N_0}}\\Big).\\end{aligned}$$<br>'
+     +'<b>Solution — (d).</b> The mean point is'
+     +'$$\\bar{\\mathbf{s}}=\\Big(\\frac{2+1+3+0+2+4}{6},\\frac{4+2+2+0+0+0}{6}\\Big)=\\Big(2,\\frac43\\Big).$$'
+     +'Its squared length, $4+16/9=52/9$, is energy spent on nothing. The centred set has'
+     +'$$E_{s,\\text{avg}}=\\frac{29}{3}-\\frac{52}{9}=\\frac{35}{9}=3.889.$$'
+     +'The saving is $10\\log_{10}\\big((29/3)/(35/9)\\big)=10\\log_{10}(87/35)=3.95$ dB. The distances do not change, so $d_{\\min}^{2}=4=\\frac{36}{35}E_{s,\\text{avg}}$ and'
+     +'$$P_e\\approx Q\\Big(\\sqrt{\\frac{18E_{s,\\text{avg}}}{35N_0}}\\Big).$$<br>'
+     +'<b>Check.</b> Subtract $(2,4/3)$ from each point and average the new squared lengths. The $\\psi_1$ parts are $0,1,1,4,0,4$, which average to $10/6$. The $\\psi_2$ parts are $(8/3)^{2}$, twice $(2/3)^{2}$ and three times $(4/3)^{2}$, which average to $(64+8+48)/54=20/9$. The total is $15/9+20/9=35/9$.',
+  err:'Giving $\\mathbf{s}_1$ the two points below it as neighbours. They are $\\sqrt5$ away, not $2$, so the top point has no neighbour at $d_{\\min}$.',
+  teach:'A triangle of points far from the origin. The distances fix the error, and the offset of the mean costs almost 4 dB for nothing.',
+  figSol:()=>cfig([[2,4],[1,2],[3,2],[0,0],[2,0],[4,0]], {dTex:'2', tick:1, margin:1.3}) },
 
 /* ---- creative questions in the same format ---------------------------- */
 
@@ -1324,7 +1410,7 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
      +'The approximation is low by only $0.3\\%$. The pairs at distance $2$ add the $Q(4)$ term, which is tiny.<br>'
      +'<b>Check.</b> The exact result equals the nearest-neighbour term plus one second-distance term, $1\\cdot Q\\big(\\sqrt{4E_{s,\\text{avg}}/(7N_0)}\\big)=Q(4)$. Adding $0.011375$ and $0.0000317$ gives $0.011407$.',
   err:'Giving every inner point two neighbours out of habit. Here $s_2$ is $2$ from $s_1$ but only $1$ from $s_3$, so it has one neighbour at $d_{\\min}$.',
-  teach:'Neighbour counts that differ point by point, and a one-dimensional set where the exact answer is easy. Compare with D5-22, where the approximation fails.',
+  teach:'Neighbour counts that differ point by point, and a one-dimensional set where the exact answer is easy. The second-distance term adds only $0.3\\%$ here.',
   figSol:()=>cfig([[-2,0],[0,0],[1,0],[3,0]], {oneD:true, dTex:'1', xticks:[-2,-1,0.5,1,2,3], margin:1.6}) },
 
 { id:'D5-26', module:'M5', type:'design', src:'Final Q3 (variant)',
@@ -1459,7 +1545,7 @@ window.DRILL_M5 = [
   steps:0, blocks:[
   {t:'eyebrow', text:'Module 5 · Practice D5-01 … D5-30'},
   {t:'title', text:'Practice questions'},
-  {t:'small', html:'Work each question before opening its solution. Expand every waveform on the two carrier functions first. Draw the perpendicular bisectors of close pairs. Count neighbours point by point, so $N_{\\min}$ may be a fraction. Write $d_{\\min}^{2}$ as a multiple of $E_{s,\\text{avg}}$ before using $Q$.'},
+  {t:'small', html:'Work each question before opening its solution. Expand every waveform on the two carrier functions first, or read the points off the grid when the constellation is drawn. Draw the perpendicular bisectors of close pairs. Count neighbours point by point, so $N_{\\min}$ may be a fraction. Write $d_{\\min}^{2}$ as a multiple of $E_{s,\\text{avg}}$ before using $Q$.'},
   {t:'rule', short:true},
   {t:'drill', module:'M5'}
 ]}

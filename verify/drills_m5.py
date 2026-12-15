@@ -1,5 +1,10 @@
 """Re-derives every number stated in the Module 5 practice questions (D5-01 ... D5-30).
 
+Ten questions (D5-03, D5-05, D5-06, D5-07, D5-10, D5-12, D5-13, D5-19, D5-21,
+D5-22) give the constellation as a figure on a unit grid. Their checks build
+the waveforms from the points read off that grid and find each region
+boundary by classifying samples along a segment.
+
 Six questions (D5-09, D5-14, D5-15, D5-16, D5-17, D5-20) take their shape from
 textbook problems. Their checks sit in their own section below and use the same idea:
 a sampled spectrum, a Simpson integral of the full tone product, a distance
@@ -120,11 +125,7 @@ def thresholds_1d(points, lo, hi, n=200001):
 
 S01 = WaveSet([cosw(math.sqrt(18), 1500, PI * (2 * k + 1) / 6) for k in range(1, 7)], 1, 1500)
 S02 = WaveSet([cosw(math.sqrt(24), 1000, PI * (4 * k - 3) / 6) for k in range(1, 4)], 1, 1000)
-S03 = WaveSet([cosw(2, 2000, (2 * k - 1) * PI / 8) for k in range(1, 9)], 2, 2000)
 S04 = WaveSet([cosw(2 * (2 * k - 5), 2500) for k in range(1, 5)], 1, 2500)
-S05 = WaveSet([cosw(3 * math.sqrt(2) * (k - 1), 1500) for k in range(1, 4)], 1, 1500)
-S06 = WaveSet([cosw(2 * (k - 3), 2000) for k in range(1, 6)], 0.5, 2000)
-S07 = WaveSet([lambda t: 0 * t] + [cosw(2 * math.sqrt(2), 1000, PI / 2 + 2 * PI * (k - 2) / 3) for k in range(2, 5)], 1, 1000)
 
 
 def qam_wave(a, b, f, amp=math.sqrt(2)):
@@ -132,16 +133,9 @@ def qam_wave(a, b, f, amp=math.sqrt(2)):
 
 
 S08 = WaveSet([qam_wave(2 * m - 5, 2 * n - 3, 1500) for n in (1, 2) for m in range(1, 5)], 1, 1500)
-S10 = WaveSet([cosw(math.sqrt(2) if k % 2 else 4.0, 1000, (k - 1) * PI / 4) for k in range(1, 9)], 1, 1000)
 S11 = WaveSet([lambda t: 0 * t, lambda t: math.sqrt(2) * np.cos(4 * PI * t),
                lambda t: -math.sqrt(2) * np.sin(4 * PI * t), lambda t: 2 * np.cos(4 * PI * t + PI / 4)], 1, 2)
-S12 = WaveSet([cosw(2 * math.sqrt(3), 1000, PI / 6 + (k - 1) * PI / 2) for k in range(1, 5)], 1, 1000)
-S13 = WaveSet([cosw(math.sqrt(2) * (2 * k - 9), 1000) for k in range(1, 9)], 1, 1000)
 S18 = WaveSet([cosw(2, 1000), cosw(-2, 1000), cosw(2, 1500), cosw(-2, 1500)], 1, 1500)
-S19 = WaveSet([lambda t: 0 * t, cosw(3, 2000), cosw(3, 2500)], 2, 2500)
-S21 = WaveSet([cosw(2, 1000, (k - 1) * PI / 2) for k in range(1, 4)] + [cosw(4, 1000, 3 * PI / 2)], 1, 1000)
-S22 = WaveSet([cosw(math.sqrt(2), 1500), cosw(-math.sqrt(2), 1500),
-               cosw(2 * math.sqrt(2), 1500, PI / 2), cosw(2 * math.sqrt(2), 1500, -PI / 2)], 1, 1500)
 # D5-23: the waveforms written in part (b)
 S23 = WaveSet([lambda t: 0 * t] + [cosw(2 * math.sqrt(2), 1000, (k - 2) * PI / 2) for k in range(2, 6)], 1, 1000)
 S24 = WaveSet([cosw(c * math.sqrt(2), 1000) for c in (-2, 0, 2, 6)], 1, 1000)
@@ -157,48 +151,64 @@ S29 = WaveSet([qam_wave(a, b, 1000) for b in (-1.5, -0.5, 0.5, 1.5) for a in (-1
 S30 = WaveSet([lambda t: 0 * t] + [cosw(3, 1500, k * PI / 4) for k in range(1, 9)], 2, 1500)
 
 
+# ── the ten questions whose constellation is drawn on a grid ───────────────
+# The points are read from the figure. The waveforms are built from them and
+# sampled, so energies, distances and counts come from numerical integrals.
+# Region boundaries are found by walking a segment and classifying each
+# sample to the nearest point, never from the bisector formula.
+
+def grid_set(pts):
+    return WaveSet([qam_wave(a, b, 1000) for a, b in pts], 1, 1000)
+
+
+def _cross(pts, A, B, n=400001):
+    """The point on segment AB where the nearest-point label first changes."""
+    t = np.linspace(0.0, 1.0, n)
+    X = A[0] + t * (B[0] - A[0])
+    Y = A[1] + t * (B[1] - A[1])
+    P = np.array(pts, dtype=float)
+    d = (X[None, :] - P[:, 0:1]) ** 2 + (Y[None, :] - P[:, 1:2]) ** 2
+    lab = np.argmin(d, axis=0)
+    k = int(np.argmax(lab != lab[0]))
+    return (X[k - 1] + X[k]) / 2, (Y[k - 1] + Y[k]) / 2
+
+
+def _counts(ws):
+    D = ws.table()
+    d = D.min()
+    return [int((np.abs(D[i] - d) < 1e-4 * d).sum()) for i in range(ws.M)]
+
+
+def _amp_phase(ws, i):
+    """Amplitude and phase in degrees of a sampled waveform at 1000 Hz."""
+    c = 2 * integrate.simpson(ws.w[i] * np.cos(2000 * PI * ws.t), x=ws.t)
+    s = -2 * integrate.simpson(ws.w[i] * np.sin(2000 * PI * ws.t), x=ws.t)
+    return math.hypot(c, s), math.degrees(math.atan2(s, c))
+
+
+def _centred_e(pts):
+    P = np.array(pts, dtype=float)
+    return float(np.mean(((P - P.mean(0)) ** 2).sum(1)))
+
+
+P03 = [(-4, 0), (-3, 1), (-1, 3), (0, 4), (1, 3), (3, 1), (4, 0), (3, -1), (1, -3), (0, -4), (-1, -3), (-3, -1)]
+P05 = [(-1, 1), (1, 1), (3, 1), (1, -1), (-1, -1)]
+P06 = [(-2, 1), (0, 2), (2, 1), (2, -1), (0, -2), (-2, -1)]
+P07 = [(0, 0), (2, 0), (1, 2), (-1, 2), (-2, 0), (-1, -2), (1, -2)]
+P10 = [(1, 1), (-1, 1), (-1, -1), (1, -1), (3, 0), (0, 3), (-3, 0), (0, -3)]
+P12 = [(0, 0), (2, 0), (0, 2), (-1, -1)]
+P13 = [(x, y) for y in (2, 0, -2) for x in (-2, 0, 2)]
+P19 = [(3, 0), (2, 2), (0, 3), (-2, 2), (-3, 0), (-2, -2), (0, -3), (2, -2)]
+P21 = [(1, 1), (-1, 1), (-1, -1), (1, -1), (2, 0), (0, 2), (-2, 0), (0, -2)]
+P22 = [(2, 4), (1, 2), (3, 2), (0, 0), (2, 0), (4, 0)]
+G03, G05, G06, G07, G10, G12, G13, G19, G21, G22 = (grid_set(P) for P in
+    (P03, P05, P06, P07, P10, P12, P13, P19, P21, P22))
+
+
 # ── independent side computations ──────────────────────────────────────────
 
 def _proj(ws, i, psi):
     return integrate.simpson(ws.w[i] * psi(ws.t), x=ws.t)
-
-
-def _psi1_1000(t):
-    return math.sqrt(2) * np.cos(2000 * PI * t)
-
-
-def _psi2_1000(t):
-    return -math.sqrt(2) * np.sin(2000 * PI * t)
-
-
-def _d10_bisector():
-    """2x + 4y = 7 separates s1 and s2 of D5-10: the classified grid flips there."""
-    pts = [(1, 0), (2, 2)]
-    # walk along the line x = 1.2 and find where the nearer point changes
-    ys = np.linspace(-1, 3, 400001)
-    lab = [(1.2 - 1) ** 2 + y ** 2 > (1.2 - 2) ** 2 + (y - 2) ** 2 for y in ys]
-    k = int(np.argmax(lab))
-    y = ys[k]
-    return 2 * 1.2 + 4 * y
-
-
-def _d21_bisector():
-    ys = np.linspace(-3, 1, 400001)
-    x = 0.3
-    p1, p4 = (math.sqrt(2), 0), (0, -2 * math.sqrt(2))
-    d1 = (x - p1[0]) ** 2 + (ys - p1[1]) ** 2
-    d4 = (x - p4[0]) ** 2 + (ys - p4[1]) ** 2
-    k = int(np.argmax(d1 < d4))
-    return x + 2 * ys[k]
-
-
-def _d22_bisector():
-    ys = np.linspace(-1, 3, 400001)
-    x = 0.4
-    d1 = (x - 1) ** 2 + ys ** 2
-    d3 = x ** 2 + (ys - 2) ** 2
-    k = int(np.argmax(d3 < d1))
-    return -2 * x + 4 * ys[k]
 
 
 def _d23_square_edge():
@@ -561,39 +571,12 @@ CHECKS = [
     {"name": "D5-02 N_min", "stated": 2, "derive": S02.nmin},
     {"name": "D5-02 bits", "stated": 1.585, "derive": lambda: math.log(3) / math.log(2)},
     {"name": "D5-02 E_b coefficient", "stated": 2.377, "derive": lambda: S02.coef() / 2 * math.log2(3)},
-    # D5-03
-    {"name": "D5-03 E_s,avg", "stated": 4, "derive": S03.e_avg},
-    {"name": "D5-03 E_b", "stated": 1.333, "derive": lambda: S03.e_avg() / 3},
-    {"name": "D5-03 d_min^2", "stated": 2.343, "derive": lambda: S03.dmin() ** 2},
-    {"name": "D5-03 d_min", "stated": 1.531, "derive": S03.dmin},
-    {"name": "D5-03 d_min^2/E", "stated": 0.5858, "derive": S03.coef},
-    {"name": "D5-03 Es coefficient", "stated": 0.2929, "derive": lambda: S03.coef() / 2},
-    {"name": "D5-03 Eb coefficient", "stated": 0.8787, "derive": lambda: 3 * S03.coef() / 2},
-    {"name": "D5-03 N_min", "stated": 2, "derive": S03.nmin},
     # D5-04
     {"name": "D5-04 E_s,avg", "stated": 10, "derive": S04.e_avg},
     {"name": "D5-04 d_min^2", "stated": 8, "derive": lambda: S04.dmin() ** 2},
     {"name": "D5-04 N_min", "stated": 1.5, "derive": S04.nmin},
     {"name": "D5-04 outer energy", "stated": 18, "derive": lambda: S04.energy(0)},
     {"name": "D5-04 P_e at 22.5", "stated": 2.03e-3, "derive": lambda: nn_pe(S04, 22.5)},
-    # D5-05
-    {"name": "D5-05 E_s,avg", "stated": 15, "derive": S05.e_avg},
-    {"name": "D5-05 d_min^2/E", "stated": 0.6, "derive": S05.coef},
-    {"name": "D5-05 N_min", "stated": 4 / 3, "derive": S05.nmin},
-    {"name": "D5-05 saving dB", "stated": 3.98,
-     "derive": lambda: db(S05.e_avg() / WaveSet([cosw(3 * math.sqrt(2) * c, 1500) for c in (-1, 0, 1)], 1, 1500).e_avg())},
-    # D5-06
-    {"name": "D5-06 E_s,avg", "stated": 2, "derive": S06.e_avg},
-    {"name": "D5-06 bits", "stated": 2.322, "derive": lambda: math.log2(5)},
-    {"name": "D5-06 d_min", "stated": 1, "derive": S06.dmin},
-    {"name": "D5-06 N_min", "stated": 1.6, "derive": S06.nmin},
-    {"name": "D5-06 P_e at 36", "stated": 2.16e-3, "derive": lambda: nn_pe(S06, 36)},
-    # D5-07
-    {"name": "D5-07 E_s,avg", "stated": 3, "derive": S07.e_avg},
-    {"name": "D5-07 d_min", "stated": 2, "derive": S07.dmin},
-    {"name": "D5-07 outer distance", "stated": 3.464, "derive": lambda: S07.dist(1, 2)},
-    {"name": "D5-07 N_min", "stated": 1.5, "derive": S07.nmin},
-    {"name": "D5-07 P_e at 6", "stated": 3.41e-2, "derive": lambda: nn_pe(S07, 6)},
     # D5-08
     {"name": "D5-08 E_s,avg", "stated": 6, "derive": S08.e_avg},
     {"name": "D5-08 d_min", "stated": 2, "derive": S08.dmin},
@@ -624,14 +607,6 @@ CHECKS = [
     {"name": "D5-09 check per-bit gap dB", "stated": 3.98, "derive": lambda: db(_grid_ratio(4) * 2 / (_grid_ratio(16) * 4))},
     {"name": "D5-09 figure 64-QAM per-bit gap dB", "stated": 8.45,
      "derive": lambda: db(_grid_ratio(4) * 2 / (_grid_ratio(64) * 6))},
-    # D5-10
-    {"name": "D5-10 E_s,avg", "stated": 4.5, "derive": S10.e_avg},
-    {"name": "D5-10 d_min", "stated": 1.414, "derive": S10.dmin},
-    {"name": "D5-10 d12", "stated": 2.236, "derive": lambda: S10.dist(0, 1)},
-    {"name": "D5-10 d24", "stated": 4, "derive": lambda: S10.dist(1, 3)},
-    {"name": "D5-10 N_min", "stated": 1, "derive": S10.nmin},
-    {"name": "D5-10 P_e at 40.5", "stated": 1.35e-3, "derive": lambda: nn_pe(S10, 40.5)},
-    {"name": "D5-10 bisector 2x+4y", "stated": 7, "derive": _d10_bisector, "tol": 1e-4},
     # D5-11
     {"name": "D5-11 E_s,avg", "stated": 1, "derive": S11.e_avg},
     {"name": "D5-11 energy of s4", "stated": 2, "derive": lambda: S11.energy(3)},
@@ -641,23 +616,6 @@ CHECKS = [
     {"name": "D5-11 N_min", "stated": 2, "derive": S11.nmin},
     {"name": "D5-11 saving dB", "stated": 3.01,
      "derive": lambda: db(S11.e_avg() / np.mean([0.5, 0.5, 0.5, 0.5]))},
-    # D5-12
-    {"name": "D5-12 E_s,avg", "stated": 6, "derive": S12.e_avg},
-    {"name": "D5-12 d_min^2", "stated": 12, "derive": lambda: S12.dmin() ** 2},
-    {"name": "D5-12 N_min", "stated": 2, "derive": S12.nmin},
-    {"name": "D5-12 s1 on psi1", "stated": 2.121, "derive": lambda: _proj(S12, 0, _psi1_1000)},
-    {"name": "D5-12 s1 on psi2", "stated": 1.225, "derive": lambda: _proj(S12, 0, _psi2_1000)},
-    {"name": "D5-12 P_e at Eb/N0 4.5", "stated": 2.70e-3, "derive": lambda: nn_pe(S12, 2 * 4.5)},
-    {"name": "D5-12 P_b", "stated": 1.35e-3, "derive": lambda: nn_pe(S12, 9) / 2},
-    {"name": "D5-12 BPSK P_b", "stated": 1.35e-3, "derive": lambda: Q(math.sqrt(2 * 4.5))},
-    # D5-13
-    {"name": "D5-13 E_s,avg", "stated": 21, "derive": S13.e_avg},
-    {"name": "D5-13 E_b", "stated": 7, "derive": lambda: S13.e_avg() / 3},
-    {"name": "D5-13 d_min", "stated": 2, "derive": S13.dmin},
-    {"name": "D5-13 N_min", "stated": 1.75, "derive": S13.nmin},
-    {"name": "D5-13 Eb/N0 dB for argument 3", "stated": 14.98,
-     "derive": lambda: db(9 * 2 * (S13.e_avg() / S13.dmin() ** 2) / 3)},
-    {"name": "D5-13 P_e", "stated": 2.36e-3, "derive": lambda: nn_pe(S13, 3 * 31.5)},
     # D5-14 (Madhow P4.18)
     {"name": "D5-14 rho at 125 Hz", "stated": 0.637, "derive": lambda: _d14_rho(125, 0.0), "tol": 1e-2},
     {"name": "D5-14 equal-phase spacing Hz", "stated": 250,
@@ -755,12 +713,6 @@ CHECKS = [
     {"name": "D5-18 d_min", "stated": 2, "derive": S18.dmin},
     {"name": "D5-18 N_min", "stated": 2, "derive": S18.nmin},
     {"name": "D5-18 P_e at 9", "stated": 2.70e-3, "derive": lambda: nn_pe(S18, 9)},
-    # D5-19
-    {"name": "D5-19 E_s,avg", "stated": 6, "derive": S19.e_avg},
-    {"name": "D5-19 d_min", "stated": 3, "derive": S19.dmin},
-    {"name": "D5-19 d23^2", "stated": 18, "derive": lambda: S19.dist(1, 2) ** 2},
-    {"name": "D5-19 N_min", "stated": 4 / 3, "derive": S19.nmin},
-    {"name": "D5-19 P_e at 12", "stated": 1.80e-3, "derive": lambda: nn_pe(S19, 12)},
     # D5-20 (Madhow P6.35)
     {"name": "D5-20 R_s (Msym/s)", "stated": 5, "derive": lambda: _rs_from_band(6.0, 0.2), "tol": 1e-4},
     {"name": "D5-20 QPSK R_b (Mb/s)", "stated": 10, "derive": lambda: _rs_from_band(6.0, 0.2) * 2, "tol": 1e-4},
@@ -803,26 +755,6 @@ CHECKS = [
     {"name": "D5-20 10 log10(15/6)", "stated": 3.98, "derive": lambda: db(15 / 6), "tol": 2e-3},
     {"name": "D5-20 band-for-bit-rate error (dB)", "stated": 2.22,
      "derive": lambda: _sens(10.53, 10e6, 6) - _sens(10.53, 6e6, 6), "tol": 2e-3},
-    # D5-21
-    {"name": "D5-21 E_s,avg", "stated": 3.5, "derive": S21.e_avg},
-    {"name": "D5-21 d_min", "stated": 2, "derive": S21.dmin},
-    {"name": "D5-21 d14", "stated": math.sqrt(10), "derive": lambda: S21.dist(0, 3)},
-    {"name": "D5-21 d24", "stated": 3 * math.sqrt(2), "derive": lambda: S21.dist(1, 3)},
-    {"name": "D5-21 N_min", "stated": 1, "derive": S21.nmin},
-    {"name": "D5-21 loss dB", "stated": 2.43,
-     "derive": lambda: db(WaveSet([cosw(2, 1000, k * PI / 2) for k in range(4)], 1, 1000).coef() / S21.coef())},
-    {"name": "D5-21 bisector x+2y", "stated": -3 / math.sqrt(2), "derive": _d21_bisector, "tol": 1e-4},
-    # D5-22
-    {"name": "D5-22 E_s,avg", "stated": 2.5, "derive": S22.e_avg},
-    {"name": "D5-22 d_min", "stated": 2, "derive": S22.dmin},
-    {"name": "D5-22 second distance", "stated": 2.236, "derive": lambda: S22.dist(0, 2)},
-    {"name": "D5-22 N_min", "stated": 0.5, "derive": S22.nmin},
-    {"name": "D5-22 NN term at 11.25", "stated": 6.75e-4, "derive": lambda: nn_pe(S22, 11.25)},
-    {"name": "D5-22 second term at 11.25", "stated": 8.08e-4,
-     "derive": lambda: 2 * Q(math.sqrt(S22.dist(0, 2) ** 2 / (2 * S22.e_avg() / 11.25))), "tol": T2},
-    {"name": "D5-22 both terms", "stated": 1.48e-3,
-     "derive": lambda: nn_pe(S22, 11.25) + 2 * Q(math.sqrt(S22.dist(0, 2) ** 2 / (2 * S22.e_avg() / 11.25))), "tol": T2},
-    {"name": "D5-22 bisector -2x+4y", "stated": 3, "derive": _d22_bisector, "tol": 1e-4},
     # D5-23
     {"name": "D5-23 square edge", "stated": 1, "derive": _d23_square_edge, "tol": 1e-3},
     {"name": "D5-23 diagonal boundary", "stated": 2.5, "derive": _d23_diagonal, "tol": 1e-3},
@@ -893,6 +825,109 @@ CHECKS = [
     {"name": "D5-30 gain over 8-PSK dB", "stated": 0.51,
      "derive": lambda: db(S30.coef() / WaveSet([cosw(3, 1500, k * PI / 4) for k in range(1, 9)], 2, 1500).coef())},
     {"name": "D5-30 bits", "stated": 3.170, "derive": lambda: math.log2(9)},
+    # D5-03 (constellation on a grid)
+    {"name": "D5-03 E_s,avg", "stated": 12, "derive": G03.e_avg},
+    {"name": "D5-03 d_min^2", "stated": 2, "derive": lambda: G03.dmin() ** 2},
+    {"name": "D5-03 d(s2,s12)", "stated": 2, "derive": lambda: G03.dist(1, 11)},
+    {"name": "D5-03 d(s2,s3)", "stated": 2 * math.sqrt(2), "derive": lambda: G03.dist(1, 2)},
+    {"name": "D5-03 N_min", "stated": 4 / 3, "derive": G03.nmin},
+    {"name": "D5-03 d_min^2/E", "stated": 1 / 6, "derive": G03.coef},
+    {"name": "D5-03 s1|s2 boundary psi1+psi2", "stated": -3, "derive": lambda: sum(_cross(P03, (-6, 0.5), (-2, 0.5))), "tol": 1e-4},
+    {"name": "D5-03 P_e at 48", "stated": 3.03e-2, "derive": lambda: nn_pe(G03, 48)},
+    # D5-05
+    {"name": "D5-05 E_s,avg", "stated": 3.6, "derive": G05.e_avg},
+    {"name": "D5-05 d_min", "stated": 2, "derive": G05.dmin},
+    {"name": "D5-05 count of s2", "stated": 3, "derive": lambda: _counts(G05)[1]},
+    {"name": "D5-05 count of s3", "stated": 1, "derive": lambda: _counts(G05)[2]},
+    {"name": "D5-05 N_min", "stated": 2, "derive": G05.nmin},
+    {"name": "D5-05 d_min^2/E", "stated": 10 / 9, "derive": G05.coef},
+    {"name": "D5-05 s2|s3 boundary psi1", "stated": 2, "derive": lambda: _cross(P05, (1, 0.5), (4, 0.5))[0], "tol": 1e-4},
+    {"name": "D5-05 s4|s3 boundary psi1+psi2", "stated": 2, "derive": lambda: sum(_cross(P05, (1, -0.5), (5, -0.5))), "tol": 1e-4},
+    {"name": "D5-05 s3 amplitude", "stated": math.sqrt(20), "derive": lambda: _amp_phase(G05, 2)[0]},
+    {"name": "D5-05 s3 phase", "stated": 18.43, "derive": lambda: _amp_phase(G05, 2)[1]},
+    {"name": "D5-05 P_e at 16.2", "stated": 2.70e-3, "derive": lambda: nn_pe(G05, 16.2)},
+    {"name": "D5-05 centred E_s,avg", "stated": 3.2, "derive": lambda: _centred_e(P05)},
+    {"name": "D5-05 saving dB", "stated": 0.51, "derive": lambda: db(G05.e_avg() / _centred_e(P05)), "tol": 1e-2},
+    # D5-06
+    {"name": "D5-06 E_s,avg", "stated": 14 / 3, "derive": G06.e_avg},
+    {"name": "D5-06 d_min", "stated": 2, "derive": G06.dmin},
+    {"name": "D5-06 slanted distance", "stated": math.sqrt(5), "derive": lambda: G06.dist(1, 2)},
+    {"name": "D5-06 N_min", "stated": 2 / 3, "derive": G06.nmin},
+    {"name": "D5-06 d_min^2/E", "stated": 6 / 7, "derive": G06.coef},
+    {"name": "D5-06 s1|s2 boundary 2psi1+psi2", "stated": -0.5, "derive": lambda: (lambda c: 2 * c[0] + c[1])(_cross(P06, (-3, 1), (0, 1))), "tol": 1e-4},
+    {"name": "D5-06 s2|s3 boundary 2psi1-psi2", "stated": 0.5, "derive": lambda: (lambda c: 2 * c[0] - c[1])(_cross(P06, (0, 1), (3, 1))), "tol": 1e-4},
+    {"name": "D5-06 corner on the axis", "stated": -0.25, "derive": lambda: _cross(P06, (-3, 0.001), (0, 0.001))[0], "tol": 1e-2},
+    {"name": "D5-06 s3 amplitude", "stated": math.sqrt(10), "derive": lambda: _amp_phase(G06, 2)[0]},
+    {"name": "D5-06 s3 phase", "stated": 26.57, "derive": lambda: _amp_phase(G06, 2)[1]},
+    {"name": "D5-06 s2 amplitude", "stated": 2 * math.sqrt(2), "derive": lambda: _amp_phase(G06, 1)[0]},
+    {"name": "D5-06 P_e at 21", "stated": 9.00e-4, "derive": lambda: nn_pe(G06, 21)},
+    # D5-07
+    {"name": "D5-07 E_s,avg", "stated": 4, "derive": G07.e_avg},
+    {"name": "D5-07 d_min", "stated": 2, "derive": G07.dmin},
+    {"name": "D5-07 centre to s3", "stated": math.sqrt(5), "derive": lambda: G07.dist(0, 2)},
+    {"name": "D5-07 N_min", "stated": 8 / 7, "derive": G07.nmin},
+    {"name": "D5-07 s1|s3 boundary psi1+2psi2", "stated": 2.5, "derive": lambda: (lambda c: c[0] + 2 * c[1])(_cross(P07, (0.5, 0), (0.5, 2))), "tol": 1e-4},
+    {"name": "D5-07 s2|s3 boundary -psi1+2psi2", "stated": 0.5, "derive": lambda: (lambda c: -c[0] + 2 * c[1])(_cross(P07, (1.6, 0), (1.6, 3))), "tol": 1e-4},
+    {"name": "D5-07 hexagon top corner", "stated": 1.25, "derive": lambda: _cross(P07, (0.0001, 0), (0.0001, 3))[1], "tol": 1e-3},
+    {"name": "D5-07 P_e at 18", "stated": 1.54e-3, "derive": lambda: nn_pe(G07, 18)},
+    # D5-10
+    {"name": "D5-10 E_s,avg", "stated": 5.5, "derive": G10.e_avg},
+    {"name": "D5-10 d_min", "stated": 2, "derive": G10.dmin},
+    {"name": "D5-10 axis to inner point", "stated": math.sqrt(5), "derive": lambda: G10.dist(0, 4)},
+    {"name": "D5-10 axis points with no neighbour", "stated": 0, "derive": lambda: sum(_counts(G10)[4:])},
+    {"name": "D5-10 N_min", "stated": 1, "derive": G10.nmin},
+    {"name": "D5-10 d_min^2/E", "stated": 8 / 11, "derive": G10.coef},
+    {"name": "D5-10 s1|s5 boundary 2psi1-psi2", "stated": 3.5, "derive": lambda: (lambda c: 2 * c[0] - c[1])(_cross(P10, (1, 0.5), (4, 0.5))), "tol": 1e-4},
+    {"name": "D5-10 inner corner on the axis", "stated": 1.75, "derive": lambda: _cross(P10, (0, 0.0001), (3, 0.0001))[0], "tol": 1e-3},
+    {"name": "D5-10 P_e at 11", "stated": 2.28e-2, "derive": lambda: nn_pe(G10, 11)},
+    # D5-12
+    {"name": "D5-12 E_s,avg", "stated": 2.5, "derive": G12.e_avg},
+    {"name": "D5-12 d_min^2", "stated": 2, "derive": lambda: G12.dmin() ** 2},
+    {"name": "D5-12 N_min", "stated": 0.5, "derive": G12.nmin},
+    {"name": "D5-12 d_min^2/E", "stated": 0.8, "derive": G12.coef},
+    {"name": "D5-12 s1|s2 boundary psi1", "stated": 1, "derive": lambda: _cross(P12, (0, 0.2), (3, 0.2))[0], "tol": 1e-4},
+    {"name": "D5-12 s2|s4 boundary 3psi1+psi2", "stated": 1, "derive": lambda: (lambda c: 3 * c[0] + c[1])(_cross(P12, (2, -2.5), (-1, -2.5))), "tol": 1e-4},
+    {"name": "D5-12 P_e at 22.5", "stated": 6.75e-4, "derive": lambda: nn_pe(G12, 22.5)},
+    # D5-13
+    {"name": "D5-13 E_s,avg", "stated": 16 / 3, "derive": G13.e_avg},
+    {"name": "D5-13 d_min", "stated": 2, "derive": G13.dmin},
+    {"name": "D5-13 N_min", "stated": 8 / 3, "derive": G13.nmin},
+    {"name": "D5-13 d_min^2/E", "stated": 0.75, "derive": G13.coef},
+    {"name": "D5-13 bits", "stated": 3.17, "derive": lambda: math.log2(9)},
+    {"name": "D5-13 P_e at 24", "stated": 3.60e-3, "derive": lambda: nn_pe(G13, 24)},
+    # D5-19
+    {"name": "D5-19 E_s,avg", "stated": 8.5, "derive": G19.e_avg},
+    {"name": "D5-19 d_min", "stated": 2.236, "derive": G19.dmin},
+    {"name": "D5-19 d(s2,s4)", "stated": 4, "derive": lambda: G19.dist(1, 3)},
+    {"name": "D5-19 N_min", "stated": 2, "derive": G19.nmin},
+    {"name": "D5-19 d_min^2/E", "stated": 10 / 17, "derive": G19.coef},
+    {"name": "D5-19 s1|s2 boundary psi1-2psi2", "stated": 0.5, "derive": lambda: (lambda c: c[0] - 2 * c[1])(_cross(P19, (2.5, 0.1), (2.5, 2))), "tol": 1e-4},
+    {"name": "D5-19 wedge corner", "stated": 0.5, "derive": lambda: _cross(P19, (3, 0.0001), (0, 0.0001))[0], "tol": 1e-3},
+    {"name": "D5-19 P_e at 30.6", "stated": 2.70e-3, "derive": lambda: nn_pe(G19, 30.6)},
+    # D5-21
+    {"name": "D5-21 E_s,avg", "stated": 3, "derive": G21.e_avg},
+    {"name": "D5-21 d_min^2", "stated": 2, "derive": lambda: G21.dmin() ** 2},
+    {"name": "D5-21 N_min", "stated": 2, "derive": G21.nmin},
+    {"name": "D5-21 d_min^2/E", "stated": 2 / 3, "derive": G21.coef},
+    {"name": "D5-21 s1|s5 boundary psi1-psi2", "stated": 1, "derive": lambda: (lambda c: c[0] - c[1])(_cross(P21, (1, 0.4), (3, 0.4))), "tol": 1e-4},
+    {"name": "D5-21 P_e at Eb/N0 9", "stated": 2.70e-3, "derive": lambda: nn_pe(G21, 3 * 9)},
+    # D5-22
+    {"name": "D5-22 E_s,avg", "stated": 29 / 3, "derive": G22.e_avg},
+    {"name": "D5-22 d_min", "stated": 2, "derive": G22.dmin},
+    {"name": "D5-22 slanted distance", "stated": math.sqrt(5), "derive": lambda: G22.dist(1, 4)},
+    {"name": "D5-22 count of s1", "stated": 0, "derive": lambda: _counts(G22)[0]},
+    {"name": "D5-22 count of s5", "stated": 2, "derive": lambda: _counts(G22)[4]},
+    {"name": "D5-22 N_min", "stated": 1, "derive": G22.nmin},
+    {"name": "D5-22 d_min^2/E", "stated": 12 / 29, "derive": G22.coef},
+    {"name": "D5-22 s2|s5 boundary -psi1+2psi2", "stated": 0.5, "derive": lambda: (lambda c: -c[0] + 2 * c[1])(_cross(P22, (1.5, 0.1), (1.5, 2))), "tol": 1e-4},
+    {"name": "D5-22 s3|s5 boundary psi1+2psi2", "stated": 4.5, "derive": lambda: (lambda c: c[0] + 2 * c[1])(_cross(P22, (2.5, 0.1), (2.5, 2))), "tol": 1e-4},
+    {"name": "D5-22 s1|s2 boundary psi1+2psi2", "stated": 7.5, "derive": lambda: (lambda c: c[0] + 2 * c[1])(_cross(P22, (1.5, 4.5), (1.5, 2))), "tol": 1e-4},
+    {"name": "D5-22 s1|s3 boundary -psi1+2psi2", "stated": 3.5, "derive": lambda: (lambda c: -c[0] + 2 * c[1])(_cross(P22, (2.5, 4.5), (2.5, 2))), "tol": 1e-4},
+    {"name": "D5-22 s2|s4 boundary psi1+2psi2", "stated": 2.5, "derive": lambda: (lambda c: c[0] + 2 * c[1])(_cross(P22, (0.2, 0.1), (0.2, 3))), "tol": 1e-4},
+    {"name": "D5-22 s3|s6 boundary -psi1+2psi2", "stated": -1.5, "derive": lambda: (lambda c: -c[0] + 2 * c[1])(_cross(P22, (3.8, 0.1), (3.8, 3))), "tol": 1e-4},
+    {"name": "D5-22 centred E_s,avg", "stated": 35 / 9, "derive": lambda: _centred_e(P22)},
+    {"name": "D5-22 saving dB", "stated": 3.95, "derive": lambda: db(G22.e_avg() / _centred_e(P22)), "tol": 2e-3},
+    {"name": "D5-22 centred d_min^2/E", "stated": 36 / 35, "derive": lambda: G22.dmin() ** 2 / _centred_e(P22)},
 ]
 
 
