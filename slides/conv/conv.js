@@ -293,7 +293,7 @@ function listRow(li, fr) {                        // a bullet row: marker + cont
   if (textBlock(li)) {
     const inner = inlineHTML(li);
     if (inner == null) body = graphicInline(li);
-    else { const t = []; typeStyle(st, t); body = `<p style="flex:1 1 0;${t.join(';')}">${inner.trim()}</p>`; }
+    else { const t = []; typeStyle(st, t); body = `<p style="flex:1 1 0;${t.join(';')}">${inner.trim() || '&nbsp;'}</p>`; }
   } else {
     body = `<div style="flex:1 1 0">${[...li.children].map(emit).join('')}</div>`;
   }
@@ -345,7 +345,7 @@ function tableGrid(t) {                          // a table with typeset cells: 
     boxStyle(c, st, cell);
     const inner = textBlock(c) ? inlineHTML(c) : (c.textContent.trim() ? null : '');
     let body;
-    if (inner != null) { const ty = []; typeStyle(st, ty); body = `<p style="${ty.join(';')}">${inner.trim()}</p>`; }
+    if (inner != null) { const ty = []; typeStyle(st, ty); body = `<p style="${ty.join(';')}">${inner.trim() || '&nbsp;'}</p>`; }
     else {                                          // draw only the cell's content, not its rules
       const span = document.createElement('div'); span.style.display = 'inline-block';
       while (c.firstChild) span.appendChild(c.firstChild); c.appendChild(span);
