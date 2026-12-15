@@ -182,15 +182,11 @@
  <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Eye Diagram</p></div><h2>Roll-off and noise</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage" style="justify-content:flex-start">
   <p class="lead" style="font-size:30px;margin-bottom:4px">Polar raised-cosine pulses of roll-off <span class="m">\alpha</span> (Section 10), one bit interval around the sampling time. SNR: signal power over the variance of the noise added to each sample.</p>
-  <div style="display:grid;grid-template-columns:110px 1536px;gap:4px 16px;align-items:center">
-   <p></p><div style="display:grid;grid-template-columns:repeat(4,384px)"><p class="lead" style="font-size:28px;text-align:center;margin:0">no noise</p><p class="lead" style="font-size:28px;text-align:center;margin:0"><span class="m">\text{SNR}=10\ \text{dB}</span></p><p class="lead" style="font-size:28px;text-align:center;margin:0"><span class="m">\text{SNR}=30\ \text{dB}</span></p><p class="lead" style="font-size:28px;text-align:center;margin:0"><span class="m">\text{SNR}=50\ \text{dB}</span></p></div>
-   <p class="lead" style="font-size:28px"><span class="m">\alpha=0</span></p>
-   <svg id="c8-eyerow0" width="1536" height="195" aria-label="Eye diagrams for roll-off 0: no noise, then SNR 10, 30 and 50 dB"></svg>
-   <p class="lead" style="font-size:28px"><span class="m">\alpha=0.5</span></p>
-   <svg id="c8-eyerow1" width="1536" height="195" aria-label="Eye diagrams for roll-off 0.5: no noise, then SNR 10, 30 and 50 dB"></svg>
-   <p class="lead" style="font-size:28px"><span class="m">\alpha=1</span></p>
-   <svg id="c8-eyerow2" width="1536" height="195" aria-label="Eye diagrams for roll-off 1: no noise, then SNR 10, 30 and 50 dB"></svg>
-  </div>
+  <div style="margin-left:126px"><div style="display:grid;grid-template-columns:repeat(4,384px)"><p class="lead" style="font-size:28px;text-align:center;margin:0">no noise</p><p class="lead" style="font-size:28px;text-align:center;margin:0"><span class="m">\text{SNR}=10\ \text{dB}</span></p><p class="lead" style="font-size:28px;text-align:center;margin:0"><span class="m">\text{SNR}=30\ \text{dB}</span></p><p class="lead" style="font-size:28px;text-align:center;margin:0"><span class="m">\text{SNR}=50\ \text{dB}</span></p></div></div>
+   <div style="display:grid;grid-template-columns:110px 1536px;gap:16px;align-items:center;margin-top:4px"><p class="lead" style="font-size:28px"><span class="m">\alpha=0</span></p><svg id="c8-eyerow0" width="1536" height="195" aria-label="Eye diagrams for roll-off 0: no noise, then SNR 10, 30 and 50 dB"></svg></div>
+   <div style="display:grid;grid-template-columns:110px 1536px;gap:16px;align-items:center;margin-top:4px"><p class="lead" style="font-size:28px"><span class="m">\alpha=0.5</span></p><svg id="c8-eyerow1" width="1536" height="195" aria-label="Eye diagrams for roll-off 0.5: no noise, then SNR 10, 30 and 50 dB"></svg></div>
+   <div style="display:grid;grid-template-columns:110px 1536px;gap:16px;align-items:center;margin-top:4px"><p class="lead" style="font-size:28px"><span class="m">\alpha=1</span></p><svg id="c8-eyerow2" width="1536" height="195" aria-label="Eye diagrams for roll-off 1: no noise, then SNR 10, 30 and 50 dB"></svg></div>
+  
  </div>
  <aside>Slide 41, notes p.27. Left column: the transmitted signal. Larger alpha: thinner traces and a wider eye, so the sampling time is less critical. Noise thickens all traces; at 10 dB the alpha = 0 eye is nearly closed, at 50 dB the eyes look noise-free.</aside>
 </section>

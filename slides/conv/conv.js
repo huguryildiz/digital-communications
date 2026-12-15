@@ -28,10 +28,12 @@ function face(fam, weight) {                     // deck font stack -> Slides fo
 
 /* ---------- TeX -> Unicode for flat inline maths ---------- */
 const GR = {alpha:'𝛼',beta:'𝛽',gamma:'𝛾',delta:'𝛿',epsilon:'𝜖',varepsilon:'𝜀',theta:'𝜃',lambda:'𝜆',mu:'𝜇',pi:'𝜋',sigma:'𝜎',tau:'𝜏',phi:'𝜙',varphi:'𝜑',omega:'𝜔',
-  Omega:'Ω',Delta:'Δ',Phi:'Φ',Sigma:'Σ',Theta:'Θ',Lambda:'Λ',Pi:'Π'};
+  zeta:'𝜁',eta:'𝜂',iota:'𝜄',kappa:'𝜅',nu:'𝜈',xi:'𝜉',rho:'𝜌',upsilon:'𝜐',chi:'𝜒',psi:'𝜓',vartheta:'𝜗',varrho:'𝜚',varpi:'𝜛',
+  Omega:'Ω',Delta:'Δ',Phi:'Φ',Sigma:'Σ',Theta:'Θ',Lambda:'Λ',Pi:'Π',Gamma:'Γ',Psi:'Ψ',Xi:'Ξ',Upsilon:'Υ'};
 const SYM = {infty:'∞',angle:'∠',sphericalangle:'∢',cdot:'·',pm:'±',in:'∈',ldots:'…',dots:'…',cdots:'⋯',to:'→',times:'×',le:'≤',leq:'≤',ge:'≥',geq:'≥',
   neq:'≠',ne:'≠',approx:'≈',leftrightarrow:'↔',rightarrow:'→',Rightarrow:'⇒',Leftrightarrow:'⇔',uparrow:'↑',downarrow:'↓',ast:'∗',circ:'∘',sim:'∼',
   equiv:'≡',propto:'∝',prime:'′',ell:'ℓ',partial:'∂',forall:'∀',emptyset:'∅',mid:'|',vert:'|',lvert:'|',rvert:'|',lbrace:'{',rbrace:'}',
+  perp:'⊥',cap:'∩',cup:'∪',
   quad:' ',qquad:'  ',',':' ',';':' ',':':' ','!':'',' ':' ',neg:'¬',star:'⋆',deg:'°'};
 const FN = new Set(['cos','sin','tan','log','ln','exp','max','min','arg','Re','Im','sinc','LCM','lcm','gcd']);
 const BIN = new Set(['=','<','>','≤','≥','≠','≈','→','↔','⇒','⇔','∈','≡','∼','∝','±','×','·']);
@@ -52,8 +54,8 @@ function tex2u(src) {                            // returns HTML, or null when n
   }
   function script(raw, map) {                    // sub/superscript body -> Unicode, or null
     let out = '';
-    const t = raw.replace(/\\mathrm\{([^}]*)\}|\\text\{([^}]*)\}/g, '$1$2').replace(/\s+/g, '');
-    for (const ch of t) { if (!(ch in map)) return null; out += map[ch]; }
+    const t = raw.replace(/\\mathrm\{([^}]*)\}|\\text\{([^}]*)\}/g, '$1$2').replace(/\\(min|max)(?![A-Za-z])/g, '$1').replace(/\\circ(?![A-Za-z])/g, '°').replace(/\s+/g, '');
+    for (const ch of t) { if (ch === '°') { out += ch; continue; } if (!(ch in map)) return null; out += map[ch]; }
     return out;
   }
   const parts = [];                              // tokens: {s, kind:'op'|'bin'|'open'}
@@ -76,6 +78,8 @@ function tex2u(src) {                            // returns HTML, or null when n
         push(`<span style="color:${COL[w]}">${inner}</span>`); continue; }
       if (/^(mathrm|text|textrm|operatorname|mathit)$/.test(w)) { const g = group(); if (g == null || /\\/.test(g)) return null;
         push(esc(w === 'mathit' ? [...g].map(itl).join('') : g)); continue; }
+      if (/^(bar|hat|tilde)$/.test(w)) { const g = group(); if (g == null || !/^[A-Za-z]$/.test(g)) return null;   // accent over one letter
+        push(itl(g) + {bar: '\u0304', hat: '\u0302', tilde: '\u0303'}[w]); continue; }
       if (FN.has(w)) { push(w, 'fn'); continue; }
       if (w in GR) { push(GR[w]); continue; }
       if (w in SYM) { const s = SYM[w]; push(s, BIN.has(s) ? 'bin' : 'op'); continue; }
