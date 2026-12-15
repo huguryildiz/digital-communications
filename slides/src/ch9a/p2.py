@@ -151,7 +151,7 @@ def build():
     {step(3, r"E_{g_k}>0:\ \R{\psi_{L+1}=\frac{g_k}{\sqrt{E_{g_k}}}},\ \ L\to L+1", 'normalize; E_gk = ∫ g_k²(t) dt', 38)}
    </div>
    <div>{sub('Check and stop')}
-    {step(4, r"\int g_k(t)\psi_j(t)\,dt=s_{kj}-\sum_{i\le L}s_{ki}\underbrace{\int\psi_i(t)\psi_j(t)\,dt}_{\B{1\text{ only if } i=j}}=0", 'for every j ≤ L, the functions found before step 3: the residual is orthogonal', 36, 6)}
+    {step(4, r"\begin{aligned}&\int g_k(t)\psi_j(t)\,dt\\&\quad=s_{kj}-\sum_{i\le L}s_{ki}\underbrace{\int\psi_i(t)\psi_j(t)\,dt}_{\B{1\text{ only if } i=j}}=0\end{aligned}", 'for every j ≤ L, the functions found before step 3: the residual is orthogonal', 36, 6)}
     {step(5, r"g_k(t)=0\ \Rightarrow\ \text{no new basis function}", 's_k is already a combination of earlier ψ’s', 36)}
     {step(6, r"\R{N\le M}", 'each signal adds at most one function', 38)}
    </div>
@@ -179,7 +179,7 @@ def build():
   </div>''', st='Solution (2/2)', cls='tint', note='Example 3, step 3 and constellation.'))
     A(slide(S4, 'Home exercise · eight carrier phases', f'''
   {lead('Given', 'font-size:40px')}
-  {M(r"s_i(t)=A\cos\!\Big(2\pi f_ct-\frac{\pi}{4}\,i\Big),\qquad i=0,1,\dots,7,\quad 0\le t\le T,\quad f_cT\in\mathbb Z", 48, style='margin:10px 0 0 40px')}
+  {M(r"s_i(t)=A\cos\!\Big(2\pi f_ct-\frac{\pi}{4}\,i\Big),\qquad i=0,1,\dots,7,\quad 0\le t\le T,\quad f_cT\in\mathbb Z", 46, style='margin:10px 0 0 40px')}
   <div style="margin-top:30px">{ul(['(a) Find the orthonormal basis with the Gram–Schmidt procedure.', '(b) Draw the signal constellation.'], 40)}</div>
   <div class="f" style="margin-top:24px">{tbox('First move', M(r"s_i(t)=A\cos\!\big(\tfrac{\pi}{4}i\big)\cos(2\pi f_ct)+A\sin\!\big(\tfrac{\pi}{4}i\big)\sin(2\pi f_ct)", 44))}
    {ann('cos(α − β) = cos α cos β + sin α sin β: every signal mixes the same two carriers')}</div>''',
@@ -191,9 +191,9 @@ def build():
             st='Solution (1/3)', cls='tint', note='8-PSK, Gram–Schmidt step 1.'))
     A(slide(S4, '8-PSK · step 2', f'''
   {step(4, r"s_1(t)=\tfrac{A}{\sqrt2}\cos(2\pi f_ct)+\tfrac{A}{\sqrt2}\sin(2\pi f_ct)", 'i = 1: cos(π/4) = sin(π/4) = 1/√2', 40, 0)}
-  {step(5, r"s_{11}=\tfrac{A}{\sqrt2}\sqrt{\tfrac2T}\underbrace{\int_0^T\cos^2}_{\B{T/2}}+\tfrac{A}{\sqrt2}\sqrt{\tfrac2T}\underbrace{\int_0^T\sin\cos}_{\B{0}}=\frac{A\sqrt T}{2}", 'project s_1 on ψ_1; sin·cos integrates to zero (Example 2)', 40)}
-  {step(6, r"g_1(t)=s_1(t)-s_{11}\psi_1(t)=\tfrac{A}{\sqrt2}\sin(2\pi f_ct),\qquad E_{g_1}=\tfrac{A^2}{2}\cdot\tfrac T2=\tfrac{A^2T}{4}", 'the cosine part cancels; sin² integrates to T/2', 40)}
-  {step(7, r"\R{\psi_2(t)=\frac{g_1(t)}{\sqrt{E_{g_1}}}=\sqrt{\tfrac2T}\sin(2\pi f_ct)}", 'normalize', 40)}''',
+  {step(5, r"s_{11}=\tfrac{A}{\sqrt2}\sqrt{\tfrac2T}\underbrace{\int_0^T\cos^2}_{\B{T/2}}+\tfrac{A}{\sqrt2}\sqrt{\tfrac2T}\underbrace{\int_0^T\sin\cos}_{\B{0}}=\frac{A\sqrt T}{2}", 'project s_1 on ψ_1; sin·cos integrates to zero (Example 2)', 40, 18)}
+  {step(6, r"g_1(t)=s_1(t)-s_{11}\psi_1(t)=\tfrac{A}{\sqrt2}\sin(2\pi f_ct),\qquad E_{g_1}=\tfrac{A^2}{2}\cdot\tfrac T2=\tfrac{A^2T}{4}", 'the cosine part cancels; sin² integrates to T/2', 40, 18)}
+  {step(7, r"\R{\psi_2(t)=\frac{g_1(t)}{\sqrt{E_{g_1}}}=\sqrt{\tfrac2T}\sin(2\pi f_ct)}", 'normalize', 40, 18)}''',
             st='Solution (2/3)', cls='tint', note='8-PSK, Gram–Schmidt step 2.'))
     A(slide(S4, '8-PSK · step 3 and constellation', f'''
   <div style="display:grid;grid-template-columns:1fr 540px;gap:30px;align-items:start">
@@ -217,16 +217,16 @@ def build():
               step(1, r"E_3=3,\quad \psi_1(t)=\tfrac{1}{\sqrt3}s_3(t),\quad s_{21}=\int_2^3\tfrac{1}{\sqrt3}dt=\tfrac{1}{\sqrt3}", 'start from s_3 (height 1 on [0, 3))', 34, 0)
               + step(2, r"g_2(t)=s_2(t)-\tfrac13 s_3(t)=\begin{cases}-\tfrac13,&0\le t<2\\ \tfrac23,&2\le t<3\end{cases}", 'remove the part of s_2 along ψ_1', 34)
               + step(3, r"E_{g_2}=2\cdot\tfrac19+1\cdot\tfrac49=\tfrac23,\qquad \psi_2(t)=\frac{g_2(t)}{\sqrt{2/3}}", 'height² × width on each interval', 34)
-              + step(4, r"g_3(t)=s_1(t)-\tfrac23 s_3(t)+g_2(t)=s_1(t)+s_2(t)-s_3(t)=\R{0}", 'projections of s_1: 2/√3 and −√(2/3); N = 2 again', 34),
+              + step(4, r"g_3(t)=s_1(t)-\tfrac23 s_3(t)+g_2(t)=s_1(t)+s_2(t)-s_3(t)=\R{0}", 'projections of s_1: 2/√3 and −√(2/3); N = 2 again', 32),
               'Extra example, added.'))
     A(example(S4, 'Example 3 in reverse order', 'Extra example · part (b)', 'EXTRA EXAMPLE',
               'Apply the Gram–Schmidt procedure to the signals of Example 3 in the order $s_3$, $s_2$, $s_1$.',
               [('a', 'Find the basis.'), ('b', 'Find the vectors and compare the distances with Example 3.')], 'b', 'SOLUTION (b)',
-              step(5, r"\bar s_3=(\sqrt3,0),\ \ \bar s_2=\big(\tfrac{1}{\sqrt3},\sqrt{\tfrac23}\big),\ \ \bar s_1=\big(\tfrac{2}{\sqrt3},-\sqrt{\tfrac23}\big)", 'new coordinates: a different basis', 38, 0)
+              step(5, r"\bar s_3=(\sqrt3,0),\ \ \bar s_2=\big(\tfrac{1}{\sqrt3},\sqrt{\tfrac23}\big),\ \ \bar s_1=\big(\tfrac{2}{\sqrt3},-\sqrt{\tfrac23}\big)", 'new coordinates: a different basis', 36, 0)
               + step(6, r"d_{12}^2=\tfrac13+\tfrac83=3,\ \ d_{13}^2=\tfrac13+\tfrac23=1,\ \ d_{23}^2=\tfrac43+\tfrac23=2", 'new basis: squared coordinate differences', 36)
               + step(7, r"\bar s_1=(\sqrt2,0),\ \bar s_2=(0,1),\ \bar s_3=(\sqrt2,1):\ \ 3,\ 1,\ 2\ \checkmark", 'Example 3 basis: the same three squared distances', 36)
               + step(8, r"E_1=\tfrac43+\tfrac23=2=(\sqrt2)^2\ \checkmark", 'energies agree as well: only a rotation', 38),
-              'Extra example, added.'))
+              'Extra example, added.', panel_w=560))
     A(example(S4, 'A pulse and a ramp', 'Extra example', 'EXTRA EXAMPLE',
               'On $0\\le t<1$, let $s_1(t)=1$ and $s_2(t)=t$.',
               [('a', 'Find the basis by Gram–Schmidt.'), ('b', 'Find $\\bar s_2$ and check its energy.')], 'ab', 'SOLUTION',

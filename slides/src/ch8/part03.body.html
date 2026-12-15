@@ -55,9 +55,9 @@
  <div class="stage">
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px">
    <p class="Mt f" style="font-size:40px;margin:0;text-align:left;line-height:1.5;white-space:nowrap"><span class="m">E[y\,|\,s_m]=E[s_m+n]=s_m+E[n]=s_m</span></p>
-   <div class="f"><div class="M" style="font-size:40px;margin:0">\text{Var}(y\,|\,s_m)=\text{Var}(s_m+n)=\text{Var}(n)=\tfrac{N_0}{2}</div><p class="ann">adding a constant does not change the variance</p></div>
+   <div class="f"><div class="M" style="font-size:38px;margin:0">\text{Var}(y\,|\,s_m)=\text{Var}(s_m+n)=\text{Var}(n)=\tfrac{N_0}{2}</div><p class="ann">adding a constant does not change the variance</p></div>
   </div>
-  <div class="result M f" style="font-size:46px;margin:22px 0 10px">f_Y(y\,|\,s_m)=\frac{1}{\sqrt{2\pi\sigma_n^2}}\exp\!\left(-\frac{(y-s_m)^2}{2\sigma_n^2}\right)=\frac{1}{\sqrt{\pi N_0}}\exp\!\left(-\frac{(y-s_m)^2}{N_0}\right)</div>
+  <div class="result M f" style="font-size:46px;margin:14px 0 4px">f_Y(y\,|\,s_m)=\frac{1}{\sqrt{2\pi\sigma_n^2}}\exp\!\left(-\frac{(y-s_m)^2}{2\sigma_n^2}\right)=\frac{1}{\sqrt{\pi N_0}}\exp\!\left(-\frac{(y-s_m)^2}{N_0}\right)</div>
   <svg id="c8-pdfs" class="f" width="1100" height="400" aria-label="Two Gaussian densities of equal width centred at minus A root Tb (blue, given s0) and plus A root Tb (red, given s1), with N0/2 = 0.5; they overlap near zero" style="align-self:center"></svg>
  </div>
  <aside>Slide 22, notes p.18. The figure uses A = Tb = 1 and N0/2 = 0.5. The overlap of the two densities is where errors come from.</aside>
@@ -151,7 +151,7 @@
   <div style="display:grid;grid-template-columns:1fr 700px;gap:40px;align-items:center">
    <div>
     <p class="lead" style="font-size:38px">Let <span class="m">X\sim\mathcal{N}(0,1)</span>, a <span class="term">standard normal</span> variable. Its upper tail:</p>
-    <div class="result M" style="font-size:40px;margin:22px 0;padding:22px 30px">Q(x)=P(X&gt;x)=\frac{1}{\sqrt{2\pi}}\int_x^{\infty}e^{-z^2/2}\,dz</div>
+    <div class="result M" style="font-size:40px;margin:16px 0;padding:22px 30px">Q(x)=P(X&gt;x)=\frac{1}{\sqrt{2\pi}}\int_x^{\infty}e^{-z^2/2}\,dz</div>
     <p class="lead f" style="font-size:34px">No closed form in elementary functions: read it from a table or a computer (MATLAB qfunc).</p>
     <svg id="c8-qtail" class="f" width="660" height="320" aria-label="Standard normal density with the areas beyond x and below minus x shaded, each equal to Q(x)"></svg>
    </div>
@@ -208,9 +208,9 @@
 <section class="slide" data-p="S30 · N21">
  <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Probability of Error</p></div><h2>Error probability given s₁, and the average</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
-  <div class="nstep f"><span class="n">4</span><div><div class="M" style="font-size:42px;margin:0">P(y&lt;0\,|\,s_1)=1-P(y&gt;0\,|\,s_1)=1-Q\!\left(\frac{0-\sqrt{E_b}}{\sqrt{N_0/2}}\right)=1-Q\!\left(-\sqrt{2E_b/N_0}\right)</div><p class="ann">complement; tail with <span class="m">\mu=+\sqrt{E_b}</span></p></div></div>
-  <div class="nstep f" style="margin-top:24px"><span class="n">5</span><div><div class="M" style="font-size:42px;margin:0">P(y&lt;0\,|\,s_1)=1-\Big[1-Q\big(\sqrt{2E_b/N_0}\big)\Big]=Q\big(\sqrt{2E_b/N_0}\big)</div><p class="ann"><span class="m">Q(-x)=1-Q(x)</span></p></div></div>
-  <div class="nstep f" style="margin-top:24px"><span class="n">6</span><div><div class="M" style="font-size:42px;margin:0">P_e=0.5\,Q\big(\sqrt{2E_b/N_0}\big)+0.5\,Q\big(\sqrt{2E_b/N_0}\big)</div><p class="ann">both conditional errors are equal: symmetry</p></div></div>
+  <div class="nstep f"><span class="n">4</span><div><div class="M" style="font-size:40px;margin:0">P(y&lt;0\,|\,s_1)=1-P(y&gt;0\,|\,s_1)=1-Q\!\left(\frac{0-\sqrt{E_b}}{\sqrt{N_0/2}}\right)=1-Q\!\left(-\sqrt{2E_b/N_0}\right)</div><p class="ann">complement; tail with <span class="m">\mu=+\sqrt{E_b}</span></p></div></div>
+  <div class="nstep f" style="margin-top:18px"><span class="n">5</span><div><div class="M" style="font-size:42px;margin:0">P(y&lt;0\,|\,s_1)=1-\Big[1-Q\big(\sqrt{2E_b/N_0}\big)\Big]=Q\big(\sqrt{2E_b/N_0}\big)</div><p class="ann"><span class="m">Q(-x)=1-Q(x)</span></p></div></div>
+  <div class="nstep f" style="margin-top:18px"><span class="n">6</span><div><div class="M" style="font-size:42px;margin:0">P_e=0.5\,Q\big(\sqrt{2E_b/N_0}\big)+0.5\,Q\big(\sqrt{2E_b/N_0}\big)</div><p class="ann">both conditional errors are equal: symmetry</p></div></div>
   <div class="f" style="display:flex;gap:40px;align-items:center;margin-top:26px">
    <div class="result M" style="font-size:56px;margin:0">P_e=Q\!\left(\sqrt{\frac{2E_b}{N_0}}\right)</div>
    <p class="lead" style="font-size:34px">Polar NRZ, equal priors, matched filter: <span class="m">P_e</span> depends only on <span class="m">E_b/N_0</span>.</p>
@@ -322,7 +322,7 @@
    <p class="gx">A link must reach <span class="m">P_e=10^{-5}</span> with polar NRZ. <span class="m">N_0=10^{-10}\ \text{W/Hz}</span>, <span class="m">R_b=1\ \text{Mb/s}</span>.</p>
    <p class="q on"><b>(a)</b> Find the required <span class="m">E_b/N_0</span> in dB.</p>
    <p class="q on"><b>(b)</b> Find the received signal power.</p>
-   <svg id="c8-ber2" style="margin-top:18px" class="f" width="460" height="330" aria-label="Error curve with the point Pe = 1e-5 at Eb/N0 = 9.59 dB marked"></svg>
+   <svg id="c8-ber2" style="margin-top:10px" class="f" width="460" height="280" aria-label="Error curve with the point Pe = 1e-5 at Eb/N0 = 9.59 dB marked"></svg>
   </div>
   <div class="solv">
    <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>

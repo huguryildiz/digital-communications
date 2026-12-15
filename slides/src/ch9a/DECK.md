@@ -4,7 +4,7 @@
 | --- | --- |
 | Title | EE 413 · Ch. 9A · Signal Space and Optimum Receivers |
 | Slug | 08e592c7-9d2b-446c-ac8f-48396960fd1f |
-| Version | 1797295958-8d72 |
+| Version | 1797328497-142f |
 | URL | https://claude.ai/artifact/26ijEHrAFc95ALPXDvTTci |
 | Slides | 123 |
 | Files | 491 of the 512 allowed (deck.json, deck.css, 123 slides, 366 drawings) |

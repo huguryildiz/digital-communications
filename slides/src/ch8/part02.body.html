@@ -85,7 +85,7 @@
    <p class="q"><b>(a)</b> Find the impulse response of the filter matched to <span class="m">s(t)</span> (take <span class="m">k=1</span>).</p>
    <p class="q"><b>(b)</b> Find the filter output <span class="m">y(t)</span> for input <span class="m">s(t)</span>.</p>
    <p class="q on"><b>(c)</b> Find the sampled value <span class="m">y(T)</span>.</p>
-   <svg id="c8-rampout" style="margin-top:18px" class="f" width="440" height="230" aria-label="Output of the filter matched to the ramp: rises smoothly from 0 to A squared T over 3 at t = T, then falls symmetrically to 0 at 2T"></svg>
+   <svg id="c8-rampout" style="margin-top:10px" class="f" width="440" height="200" aria-label="Output of the filter matched to the ramp: rises smoothly from 0 to A squared T over 3 at t = T, then falls symmetrically to 0 at 2T"></svg>
   </div>
   <div class="solv">
    <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION (c)</p></div>
@@ -153,10 +153,10 @@
   </div>
   <div class="solv">
    <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:38px;margin:0">g_0(T)=\int_0^T s(\tau)h(T-\tau)\,d\tau=\int_0^T\frac{A\tau}{T}d\tau=\frac{AT}{2}</div><p class="ann">convolution at <span class="m">t=T</span>; <span class="m">h(T-\tau)=1</span> on the whole pulse</p></div></div>
-   <div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><div class="M" style="font-size:38px;margin:0">E[n^2]=\frac{N_0}{2}\int_0^T1^2\,dt=\frac{N_0T}{2}</div><p class="ann">noise power, with <span class="m">\int|H|^2df=\int|h|^2dt</span> (Parseval)</p></div></div>
-   <div class="nstep f" style="margin-top:18px"><span class="n">3</span><div><div class="M" style="font-size:38px;margin:0">(\text{SNR})_o=\frac{A^2T^2/4}{N_0T/2}=\frac{A^2T}{2N_0}</div></div></div>
-   <div class="nstep f" style="margin-top:18px"><span class="n">4</span><div><div class="M" style="font-size:38px;margin:0">\frac{2E}{N_0}=\frac{2A^2T}{3N_0}\ \Rightarrow\ \text{ratio}=\frac{3}{4}\to\R{1.25\ \text{dB loss}}</div><p class="ann">check: the integrator stays below the bound, as Schwarz says</p></div></div>
+   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:35px;margin:0">g_0(T)=\int_0^T s(\tau)h(T-\tau)\,d\tau=\int_0^T\frac{A\tau}{T}d\tau=\frac{AT}{2}</div><p class="ann">convolution at <span class="m">t=T</span>; <span class="m">h(T-\tau)=1</span> on the whole pulse</p></div></div>
+   <div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><div class="M" style="font-size:35px;margin:0">E[n^2]=\frac{N_0}{2}\int_0^T1^2\,dt=\frac{N_0T}{2}</div><p class="ann">noise power, with <span class="m">\int|H|^2df=\int|h|^2dt</span> (Parseval)</p></div></div>
+   <div class="nstep f" style="margin-top:18px"><span class="n">3</span><div><div class="M" style="font-size:35px;margin:0">(\text{SNR})_o=\frac{A^2T^2/4}{N_0T/2}=\frac{A^2T}{2N_0}</div></div></div>
+   <div class="nstep f" style="margin-top:18px"><span class="n">4</span><div><div class="M" style="font-size:35px;margin:0">\frac{2E}{N_0}=\frac{2A^2T}{3N_0}\ \Rightarrow\ \text{ratio}=\frac{3}{4}\to\R{1.25\ \text{dB loss}}</div><p class="ann">check: the integrator stays below the bound, as Schwarz says</p></div></div>
   </div>
  </div>
  <aside>Extra example, added. 10 log10(4/3) = 1.25 dB.</aside>
@@ -186,7 +186,7 @@
  <div class="stage">
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">
    <div class="card"><h3>Peak pulse SNR</h3><div class="M" style="font-size:42px;margin:0">(\text{SNR})_o=\dfrac{|g_0(T)|^2}{E[n^2(t)]}</div></div>
-   <div class="card"><h3>Matched filter</h3><div class="M" style="font-size:42px;margin:0">H=kG^*(f)e^{-j2\pi fT},\ \ h(t)=k\,g(T-t)</div></div>
+   <div class="card"><h3>Matched filter</h3><div class="M" style="font-size:40px;margin:0">H=kG^*(f)e^{-j2\pi fT},\ \ h(t)=k\,g(T-t)</div></div>
    <div class="card"><h3>Best SNR</h3><p class="Mt" style="font-size:42px;margin:0;text-align:left;line-height:1.5;white-space:nowrap"><span class="m">\max(\text{SNR})_o=2E/N_0</span></p></div>
    <div class="card"><h3>At the sampling time</h3><p class="Mt" style="font-size:42px;margin:0;text-align:left;line-height:1.5;white-space:nowrap"><span class="m">g_0(T)=kE,\ \ E[n^2]=k^2N_0E/2</span></p></div>
   </div>
@@ -217,16 +217,16 @@
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start">
    <div>
     <p class="lead" style="font-size:38px">Both bit waveforms are multiples of one shape <span class="m">\psi(t)</span>:</p>
-    <div class="M" style="font-size:44px;margin:16px 0">s_m(t)=s_m\,\psi(t),\ \ 0\le t\le T_b,\ \ m\in\{0,1\}</div>
+    <div class="M" style="font-size:40px;margin:8px 0">s_m(t)=s_m\,\psi(t),\ \ 0\le t\le T_b,\ \ m\in\{0,1\}</div>
     <p class="lead f" style="font-size:36px"><span class="m">T_b</span>: bit duration (s). <span class="m">\psi(t)=1/\sqrt{T_b}</span> on <span class="m">[0,T_b]</span>, the <span class="term">basis function</span>.</p>
-    <div class="M f" style="font-size:42px;margin:14px 0">E_\psi=\int_0^{T_b}\Big(\tfrac{1}{\sqrt{T_b}}\Big)^2dt=\frac{T_b}{T_b}=1</div>
+    <div class="M f" style="font-size:42px;margin:6px 0 0">E_\psi=\int_0^{T_b}\Big(\tfrac{1}{\sqrt{T_b}}\Big)^2dt=\frac{T_b}{T_b}=1</div>
    </div>
    <div class="f">
     <p class="lead" style="font-size:38px">Polar NRZ: <span class="m">s_0=-A\sqrt{T_b}</span>, <span class="m">s_1=+A\sqrt{T_b}</span>.</p>
     <div class="M" style="font-size:40px;margin:16px 0">s_0(t)=-A\sqrt{T_b}\cdot\tfrac{1}{\sqrt{T_b}}=-A,\quad s_1(t)=+A</div>
    </div>
   </div>
-  <svg id="c8-basis" class="f" width="1460" height="300" aria-label="Three waveforms over 0 to Tb: psi(t) at height 1 over root Tb, s0(t) at -A, s1(t) at +A" style="margin-top:10px"></svg>
+  <svg id="c8-basis" class="f" width="1460" height="300" aria-label="Three waveforms over 0 to Tb: psi(t) at height 1 over root Tb, s0(t) at -A, s1(t) at +A" style="margin-top:0"></svg>
  </div>
  <aside>Slide 14, notes p.16. psi has unit energy, so s_m is a number that carries the bit; its square is the bit energy.</aside>
 </section>
@@ -260,7 +260,7 @@
  <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Matched-Filter Demodulator</p></div><h2>Matched-filter outputs for single bits</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage" style="justify-content:flex-start">
   <p class="lead" style="font-size:30px;margin-bottom:6px"><span class="m">T_b=1</span>, <span class="m">A=1</span>. Manchester: <span class="m">\psi=+1/\sqrt{T_b}</span> on the first half, <span class="m">-1/\sqrt{T_b}</span> on the second. Test signal: <span class="m">+1,-1,+1,+1</span> on the four quarters, unit energy. Noise: 400 independent samples per bit, <span class="m">\sigma=0.25</span> each. The sample at <span class="m">T_b</span> (red circle) is close to <span class="m">s_m</span>.</p>
-  <svg id="c8-mfgrid" width="1640" height="640" aria-label="Grid of 5 rows and 4 columns: polar NRZ bit 1 and bit 0, Manchester bit 1 and bit 0, and a test signal; columns show the pulse, the matched filter impulse response, the noisy received signal and the filter output, which ends near plus or minus 1 at Tb"></svg>
+  <svg id="c8-mfgrid" width="1640" height="625" aria-label="Grid of 5 rows and 4 columns: polar NRZ bit 1 and bit 0, Manchester bit 1 and bit 0, and a test signal; columns show the pulse, the matched filter impulse response, the noisy received signal and the filter output, which ends near plus or minus 1 at Tb"></svg>
  </div>
  <aside>Slide 17, notes p.16. Manchester: psi is +1/root Tb on the first half and -1/root Tb on the second half; its output reaches -1/2 at Tb/2 for bit 1 (+1/2 for bit 0) and still ends at s_m. The test signal output wanders and ends at 1, its energy. These values are for the noise-free output; the noisy output lands close to them.</aside>
 </section>
@@ -268,7 +268,7 @@
 <section class="slide tint" data-p="S18 · N17">
  <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Matched-Filter Demodulator</p></div><h2>A ten-bit sequence</h2><p class="st">Example · waveforms</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage" style="justify-content:flex-start">
-  <p class="lead" style="font-size:34px;margin-bottom:6px">Bits <b>0101100100</b>, <span class="m">T_b=1</span>, noise of variance 1 on each of the 80 samples per bit (the filter output noise has variance 1/80). Rows: pulse train, received signal, filter output (grey: noise-free).</p>
+  <p class="lead" style="font-size:32px;margin-bottom:0">Bits <b>0101100100</b>, <span class="m">T_b=1</span>, noise of variance 1 on each of the 80 samples per bit (the filter output noise has variance 1/80). Rows: pulse train, received signal, filter output (grey: noise-free).</p>
   <svg width="1640" height="580" aria-label="A ten-bit sequence through the matched filter, polar NRZ and Manchester">
    <svg id="c8-seqnrz" x="0" y="0" width="810" height="580" aria-label="Polar NRZ: the ten-bit waveform, the noisy received signal, and the matched filter output with samples circled at the end of every bit"></svg>
    <svg id="c8-seqman" x="830" y="0" width="810" height="580" aria-label="Manchester: the ten-bit waveform, the noisy received signal, and the matched filter output with samples circled at the end of every bit"></svg>
@@ -300,7 +300,7 @@
   <div class="solv">
    <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
    <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:42px;margin:0">T_b=\frac{1}{R_b}=\frac{1}{10^4}=0.1\ \text{ms}</div></div></div>
-   <div class="nstep f" style="margin-top:24px"><span class="n">2</span><div><div class="M" style="font-size:42px;margin:0">\begin{aligned}s_1&amp;=A\sqrt{T_b}=(5\times10^{-3})(10^{-2})=\R{5\times10^{-5}\ \sqrt{\text{J}}}\\ s_0&amp;=-s_1=\R{-5\times10^{-5}\ \sqrt{\text{J}}}\end{aligned}</div><p class="ann"><span class="m">\sqrt{10^{-4}}=10^{-2}</span>; unit: <span class="m">\text{V}\sqrt{\text{s}}=\sqrt{\text{J}}</span> for 1 Ω</p></div></div>
+   <div class="nstep f" style="margin-top:24px"><span class="n">2</span><div><div class="M" style="font-size:36px;margin:0">\begin{aligned}s_1&amp;=A\sqrt{T_b}=(5\times10^{-3})(10^{-2})=\R{5\times10^{-5}\ \sqrt{\text{J}}}\\ s_0&amp;=-s_1=\R{-5\times10^{-5}\ \sqrt{\text{J}}}\end{aligned}</div><p class="ann"><span class="m">\sqrt{10^{-4}}=10^{-2}</span>; unit: <span class="m">\text{V}\sqrt{\text{s}}=\sqrt{\text{J}}</span> for 1 Ω</p></div></div>
    <div class="nstep f" style="margin-top:24px"><span class="n">3</span><div><div class="M" style="font-size:42px;margin:0">E_b=s_1^2=A^2T_b=\R{2.5\times10^{-9}\ \text{J}}</div><p class="ann">check: <span class="m">\int_0^{T_b}A^2dt=A^2T_b</span>, the same</p></div></div>
   </div>
  </div>
@@ -376,7 +376,7 @@
   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:36px;margin:0">y(t)=\int_0^{t}x(\tau)\psi(\tau)\,d\tau=\int_0^{t}\big[s_m\psi(\tau)+w(\tau)\big]\psi(\tau)\,d\tau</div><p class="ann">correlator output; <span class="m">x=s_m\psi+w</span></p></div></div>
   <div class="nstep f" style="margin-top:6px"><span class="n">2</span><div><div class="M" style="font-size:36px;margin:0">y(t)=s_m\int_0^{t}\psi^2(\tau)\,d\tau+\underbrace{\int_0^{t}w(\tau)\psi(\tau)\,d\tau}_{\B{n(t)}}</div><p class="ann">split the integral</p></div></div>
   <div class="nstep f" style="margin-top:6px"><span class="n">3</span><div><div class="M" style="font-size:36px;margin:0">y(T_b)=s_m\underbrace{\int_0^{T_b}\psi^2\,d\tau}_{\B{=1}}+\underbrace{n(T_b)}_{\B{=n}}=\R{s_m+n}</div><p class="ann">sample at <span class="m">T_b</span>; the same <span class="m">n</span> as for the matched filter</p></div></div>
-  <div class="tbox f" style="margin-top:16px"><p class="tab">Same answer</p><div class="tbody"><p>At <span class="m">t=T_b</span> the correlator and the matched filter give the same <span class="m">y=s_m+n</span>. Before <span class="m">T_b</span> they may differ.</p></div></div>
+  <div class="tbox f" style="margin-top:6px"><p class="tab">Same answer</p><div class="tbody"><p>At <span class="m">t=T_b</span> the correlator and the matched filter give the same <span class="m">y=s_m+n</span>. Before <span class="m">T_b</span> they may differ.</p></div></div>
  </div>
  <aside>Slides 19–20, notes p.17.</aside>
 </section>
@@ -393,7 +393,7 @@
   <div class="solv">
    <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
    <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:42px;margin:0">y_{\text{cor}}(t)=s_m\int_0^t\frac{1}{T_b}d\tau=s_m\frac{t}{T_b}</div><p class="ann">correlator, step 2 without noise</p></div></div>
-   <div class="nstep f" style="margin-top:26px"><span class="n">2</span><div><div class="M" style="font-size:42px;margin:0">y_{\text{MF}}(t)=s_m\int_0^t\psi(\tau)\psi(T_b-t+\tau)\,d\tau=s_m\frac{t}{T_b}</div><p class="ann">both factors equal <span class="m">1/\sqrt{T_b}</span> on the overlap <span class="m">0\le\tau\le t</span></p></div></div>
+   <div class="nstep f" style="margin-top:26px"><span class="n">2</span><div><div class="M" style="font-size:38px;margin:0">y_{\text{MF}}(t)=s_m\int_0^t\psi(\tau)\psi(T_b-t+\tau)\,d\tau=s_m\frac{t}{T_b}</div><p class="ann">both factors equal <span class="m">1/\sqrt{T_b}</span> on the overlap <span class="m">0\le\tau\le t</span></p></div></div>
    <div class="nstep f" style="margin-top:26px"><span class="n">3</span><div><p class="lead" style="font-size:36px">For a rectangle the two outputs are equal at <b>every</b> <span class="m">t\le T_b</span>, both reaching <span class="m">s_m</span> at <span class="m">T_b</span>.</p></div></div>
   </div>
  </div>
@@ -408,7 +408,7 @@
    <p class="gx">Take the ramp basis <span class="m">\psi(t)=\sqrt3\,t/T_b^{3/2}</span> on <span class="m">[0,T_b]</span> (unit energy) and no noise.</p>
    <p class="q on"><b>(a)</b> Find both outputs, divided by <span class="m">s_m</span>, at <span class="m">t=T_b/2</span>.</p>
    <p class="q on"><b>(b)</b> Find them at <span class="m">t=T_b</span>.</p>
-   <svg id="c8-corrvsmf" style="margin-top:18px" class="f" width="500" height="310" aria-label="Signal part over s_m against t for the ramp basis: correlator t cubed over Tb cubed, matched filter rises faster; both reach 1 at Tb; at Tb/2 they are 0.125 and 0.3125"></svg>
+   <svg id="c8-corrvsmf" style="margin-top:18px" class="f" width="500" height="265" aria-label="Signal part over s_m against t for the ramp basis: correlator t cubed over Tb cubed, matched filter rises faster; both reach 1 at Tb; at Tb/2 they are 0.125 and 0.3125"></svg>
   </div>
   <div class="solv">
    <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>

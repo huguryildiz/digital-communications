@@ -56,8 +56,8 @@
    <svg id="c8-spread" width="900" height="400" aria-label="A rectangular pulse for bit 1 and one for bit 0 pass a smooth low-pass channel; each comes out wider and rounded, spilling past Tb"></svg>
    <p class="lead f" style="font-size:36px">A low-pass channel rounds and widens each pulse: it spreads past <span class="m">T_b</span> (time dispersion).</p>
   </div>
-  <div class="f" style="display:grid;grid-template-columns:1020px 1fr;gap:30px;align-items:center;margin-top:6px">
-   <svg id="c8-isisum" width="1020" height="350" aria-label="Bits 1 0 1 1 0 1: transmitted rectangles in grey, each received pulse dashed, and their sum in green; neighbouring pulses overlap at the bit borders"></svg>
+  <div class="f" style="display:grid;grid-template-columns:1020px 1fr;gap:30px;align-items:center;margin-top:0">
+   <svg id="c8-isisum" width="1020" height="310" aria-label="Bits 1 0 1 1 0 1: transmitted rectangles in grey, each received pulse dashed, and their sum in green; neighbouring pulses overlap at the bit borders"></svg>
    <p class="lead" style="font-size:36px">The received signal (green) is the sum of overlapping pulses (dashed). Near each border, two bits mix, so at a sampling time the neighbours still add a little.</p>
   </div>
  </div>
@@ -97,9 +97,9 @@
   <div class="solv">
    <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
    <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:38px;margin:0">\begin{aligned}P(y&lt;0)&amp;=P(n&lt;-0.6)=Q\!\left(\frac{0.6}{0.2}\right)\\&amp;=Q(3)=\R{1.35\times10^{-3}}\end{aligned}</div><p class="ann">worst case: the sample is <span class="m">0.6+n</span></p></div></div>
-   <div class="nstep f" style="margin-top:14px"><span class="n">2</span><div><div class="M" style="font-size:38px;margin:0">\text{no ISI: }Q\!\left(\frac{1}{0.2}\right)=Q(5)=2.87\times10^{-7}</div><p class="ann">check: side samples <span class="m">\to0</span> give back the ISI-free result</p></div></div>
-   <div class="nstep f" style="margin-top:14px"><span class="n">3</span><div><div class="M" style="font-size:38px;margin:0">1-0.5-0.5=0\ \Rightarrow\ P(y&lt;0)=Q(0)=\R{\tfrac12}</div><p class="ann">limit case: the worst pattern is a coin toss</p></div></div>
-   <p class="note f" style="margin-top:20px;font-size:30px"><b>Common error:</b> raising the transmit power does not remove ISI: it scales the wanted pulse and its tails alike.</p>
+   <div class="nstep f" style="margin-top:8px"><span class="n">2</span><div><div class="M" style="font-size:38px;margin:0">\text{no ISI: }Q\!\left(\frac{1}{0.2}\right)=Q(5)=2.87\times10^{-7}</div><p class="ann">check: side samples <span class="m">\to0</span> give back the ISI-free result</p></div></div>
+   <div class="nstep f" style="margin-top:8px"><span class="n">3</span><div><div class="M" style="font-size:38px;margin:0">1-0.5-0.5=0\ \Rightarrow\ P(y&lt;0)=Q(0)=\R{\tfrac12}</div><p class="ann">limit case: the worst pattern is a coin toss</p></div></div>
+   <p class="note f" style="margin-top:12px;font-size:30px"><b>Common error:</b> raising the transmit power does not remove ISI: it scales the wanted pulse and its tails alike.</p>
   </div>
  </div>
  <aside>Extra example, added. The ISI costs about four orders of magnitude here.</aside>
@@ -182,14 +182,14 @@
  <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Eye Diagram</p></div><h2>Roll-off and noise</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage" style="justify-content:flex-start">
   <p class="lead" style="font-size:30px;margin-bottom:4px">Polar raised-cosine pulses of roll-off <span class="m">\alpha</span> (Section 10), one bit interval around the sampling time. SNR: signal power over the variance of the noise added to each sample.</p>
-  <div style="display:grid;grid-template-columns:110px 1544px;gap:4px 16px;align-items:center">
-   <p></p><div style="display:grid;grid-template-columns:repeat(4,386px)"><p class="lead" style="font-size:28px;text-align:center;margin:0">no noise</p><p class="lead" style="font-size:28px;text-align:center;margin:0">SNR = 10 dB</p><p class="lead" style="font-size:28px;text-align:center;margin:0">SNR = 30 dB</p><p class="lead" style="font-size:28px;text-align:center;margin:0">SNR = 50 dB</p></div>
+  <div style="display:grid;grid-template-columns:110px 1536px;gap:4px 16px;align-items:center">
+   <p></p><div style="display:grid;grid-template-columns:repeat(4,384px)"><p class="lead" style="font-size:28px;text-align:center;margin:0">no noise</p><p class="lead" style="font-size:28px;text-align:center;margin:0">SNR = 10 dB</p><p class="lead" style="font-size:28px;text-align:center;margin:0">SNR = 30 dB</p><p class="lead" style="font-size:28px;text-align:center;margin:0">SNR = 50 dB</p></div>
    <p class="lead" style="font-size:28px"><span class="m">\alpha=0</span></p>
-   <svg id="c8-eyerow0" width="1544" height="200" aria-label="Eye diagrams for roll-off 0: no noise, then SNR 10, 30 and 50 dB"></svg>
+   <svg id="c8-eyerow0" width="1536" height="195" aria-label="Eye diagrams for roll-off 0: no noise, then SNR 10, 30 and 50 dB"></svg>
    <p class="lead" style="font-size:28px"><span class="m">\alpha=0.5</span></p>
-   <svg id="c8-eyerow1" width="1544" height="200" aria-label="Eye diagrams for roll-off 0.5: no noise, then SNR 10, 30 and 50 dB"></svg>
+   <svg id="c8-eyerow1" width="1536" height="195" aria-label="Eye diagrams for roll-off 0.5: no noise, then SNR 10, 30 and 50 dB"></svg>
    <p class="lead" style="font-size:28px"><span class="m">\alpha=1</span></p>
-   <svg id="c8-eyerow2" width="1544" height="200" aria-label="Eye diagrams for roll-off 1: no noise, then SNR 10, 30 and 50 dB"></svg>
+   <svg id="c8-eyerow2" width="1536" height="195" aria-label="Eye diagrams for roll-off 1: no noise, then SNR 10, 30 and 50 dB"></svg>
   </div>
  </div>
  <aside>Slide 41, notes p.27. Left column: the transmitted signal. Larger alpha: thinner traces and a wider eye, so the sampling time is less critical. Noise thickens all traces; at 10 dB the alpha = 0 eye is nearly closed, at 50 dB the eyes look noise-free.</aside>
@@ -318,9 +318,9 @@
   <div class="solv">
    <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
    <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:35px;margin:0">p(0)=1,\quad p(kT_b)=0\ \ (k\ne0)</div><p class="ann">every other sample lies outside the pulse</p></div></div>
-   <div class="nstep f" style="margin-top:8px"><span class="n">2</span><div><div class="M" style="font-size:35px;margin:0">f=0:\ \ \sum_nT_b\,\mathrm{sinc}(-n)=T_b\cdot1=T_b</div><p class="ann"><span class="m">\mathrm{sinc}(n)=0</span> for every integer <span class="m">n\ne0</span></p></div></div>
-   <div class="nstep f" style="margin-top:8px"><span class="n">3</span><div><div class="M" style="font-size:35px;margin:0">\begin{aligned}f=\tfrac{R_b}{2}:\ \ &amp;T_b\sum_n\mathrm{sinc}\!\left(\tfrac12-n\right)\\&amp;=T_b\cdot\frac{2}{\pi}\cdot2\Big(1-\tfrac13+\tfrac15-\cdots\Big)\end{aligned}</div><p class="ann"><span class="m">\mathrm{sinc}(\tfrac12-n)=\frac{(-1)^n}{\pi(\frac12-n)}</span>; terms <span class="m">n</span> and <span class="m">1-n</span> are equal</p></div></div>
-   <div class="nstep f" style="margin-top:8px"><span class="n">4</span><div><div class="M" style="font-size:35px;margin:0">=T_b\cdot\frac{4}{\pi}\cdot\frac{\pi}{4}=\R{T_b}</div><p class="ann">Leibniz series <span class="m">1-\tfrac13+\tfrac15-\cdots=\tfrac{\pi}{4}</span></p></div></div>
+   <div class="nstep f" style="margin-top:4px"><span class="n">2</span><div><div class="M" style="font-size:35px;margin:0">f=0:\ \ \sum_nT_b\,\mathrm{sinc}(-n)=T_b\cdot1=T_b</div><p class="ann"><span class="m">\mathrm{sinc}(n)=0</span> for every integer <span class="m">n\ne0</span></p></div></div>
+   <div class="nstep f" style="margin-top:4px"><span class="n">3</span><div><div class="M" style="font-size:35px;margin:0">\begin{aligned}f=\tfrac{R_b}{2}:\ \ &amp;T_b\sum_n\mathrm{sinc}\!\left(\tfrac12-n\right)\\&amp;=T_b\cdot\frac{2}{\pi}\cdot2\Big(1-\tfrac13+\tfrac15-\cdots\Big)\end{aligned}</div><p class="ann"><span class="m">\mathrm{sinc}(\tfrac12-n)=\frac{(-1)^n}{\pi(\frac12-n)}</span>; terms <span class="m">n</span> and <span class="m">1-n</span> are equal</p></div></div>
+   <div class="nstep f" style="margin-top:4px"><span class="n">4</span><div><div class="M" style="font-size:35px;margin:0">=T_b\cdot\frac{4}{\pi}\cdot\frac{\pi}{4}=\R{T_b}</div><p class="ann">Leibniz series <span class="m">1-\tfrac13+\tfrac15-\cdots=\tfrac{\pi}{4}</span></p></div></div>
   </div>
  </div>
  <aside>Extra example, added: both forms of the criterion agree. The rectangle meets the criterion but needs a very wide band.</aside>
@@ -467,8 +467,8 @@
   <div class="solv">
    <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
    <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:40px;margin:0">\begin{aligned}|p(kT_b+0.1T_b)|&amp;=\frac{|\sin(\pi k+0.1\pi)|}{\pi|k+0.1|}\\&amp;=\frac{0.309}{\pi|k+0.1|}\end{aligned}</div><p class="ann"><span class="m">p(t)=\mathrm{sinc}(t/T_b)</span>; <span class="m">|\sin(\pi k+x)|=|\sin x|</span></p></div></div>
-   <div class="nstep f" style="margin-top:22px"><span class="n">2</span><div><div class="M" style="font-size:40px;margin:0">\sum_{1\le|k|\le K}\frac{0.0984}{|k+0.1|}\approx0.0984\cdot2\ln K\ \xrightarrow{K\to\infty}\ \infty</div><p class="ann">terms fall like <span class="m">1/|k|</span>: a harmonic series diverges</p></div></div>
-   <div class="nstep f" style="margin-top:22px"><span class="n">3</span><div><p class="lead" style="font-size:34px">Numbers: 0.58 for <span class="m">|k|\le10</span>, 1.02 for <span class="m">|k|\le100</span>, against a desired term of 0.98. A long unlucky pattern flips the bit with no noise at all.</p></div></div>
+   <div class="nstep f" style="margin-top:12px"><span class="n">2</span><div><div class="M" style="font-size:40px;margin:0">\sum_{1\le|k|\le K}\frac{0.0984}{|k+0.1|}\approx0.0984\cdot2\ln K\ \xrightarrow{K\to\infty}\ \infty</div><p class="ann">terms fall like <span class="m">1/|k|</span>: a harmonic series diverges</p></div></div>
+   <div class="nstep f" style="margin-top:12px"><span class="n">3</span><div><p class="lead" style="font-size:34px">Numbers: 0.58 for <span class="m">|k|\le10</span>, 1.02 for <span class="m">|k|\le100</span>, against a desired term of 0.98. A long unlucky pattern flips the bit with no noise at all.</p></div></div>
   </div>
  </div>
  <aside>Extra example, added; compare with 0.20 and 0.08 for raised cosines with alpha = 0.5 and 1.</aside>
@@ -508,7 +508,7 @@
  <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Raised-Cosine Spectrum</p></div><h2>Definition</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
   <p class="lead" style="font-size:38px">Let the spectrum use more than <span class="m">W</span>, up to <span class="m">2W</span>, and roll off smoothly:</p>
-  <div class="result M f" style="font-size:42px;margin:18px 0">P(f)=\begin{cases}\dfrac{1}{2W},&amp;0\le|f|\le f_1\\[6pt]\dfrac{1}{4W}\left[1-\sin\!\left(\dfrac{\pi(|f|-W)}{2W-2f_1}\right)\right],&amp;f_1\le|f|\le2W-f_1\\[6pt]0,&amp;|f|\ge2W-f_1\end{cases}</div>
+  <div class="result M f" style="font-size:40px;margin:12px 0">P(f)=\begin{cases}\dfrac{1}{2W},&amp;0\le|f|\le f_1\\[6pt]\dfrac{1}{4W}\left[1-\sin\!\left(\dfrac{\pi(|f|-W)}{2W-2f_1}\right)\right],&amp;f_1\le|f|\le2W-f_1\\[6pt]0,&amp;|f|\ge2W-f_1\end{cases}</div>
   <div style="display:grid;grid-template-columns:1fr 860px;gap:24px;align-items:center">
    <div class="f"><div class="M" style="font-size:44px;margin:0">\alpha=1-\frac{f_1}{W},\ \ 0&lt;\alpha\le1</div><p class="lead" style="font-size:32px;margin-top:8px"><span class="m">\alpha</span>: the <span class="term">roll-off factor</span>. Then <span class="m">f_1=(1-\alpha)W</span>. At <span class="m">\alpha=0</span> the middle band vanishes: the ideal rectangle.</p></div>
    <svg id="c8-rcbands" class="f" width="860" height="300" aria-label="One raised-cosine spectrum: flat between minus f1 and f1, a smooth roll-off from f1 to (1 + alpha) W, half height at W; the roll-off band reaches alpha W beyond W"></svg>
@@ -594,7 +594,7 @@
  <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Raised-Cosine Spectrum</p></div><h2>Check of the Nyquist criterion</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage" style="justify-content:flex-start">
   <svg id="c8-fold" width="1450" height="380" aria-label="Left: raised-cosine spectrum with alpha = 0.5 and its copies shifted by plus and minus 2W; they overlap in the roll-off bands. Right: their sum is flat at Tb"></svg>
-  <div class="nstep f" style="margin-top:10px"><span class="n">1</span><div><div class="M" style="font-size:38px;margin:0">W-\alpha W\le f\le W+\alpha W:\ \ P(f)+P(f-2W)=\frac{1}{4W}\big[1-\sin x\big]+\frac{1}{4W}\big[1-\sin(-x)\big]</div><p class="ann">only two copies overlap there; <span class="m">x=\frac{\pi(f-W)}{2\alpha W}</span>, and <span class="m">|f-2W|-W=-(f-W)</span></p></div></div>
+  <div class="nstep f" style="margin-top:10px"><span class="n">1</span><div><div class="M" style="font-size:36px;margin:0">W-\alpha W\le f\le W+\alpha W:\ \ P(f)+P(f-2W)=\frac{1}{4W}\big[1-\sin x\big]+\frac{1}{4W}\big[1-\sin(-x)\big]</div><p class="ann">only two copies overlap there; <span class="m">x=\frac{\pi(f-W)}{2\alpha W}</span>, and <span class="m">|f-2W|-W=-(f-W)</span></p></div></div>
   <div class="nstep f" style="margin-top:16px"><span class="n">2</span><div><div class="M" style="font-size:38px;margin:0">=\frac{1}{4W}\cdot2=\frac{1}{2W}=\R{T_b}</div><p class="ann">the sines cancel: <span class="m">P(W+u)-T_b/2</span> is odd in <span class="m">u</span></p></div></div>
  </div>
  <aside>Slide 48, notes p.27. The same cancellation happens around every odd multiple of W. Outside these transition bands one copy gives Tb and the others vanish, so the sum is Tb for every f.</aside>
@@ -667,7 +667,7 @@
   <div class="solv">
    <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
    <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:35px;margin:0">\alpha=0:\ \ \frac{\cos0}{1-0}=1\ \Rightarrow\ p(t)=\mathrm{sinc}(2Wt)</div></div></div>
-   <div class="nstep f" style="margin-top:10px"><span class="n">2</span><div><div class="M" style="font-size:35px;margin:0">\begin{aligned}t=\tfrac{T_b}{2}=\tfrac{1}{4W}:\ \ &amp;\frac{\cos(2\pi Wt)}{1-16W^2t^2}\\&amp;\to\frac{-2\pi W\sin(\pi/2)}{-32W^2t}\Big|_{t=\frac{1}{4W}}=\frac{-2\pi W}{-8W}=\frac{\pi}{4}\end{aligned}</div><p class="ann">0/0, so L’Hôpital: differentiate top and bottom in <span class="m">t</span></p></div></div>
+   <div class="nstep f" style="margin-top:10px"><span class="n">2</span><div><div class="M" style="font-size:32px;margin:0">\begin{aligned}t=\tfrac{T_b}{2}=\tfrac{1}{4W}:\ \ &amp;\frac{\cos(2\pi Wt)}{1-16W^2t^2}\\&amp;\to\frac{-2\pi W\sin(\pi/2)}{-32W^2t}\Big|_{t=\frac{1}{4W}}=\frac{-2\pi W}{-8W}=\frac{\pi}{4}\end{aligned}</div><p class="ann">0/0, so L’Hôpital: differentiate top and bottom in <span class="m">t</span></p></div></div>
    <div class="nstep f" style="margin-top:10px"><span class="n">3</span><div><div class="M" style="font-size:35px;margin:0">p(T_b/2)=\mathrm{sinc}(\tfrac12)\cdot\tfrac{\pi}{4}=\frac{2}{\pi}\cdot\frac{\pi}{4}=\R{\tfrac12}</div><p class="ann"><span class="m">\mathrm{sinc}(\frac12)=\frac{\sin(\pi/2)}{\pi/2}</span></p></div></div>
    <div class="nstep f" style="margin-top:10px"><span class="n">4</span><div><div class="M" style="font-size:35px;margin:0">P(W)=\frac{1}{4W}=\frac{T_b}{2}\ \Rightarrow\ \sqrt{P(W)}=\R{\sqrt{T_b/2}}</div><p class="ann">the roll-off is at half height at <span class="m">f=W</span></p></div></div>
   </div>

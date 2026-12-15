@@ -136,10 +136,10 @@ def build():
 
     body = ('<div class="stage"><p class="lead"><span class="term">Non-uniform quantization</span> uses steps of different sizes; for speech, short near zero and long at large amplitudes.</p>'
             '<p class="lead f" style="margin-top:20px"><b>Companding</b> (<b>compress</b>ing + ex<b>panding</b>) builds one: bend, quantize uniformly, bend back.</p>'
-            f'<div class="f" style="margin-top:30px">{fig_compander()}</div>'
+            f'<div class="f" style="margin-top:14px">{fig_compander()}</div>'
             '<div class="f" style="display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:30px">'
             + note('Compressor', 'High gain for weak inputs, low gain for strong ones.', frag=False)
-            + note('Expander', 'The inverse curve: it undoes the compressor, so the output is the input plus a small quantization error.', frag=False, green=True)
+            + note('Expander', 'The inverse curve undoes the compressor: output = input + a small quantization error.', frag=False, green=True)
             + '</div></div>')
     out.append(slide(EB5, 'Companding', body, aside='Slide 30, notes p. 9. Learns: the compander as compressor, uniform quantizer and expander.', k=0.9))
 

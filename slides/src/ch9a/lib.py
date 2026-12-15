@@ -124,11 +124,11 @@ def example(eb, title, st, tag, given, parts, on, sol_label, steps, note='', pan
             f' <aside>{E(note)}</aside>\n</section>\n')
 
 
-def summary(eb, st, cards, error, note=''):
+def summary(eb, st, cards, error, note='', gap=18):
     """Section summary: the key results in one card (one drawing), then the common error."""
     rows = r'\\[4pt] '.join(r'\text{' + h + r'}\quad & ' + t for h, t in cards)
     body = M(r'\begin{aligned}' + rows + r'\end{aligned}', 36)
-    err = (f'<div class="tbox" style="margin-top:18px"><p class="tab">Common error</p>'
+    err = (f'<div class="tbox" style="margin-top:{gap}px"><p class="tab">Common error</p>'
            f'<div class="tbody"><p style="font-size:30px">{md(error)}</p></div></div>')
     return (f'<section class="slide dark" data-p="">\n {hd(eb, "Summary", st)}\n <div class="stage">\n'
             f'  <div class="card" style="padding:30px 40px"><h3>Key results</h3>{body}</div>\n  {err}\n </div>\n'

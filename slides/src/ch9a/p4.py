@@ -186,7 +186,7 @@ def build():
     {ann('for r̄ between the points, d_0 + d_1 = d; μ is measured from s_1 toward s_0, with λ* = d/2 − μ; extreme priors can put λ* outside the two points')}</div>
    <div>
     {step(1, r"d_1^2-d_0^2\ \underset{s_0}{\overset{s_1}{\lessgtr}}\ N_0\ln\frac{P(s_1)}{P(s_0)}", 'MAP: decide s_1 when its metric is smaller', 34, 0)}
-    {step(2, r"d_1=\mu,\ d_0=d-\mu:\ \ d_1^2-d_0^2=2d\mu-d^2", 'μ²−(d−μ)², expanded', 34)}
+    {step(2, r"d_1=\mu,\ d_0=d-\mu:\ \ d_1^2-d_0^2=2d\mu-d^2", 'μ²−(d−μ)², expanded', 32)}
    </div>
   </div>
   <div class="f" style="margin-top:6px">{step(3, r"\R{\mu^*=\frac d2+\frac{N_0}{2d}\ln\frac{P(s_1)}{P(s_0)}}:\quad \mu^*\begin{cases}=d/2,&P(s_0)=P(s_1)\\ >d/2,&P(s_1)>P(s_0)\\ <d/2,&P(s_1)<P(s_0)\end{cases}", 'solve 2dμ − d² = N₀ ln(P(s_1)/P(s_0)) for μ; then R_1 = {r > λ*}, λ* = d/2 − μ*', 36, 0)}</div>''',
@@ -221,12 +221,12 @@ def build():
               step(1, r"c=N_0\ln\tfrac{0.4}{0.6}=-2.03,\quad \mu^*=1+\tfrac54\ln\tfrac{0.4}{0.6}=0.49", 'R_1 shrinks: λ* = 1 − 0.49 = 0.51, so R_1 = {r > 0.51}', 40, 0)
               + step(2, r"\text{A: } -1.6>-2.03\ \Rightarrow\ \R{s_0}", 'r = 0.4 < λ* = 0.51', 40)
               + step(3, r"\text{B: } 2.4>-2.03\ \Rightarrow\ \R{s_0}", 'decide s_1 only if d_1² − d_0² < c', 40),
-              'Numeric example with unequal priors: case A changes its decision.'))
+              'Numeric example with unequal priors: case A changes its decision.', panel_w=560))
     A(example(S8, 'Three levels, unequal priors', 'Extra example', 'EXTRA EXAMPLE',
               'Points $-2$, $0$, $2$ on one axis with priors $0.25$, $0.5$, $0.25$ and $N_0=1$.',
               [('a', 'Find the MAP boundaries.'), ('b', 'Compare with equal priors.')], 'ab', 'SOLUTION',
               step(1, r"(r+2)^2-\ln0.25=r^2-\ln0.5\ \Rightarrow\ 4r+4=\ln0.5", 'boundary between −2 and 0: equal MAP metrics', 38, 0)
-              + step(2, r"r=\frac{-0.693-4}{4}=\R{-1.173},\ \ \text{and } \R{+1.173}\text{ by symmetry}", 'solve for r', 38)
+              + step(2, r"r=\frac{-0.693-4}{4}=\R{-1.173},\ \ \text{and } \R{+1.173}\text{ by symmetry}", 'solve for r', 34)
               + step(3, r"\mu^*=\tfrac d2+\tfrac{N_0}{2d}\ln\tfrac{0.5}{0.25}=1+\tfrac14\ln2=1.173\ \checkmark", 'binary formula from 0, with d = 2; equal priors give ±1', 38),
               'Extra example, added.', extra_panel=f'<div style="margin-top:16px">{fig_three_level().replace('width="900" height="230"', 'width="560" height="143"')}</div>', panel_w=600))
     A(summary(S8, 'Decision regions',
@@ -323,9 +323,9 @@ def build():
               'Antipodal binary signalling, equal priors, optimum receiver.',
               [('a', 'Find $E_b/N_0$ for $P_e=10^{-5}$.'), ('b', 'Express it in dB.')], 'ab', 'SOLUTION',
               step(1, r"Q(x)=10^{-5}\ \Rightarrow\ x=4.2649", 'invert Q (table or software)', 42, 0)
-              + step(2, r"\sqrt{2E_b/N_0}=4.2649\ \Rightarrow\ E_b/N_0=\tfrac{4.2649^2}{2}=\R{9.09}", 'P_e = Q(√(2E_b/N₀))', 42)
+              + step(2, r"\sqrt{2E_b/N_0}=4.2649\ \Rightarrow\ E_b/N_0=\tfrac{4.2649^2}{2}=\R{9.09}", 'P_e = Q(√(2E_b/N₀))', 40)
               + step(3, r"10\log_{10}9.09=\R{9.6\ \text{dB}}", 'decibels', 42),
-              'Extra example, added.'))
+              'Extra example, added.', panel_w=560))
     A(summary(S9, 'Error probability from decision regions',
               [('Average', r"P_e=1-\textstyle\sum_i P(\bar r\in R_i\mid s_i)P(s_i)"),
                ('Binary', r"P_e=P(s_0)Q\big(\tfrac{d-\mu}{\sqrt{N_0/2}}\big)+P(s_1)Q\big(\tfrac{\mu}{\sqrt{N_0/2}}\big)"),
@@ -423,5 +423,5 @@ def build():
                ('MAP receiver', r"\hat s=\arg\max\{\bar r\cdot\bar s_i+\tfrac{N_0}{2}\ln P(s_i)-\tfrac{E_i}{2}\}"),
                ('Performance', r"P_e\approx\bar N_{d_{\min}}Q\big(\sqrt{d_{\min}^2/2N_0}\big)\ \ \text{(equal priors, high SNR)}")],
               'treat $P_e$ as a property of the waveforms; with the optimum receiver, for a given $N_0$ and given priors, it depends only on the geometry of the constellation.',
-              'Chapter summary. Deck 9B applies these results to BPSK, BFSK, BASK, M-PSK, M-FSK, M-ASK and M-QAM.'))
+              'Chapter summary. Deck 9B applies these results to BPSK, BFSK, BASK, M-PSK, M-FSK, M-ASK and M-QAM.', gap=8))
     return out

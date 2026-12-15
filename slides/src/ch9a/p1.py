@@ -158,7 +158,7 @@ def build():
    <div>{lead('Bit “0” is sent as $s_0(t)$ and bit “1” as $s_1(t)$, each lasting $T$ seconds.')}
     <div style="margin-top:20px">{fig_two_waves()}</div></div>
    <div>
-    {step(1, r"\begin{aligned}\int_0^T s_0(t)s_1(t)\,dt&=\tfrac{A^2T}{4}(-1+1-1+1)\\&=0\end{aligned}", 'four quarters of the bit; the signs of the products alternate', 40, 0)}
+    {step(1, r"\begin{aligned}&\int_0^T s_0(t)s_1(t)\,dt\\&\quad=\tfrac{A^2T}{4}(-1+1-1+1)=0\end{aligned}", 'four quarters of the bit; the signs of the products alternate', 36, 0)}
     {step(2, r"s_1(t)\neq c\,s_0(t)\ \text{for every } c", 'the two waveforms are orthogonal, so neither is a scaled copy of the other', 40)}
    </div>
   </div>
@@ -201,7 +201,7 @@ def build():
               + step(2, r"\tilde x=3+j4", 'x_I + j x_Q', 42)
               + step(3, r"a=\sqrt{3^2+4^2}=\R{5},\quad \theta=\tan^{-1}\tfrac43=\R{53.13^\circ}", 'x_I > 0 and x_Q > 0, so the angle is in the first quadrant', 42)
               + step(4, r"5\cos 53.13^\circ=3.00\ \checkmark,\quad 5\sin 53.13^\circ=4.00\ \checkmark", 'check: s(t) = 5 cos(2πf_c t + 53.13°)', 42),
-              'Extra example, added.'))
+              'Extra example, added.', panel_w=560))
     A(example(S1, 'The quadrant of the phase', 'Extra example', 'EXTRA EXAMPLE',
               'A bandpass signal is $s(t)=-\\cos(2\\pi f_ct)-\\sqrt3\\,\\sin(2\\pi f_ct)$.',
               [('a', 'Find $a$ and $\\theta$.'), ('b', 'Check the result.')], 'ab', 'SOLUTION',
@@ -257,7 +257,7 @@ def build():
     {lead('$x_k$ is the <span class="term">projection</span> of $x(t)$ on $\\psi_k(t)$. How do we find it?', 'font-size:36px;margin-top:22px')}
    </div>
    <div>
-    {step(1, r"\int x(t)\,\psi_j(t)\,dt=\int\Big(\sum_k x_k\psi_k(t)\Big)\psi_j(t)\,dt", 'multiply both sides by ψ_j(t) and integrate', 40, 0)}
+    {step(1, r"\int x(t)\,\psi_j(t)\,dt=\int\Big(\sum_k x_k\psi_k(t)\Big)\psi_j(t)\,dt", 'multiply both sides by ψ_j(t) and integrate', 34, 0)}
     {step(2, r"=\sum_k x_k\underbrace{\int\psi_k(t)\psi_j(t)\,dt}_{\B{1\ \text{if}\ k=j,\ 0\ \text{else}}}", 'swap the sum and the integral', 40)}
     {step(3, r"\R{x_j=\int_{-\infty}^{\infty}x(t)\,\psi_j(t)\,dt}", 'only the term k = j survives (orthonormality)', 42)}
    </div>
@@ -302,7 +302,7 @@ def build():
     {step(2, r"\int\psi_1(t)\psi_2(t)\,dt=0", 'the two pulses never overlap: orthogonal', 40)}
    </div>
    <div>
-    {step(3, r"\begin{aligned}s_1(t)&=\psi_1(t)+\psi_2(t) & s_2(t)&=\psi_1(t)-\psi_2(t)\\ s_3(t)&=-\psi_1(t)+\psi_2(t) & s_4(t)&=-\psi_1(t)-\psi_2(t)\end{aligned}", 'read each waveform interval by interval', 40, 0)}
+    {step(3, r"\begin{aligned}s_1(t)&=\psi_1(t)+\psi_2(t)\\ s_2(t)&=\psi_1(t)-\psi_2(t)\\ s_3(t)&=-\psi_1(t)+\psi_2(t)\\ s_4(t)&=-\psi_1(t)-\psi_2(t)\end{aligned}", 'read each waveform interval by interval', 40, 0)}
     {step(4, r"\begin{aligned}\bar s_1&=(1,1) & \bar s_2&=(1,-1)\\ \bar s_3&=(-1,1) & \bar s_4&=(-1,-1)\end{aligned}", 'coordinates are the weights', 40)}
     {step(5, r"\R{M=4,\quad N=2}", 'four signals live in a two-dimensional space', 42)}
    </div>
@@ -330,7 +330,7 @@ def build():
                ('Key property', r"\int x(t)y(t)\,dt=\bar x\cdot\bar y"),
                ('Energy', r"E_x=\lVert\bar x\rVert^2=\textstyle\sum_k x_k^2")],
               'apply $E_x=\\lVert\\bar x\\rVert^2$ only to a signal inside the span of the basis; outside it, the coordinates miss the residual energy.',
-              'Summary of section 2.'))
+              'Summary of section 2.', gap=8))
 
     # ===== Section 3 =====
     A(opener(3, S3, ['Constellation diagram', 'Energy from coordinates', 'Euclidean distance', 'QPSK'],
@@ -365,9 +365,9 @@ def build():
     A(slide(S3, 'Example 2 · the basis is orthogonal', f'''
   {lead('By inspection: $\\psi_1(t)=\\sqrt{2/T}\\cos(2\\pi f_ct)$ and $\\psi_2(t)=\\sqrt{2/T}\\sin(2\\pi f_ct)$ on $0\\le t\\le T$.', 'font-size:34px')}
   {step(1, r"\int_0^T\psi_1(t)\psi_2(t)\,dt=\frac2T\int_0^T\cos(2\pi f_ct)\sin(2\pi f_ct)\,dt", 'substitute', 36)}
-  {step(2, r"=\frac2T\int_0^T\tfrac12\big[\sin(4\pi f_ct)+\sin 0\big]dt", 'sin A cos B = ½[sin(A + B) + sin(A − B)]', 36)}
-  {step(3, r"=\frac1T\Big[\frac{-\cos(4\pi f_ct)}{4\pi f_c}\Big]_0^T=\frac{1-\cos(4\pi f_cT)}{4\pi f_cT}", 'antiderivative of sin, evaluated at both limits', 36)}
-  {step(4, r"=\R{0}", 'f_c T is an integer, so cos(4π f_c T) = 1', 36)}''',
+  {step(2, r"=\frac2T\int_0^T\tfrac12\big[\sin(4\pi f_ct)+\sin 0\big]dt", 'sin A cos B = ½[sin(A + B) + sin(A − B)]', 36, 16)}
+  {step(3, r"=\frac1T\Big[\frac{-\cos(4\pi f_ct)}{4\pi f_c}\Big]_0^T=\frac{1-\cos(4\pi f_cT)}{4\pi f_cT}", 'antiderivative of sin, evaluated at both limits', 36, 16)}
+  {step(4, r"=\R{0}", 'f_c T is an integer, so cos(4π f_c T) = 1', 36, 16)}''',
             st='Solution (1/2)', cls='tint', note='Example 2: orthogonality of the two carriers.'))
     A(slide(S3, 'Example 2 · unit energy and constellation', f'''
   <div style="display:grid;grid-template-columns:1fr 470px;gap:40px;align-items:start">
@@ -394,8 +394,8 @@ def build():
               step(1, r"d_{12}=\lVert(-2,0)\rVert=2,\quad d_{13}=\lVert(0,2)\rVert=2", 'subtract the vectors', 40, 0)
               + step(2, r"d_{14}=\lVert(-2,2)\rVert=2\sqrt2,\qquad \R{d_{\min}=2}", 'the diagonal pair is farthest', 40)
               + step(3, r"s_1(t)-s_2(t)=-2\sqrt{2/T}\cos(2\pi f_ct)=-2\psi_1(t)", 'the sine parts cancel', 40)
-              + step(4, r"\int_0^T(s_1(t)-s_2(t))^2dt=4\int_0^T\psi_1^2(t)\,dt=4=d_{12}^2\ \checkmark", 'unit energy of ψ_1', 40),
-              'Extra example, added.'))
+              + step(4, r"\int_0^T(s_1(t)-s_2(t))^2dt=4\int_0^T\psi_1^2(t)\,dt=4=d_{12}^2\ \checkmark", 'unit energy of ψ_1', 38),
+              'Extra example, added.', panel_w=560))
     A(example(S3, 'Average energy of an unequal-energy set', 'Extra example', 'EXTRA EXAMPLE',
               'Four equally likely points: $(1,0),\\ (-1,0),\\ (0,2),\\ (0,-2)$.',
               [('a', 'Find each energy and the average energy $E_s$.'), ('b', 'Find $d_{\\min}$.')], 'ab', 'SOLUTION',
@@ -403,7 +403,7 @@ def build():
               + step(2, r"E_s=\tfrac14(1+1+4+4)=\R{2.5}", 'average over equally likely symbols', 42)
               + step(3, r"\lVert(1,0)-(0,2)\rVert=\sqrt5,\quad \lVert(1,0)-(-1,0)\rVert=2", 'the closest pair lies on the ψ_1 axis', 42)
               + step(4, r"\R{d_{\min}=2}\ \ (\text{the pair }(0,\pm2)\text{ is }4\text{ apart})", 'compare all three kinds of pair', 42),
-              'Extra example, added.'))
+              'Extra example, added.', panel_w=560))
     A(summary(S3, 'Constellation, energy and distance',
               [('Energy', r"E_i=\lVert\bar s_i\rVert^2=\textstyle\sum_j s_{ij}^2"),
                ('Distance', r"d_{ik}^2=\int(s_i(t)-s_k(t))^2dt=\lVert\bar s_i-\bar s_k\rVert^2"),

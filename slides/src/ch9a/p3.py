@@ -177,8 +177,8 @@ def build():
               [('a', 'Find the ML decision.'), ('b', 'Find the MAP decision.'), ('c', 'Find the MAP threshold.')], 'abc', 'SOLUTION',
               step(1, r"|r-s_1|=0.8<|r-s_0|=1.2\ \Rightarrow\ \R{\text{ML: } s_1}", 'closest point', 40, 0)
               + step(2, r"\begin{aligned}s_0&:\ 1.44-\ln0.7=1.797\\ s_1&:\ 0.64-\ln0.3=1.844\end{aligned}\ \Rightarrow\ \R{\text{MAP: } s_0}", 'metric D² − N₀ ln P; the smaller one wins', 40)
-              + step(3, r"(r+1)^2-(r-1)^2=4r=\ln\tfrac{0.7}{0.3}\Rightarrow r^*=0.212", 'equal metrics; r = 0.2 < 0.212 lies on the s_0 side ✓', 40),
-              'Extra example, added. ln 0.7 = −0.357, ln 0.3 = −1.204, ln(7/3)/4 = 0.212.'))
+              + step(3, r"(r+1)^2-(r-1)^2=4r=\ln\tfrac{0.7}{0.3}\Rightarrow r^*=0.212", 'equal metrics; r = 0.2 < 0.212 lies on the s_0 side ✓', 38),
+              'Extra example, added. ln 0.7 = −0.357, ln 0.3 = −1.204, ln(7/3)/4 = 0.212.', panel_w=560))
     A(example(S6, 'Minimum-distance decision in two dimensions', 'Extra example', 'EXTRA EXAMPLE',
               'Equally likely signals of Example 1: $(1,1)$, $(1,-1)$, $(-1,1)$, $(-1,-1)$. The receiver observes $\\bar r=(0.3,-0.8)$.',
               [('a', 'Find the four squared distances.'), ('b', 'Decide.')], 'ab', 'SOLUTION',
@@ -248,7 +248,7 @@ def build():
   <div class="f" style="margin-top:24px">{tbox('Check with the extra example of section 6', lead('Equal priors, $\\bar r=(0.3,-0.8)$: the sums are $-0.5,\\ 1.1,\\ -1.1,\\ 0.5$. The largest is $\\bar r\\cdot\\bar s_2=1.1$, so $\\hat s=s_2$, as minimum distance gave.', 'font-size:32px'))}</div>''',
             st='Solution', cls='tint', note='Example 4: receiver structures and a numeric check.'))
     A(slide(S7, 'Example 4 · receiver diagrams', f'''
-  <div style="display:grid;grid-template-columns:910px 700px;gap:60px;align-items:start">
+  <div style="display:grid;grid-template-columns:910px 700px;gap:54px;align-items:start">
    <div>{sub('Method I')}{fig_method(1, ['ψ_1(t)', 'ψ_2(t)'], ['compute', 'r_1 + r_2', 'r_1 − r_2', '−r_1 + r_2', '−r_1 − r_2'], ['(N₀/2) ln P(s_1)', '(N₀/2) ln P(s_4)'], ['1', '4'])}</div>
    <div class="f">{sub('Method II')}{fig_method(2, ['s_1(t)', 's_4(t)'], None, ['(N₀/2) ln P(s_1)', '(N₀/2) ln P(s_4)'], ['1', '4'])}</div>
   </div>
@@ -299,8 +299,8 @@ def build():
               [('a', 'Find $P_e$.'), ('b', 'Find $T$ for $P_e=10^{-3}$.'), ('c', 'Check with distance.')], 'abc', 'SOLUTION',
               step(1, r"\frac{A^2T}{6N_0}=\frac{10^{-3}}{6\times10^{-4}}=1.667,\quad P_e=Q(1.291)=\R{0.098}", 'A²T = 10⁻³ J', 38, 0)
               + step(2, r"Q(x)=10^{-3}\Rightarrow x=3.090,\quad T=\frac{6N_0x^2}{A^2}=\R{5.73\ \text{ms}}", 'invert Q, then solve x² = A²T/(6N₀) for T', 38)
-              + step(3, r"d^2=\int(s_1(t)-s_2(t))^2dt=\frac{A^2T}{3}\Rightarrow Q\Big(\sqrt{\tfrac{d^2}{2N_0}}\Big)=Q\Big(\sqrt{\tfrac{A^2T}{6N_0}}\Big)\ \checkmark", 'the same Q argument, from the distance alone (section 9)', 36),
-              'Extra example, added. Q(1.291) = 0.0984.'))
+              + step(3, r"\begin{aligned}d^2&=\int(s_1(t)-s_2(t))^2dt=\frac{A^2T}{3}\\&\Rightarrow Q\Big(\sqrt{\tfrac{d^2}{2N_0}}\Big)=Q\Big(\sqrt{\tfrac{A^2T}{6N_0}}\Big)\ \checkmark\end{aligned}", 'the same Q argument, from the distance alone (section 9)', 36),
+              'Extra example, added. Q(1.291) = 0.0984.', panel_w=520))
     A(example(S7, 'Unequal energies change the bias', 'Extra example', 'EXTRA EXAMPLE',
               'Equally likely, one-dimensional: $\\bar s_1=(1)$, $\\bar s_2=(3)$. The receiver observes $r=1.8$.',
               [('a', 'Decide with the correlation metric plus bias.'), ('b', 'Check with minimum distance.')], 'ab', 'SOLUTION',

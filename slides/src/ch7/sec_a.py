@@ -226,7 +226,7 @@ def build():
     out.append(slide(EB1, 'Advantages of digital communication', body, aside='Slide 2. Learns: why systems convert analog signals to bits; the regenerating repeater.', k=0.9))
 
     body = ('<div class="stage"><p class="lead">An analog signal is continuous in <b>time</b> and in <b>amplitude</b>. Bits are neither. Three blocks remove the two kinds of continuity.</p>'
-            f'<div class="f" style="margin-top:30px">{fig_adc()}</div>'
+            f'<div class="f" style="margin-top:8px">{fig_adc()}</div>'
             '<div class="f" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;margin-top:6px">'
             '<p class="ann">Sampling: keep values at times <span class="m">nT_s</span>, fast enough (Section 2): a pulse-amplitude modulation (PAM) signal.</p>'
             '<p class="ann">Quantization: round each value to one of <span class="m">L</span> levels (Sections 3–5).</p>'

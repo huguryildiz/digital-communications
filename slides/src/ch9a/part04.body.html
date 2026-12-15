@@ -34,7 +34,7 @@
     <p class="ann" style="">for r̄ between the points, d₀ + d₁ = d; μ is measured from s₁ toward s₀, with λ* = d/2 − μ; extreme priors can put λ* outside the two points</p></div>
    <div>
     <div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:34px;margin:0;">d_1^2-d_0^2\ \underset{s_0}{\overset{s_1}{\lessgtr}}\ N_0\ln\frac{P(s_1)}{P(s_0)}</div><p class="ann" style="margin-top:6px">MAP: decide s₁ when its metric is smaller</p></div></div>
-    <div class="nstep f" style="margin-top:26px"><span class="n">2</span><div><div class="M" style="font-size:34px;margin:0;">d_1=\mu,\ d_0=d-\mu:\ \ d_1^2-d_0^2=2d\mu-d^2</div><p class="ann" style="margin-top:6px">μ²−(d−μ)², expanded</p></div></div>
+    <div class="nstep f" style="margin-top:26px"><span class="n">2</span><div><div class="M" style="font-size:32px;margin:0;">d_1=\mu,\ d_0=d-\mu:\ \ d_1^2-d_0^2=2d\mu-d^2</div><p class="ann" style="margin-top:6px">μ²−(d−μ)², expanded</p></div></div>
    </div>
   </div>
   <div class="f" style="margin-top:6px"><div class="nstep f" style="margin-top:0px"><span class="n">3</span><div><div class="M" style="font-size:36px;margin:0;">\R{\mu^*=\frac d2+\frac{N_0}{2d}\ln\frac{P(s_1)}{P(s_0)}}:\quad \mu^*\begin{cases}=d/2,&amp;P(s_0)=P(s_1)\\ &gt;d/2,&amp;P(s_1)&gt;P(s_0)\\ &lt;d/2,&amp;P(s_1)&lt;P(s_0)\end{cases}</div><p class="ann" style="margin-top:6px">solve 2dμ − d² = N₀ ln(P(s₁)/P(s₀)) for μ; then R₁ = {r > λ*}, λ* = d/2 − μ*</p></div></div></div>
@@ -89,7 +89,7 @@
 
 <section class="slide tint" data-p="">
  <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 9A &nbsp;|&nbsp; Signal Space and Optimum Receivers</p><p class="eb">Decision Regions</p></div><h2>Binary decisions with unequal priors</h2><p class="st">Example · unequal priors</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex" style="grid-template-columns:640px 1fr">
+ <div class="ex" style="grid-template-columns:560px 1fr">
   <div class="panel">
    <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE</p></div>
    <p class="gx">Same set (<span class="m">d=2</span>), now with <span class="m">N_0=5</span>, <span class="m">P(s_0)=0.6</span>, <span class="m">P(s_1)=0.4</span>. Decide for <b>(A)</b> <span class="m">r=0.4</span> and <b>(B)</b> <span class="m">r=-0.6</span>.</p>
@@ -113,7 +113,7 @@
   </div>
   <div class="solv">
    <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-<div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:38px;margin:0;">(r+2)^2-\ln0.25=r^2-\ln0.5\ \Rightarrow\ 4r+4=\ln0.5</div><p class="ann" style="margin-top:6px">boundary between −2 and 0: equal MAP metrics</p></div></div><div class="nstep f" style="margin-top:26px"><span class="n">2</span><div><div class="M" style="font-size:38px;margin:0;">r=\frac{-0.693-4}{4}=\R{-1.173},\ \ \text{and } \R{+1.173}\text{ by symmetry}</div><p class="ann" style="margin-top:6px">solve for r</p></div></div><div class="nstep f" style="margin-top:26px"><span class="n">3</span><div><div class="M" style="font-size:38px;margin:0;">\mu^*=\tfrac d2+\tfrac{N_0}{2d}\ln\tfrac{0.5}{0.25}=1+\tfrac14\ln2=1.173\ \checkmark</div><p class="ann" style="margin-top:6px">binary formula from 0, with d = 2; equal priors give ±1</p></div></div>
+<div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:38px;margin:0;">(r+2)^2-\ln0.25=r^2-\ln0.5\ \Rightarrow\ 4r+4=\ln0.5</div><p class="ann" style="margin-top:6px">boundary between −2 and 0: equal MAP metrics</p></div></div><div class="nstep f" style="margin-top:26px"><span class="n">2</span><div><div class="M" style="font-size:34px;margin:0;">r=\frac{-0.693-4}{4}=\R{-1.173},\ \ \text{and } \R{+1.173}\text{ by symmetry}</div><p class="ann" style="margin-top:6px">solve for r</p></div></div><div class="nstep f" style="margin-top:26px"><span class="n">3</span><div><div class="M" style="font-size:38px;margin:0;">\mu^*=\tfrac d2+\tfrac{N_0}{2d}\ln\tfrac{0.5}{0.25}=1+\tfrac14\ln2=1.173\ \checkmark</div><p class="ann" style="margin-top:6px">binary formula from 0, with d = 2; equal priors give ±1</p></div></div>
   </div>
  </div>
  <aside>Extra example, added.</aside>
@@ -289,7 +289,7 @@
 
 <section class="slide tint" data-p="">
  <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 9A &nbsp;|&nbsp; Signal Space and Optimum Receivers</p><p class="eb">Error Probability from Decision Regions</p></div><h2>Energy needed for a target error rate</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex" style="grid-template-columns:640px 1fr">
+ <div class="ex" style="grid-template-columns:560px 1fr">
   <div class="panel">
    <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
    <p class="gx">Antipodal binary signalling, equal priors, optimum receiver.</p>
@@ -297,7 +297,7 @@
   </div>
   <div class="solv">
    <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-<div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:42px;margin:0;">Q(x)=10^{-5}\ \Rightarrow\ x=4.2649</div><p class="ann" style="margin-top:6px">invert Q (table or software)</p></div></div><div class="nstep f" style="margin-top:26px"><span class="n">2</span><div><div class="M" style="font-size:42px;margin:0;">\sqrt{2E_b/N_0}=4.2649\ \Rightarrow\ E_b/N_0=\tfrac{4.2649^2}{2}=\R{9.09}</div><p class="ann" style="margin-top:6px">Pₑ = Q(√(2<span class="m">E_{b}</span>/N₀))</p></div></div><div class="nstep f" style="margin-top:26px"><span class="n">3</span><div><div class="M" style="font-size:42px;margin:0;">10\log_{10}9.09=\R{9.6\ \text{dB}}</div><p class="ann" style="margin-top:6px">decibels</p></div></div>
+<div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:42px;margin:0;">Q(x)=10^{-5}\ \Rightarrow\ x=4.2649</div><p class="ann" style="margin-top:6px">invert Q (table or software)</p></div></div><div class="nstep f" style="margin-top:26px"><span class="n">2</span><div><div class="M" style="font-size:40px;margin:0;">\sqrt{2E_b/N_0}=4.2649\ \Rightarrow\ E_b/N_0=\tfrac{4.2649^2}{2}=\R{9.09}</div><p class="ann" style="margin-top:6px">Pₑ = Q(√(2<span class="m">E_{b}</span>/N₀))</p></div></div><div class="nstep f" style="margin-top:26px"><span class="n">3</span><div><div class="M" style="font-size:42px;margin:0;">10\log_{10}9.09=\R{9.6\ \text{dB}}</div><p class="ann" style="margin-top:6px">decibels</p></div></div>
   </div>
  </div>
  <aside>Extra example, added.</aside>
@@ -477,7 +477,7 @@
  <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 9A &nbsp;|&nbsp; Signal Space and Optimum Receivers</p><p class="eb">Chapter summary</p></div><h2>Summary</h2><p class="st">Chapter 9A</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
   <div class="card" style="padding:30px 40px"><h3>Key results</h3><div class="M" style="font-size:36px;margin:0;">\begin{aligned}\text{Signal vector}\quad &amp; s_{ik}=\int_0^T s_i(t)\psi_k(t)\,dt,\ \ E_i=\lVert\bar s_i\rVert^2\\[4pt] \text{Vector channel}\quad &amp; \bar r=\bar s_i+\bar n,\ \ n_k\sim\mathcal N(0,N_0/2)\\[4pt] \text{MAP receiver}\quad &amp; \hat s=\arg\max\{\bar r\cdot\bar s_i+\tfrac{N_0}{2}\ln P(s_i)-\tfrac{E_i}{2}\}\\[4pt] \text{Performance}\quad &amp; P_e\approx\bar N_{d_{\min}}Q\big(\sqrt{d_{\min}^2/2N_0}\big)\ \ \text{(equal priors, high SNR)}\end{aligned}</div></div>
-  <div class="tbox" style="margin-top:18px"><p class="tab">Common error</p><div class="tbody"><p style="font-size:30px">treat <span class="m">P_e</span> as a property of the waveforms; with the optimum receiver, for a given <span class="m">N_0</span> and given priors, it depends only on the geometry of the constellation.</p></div></div>
+  <div class="tbox" style="margin-top:8px"><p class="tab">Common error</p><div class="tbody"><p style="font-size:30px">treat <span class="m">P_e</span> as a property of the waveforms; with the optimum receiver, for a given <span class="m">N_0</span> and given priors, it depends only on the geometry of the constellation.</p></div></div>
  </div>
  <aside>Chapter summary. Deck 9B applies these results to BPSK, BFSK, BASK, M-PSK, M-FSK, M-ASK and M-QAM.</aside>
 </section>
