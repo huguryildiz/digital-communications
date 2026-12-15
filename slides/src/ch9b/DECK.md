@@ -4,10 +4,10 @@
 | --- | --- |
 | Title | EE 413 · Ch. 9B · Digital Modulation Methods |
 | Slug | e7aa9839-3c96-4d6e-a54d-93484b2367f8 |
-| Version | 1797361508-317b |
+| Version | 1797364931-2ef2 |
 | URL | https://claude.ai/artifact/VcDTpLGsNMtBpX1SBxzZjV |
 | Slides | 90 |
-| Files | 486 of the 512 allowed (deck.json, deck.css, 90 slides, 394 drawings) |
+| Files | 469 of the 512 allowed (deck.json, deck.css, 90 slides, 377 drawings) |
 | Cover logo | asset /_blob/a51b9906c17a10c96a9f6b629474d350, pinned top right of `cover.html` |
 
 The artifact is private to its owner until it is shared.

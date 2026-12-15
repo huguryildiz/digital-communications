@@ -5,10 +5,10 @@ Published Claude Slides deck for this chapter.
 | Field | Value |
 | --- | --- |
 | Slug | `8b81f833-907a-440d-bf49-a5c28fa3df0b` |
-| Version | `1797361101-cd86` |
+| Version | `1797364856-b85c` |
 | URL | https://claude.ai/artifact/JEAeMK4KaoSAZ3mV9MxvpS |
 | Slides | 121 |
-| Files | 478 (deck.json, deck.css, 121 slide pages, 355 drawings) |
+| Files | 466 (deck.json, deck.css, 121 slide pages, 343 drawings) |
 | Logo | asset `/_blob/da93029f345467838365f3a15f978e87`, cover only |
 
 ## How it is built
