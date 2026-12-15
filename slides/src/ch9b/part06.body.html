@@ -7,13 +7,13 @@
 <section class="slide" data-p="">
  <div class="hd" data-s="M-FSK" data-t="The M-FSK signal set"></div>
  <div class="stage">
-  <p class="lead">M-FSK gives each symbol its own carrier frequency; all M tones are orthogonal.</p>
+  <p class="lead">M-FSK gives each symbol its own carrier frequency; all <span class="m">M</span> tones are orthogonal.</p>
   <div class="result M f" style="font-size:44px;margin:24px 0 18px">s_i(t)=\sqrt{\frac{2E_s}{T_s}}\cos\!\Big(\frac{\pi(n_c+i)\,t}{T_s}\Big),\quad 0\le t\le T_s,\ \ i=1,\dots,M</div>
   <div class="M f" style="font-size:36px;margin:0 0 6px">f_i=\frac{n_c+i}{2T_s}=f_c+\frac{i}{2T_s},\qquad f_c=\frac{n_c}{2T_s},\ \ n_c=0,1,2,\dots</div>
-  <p class="ann f">neighbouring tones are 1/(2T<sub>s</sub>) apart, the smallest spacing that keeps phase-aligned tones orthogonal; E<sub>s</sub> is the energy per symbol</p>
+  <p class="ann f">neighbouring tones are <span class="m">1/(2T_s)</span> apart, the smallest spacing that keeps phase-aligned tones orthogonal; <span class="m">E_s</span> is the energy per symbol</p>
   <div class="f" style="display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:20px">
-   <div class="tile"><div class="M" style="font-size:34px;margin:0">\psi_k(t)=\sqrt{\tfrac{2}{T_s}}\cos\!\Big(\tfrac{\pi(n_c+k)t}{T_s}\Big),\ k=1,\dots,M</div><p class="ann">one basis function per tone: an M-dimensional signal space</p></div>
-   <div class="tile"><div class="M" style="font-size:31px;margin:0">\bar{s}_1=[\sqrt{E_s},0,\dots,0],\ \dots,\ \bar{s}_M=[0,\dots,0,\sqrt{E_s}]</div><p class="ann">each symbol sits on its own axis; all have energy E<sub>s</sub></p></div>
+   <div class="tile"><div class="M" style="font-size:34px;margin:0">\psi_k(t)=\sqrt{\tfrac{2}{T_s}}\cos\!\Big(\tfrac{\pi(n_c+k)t}{T_s}\Big),\ k=1,\dots,M</div><p class="ann">one basis function per tone: an <span class="m">M</span>-dimensional signal space</p></div>
+   <div class="tile"><div class="M" style="font-size:31px;margin:0">\bar{s}_1=[\sqrt{E_s},0,\dots,0],\ \dots,\ \bar{s}_M=[0,\dots,0,\sqrt{E_s}]</div><p class="ann">each symbol sits on its own axis; all have energy <span class="m">E_s</span></p></div>
   </div>
  </div>
  <aside>M-FSK signal set, basis functions and signal vectors. The binary case earlier used a spacing of 1/T_b; both spacings give orthogonal tones.</aside>
@@ -23,9 +23,9 @@
  <div class="hd" data-s="M-FSK" data-t="Orthogonality of the M tones" data-st="Derivation"></div>
  <div class="stage">
   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:36px;margin:0">\int_0^{T_s}\!\cos\tfrac{\pi(n_c+i)t}{T_s}\cos\tfrac{\pi(n_c+j)t}{T_s}dt=\tfrac12\!\int_0^{T_s}\!\cos\tfrac{\pi(i-j)t}{T_s}dt+\tfrac12\!\int_0^{T_s}\!\cos\tfrac{\pi(2n_c+i+j)t}{T_s}dt</div><p class="ann" style="margin-top:4px">product-to-sum identity</p></div></div>
-  <div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><div class="M" style="font-size:36px;margin:0">i\neq j:\quad =\frac{T_s\,\sin\big(\pi(i-j)\big)}{2\pi(i-j)}+\frac{T_s\,\sin\big(\pi(2n_c+i+j)\big)}{2\pi(2n_c+i+j)}</div><p class="ann" style="margin-top:4px">integrate each cosine from 0 to T<sub>s</sub>; both denominators are nonzero because i ≠ j and 2n<sub>c</sub> + i + j ≥ 3</p></div></div>
-  <div class="nstep f" style="margin-top:18px"><span class="n">3</span><div><div class="M" style="font-size:36px;margin:0">\sin\big(\pi\cdot\text{integer}\big)=0\ \Rightarrow\ \int_0^{T_s}s_i(t)s_j(t)\,dt=\R{0}</div><p class="ann" style="margin-top:4px">i − j and 2n<sub>c</sub> + i + j are whole numbers; the sine of a whole multiple of π is zero</p></div></div>
-  <div class="nstep f" style="margin-top:18px"><span class="n">4</span><div><div class="M" style="font-size:36px;margin:0">i=j:\quad \tfrac12\int_0^{T_s}1\,dt=\tfrac{T_s}{2}\ \Rightarrow\ \int_0^{T_s}s_i^2(t)\,dt=\tfrac{2E_s}{T_s}\cdot\tfrac{T_s}{2}=E_s</div><p class="ann" style="margin-top:4px">back to step 1 with i = j: cos 0 = 1 in the first integral; the second still vanishes</p></div></div>
+  <div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><div class="M" style="font-size:36px;margin:0">i\neq j:\quad =\frac{T_s\,\sin\big(\pi(i-j)\big)}{2\pi(i-j)}+\frac{T_s\,\sin\big(\pi(2n_c+i+j)\big)}{2\pi(2n_c+i+j)}</div><p class="ann" style="margin-top:4px">integrate each cosine from 0 to <span class="m">T_s</span>; both denominators are nonzero because <span class="m">i\ne j</span> and <span class="m">2n_c+i+j\ge3</span></p></div></div>
+  <div class="nstep f" style="margin-top:18px"><span class="n">3</span><div><div class="M" style="font-size:36px;margin:0">\sin\big(\pi\cdot\text{integer}\big)=0\ \Rightarrow\ \int_0^{T_s}s_i(t)s_j(t)\,dt=\R{0}</div><p class="ann" style="margin-top:4px"><span class="m">i-j</span> and <span class="m">2n_c+i+j</span> are whole numbers; the sine of a whole multiple of <span class="m">\pi</span> is zero</p></div></div>
+  <div class="nstep f" style="margin-top:18px"><span class="n">4</span><div><div class="M" style="font-size:36px;margin:0">i=j:\quad \tfrac12\int_0^{T_s}1\,dt=\tfrac{T_s}{2}\ \Rightarrow\ \int_0^{T_s}s_i^2(t)\,dt=\tfrac{2E_s}{T_s}\cdot\tfrac{T_s}{2}=E_s</div><p class="ann" style="margin-top:4px">back to step 1 with <span class="m">i=j</span>: <span class="m">\cos0=1</span> in the first integral; the second still vanishes</p></div></div>
  </div>
  <aside>Derivation of the orthogonality and energy of the M-FSK tones.</aside>
 </section>
@@ -36,7 +36,7 @@
   <div style="display:grid;grid-template-columns:720px 1fr;gap:50px;align-items:center">
    <svg data-fig="fsk3" width="720" height="560" viewBox="0 0 720 560" aria-label="Three orthogonal signal points on three perpendicular axes, each at square root of Es from the origin, every pair square root of 2Es apart"></svg>
    <div>
-    <p class="lead f" style="font-size:34px">Three tones need three axes. Each point is √E<sub>s</sub> from the origin.</p>
+    <p class="lead f" style="font-size:34px">Three tones need three axes. Each point is <span class="m">\sqrt{E_s}</span> from the origin.</p>
     <div class="M f" style="font-size:38px;margin:22px 0 8px">\lVert\bar{s}_i-\bar{s}_j\rVert=\sqrt{E_s+E_s}=\sqrt{2E_s},\quad i\neq j</div>
     <p class="ann f">Pythagoras on two perpendicular coordinates</p>
     <p class="lead f" style="font-size:34px;margin-top:22px">Every pair is equally far apart: each point has <b>all</b> the others as nearest neighbours.</p>
@@ -49,10 +49,10 @@
 <section class="slide" data-p="">
  <div class="hd" data-s="M-FSK" data-t="Symbol error probability of M-FSK" data-st="Derivation"></div>
  <div class="stage">
-  <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:38px;margin:0">d_{\min}=\sqrt{2E_s},\qquad N_{d_{\min}}(k)=M-1\ \Rightarrow\ \bar N_{d_{\min}}=M-1</div><p class="ann" style="margin-top:4px">all M − 1 other points are at the same distance</p></div></div>
-  <div class="nstep f" style="margin-top:16px"><span class="n">2</span><div><div class="M" style="font-size:38px;margin:0">P_e\approx(M-1)\,Q\!\left(\sqrt{\frac{2E_s}{2N_0}}\right)=\R{(M-1)\,Q\!\left(\sqrt{\frac{E_s}{N_0}}\right)}</div><p class="ann" style="margin-top:4px">nearest-neighbour approximation; here it is also the union bound, so P<sub>e</sub> is never larger than this value</p></div></div>
+  <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:38px;margin:0">d_{\min}=\sqrt{2E_s},\qquad N_{d_{\min}}(k)=M-1\ \Rightarrow\ \bar N_{d_{\min}}=M-1</div><p class="ann" style="margin-top:4px">all <span class="m">M-1</span> other points are at the same distance</p></div></div>
+  <div class="nstep f" style="margin-top:16px"><span class="n">2</span><div><div class="M" style="font-size:38px;margin:0">P_e\approx(M-1)\,Q\!\left(\sqrt{\frac{2E_s}{2N_0}}\right)=\R{(M-1)\,Q\!\left(\sqrt{\frac{E_s}{N_0}}\right)}</div><p class="ann" style="margin-top:4px">nearest-neighbour approximation; here it is also the union bound, so <span class="m">P_e</span> is never larger than this value</p></div></div>
   <div class="nstep f" style="margin-top:16px"><span class="n">3</span><div><div class="M" style="font-size:38px;margin:0">E_s=\log_2M\cdot E_b\ \Rightarrow\ P_e\approx(M-1)\,Q\!\left(\sqrt{\frac{\log_2M\,E_b}{N_0}}\right)</div><p class="ann" style="margin-top:4px">SNR per bit form</p></div></div>
-  <div class="nstep f" style="margin-top:16px"><span class="n">4</span><div><div class="M" style="font-size:38px;margin:0">\text{3-FSK: }\ \bar N_{d_{\min}}=2,\quad P_e\approx2\,Q\!\left(\sqrt{\frac{E_s}{N_0}}\right)</div><p class="ann" style="margin-top:4px">any M works; M = 3 carries no whole number of bits, so use the per-symbol form</p></div></div>
+  <div class="nstep f" style="margin-top:16px"><span class="n">4</span><div><div class="M" style="font-size:38px;margin:0">\text{3-FSK: }\ \bar N_{d_{\min}}=2,\quad P_e\approx2\,Q\!\left(\sqrt{\frac{E_s}{N_0}}\right)</div><p class="ann" style="margin-top:4px">any <span class="m">M</span> works; <span class="m">M=3</span> carries no whole number of bits, so use the per-symbol form</p></div></div>
  </div>
  <aside>Derivation of the M-FSK symbol error probability.</aside>
 </section>
@@ -63,11 +63,11 @@
   <div style="display:grid;grid-template-columns:980px 1fr;gap:40px;align-items:center">
    <svg data-fig="fskPe" width="980" height="540" viewBox="0 0 980 540" aria-label="Symbol error probability of M-FSK against Eb/N0 for M = 2, 4, 8 and 16; at low error rates larger M needs less Eb/N0"></svg>
    <div>
-    <p class="lead f" style="font-size:31px">For a fixed, low P<sub>e</sub>, a larger M needs <b>less</b> SNR per bit: M-FSK is <span class="term">power efficient</span>.</p>
-    <p class="lead f" style="font-size:31px;margin-top:16px">At a fixed, high SNR per bit, a smaller M gives a larger P<sub>e</sub>. The curves are union bounds, tight at low P<sub>e</sub>.</p>
-    <p class="lead f" style="font-size:31px;margin-top:16px">The price is bandwidth: M tones spaced 1/(2T<sub>s</sub>) apart, estimated as</p>
+    <p class="lead f" style="font-size:31px">For a fixed, low <span class="m">P_e</span>, a larger <span class="m">M</span> needs <b>less</b> SNR per bit: M-FSK is <span class="term">power efficient</span>.</p>
+    <p class="lead f" style="font-size:31px;margin-top:16px">At a fixed, high SNR per bit, a smaller <span class="m">M</span> gives a larger <span class="m">P_e</span>. The curves are union bounds, tight at low <span class="m">P_e</span>.</p>
+    <p class="lead f" style="font-size:31px;margin-top:16px">The price is bandwidth: <span class="m">M</span> tones spaced <span class="m">1/(2T_s)</span> apart, estimated as</p>
     <div class="M f" style="font-size:38px;margin:10px 0 0">B\approx\frac{M}{2T_s}</div>
-    <p class="ann f" style="margin-top:6px">B grows with M much faster than the bit rate: M-FSK is not bandwidth efficient</p>
+    <p class="ann f" style="margin-top:6px"><span class="m">B</span> grows with <span class="m">M</span> much faster than the bit rate: M-FSK is not bandwidth efficient</p>
    </div>
   </div>
  </div>
@@ -79,17 +79,17 @@
  <div class="ex">
   <div class="panel">
    <div class="ph"><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx">A link runs at E<sub>b</sub>/N₀ = 8 dB and R<sub>b</sub> = 2 kb/s.</p>
-   <p class="q on"><b>(a)</b> Find P<sub>e</sub> for 4-FSK.</p>
-   <p class="q on"><b>(b)</b> Find P<sub>e</sub> for BFSK and check the formula at M = 2.</p>
-   <p class="q on"><b>(c)</b> Find the bandwidth of each with spacing 1/(2T).</p>
+   <p class="gx">A link runs at <span class="m">E_b/N_0=8</span> dB and <span class="m">R_b=2</span> kb/s.</p>
+   <p class="q on"><b>(a)</b> Find <span class="m">P_e</span> for 4-FSK.</p>
+   <p class="q on"><b>(b)</b> Find <span class="m">P_e</span> for BFSK and check the formula at <span class="m">M=2</span>.</p>
+   <p class="q on"><b>(c)</b> Find the bandwidth of each with spacing <span class="m">1/(2T)</span>.</p>
   </div>
   <div class="solv">
    <div class="srow"><p>SOLUTION</p></div>
-   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:34px;margin:0">\begin{aligned}&\tfrac{E_s}{N_0}=2\times6.310=12.62\\&P_e\approx3\,Q(\sqrt{12.62})\approx3\,Q(3.552)\approx\R{5.7\times10^{-4}}\end{aligned}</div><p class="ann" style="margin-top:4px">8 dB = 6.31; log₂4 = 2; M − 1 = 3</p></div></div>
+   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:34px;margin:0">\begin{aligned}&\tfrac{E_s}{N_0}=2\times6.310=12.62\\&P_e\approx3\,Q(\sqrt{12.62})\approx3\,Q(3.552)\approx\R{5.7\times10^{-4}}\end{aligned}</div><p class="ann" style="margin-top:4px"><span class="m">8\ \mathrm{dB}=6.31</span>; <span class="m">\log_24=2</span>; <span class="m">M-1=3</span></p></div></div>
    <div class="nstep f" style="margin-top:8px"><span class="n">2</span><div><div class="M" style="font-size:34px;margin:0">M=2:\ (2-1)\,Q\Big(\sqrt{\tfrac{E_b}{N_0}}\Big)=Q(2.51)=6.0\times10^{-3}</div><p class="ann" style="margin-top:4px">exactly the BFSK result: with one neighbour the approximation is exact</p></div></div>
-   <div class="nstep f" style="margin-top:8px"><span class="n">3</span><div><div class="M" style="font-size:34px;margin:0">\begin{aligned}\text{4-FSK: }&B\approx\tfrac{4}{2\times1\,\text{ms}}=2\ \text{kHz}\\ \text{BFSK: }&B\approx\tfrac{2}{2\times0.5\,\text{ms}}=2\ \text{kHz}\end{aligned}</div><p class="ann" style="margin-top:4px">T<sub>b</sub> = 0.5 ms and T<sub>s</sub> = 2T<sub>b</sub> = 1 ms for 4-FSK; about the same bandwidth, one-tenth the symbol error probability</p></div></div>
-   <p class="ann f" style="margin-top:12px">From M = 4 on, each doubling of M adds bandwidth: 8-FSK needs 8/(2 × 1.5 ms) = 2.67 kHz.</p>
+   <div class="nstep f" style="margin-top:8px"><span class="n">3</span><div><div class="M" style="font-size:34px;margin:0">\begin{aligned}\text{4-FSK: }&B\approx\tfrac{4}{2\times1\,\text{ms}}=2\ \text{kHz}\\ \text{BFSK: }&B\approx\tfrac{2}{2\times0.5\,\text{ms}}=2\ \text{kHz}\end{aligned}</div><p class="ann" style="margin-top:4px"><span class="m">T_b=0.5</span> ms and <span class="m">T_s=2T_b=1</span> ms for 4-FSK; about the same bandwidth, one-tenth the symbol error probability</p></div></div>
+   <p class="ann f" style="margin-top:12px">From <span class="m">M=4</span> on, each doubling of <span class="m">M</span> adds bandwidth: 8-FSK needs <span class="m">8/(2\times1.5\ \mathrm{ms})=2.67\ \mathrm{kHz}</span>.</p>
   </div>
  </div>
  <aside>Extra example, added. Q(3.552) = 1.909e-4; Q(2.512) = 6.00e-3.</aside>
@@ -99,12 +99,12 @@
  <div class="hd" data-s="M-FSK" data-t="Summary" data-st="M-ary frequency-shift keying"></div>
  <div class="stage">
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">
-   <div class="card"><h3>Orthogonal tones, spacing 1/(2T<sub>s</sub>)</h3><div class="M" style="font-size:36px;margin:0">f_i=\tfrac{n_c+i}{2T_s},\ \ M\ \text{dimensions}</div></div>
+   <div class="card"><h3>Orthogonal tones, spacing <span class="m">1/(2T_s)</span></h3><div class="M" style="font-size:36px;margin:0">f_i=\tfrac{n_c+i}{2T_s},\ \ M\ \text{dimensions}</div></div>
    <div class="card"><h3>Distances</h3><div class="M" style="font-size:36px;margin:0">d_{\min}=\sqrt{2E_s},\quad \bar N_{d_{\min}}=M-1</div></div>
    <div class="card"><h3>Symbol error probability</h3><div class="M" style="font-size:36px;margin:0">P_e\lessapprox(M-1)\,Q\big(\sqrt{\log_2M\,E_b/N_0}\big)</div></div>
    <div class="card"><h3>Bandwidth</h3><div class="M" style="font-size:36px;margin:0">B\approx M/(2T_s)</div></div>
   </div>
-  <p class="ann" style="margin-top:22px;font-size:32px;color:#C8102E">Common error: expecting M-FSK to behave like M-PSK. At a low target P<sub>e</sub>, larger M helps M-FSK and hurts M-PSK; from M = 4 on, M-FSK pays in bandwidth instead.</p>
+  <p class="ann" style="margin-top:22px;font-size:32px;color:#C8102E">Common error: expecting M-FSK to behave like M-PSK. At a low target <span class="m">P_e</span>, larger <span class="m">M</span> helps M-FSK and hurts M-PSK; from <span class="m">M=4</span> on, M-FSK pays in bandwidth instead.</p>
  </div>
  <aside>Summary of M-FSK.</aside>
 </section>

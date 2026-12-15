@@ -158,11 +158,11 @@ def build():
             f'</div><div class="f">{fig_codes(bits, scale=0.78)}</div></div></div>')
     out.append(slide(EB7, 'Five line codes', body, aside='Slide 35, notes p. 11. Learns: what a line code is; the five codes drawn for one bit pattern.'))
 
-    rows = [('unipolar NRZ', '+<i>A</i> for the whole bit', '0', 'on-off signalling'),
-            ('polar NRZ', '+<i>A</i> for the whole bit', '−<i>A</i> for the whole bit', 'antipodal signalling'),
-            ('unipolar RZ', '+<i>A</i> for the first half, then 0', '0', 'returns to zero'),
-            ('bipolar RZ (AMI)', '+<i>A</i> and −<i>A</i> in turn, first half', '0', 'alternate mark inversion'),
-            ('Manchester', '+<i>A</i> then −<i>A</i>', '−<i>A</i> then +<i>A</i>', 'split phase')]
+    rows = [('unipolar NRZ', '$+A$ for the whole bit', '0', 'on-off signalling'),
+            ('polar NRZ', '$+A$ for the whole bit', '$-A$ for the whole bit', 'antipodal signalling'),
+            ('unipolar RZ', '$+A$ for the first half, then 0', '0', 'returns to zero'),
+            ('bipolar RZ (AMI)', '$+A$ and $-A$ in turn, first half', '0', 'alternate mark inversion'),
+            ('Manchester', '$+A$ then $-A$', '$-A$ then $+A$', 'split phase')]
     tr = ''.join(f'<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td><td>{d}</td></tr>' for a, b, c, d in rows)
     body = ('<div class="stage"><table class="tbl" style="font-size:34px"><tr><th>code</th><th>bit 1</th><th>bit 0</th><th>also called</th></tr>' + tr + '</table>'
             '<div class="f" style="display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px">'
@@ -174,12 +174,12 @@ def build():
     body = ('<div class="stage"><div style="display:grid;grid-template-columns:1fr 720px;gap:30px;align-items:center"><div>'
             '<p class="lead" style="font-size:34px">Polar NRZ with independent, equally likely bits sent as <span class="m">\\pm A</span>, and a start time uniform over one bit and independent of the bits. Compare the wave at <span class="m">t</span> and <span class="m">t+\\tau</span>.</p>'
             + st('|\\tau|\\ge T_b:\\ \\ E[s(t)s(t+\\tau)]=E[a_j]E[a_k]=0', 'the two times lie in different bits: independent, each of mean 0', gap=20, size=38)
-            + st('|\\tau|&lt;T_b:\\ \\ \\Pr\\{\\text{same bit}\\}=1-\\frac{|\\tau|}{T_b}', 'a bit edge falls between the two times with probability |τ|/T_b', size=38)
-            + st('R(\\tau)=A^2\\left(1-\\frac{|\\tau|}{T_b}\\right)+0', 'same bit: product A²; different bits: mean 0', size=38)
+            + st('|\\tau|&lt;T_b:\\ \\ \\Pr\\{\\text{same bit}\\}=1-\\frac{|\\tau|}{T_b}', 'a bit edge falls between the two times with probability $|\\tau|/T_b$', size=38)
+            + st('R(\\tau)=A^2\\left(1-\\frac{|\\tau|}{T_b}\\right)+0', 'same bit: product $A^2$; different bits: mean 0', size=38)
             + f'</div><div class="f">{fig_tri()}</div></div></div>')
     out.append(slide(EB7, 'Spectrum of polar NRZ', body, st='Derivation · part 1', aside='Derivation added; the notes refer to outside texts for the line-code spectra. Learns: autocorrelation of a random binary wave.'))
     body = ('<div class="stage">'
-            + st('\\Lambda(\\tau/T_b)\\ \\longleftrightarrow\\ T_b\\operatorname{sinc}^2(fT_b)', 'transform pair: a unit triangle of half-width T_b; sinc(x) = sin(πx)/(πx)', gap=0)
+            + st('\\Lambda(\\tau/T_b)\\ \\longleftrightarrow\\ T_b\\operatorname{sinc}^2(fT_b)', 'transform pair: a unit triangle of half-width $T_b$; $\\operatorname{sinc}(x)=\\sin(\\pi x)/(\\pi x)$', gap=0)
             + st('S(f)=\\mathcal F\\{R(\\tau)\\}=A^2\\,T_b\\operatorname{sinc}^2(fT_b)', 'Wiener–Khinchin: the PSD is the transform of the autocorrelation')
             + '<div class="f" style="margin-top:30px">' + result('S_{\\text{polar NRZ}}(f)=A^2T_b\\operatorname{sinc}^2(fT_b)', 50, frag=False) + '</div>'
             + '<p class="lead f" style="margin-top:34px;font-size:36px">The same steps work for any pulse shape. The next two slides do this once, for every code.</p></div>')
@@ -187,14 +187,14 @@ def build():
 
     st.reset()
     body = ('<div class="stage"><p class="lead" style="font-size:34px">Let <span class="m">s(t)=\\sum_k a_k\\,p(t-kT_b-\\theta)</span>: symbols <span class="m">a_k</span> with zero mean, uncorrelated, power <span class="m">\\sigma_a^2</span>; start <span class="m">\\theta</span> uniform on <span class="m">[0,T_b)</span> and independent of the symbols.</p>'
-            + st('E[s(t)s(t+\\tau)]=\\sigma_a^2\\sum_k E_\\theta\\big[p(t-kT_b-\\theta)\\,p(t+\\tau-kT_b-\\theta)\\big]', 'E[a_j a_k] = 0 for j ≠ k: only the terms with j = k survive', gap=20, size=38)
-            + st('=\\frac{\\sigma_a^2}{T_b}\\sum_k\\int_0^{T_b}p(u_k)\\,p(u_k+\\tau)\\,d\\theta=\\frac{\\sigma_a^2}{T_b}\\int_{-\\infty}^{\\infty}p(u)\\,p(u+\\tau)\\,du', 'density 1/T_b; u_k = t − kT_b − θ; the k intervals tile the whole line', size=38)
+            + st('E[s(t)s(t+\\tau)]=\\sigma_a^2\\sum_k E_\\theta\\big[p(t-kT_b-\\theta)\\,p(t+\\tau-kT_b-\\theta)\\big]', '$E[a_ja_k]=0$ for $j\\ne k$: only the terms with $j=k$ survive', gap=20, size=38)
+            + st('=\\frac{\\sigma_a^2}{T_b}\\sum_k\\int_0^{T_b}p(u_k)\\,p(u_k+\\tau)\\,d\\theta=\\frac{\\sigma_a^2}{T_b}\\int_{-\\infty}^{\\infty}p(u)\\,p(u+\\tau)\\,du', 'density $1/T_b$; $u_k=t-kT_b-\\theta$; the $k$ intervals tile the whole line', size=38)
             + st('\\int_{-\\infty}^{\\infty}p(u)\\,p(u+\\tau)\\,du\\ \\longleftrightarrow\\ |P(f)|^2', 'transform of the autocorrelation of a real pulse', size=38)
             + '<div class="f" style="margin-top:18px">' + result('S(f)=\\sigma_a^2\\,\\frac{|P(f)|^2}{T_b}', 44, frag=False) + '</div></div>')
     out.append(slide(EB7, 'The pulse rule', body, st='Derivation · part 1', aside='Derivation added. Learns: the PSD of a random pulse train with uncorrelated symbols. Check: polar NRZ, P = A Tb sinc(fTb), σ² = 1.', k=0.8))
     st.reset()
     body = ('<div class="stage"><p class="lead" style="font-size:34px">If the symbols are correlated, <span class="m">E[a_ja_k]=R_a(k-j)</span> and the pairs <span class="m">j\\ne k</span> stay.</p>'
-            + st('R_s(\\tau)=\\frac{1}{T_b}\\sum_n R_a(n)\\,r_p(\\tau-nT_b),\\quad r_p(\\tau)=\\int p(u)\\,p(u+\\tau)\\,du', 'the same steps, now for every pair at distance n bits', gap=20, size=38)
+            + st('R_s(\\tau)=\\frac{1}{T_b}\\sum_n R_a(n)\\,r_p(\\tau-nT_b),\\quad r_p(\\tau)=\\int p(u)\\,p(u+\\tau)\\,du', 'the same steps, now for every pair at distance $n$ bits', gap=20, size=38)
             + st('r_p(\\tau-nT_b)\\ \\longleftrightarrow\\ |P(f)|^2e^{-j2\\pi nfT_b}', 'a time shift multiplies the transform by a phase', size=38)
             + '<div class="f" style="margin-top:18px">' + result('S(f)=\\frac{|P(f)|^2}{T_b}\\sum_n R_a(n)\\,e^{-j2\\pi nfT_b}', 44, frag=False) + '</div>'
             + '<p class="ann f" style="margin-top:20px">Check: zero-mean, uncorrelated symbols keep only <span class="m">R_a(0)=\\sigma_a^2</span>, which gives part 1 again.</p></div>')
@@ -202,33 +202,33 @@ def build():
 
     st.reset()
     body = ('<div class="stage"><p class="lead" style="font-size:36px">Manchester is polar signalling (<span class="m">\\sigma_a^2=1</span>) with a split pulse: <span class="m">+A</span> on <span class="m">(0,T_b/2)</span>, <span class="m">-A</span> on <span class="m">(T_b/2,T_b)</span>.</p>'
-            + st('P(f)=A\\tfrac{T_b}{2}\\operatorname{sinc}\\!\\big(f\\tfrac{T_b}{2}\\big)\\left[e^{-j\\pi fT_b/2}-e^{-j3\\pi fT_b/2}\\right]', 'two half-bit rectangles centred at T_b/4 and 3T_b/4; time shift multiplies by e^{−j2πf t₀}', gap=22, size=40)
-            + st('\\left|e^{-j\\pi fT_b/2}-e^{-j3\\pi fT_b/2}\\right|=\\left|e^{j\\pi fT_b/2}-e^{-j\\pi fT_b/2}\\right|=2\\left|\\sin\\!\\big(\\tfrac{\\pi fT_b}{2}\\big)\\right|', 'take out e^{−jπfT_b}, which has magnitude 1; Euler', size=40)
-            + st('S(f)=\\frac{|P(f)|^2}{T_b}=\\R{A^2T_b\\operatorname{sinc}^2\\!\\big(\\tfrac{fT_b}{2}\\big)\\sin^2\\!\\big(\\tfrac{\\pi fT_b}{2}\\big)}', '|P|² = A²(T_b²/4) sinc² · 4 sin²', size=40)
+            + st('P(f)=A\\tfrac{T_b}{2}\\operatorname{sinc}\\!\\big(f\\tfrac{T_b}{2}\\big)\\left[e^{-j\\pi fT_b/2}-e^{-j3\\pi fT_b/2}\\right]', 'two half-bit rectangles centred at $T_b/4$ and $3T_b/4$; time shift multiplies by $e^{-j2\\pi ft_0}$', gap=22, size=40)
+            + st('\\left|e^{-j\\pi fT_b/2}-e^{-j3\\pi fT_b/2}\\right|=\\left|e^{j\\pi fT_b/2}-e^{-j\\pi fT_b/2}\\right|=2\\left|\\sin\\!\\big(\\tfrac{\\pi fT_b}{2}\\big)\\right|', 'take out $e^{-j\\pi fT_b}$, which has magnitude 1; Euler', size=40)
+            + st('S(f)=\\frac{|P(f)|^2}{T_b}=\\R{A^2T_b\\operatorname{sinc}^2\\!\\big(\\tfrac{fT_b}{2}\\big)\\sin^2\\!\\big(\\tfrac{\\pi fT_b}{2}\\big)}', '$|P|^2=A^2(T_b^2/4)\\operatorname{sinc}^2\\cdot4\\sin^2$', size=40)
             + '<p class="ann f" style="margin-top:14px">At <span class="m">f=0</span> the sine is zero: Manchester has no DC component.</p></div>')
     out.append(slide(EB7, 'Spectrum of Manchester code', body, st='Derivation', aside='Learns: Manchester PSD from the pulse transform.'))
 
     st.reset()
     body = ('<div class="stage"><p class="lead" style="font-size:36px">Unipolar symbols <span class="m">a_k\\in\\{0,1\\}</span> from independent, equally likely bits have mean ½. Split each into its mean and a polar part: <span class="m">a_k=\\tfrac12+\\tfrac12b_k</span>, <span class="m">b_k=\\pm1</span>.</p>'
             + st('s(t)=\\underbrace{\\tfrac12\\textstyle\\sum_kp(t-kT_b)}_{\\text{periodic}}+\\underbrace{\\tfrac12\\textstyle\\sum_kb_k\\,p(t-kT_b)}_{\\text{polar, }\\sigma^2=1/4}', 'insert the split', gap=22, size=40)
-            + st('\\text{periodic part: lines at }f=\\tfrac{n}{T_b},\\ \\text{weights }|c_n|^2,\\ c_n=\\tfrac{1}{2T_b}P\\!\\left(\\tfrac{n}{T_b}\\right)', 'Fourier series of a pulse train with period T_b', size=40)
-            + st('\\text{polar part: }\\tfrac14\\,\\frac{|P(f)|^2}{T_b}', 'the pulse rule with σ² = 1/4', size=40)
+            + st('\\text{periodic part: lines at }f=\\tfrac{n}{T_b},\\ \\text{weights }|c_n|^2,\\ c_n=\\tfrac{1}{2T_b}P\\!\\left(\\tfrac{n}{T_b}\\right)', 'Fourier series of a pulse train with period $T_b$', size=40)
+            + st('\\text{polar part: }\\tfrac14\\,\\frac{|P(f)|^2}{T_b}', 'the pulse rule with $\\sigma^2=1/4$', size=40)
             + '<p class="ann f" style="margin-top:16px">The two spectra add: the cross terms carry <span class="m">E[b_k]=0</span> and vanish.</p></div>')
     out.append(slide(EB7, 'Spectra of the unipolar codes', body, st='Derivation · part 1', aside='Learns: a nonzero mean adds spectral lines.'))
     st_ = st('\\text{NRZ: }P(n/T_b)=AT_b\\operatorname{sinc}(n)=0\\ (n\\ne0),\\ c_0=\\tfrac A2', 'only the DC line survives', gap=0, size=38)
     body = ('<div class="stage">' + st_
             + '<div class="f">' + result('S_{\\text{U-NRZ}}=\\frac{A^2T_b}{4}\\operatorname{sinc}^2(fT_b)\\left[1+\\frac{\\delta(f)}{T_b}\\right]', 42, 'margin:10px 0 0 70px', frag=False) + '</div>'
-            + st('\\text{RZ: }P=A\\tfrac{T_b}{2}\\operatorname{sinc}\\!\\big(\\tfrac{fT_b}{2}\\big)e^{-j\\pi fT_b/2},\\ \\ |c_n|^2=\\tfrac{A^2}{16}\\operatorname{sinc}^2\\!\\big(\\tfrac n2\\big)', 'half-width pulse; the phase drops out of |P|²; lines at n = 0 and every odd n', gap=24, size=38)
+            + st('\\text{RZ: }P=A\\tfrac{T_b}{2}\\operatorname{sinc}\\!\\big(\\tfrac{fT_b}{2}\\big)e^{-j\\pi fT_b/2},\\ \\ |c_n|^2=\\tfrac{A^2}{16}\\operatorname{sinc}^2\\!\\big(\\tfrac n2\\big)', 'half-width pulse; the phase drops out of $|P|^2$; lines at $n=0$ and every odd $n$', gap=24, size=38)
             + '<div class="f">' + result('S_{\\text{U-RZ}}=\\frac{A^2T_b}{16}\\operatorname{sinc}^2\\!\\big(\\tfrac{fT_b}{2}\\big)\\left[1+\\frac{1}{T_b}\\sum_n\\delta\\!\\big(f-\\tfrac{n}{T_b}\\big)\\right]', 42, 'margin:10px 0 0 70px', frag=False) + '</div>'
             + '<p class="ann f" style="margin-top:14px">The line at <span class="m">f=1/T_b</span> is a clock tone: the receiver can lock its timing to it.</p></div>')
     out.append(slide(EB7, 'Spectra of the unipolar codes', body, st='Derivation · part 2', aside='Learns: unipolar NRZ and RZ spectra; the clock line of RZ.'))
 
     st.reset()
     body = ('<div class="stage"><p class="lead" style="font-size:34px">AMI symbols <span class="m">a_k\\in\\{0,\\pm1\\}</span> are correlated, so use part 2 of the pulse rule, <span class="m">S(f)=\\frac{|P(f)|^2}{T_b}\\sum_n R_a(n)\\,e^{-j2\\pi nfT_b}</span>. Bits are independent and equally likely.</p>'
-            + st('R_a(0)=E[a_k^2]=\\Pr\\{1\\}=\\tfrac12', 'a 1 gives a² = 1, a 0 gives 0', gap=18, size=38)
+            + st('R_a(0)=E[a_k^2]=\\Pr\\{1\\}=\\tfrac12', 'a 1 gives $a^2=1$, a 0 gives 0', gap=18, size=38)
             + st('R_a(\\pm1)=\\Pr\\{1,1\\}\\cdot(-1)=-\\tfrac14', 'two 1s in a row have opposite signs', size=38)
             + st('R_a(\\pm n)=0,\\ n\\ge2', 'the sign depends on how many 1s lie between: an odd and an even count are equally likely', size=38)
-            + st('\\sum_nR_a(n)e^{-j2\\pi nfT_b}=\\tfrac12-\\tfrac12\\cos(2\\pi fT_b)=\\sin^2(\\pi fT_b)', 'e^{jx} + e^{−jx} = 2 cos x; 1 − cos 2x = 2 sin² x', size=38)
+            + st('\\sum_nR_a(n)e^{-j2\\pi nfT_b}=\\tfrac12-\\tfrac12\\cos(2\\pi fT_b)=\\sin^2(\\pi fT_b)', '$e^{jx}+e^{-jx}=2\\cos x$; $1-\\cos2x=2\\sin^2x$', size=38)
             + '<div class="f" style="margin-top:10px">' + result('S_{\\text{AMI}}=\\frac{A^2T_b}{4}\\operatorname{sinc}^2\\!\\big(\\tfrac{fT_b}{2}\\big)\\sin^2(\\pi fT_b)', 36, 'margin-left:70px;padding:12px 36px', frag=False) + '</div></div>')
     out.append(slide(EB7, 'Spectrum of bipolar RZ (AMI)', body, st='Derivation', aside='Learns: correlated symbols shape the spectrum; AMI has no DC.', k=0.86))
 
@@ -241,7 +241,7 @@ def build():
 
     rows = [('unipolar NRZ', 'simple; narrow band', 'DC level; signal droop; long runs of equal bits lose timing'),
             ('polar NRZ', 'simple; no DC line', 'strong low frequencies (droop); no clock; no error check'),
-            ('unipolar RZ', 'simple; clock line at 1/<i>T<sub>b</sub></i>', 'twice the bandwidth of NRZ; DC level'),
+            ('unipolar RZ', 'simple; clock line at $1/T_b$', 'twice the bandwidth of NRZ; DC level'),
             ('bipolar RZ (AMI)', 'no DC; many single errors are detected', 'no clock line; long runs of 0s lose timing'),
             ('Manchester', 'no DC; a transition in every bit', 'twice the bandwidth; no error correction')]
     tr = ''.join(f'<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td></tr>' for a, b, c in rows)
@@ -257,8 +257,8 @@ def build():
     out.append(slide(EB7, 'Signal droop', body, aside='Notes p. 12. Learns: why low-frequency content is a problem on AC-coupled links.'))
 
     # Example 5
-    stmt = ('The pulse <i>m</i>(<i>t</i>) = 8|sinc(<i>t</i> − 2)| on 0 ≤ <i>t</i> ≤ 3.6 s is sampled every 0.6 s. An 8-level uniform quantizer on [0, 8] and natural binary code follow. '
-            'The bits are sent with polar NRZ. Here sinc(<i>x</i>) = sin(π<i>x</i>)/(π<i>x</i>).')
+    stmt = ('The pulse $m(t)=8|\\operatorname{sinc}(t-2)|$ on $0\\le t\\le3.6$ s is sampled every 0.6 s. An 8-level uniform quantizer on $[0,8]$ and natural binary code follow. '
+            'The bits are sent with polar NRZ. Here $\\operatorname{sinc}(x)=\\sin(\\pi x)/(\\pi x)$.')
     qs = [('a', 'Find the samples.', True), ('b', 'Quantize and encode them.', False), ('c', 'Draw the polar NRZ waveform.', False)]
     body = ('<div class="stage"><div style="display:grid;grid-template-columns:1fr 760px;gap:40px;align-items:center"><div>'
             '<p class="lead" style="font-size:36px">The quantizer of Example 5: 8 levels on <span class="m">[0,8]</span>, so <span class="m">\\Delta=1</span>.</p>'
@@ -267,9 +267,9 @@ def build():
     out.append(slide(EB7, 'Sampling, quantizing and line coding a pulse', body, st='Example 5 · the quantizer', aside='Slide 36, notes p. 12. Learns: the input–output staircase and codes used in Example 5.'))
     st.reset()
     sol = (solhead('SOLUTION (a)') + f'<div class="f">{fig_ex5()}</div>'
-           + st('m(0.6)=8\\left|\\frac{\\sin(-1.4\\pi)}{-1.4\\pi}\\right|=8\\cdot\\frac{0.951}{4.398}=1.73', 'one sample worked out; sin(1.4π) = −0.951', gap=4, size=34)
-           + '<table class="tbl f" style="font-size:28px;margin-top:10px"><tr><th><i>t</i> (s)</th><td>0</td><td>0.6</td><td>1.2</td><td>1.8</td><td>2.4</td><td>3.0</td><td>3.6</td></tr>'
-             '<tr><th><i>m</i>(<i>t</i>)</th><td>0</td><td>1.73</td><td>1.87</td><td>7.48</td><td>6.05</td><td>0</td><td>1.51</td></tr></table>')
+           + st('m(0.6)=8\\left|\\frac{\\sin(-1.4\\pi)}{-1.4\\pi}\\right|=8\\cdot\\frac{0.951}{4.398}=1.73', 'one sample worked out; $\\sin(1.4\\pi)=-0.951$', gap=4, size=34)
+           + '<table class="tbl f" style="font-size:28px;margin-top:10px"><tr><th>$t$ (s)</th><td>0</td><td>0.6</td><td>1.2</td><td>1.8</td><td>2.4</td><td>3.0</td><td>3.6</td></tr>'
+             '<tr><th>$m(t)$</th><td>0</td><td>1.73</td><td>1.87</td><td>7.48</td><td>6.05</td><td>0</td><td>1.51</td></tr></table>')
     out.append(example(EB7, 'Sampling, quantizing and line coding a pulse', 'Example 5 · part (a)', 'EXAMPLE', stmt, qs, sol, cols=560, long=True))
     st.reset()
     sol = (solhead('SOLUTION (b)') + '<div style="display:flex;gap:20px;align-items:center"><div>'
@@ -277,13 +277,13 @@ def build():
            + st('k=\\max(\\lceil m\\rceil,1)-1,\\ \\ \\mathbb{Q}=k+0.5', 'cell number; the bottom input 0 joins cell 0', size=38)
            + st('1.73\\to k=2-1=1\\to \\mathbb{Q}=1.5\\to 001', 'example: one sample', size=38)
            + '</div></div>'
-           + '<table class="tbl f" style="font-size:28px;margin-top:6px"><tr><th><i>m</i></th><td>0</td><td>1.73</td><td>1.87</td><td>7.48</td><td>6.05</td><td>0</td><td>1.51</td></tr>'
-             '<tr><th>ℚ</th><td>0.5</td><td>1.5</td><td>1.5</td><td>7.5</td><td>6.5</td><td>0.5</td><td>1.5</td></tr>'
+           + '<table class="tbl f" style="font-size:28px;margin-top:6px"><tr><th>$m$</th><td>0</td><td>1.73</td><td>1.87</td><td>7.48</td><td>6.05</td><td>0</td><td>1.51</td></tr>'
+             '<tr><th>$\\mathbb{Q}$</th><td>0.5</td><td>1.5</td><td>1.5</td><td>7.5</td><td>6.5</td><td>0.5</td><td>1.5</td></tr>'
              '<tr><th>code</th><td>000</td><td>001</td><td>001</td><td>111</td><td>110</td><td>000</td><td>001</td></tr></table>')
     out.append(example(EB7, 'Sampling, quantizing and line coding a pulse', 'Example 5 · part (b)', 'EXAMPLE', stmt, [(a, b, not c) if a != 'c' else (a, b, False) for a, b, c in qs], sol, cols=560, long=True, k=0.84))
     st.reset()
     sol = (solhead('SOLUTION (c)') + st('7\\ \\text{samples}\\times3\\ \\text{bits}=21\\ \\text{bits},\\quad T_b=\\frac{T_s}{3}=\\frac{0.6}{3}=0.2\\ \\text{s}', 'three bits must fit in each sampling period', gap=0, size=38)
-           + st('1\\to+1,\\quad 0\\to-1', 'polar NRZ rule, A = 1', size=38)
+           + st('1\\to+1,\\quad 0\\to-1', 'polar NRZ rule, $A=1$', size=38)
            + f'<div class="f" style="margin-top:14px">{fig_ex5_nrz()}</div>')
     out.append(example(EB7, 'Sampling, quantizing and line coding a pulse', 'Example 5 · part (c)', 'EXAMPLE', stmt, [(a, b, a == 'c') for a, b, c in qs], sol, cols=480, long=True))
 
@@ -291,26 +291,26 @@ def build():
     bits2 = [1, 0, 1, 1, 0, 0, 0, 1]
     sol = (solhead() + f'<div class="f">{fig_codes(bits2, codes=[("bipolar RZ (AMI)", "ami"), ("Manchester", "man")], w=1000, rowh=170, scale=0.9)}</div>'
            + st('\\text{AMI: }\\big[(+A)+(-A)+(+A)+(-A)\\big]\\tfrac{T_b}{2}=0', 'four half-bit pulses of alternating sign: their areas cancel', gap=4, size=38)
-           + st('\\text{Manchester: }(+A)\\tfrac{T_b}{2}+(-A)\\tfrac{T_b}{2}=0', 'in every bit, so in all 8 bits; average = area / 8T_b = 0', size=38))
+           + st('\\text{Manchester: }(+A)\\tfrac{T_b}{2}+(-A)\\tfrac{T_b}{2}=0', 'in every bit, so in all 8 bits; $\\text{average}=\\text{area}/8T_b=0$', size=38))
     out.append(example(EB7, 'AMI and Manchester waveforms', 'Extra example', 'EXTRA EXAMPLE',
                        'Send the bits 1 0 1 1 0 0 0 1.',
                        [('a', 'Draw the AMI and the Manchester waveforms.', True), ('b', 'Show that both have zero average over the 8 bits.', True)], sol, k=0.93))
 
     st.reset()
     sol = (solhead() + st('T_b=\\frac{1}{R_b}=1\\ \\mu\\text{s}', 'bit time', gap=0, size=40)
-           + st('\\operatorname{sinc}^2(fT_b)=0\\ \\text{at}\\ f=\\tfrac{1}{T_b}\\ \\Rightarrow\\ \\text{NRZ: }\\R{1\\ \\text{MHz}}', 'first zero of sinc² for the full-width pulse', size=40)
+           + st('\\operatorname{sinc}^2(fT_b)=0\\ \\text{at}\\ f=\\tfrac{1}{T_b}\\ \\Rightarrow\\ \\text{NRZ: }\\R{1\\ \\text{MHz}}', 'first zero of $\\operatorname{sinc}^2$ for the full-width pulse', size=40)
            + st('\\operatorname{sinc}^2\\!\\big(\\tfrac{fT_b}{2}\\big)=0\\ \\text{at}\\ f=\\tfrac{2}{T_b}\\ \\Rightarrow\\ \\R{2\\ \\text{MHz}}', 'unipolar RZ and Manchester: the half-width pulse puts the first zero twice as far out', size=40)
-           + st('\\sin^2(\\pi fT_b)=0\\ \\text{at}\\ f=\\tfrac{1}{T_b}\\ \\Rightarrow\\ \\text{AMI: }\\R{1\\ \\text{MHz}}', 'AMI\'s extra factor zeroes it already at 1/T_b', size=40)
-           + '<p class="ann f" style="margin-top:12px">Check at <i>f</i> = 0: the AMI and Manchester formulas give 0, which matches their zero average.</p>')
+           + st('\\sin^2(\\pi fT_b)=0\\ \\text{at}\\ f=\\tfrac{1}{T_b}\\ \\Rightarrow\\ \\text{AMI: }\\R{1\\ \\text{MHz}}', 'AMI\'s extra factor zeroes it already at $1/T_b$', size=40)
+           + '<p class="ann f" style="margin-top:12px">Check at $f=0$: the AMI and Manchester formulas give 0, which matches their zero average.</p>')
     out.append(example(EB7, 'Bandwidth of the line codes', 'Extra example', 'EXTRA EXAMPLE',
-                       'Bits are sent at <i>R<sub>b</sub></i> = 1 Mb/s. Take the bandwidth to be the first zero of the PSD above <i>f</i> = 0.',
+                       'Bits are sent at $R_b=1$ Mb/s. Take the bandwidth to be the first zero of the PSD above $f=0$.',
                        [('a', 'Find this bandwidth for each of the five codes.', True)], sol, k=0.9))
 
     out.append(summary_slide(EB7, 'Line codes', [
         ('Pulse rule (zero-mean, uncorrelated symbols)', M('S(f)=\\sigma_a^2\\,\\frac{|P(f)|^2}{T_b}', 42)),
         ('Polar NRZ', M('A^2T_b\\operatorname{sinc}^2(fT_b)', 42)),
         ('Manchester', M('A^2T_b\\operatorname{sinc}^2\\!\\big(\\tfrac{fT_b}{2}\\big)\\sin^2\\!\\big(\\tfrac{\\pi fT_b}{2}\\big)', 38)),
-        ('No DC', '<p class="lead" style="font-size:34px">AMI and Manchester: zero PSD at <i>f</i> = 0, much less droop.</p>')],
+        ('No DC', '<p class="lead" style="font-size:34px">AMI and Manchester: zero PSD at $f=0$, much less droop.</p>')],
         'apply the pulse rule to AMI or the unipolar codes; their symbols are correlated or have a nonzero mean.'))
 
     # ---------------- Section 8
@@ -324,30 +324,30 @@ def build():
     st.reset()
     body = ('<div class="stage"><p class="lead" style="font-size:36px">Each pixel is rounded on its own, with a uniform midrise rule on <span class="m">[x_{\\min},x_{\\max})</span>. Its cells are closed on the left, <span class="m">[x_{\\min}+kq,\\,x_{\\min}+(k+1)q)</span>:</p>'
             + result('\\mathbb{Q}(x)=\\left\\lfloor\\frac{x-x_{\\min}}{q}\\right\\rfloor q+\\frac q2+x_{\\min},\\qquad q=\\frac{x_{\\max}-x_{\\min}}{L}', 44, 'margin:20px 0', frag=False)
-            + st('x_{\\min}=0,\\ x_{\\max}=256,\\ L=4:\\ q=64', 'x_max = 256 is one past the brightest value 255: the values 0 … 255 fill [0, 256)', gap=10, size=40)
+            + st('x_{\\min}=0,\\ x_{\\max}=256,\\ L=4:\\ q=64', '$x_{\\max}=256$ is one past the brightest value 255: the values 0 … 255 fill $[0,256)$', gap=10, size=40)
             + st('\\mathbb{Q}(200)=\\lfloor200/64\\rfloor\\cdot64+32=3\\cdot64+32=\\R{224}', 'cell 3 of 0 … 3', size=40)
-            + st('512\\times512\\times2=524\\,288\\ \\text{bits}\\ \\ \\text{vs}\\ \\ 512\\times512\\times8=2\\,097\\,152', 'storage for a 512 × 512 image: 2 bits instead of 8 per pixel', size=40)
+            + st('512\\times512\\times2=524\\,288\\ \\text{bits}\\ \\ \\text{vs}\\ \\ 512\\times512\\times8=2\\,097\\,152', 'storage for a $512\\times512$ image: 2 bits instead of 8 per pixel', size=40)
             + '<p class="ann f" style="margin-top:12px">Pixel-by-pixel rounding is scalar quantization; quantizing blocks of pixels together is vector quantization. Coarse quantization is lossy compression; JPEG, for example, quantizes transform coefficients of pixel blocks.</p></div>')
     out.append(slide(EB8, 'The pixel quantizer', body, aside='Notes p. 12 (formula only in the notes). Learns: the pixel quantizer as a shifted midrise quantizer; storage saving.', k=0.92))
 
     st.reset()
-    sol = (solhead() + st('q=\\frac{255-0}{4}=63.75', 'with x_max = 255', gap=0, size=40)
+    sol = (solhead() + st('q=\\frac{255-0}{4}=63.75', 'with $x_{\\max}=255$', gap=0, size=40)
            + st('\\left\\lfloor\\frac{255}{63.75}\\right\\rfloor=\\lfloor4\\rfloor=4', 'the brightest pixel falls in cell 4, but cells are 0 … 3', size=40)
            + st('\\mathbb{Q}(255)=4(63.75)+31.9=286.9>255', 'outside the range', size=40)
-           + st('k=\\min\\!\\left(\\left\\lfloor\\tfrac{x-x_{\\min}}{q}\\right\\rfloor,\\,L-1\\right)\\ \\Rightarrow\\ \\mathbb{Q}(255)=\\R{223.1}', 'fix: clip the cell number to L − 1', size=40))
+           + st('k=\\min\\!\\left(\\left\\lfloor\\tfrac{x-x_{\\min}}{q}\\right\\rfloor,\\,L-1\\right)\\ \\Rightarrow\\ \\mathbb{Q}(255)=\\R{223.1}', 'fix: clip the cell number to $L-1$', size=40))
     out.append(example(EB8, 'The top pixel value', 'Extra example · limit case', 'EXTRA EXAMPLE',
-                       'Quantize an 8-bit image to <i>L</i> = 4 levels with <i>x</i><sub>min</sub> = 0 and <i>x</i><sub>max</sub> = 255.',
-                       [('a', 'Apply the formula to the brightest pixel, <i>x</i> = 255.', True), ('b', 'What goes wrong, and how is it fixed?', True)], sol))
+                       'Quantize an 8-bit image to $L=4$ levels with $x_{\\min}=0$ and $x_{\\max}=255$.',
+                       [('a', 'Apply the formula to the brightest pixel, $x=255$.', True), ('b', 'What goes wrong, and how is it fixed?', True)], sol))
 
     st.reset()
-    sol = (solhead() + st('L=2^3=8,\\quad q=\\frac{256-0}{8}=\\R{32}', 'x_min = 0, x_max = 256', gap=0)
+    sol = (solhead() + st('L=2^3=8,\\quad q=\\frac{256-0}{8}=\\R{32}', '$x_{\\min}=0$, $x_{\\max}=256$', gap=0)
            + st('512\\times512\\times3=\\R{786\\,432\\ \\text{bits}}', 'three bits for each of the 262 144 pixels')
            + st('\\mathbb{Q}(100)=\\lfloor100/32\\rfloor\\cdot32+16=3\\cdot32+16=112', 'cell 3 of 0 … 7')
            + st('|x-\\mathbb{Q}(x)|\\le\\frac q2=\\R{16}', 'the level sits at the centre of a cell of width 32')
            + '<p class="ann f" style="margin-top:16px">3 bits instead of 8 save 62.5% of the storage; the error can reach 16 grey values.</p>')
     out.append(example(EB8, 'Three bits per pixel', 'Extra example', 'EXTRA EXAMPLE',
-                       'A 512 × 512 grey-scale image with values 0 … 255 is stored with 3 bits per pixel.',
-                       [('a', 'Find the number of levels and the step <i>q</i>.', True), ('b', 'Find the storage in bits.', True), ('c', 'Quantize the pixel 100 and bound the error.', True)], sol))
+                       'A $512\\times512$ grey-scale image with values 0 … 255 is stored with 3 bits per pixel.',
+                       [('a', 'Find the number of levels and the step $q$.', True), ('b', 'Find the storage in bits.', True), ('c', 'Quantize the pixel 100 and bound the error.', True)], sol))
 
     out.append(summary_slide(EB8, 'Image quantization', [
         ('Pixel quantizer', M('\\mathbb{Q}(x)=x_{\\min}+q\\big(\\min(\\lfloor (x-x_{\\min})/q\\rfloor,L-1)+\\tfrac12\\big)', 30)),
@@ -358,7 +358,7 @@ def build():
 
     out.append(summary_slide('Chapter Summary', 'The transition from analog to digital', [
         ('Sampling', M('\\begin{aligned}&f_s\\ge2W\\\\ &g(t)=\\sum_n g\\!\\left(\\tfrac{n}{2W}\\right)\\operatorname{sinc}(2Wt-n)\\ \\ (f_s=2W)\\end{aligned}', 28)),
-        ('Uniform quantization (small Δ)', M('\\text{SQNR}_{\\text{dB}}\\approx10\\log_{10}\\frac{3P_M}{m_{\\max}^2}+6.02R', 38)),
+        ('Uniform quantization (small $\\Delta$)', M('\\text{SQNR}_{\\text{dB}}\\approx10\\log_{10}\\frac{3P_M}{m_{\\max}^2}+6.02R', 38)),
         ('Companding, 8 bits, large inputs', M('10\\log_{10}\\frac{3L^2}{\\ln^2(1+\\mu)}\\approx38\\ \\text{dB}', 38)),
         ('PCM; line codes (zero-mean, uncorrelated symbols)', M('R_b=Rf_s,\\quad S(f)=\\frac{\\sigma_a^2|P(f)|^2}{T_b}', 32))],
         'treat sampling as the lossy step; sampling at <span class="m">f_s\\ge2W</span> loses nothing, quantizing loses a little.'))

@@ -9,12 +9,12 @@
  <div class="stage">
   <table class="tbl" style="font-size:30px">
    <tr><th>method</th><th>SER using symbol SNR</th><th>SER using bit SNR</th></tr>
-   <tr><td><b>M-PSK</b><br><span style="font-size:22px">M ≥ 3, approx.</span></td><td><span class="m">2Q\Big(\sqrt{\tfrac{2E_s}{N_0}}\sin\tfrac{\pi}{M}\Big)</span></td><td><span class="m">2Q\Big(\sqrt{\tfrac{2\log_2M\,E_b}{N_0}}\sin\tfrac{\pi}{M}\Big)</span></td></tr>
+   <tr><td><b>M-PSK</b><br><span style="font-size:22px"><span class="m">M\ge3</span>, approx.</span></td><td><span class="m">2Q\Big(\sqrt{\tfrac{2E_s}{N_0}}\sin\tfrac{\pi}{M}\Big)</span></td><td><span class="m">2Q\Big(\sqrt{\tfrac{2\log_2M\,E_b}{N_0}}\sin\tfrac{\pi}{M}\Big)</span></td></tr>
    <tr><td><b>M-FSK</b><br><span style="font-size:22px">union bound</span></td><td><span class="m">(M-1)\,Q\Big(\sqrt{\tfrac{E_s}{N_0}}\Big)</span></td><td><span class="m">(M-1)\,Q\Big(\sqrt{\tfrac{\log_2M\,E_b}{N_0}}\Big)</span></td></tr>
    <tr><td><b>M-ASK</b><br><span style="font-size:22px">exact</span></td><td><span class="m">\tfrac{2(M-1)}{M}Q\Big(\sqrt{\tfrac{6E_{s,\mathrm{av}}}{(M^2-1)N_0}}\Big)</span></td><td><span class="m">\tfrac{2(M-1)}{M}Q\Big(\sqrt{\tfrac{6\log_2M\,E_{b,\mathrm{av}}}{(M^2-1)N_0}}\Big)</span></td></tr>
    <tr><td><b>M-QAM</b><br><span style="font-size:22px">approx.</span></td><td><span class="m">\tfrac{4(\sqrt M-1)}{\sqrt M}Q\Big(\sqrt{\tfrac{3E_{s,\mathrm{av}}}{(M-1)N_0}}\Big)</span></td><td><span class="m">\tfrac{4(\sqrt M-1)}{\sqrt M}Q\Big(\sqrt{\tfrac{3\log_2M\,E_{b,\mathrm{av}}}{(M-1)N_0}}\Big)</span></td></tr>
   </table>
-  <p class="ann f" style="margin-top:20px;font-size:32px">Every row has the same shape: (average neighbour count) × Q(√(d²<sub>min</sub>/(2N₀))). Only the geometry changes. BPSK is exactly Q(√(2E<sub>b</sub>/N₀)).</p>
+  <p class="ann f" style="margin-top:20px;font-size:32px">Every row has the same shape: <span class="m">(\text{average neighbour count})\times Q\big(\sqrt{d_{\min}^2/(2N_0)}\big)</span>. Only the geometry changes. BPSK is exactly <span class="m">Q\big(\sqrt{2E_b/N_0}\big)</span>.</p>
  </div>
  <aside>Summary table of the symbol error probabilities, per symbol and per bit.</aside>
 </section>
@@ -24,10 +24,10 @@
  <div class="stage">
   <svg data-fig="cmp3" width="1640" height="470" viewBox="0 0 1640 470" aria-label="Three panels for M = 4, 16 and 64 comparing M-PSK, M-ASK and M-QAM error curves; QAM is leftmost, ASK rightmost"></svg>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:6px">
-   <p class="lead f" style="font-size:30px">E<sub>b,av</sub>/N₀ for P<sub>e</sub> = 10⁻⁵ at M = 16: QAM 14.0 dB, PSK 18.1 dB, ASK 23.1 dB.</p>
-   <p class="lead f" style="font-size:30px">Of these three, M-QAM needs the least SNR per bit. At M = 4, QAM and PSK coincide.</p>
+   <p class="lead f" style="font-size:30px"><span class="m">E_{b,\mathrm{av}}/N_0</span> for <span class="m">P_e=10^{-5}</span> at <span class="m">M=16</span>: QAM 14.0 dB, PSK 18.1 dB, ASK 23.1 dB.</p>
+   <p class="lead f" style="font-size:30px">Of these three, M-QAM needs the least SNR per bit. At <span class="m">M=4</span>, QAM and PSK coincide.</p>
   </div>
-  <p class="ann f" style="margin-top:8px">M-FSK needs even less (7.7 dB at M = 16), but pays in bandwidth: next slide.</p>
+  <p class="ann f" style="margin-top:8px">M-FSK needs even less (7.7 dB at <span class="m">M=16</span>), but pays in bandwidth: next slide.</p>
  </div>
  <aside>Comparison of M-PSK, M-ASK and M-QAM at M = 4, 16 and 64. Required values computed from the formulas.</aside>
 </section>
@@ -38,11 +38,11 @@
   <p class="lead" style="font-size:34px"><span class="term">Bandwidth efficiency</span> is the bit rate carried per hertz of bandwidth:</p>
   <div class="result M f" style="font-size:44px;margin:16px auto 22px">\rho=\frac{R_b}{B}\ \ \text{bit/s/Hz},\qquad R_b=\frac{\log_2M}{T_s}</div>
   <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px">
-   <div class="card f"><h3>M-PSK, M-ASK, M-QAM</h3><div class="M" style="font-size:34px;margin:0">B\approx\tfrac{1}{T_s}\Rightarrow\rho=\log_2M</div><p class="ann" style="margin-top:6px">convention: B ≈ 1/T<sub>s</sub> for pulses of length T<sub>s</sub> on a carrier (the null-to-null width is 2/T<sub>s</sub>); ρ grows with M</p></div>
-   <div class="card f"><h3>M-FSK</h3><div class="M" style="font-size:34px;margin:0">B\approx\tfrac{M}{2T_s}\Rightarrow\rho=\tfrac{2\log_2M}{M}</div><p class="ann" style="margin-top:6px">M tones spaced 1/(2T<sub>s</sub>); ρ = 1 at M = 2 and 4, then falls with M</p></div>
+   <div class="card f"><h3>M-PSK, M-ASK, M-QAM</h3><div class="M" style="font-size:34px;margin:0">B\approx\tfrac{1}{T_s}\Rightarrow\rho=\log_2M</div><p class="ann" style="margin-top:6px">convention: <span class="m">B\approx1/T_s</span> for pulses of length <span class="m">T_s</span> on a carrier (the null-to-null width is <span class="m">2/T_s</span>); <span class="m">\rho</span> grows with <span class="m">M</span></p></div>
+   <div class="card f"><h3>M-FSK</h3><div class="M" style="font-size:34px;margin:0">B\approx\tfrac{M}{2T_s}\Rightarrow\rho=\tfrac{2\log_2M}{M}</div><p class="ann" style="margin-top:6px"><span class="m">M</span> tones spaced <span class="m">1/(2T_s)</span>; <span class="m">\rho=1</span> at <span class="m">M=2</span> and 4, then falls with <span class="m">M</span></p></div>
    <div class="card f"><h3>M-PAM (baseband)</h3><div class="M" style="font-size:34px;margin:0">B\approx\tfrac{1}{2T_s}\Rightarrow\rho=2\log_2M</div><p class="ann" style="margin-top:6px">no carrier: half the bandwidth of the bandpass case</p></div>
   </div>
-  <p class="ann f" style="margin-top:18px">M = 16: ρ = 4 for 16-PSK and 16-QAM, but ρ = 0.5 for 16-FSK.</p>
+  <p class="ann f" style="margin-top:18px"><span class="m">M=16</span>: <span class="m">\rho=4</span> for 16-PSK and 16-QAM, but <span class="m">\rho=0.5</span> for 16-FSK.</p>
  </div>
  <aside>Bandwidth efficiency of the M-ary schemes.</aside>
 </section>
@@ -53,10 +53,10 @@
   <div style="display:grid;grid-template-columns:1080px 1fr;gap:40px;align-items:center">
    <svg data-fig="tradeoff" width="1080" height="560" viewBox="0 0 1080 560" aria-label="Bandwidth efficiency against the Eb/N0 needed for an error probability of 1e-5: PSK and QAM points climb to the upper right as M grows, FSK points move to the lower left"></svg>
    <div>
-    <p class="lead f" style="font-size:31px">PSK and QAM: a larger M buys bits per hertz and costs energy (up and to the right).</p>
-    <p class="lead f" style="font-size:31px;margin-top:18px">FSK: beyond M = 4, a larger M saves energy and costs bandwidth (down and to the left); M = 2 and 4 share ρ = 1.</p>
-    <p class="ann f" style="margin-top:18px">QAM sits above PSK: the same ρ for less energy once M ≥ 16</p>
-    <p class="ann f" style="margin-top:12px">numbers beside the points are M; QPSK and 4-QAM share one point</p>
+    <p class="lead f" style="font-size:31px">PSK and QAM: a larger <span class="m">M</span> buys bits per hertz and costs energy (up and to the right).</p>
+    <p class="lead f" style="font-size:31px;margin-top:18px">FSK: beyond <span class="m">M=4</span>, a larger <span class="m">M</span> saves energy and costs bandwidth (down and to the left); <span class="m">M=2</span> and 4 share <span class="m">\rho=1</span>.</p>
+    <p class="ann f" style="margin-top:18px">QAM sits above PSK: the same <span class="m">\rho</span> for less energy once <span class="m">M\ge16</span></p>
+    <p class="ann f" style="margin-top:12px">numbers beside the points are <span class="m">M</span>; QPSK and 4-QAM share one point</p>
    </div>
   </div>
  </div>
@@ -67,13 +67,13 @@
  <div class="hd" data-s="Comparison" data-t="Symbol errors and bit errors"></div>
  <div class="stage">
   <ul class="b" style="font-size:34px">
-   <li>The <span class="term">symbol error rate</span> (SER) is P<sub>e</sub>. A symbol error is not one bit error: a wrong symbol can carry 1 to k = log₂M wrong bits.</li>
+   <li>The <span class="term">symbol error rate</span> (SER) is <span class="m">P_e</span>. A symbol error is not one bit error: a wrong symbol can carry 1 to <span class="m">k=\log_2M</span> wrong bits.</li>
    <li class="f">The <span class="term">bit error rate</span> (BER) weighs each wrong decision by the fraction of its bits that are wrong:</li>
   </ul>
   <div class="result M f" style="font-size:44px;margin:14px auto 18px">P_b=\sum_{i=1}^{M}P(\bar{s}_i)\sum_{j\neq i}\frac{n_{ij}}{\log_2M}\,P(\bar{r}\in R_j\,|\,\bar{s}_i)</div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">
-   <div class="tile f"><p class="lead" style="font-size:30px">n<sub>ij</sub>: number of bits in which the labels of s<sub>i</sub> and s<sub>j</sub> differ</p></div>
-   <div class="tile f"><p class="lead" style="font-size:30px">P(r ∈ R<sub>j</sub> | s<sub>i</sub>): probability that s<sub>i</sub> sent is decided as s<sub>j</sub></p></div>
+   <div class="tile f"><p class="lead" style="font-size:30px"><span class="m">n_{ij}</span>: number of bits in which the labels of <span class="m">s_i</span> and <span class="m">s_j</span> differ</p></div>
+   <div class="tile f"><p class="lead" style="font-size:30px"><span class="m">P(\bar r\in R_j\,|\,\bar s_i)</span>: probability that <span class="m">s_i</span> sent is decided as <span class="m">s_j</span></p></div>
   </div>
  </div>
  <aside>Symbol error rate (SER) and bit error rate (BER); the exact BER expression.</aside>
@@ -85,8 +85,8 @@
   <p class="lead" style="font-size:32px"><span class="term">Gray coding</span> labels the points so that neighbours differ in exactly one bit.</p>
   <div class="nstep f" style="margin-top:16px"><span class="n">1</span><div><div class="M" style="font-size:36px;margin:0">j\neq i:\ P(\bar{r}\in R_j|\bar{s}_i)\approx0\ \text{unless } \bar{s}_j \text{ is a nearest neighbour of } \bar{s}_i</div><p class="ann" style="margin-top:4px">at high SNR almost every error goes to a neighbour</p></div></div>
   <div class="nstep f" style="margin-top:14px"><span class="n">2</span><div><div class="M" style="font-size:36px;margin:0">n_{ij}=1 \text{ for neighbours}\ \Rightarrow\ P_b\approx\frac{1}{\log_2M}\sum_i P(\bar{s}_i)\,P(e|\bar{s}_i)=\R{\frac{P_e}{\log_2M}}</div><p class="ann" style="margin-top:4px">Gray labels; holds for PSK, ASK and QAM at high SNR</p></div></div>
-  <div class="nstep f" style="margin-top:14px"><span class="n">3</span><div><div class="M" style="font-size:36px;margin:0">\text{orthogonal M-FSK: } P_b=\frac{M/2}{M-1}\,P_e</div><p class="ann" style="margin-top:4px">all M − 1 wrong symbols are equally likely; in each bit position M/2 of the M labels differ from the sent one</p></div></div>
-  <p class="ann f" style="margin-top:14px;color:#C8102E">Common error: dividing an M-FSK symbol error rate by log₂M. In orthogonal FSK with M &gt; 2 every other signal is a nearest neighbour, and no labelling gives them all one-bit differences.</p>
+  <div class="nstep f" style="margin-top:14px"><span class="n">3</span><div><div class="M" style="font-size:36px;margin:0">\text{orthogonal M-FSK: } P_b=\frac{M/2}{M-1}\,P_e</div><p class="ann" style="margin-top:4px">all <span class="m">M-1</span> wrong symbols are equally likely; in each bit position <span class="m">M/2</span> of the <span class="m">M</span> labels differ from the sent one</p></div></div>
+  <p class="ann f" style="margin-top:14px;color:#C8102E">Common error: dividing an M-FSK symbol error rate by <span class="m">\log_2M</span>. In orthogonal FSK with <span class="m">M&gt;2</span> every other signal is a nearest neighbour, and no labelling gives them all one-bit differences.</p>
  </div>
  <aside>Bit error rate with Gray labels, and the orthogonal case.</aside>
 </section>
@@ -98,14 +98,14 @@
    <div class="ph"><p class="gt">EXTRA EXAMPLE</p></div>
    <p class="gx">Use the results of this chapter.</p>
    <p class="q on"><b>(a)</b> Find the BER of Gray-coded QPSK and compare with BPSK.</p>
-   <p class="q on"><b>(b)</b> Gray-coded 16-QAM at E<sub>b,av</sub>/N₀ = 10 dB has P<sub>e</sub> = 7.0 × 10⁻³. Find the BER.</p>
-   <p class="q on"><b>(c)</b> 4-FSK at E<sub>b</sub>/N₀ = 8 dB has P<sub>e</sub> ≈ 5.7 × 10⁻⁴ (union bound). Find the BER.</p>
+   <p class="q on"><b>(b)</b> Gray-coded 16-QAM at <span class="m">E_{b,\mathrm{av}}/N_0=10</span> dB has <span class="m">P_e=7.0\times10^{-3}</span>. Find the BER.</p>
+   <p class="q on"><b>(c)</b> 4-FSK at <span class="m">E_b/N_0=8</span> dB has <span class="m">P_e\approx5.7\times10^{-4}</span> (union bound). Find the BER.</p>
   </div>
   <div class="solv">
    <div class="srow"><p>SOLUTION</p></div>
-   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:36px;margin:0">P_b=Q\Big(\sqrt{\tfrac{2E_b}{N_0}}\Big)\ \text{exactly}</div><p class="ann" style="margin-top:4px">Gray QPSK is two independent BPSK decisions, one per bit, each with energy E<sub>b</sub>: the BPSK bit error rate at twice the bits per symbol</p></div></div>
-   <div class="nstep f" style="margin-top:16px"><span class="n">2</span><div><div class="M" style="font-size:36px;margin:0">P_b\approx\frac{7.0\times10^{-3}}{4}=\R{1.75\times10^{-3}}</div><p class="ann" style="margin-top:4px">Gray labels, log₂16 = 4</p></div></div>
-   <div class="nstep f" style="margin-top:16px"><span class="n">3</span><div><div class="M" style="font-size:36px;margin:0">P_b\approx\frac{2}{3}\times5.7\times10^{-4}=\R{3.8\times10^{-4}}</div><p class="ann" style="margin-top:4px">orthogonal rule (M/2)/(M − 1) = 2/3, not 1/2</p></div></div>
+   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:36px;margin:0">P_b=Q\Big(\sqrt{\tfrac{2E_b}{N_0}}\Big)\ \text{exactly}</div><p class="ann" style="margin-top:4px">Gray QPSK is two independent BPSK decisions, one per bit, each with energy <span class="m">E_b</span>: the BPSK bit error rate at twice the bits per symbol</p></div></div>
+   <div class="nstep f" style="margin-top:16px"><span class="n">2</span><div><div class="M" style="font-size:36px;margin:0">P_b\approx\frac{7.0\times10^{-3}}{4}=\R{1.75\times10^{-3}}</div><p class="ann" style="margin-top:4px">Gray labels, <span class="m">\log_216=4</span></p></div></div>
+   <div class="nstep f" style="margin-top:16px"><span class="n">3</span><div><div class="M" style="font-size:36px;margin:0">P_b\approx\frac{2}{3}\times5.7\times10^{-4}=\R{3.8\times10^{-4}}</div><p class="ann" style="margin-top:4px">orthogonal rule <span class="m">(M/2)/(M-1)=2/3</span>, not 1/2</p></div></div>
   </div>
  </div>
  <aside>Extra example, added.</aside>
@@ -116,7 +116,7 @@
  <div class="stage" style="justify-content:flex-start">
   <div style="display:grid;grid-template-columns:1000px 1fr;gap:40px;align-items:start">
    <div style="display:grid;grid-template-columns:150px 270px 270px 270px;gap:2px 12px;align-items:center">
-   <p class="ann" style="font-size:26px"></p><p class="ann" style="font-size:28px;text-align:center">E<sub>s</sub>/N₀ = 5 dB</p><p class="ann" style="font-size:28px;text-align:center">10 dB</p><p class="ann" style="font-size:28px;text-align:center">15 dB</p>
+   <p class="ann" style="font-size:26px"></p><p class="ann" style="font-size:28px;text-align:center"><span class="m">E_s/N_0=5</span> dB</p><p class="ann" style="font-size:28px;text-align:center">10 dB</p><p class="ann" style="font-size:28px;text-align:center">15 dB</p>
    <p class="lead" style="font-size:30px;font-weight:700;color:#1C2A5E;align-self:center">QPSK</p>
    <svg data-fig="sim" data-k="psk" data-m="4" data-s="5" width="360" height="290" viewBox="0 0 360 290" style="width:270px;height:218px" aria-label="Received QPSK points at 5 dB per symbol scattered around the constellation"></svg>
    <svg data-fig="sim" data-k="psk" data-m="4" data-s="10" width="360" height="290" viewBox="0 0 360 290" style="width:270px;height:218px" aria-label="Received QPSK points at 10 dB per symbol scattered around the constellation"></svg>
@@ -131,10 +131,10 @@
    <svg data-fig="sim" data-k="psk" data-m="16" data-s="15" width="360" height="290" viewBox="0 0 360 290" style="width:270px;height:218px" aria-label="Received 16-PSK points at 15 dB per symbol scattered around the constellation"></svg>
    </div>
    <div style="margin-top:40px">
-    <p class="ann" style="margin-bottom:22px">Monte Carlo simulation with minimum-distance decisions: 20 000 symbols per panel, up to 400 of them drawn. Red: sent points; axes ψ₁ to the right, ψ₂ up, each panel scaled to its cloud.</p>
-    <p class="lead f" style="font-size:31px">Down a column (fixed SNR): larger M, points closer together, more symbol errors.</p>
-    <p class="lead f" style="font-size:31px;margin-top:22px">Along a row (fixed M): higher SNR, tighter clouds, fewer errors.</p>
-    <p class="ann f" style="margin-top:22px">the theory values use the nearest-neighbour approximation, and for QPSK the exact 2q − q², q = Q(√(E<sub>s</sub>/N₀))</p>
+    <p class="ann" style="margin-bottom:22px">Monte Carlo simulation with minimum-distance decisions: 20 000 symbols per panel, up to 400 of them drawn. Red: sent points; axes <span class="m">\psi_1</span> to the right, <span class="m">\psi_2</span> up, each panel scaled to its cloud.</p>
+    <p class="lead f" style="font-size:31px">Down a column (fixed SNR): larger <span class="m">M</span>, points closer together, more symbol errors.</p>
+    <p class="lead f" style="font-size:31px;margin-top:22px">Along a row (fixed <span class="m">M</span>): higher SNR, tighter clouds, fewer errors.</p>
+    <p class="ann f" style="margin-top:22px">the theory values use the nearest-neighbour approximation, and for QPSK the exact <span class="m">2q-q^2</span>, <span class="m">q=Q\big(\sqrt{E_s/N_0}\big)</span></p>
    </div>
   </div>
  </div>
@@ -146,7 +146,7 @@
  <div class="stage" style="justify-content:flex-start">
   <div style="display:grid;grid-template-columns:1000px 1fr;gap:40px;align-items:start">
    <div style="display:grid;grid-template-columns:150px 270px 270px 270px;gap:2px 12px;align-items:center">
-   <p class="ann" style="font-size:26px"></p><p class="ann" style="font-size:28px;text-align:center">E<sub>b,av</sub>/N₀ = 5 dB</p><p class="ann" style="font-size:28px;text-align:center">10 dB</p><p class="ann" style="font-size:28px;text-align:center">15 dB</p>
+   <p class="ann" style="font-size:26px"></p><p class="ann" style="font-size:28px;text-align:center"><span class="m">E_{b,\mathrm{av}}/N_0=5</span> dB</p><p class="ann" style="font-size:28px;text-align:center">10 dB</p><p class="ann" style="font-size:28px;text-align:center">15 dB</p>
    <p class="lead" style="font-size:30px;font-weight:700;color:#1C2A5E;align-self:center">4-QAM</p>
    <svg data-fig="sim" data-k="qam" data-m="4" data-s="5" width="360" height="290" viewBox="0 0 360 290" style="width:270px;height:218px" aria-label="Received 4-QAM points at 5 dB of average energy per bit scattered around the constellation"></svg>
    <svg data-fig="sim" data-k="qam" data-m="4" data-s="10" width="360" height="290" viewBox="0 0 360 290" style="width:270px;height:218px" aria-label="Received 4-QAM points at 10 dB of average energy per bit scattered around the constellation"></svg>
@@ -161,10 +161,10 @@
    <svg data-fig="sim" data-k="qam" data-m="64" data-s="15" width="360" height="290" viewBox="0 0 360 290" style="width:270px;height:218px" aria-label="Received 64-QAM points at 15 dB of average energy per bit scattered around the constellation"></svg>
    </div>
    <div style="margin-top:40px">
-    <p class="ann" style="margin-bottom:22px">Monte Carlo simulation with minimum-distance decisions: 20 000 symbols per panel, up to 400 of them drawn. Red: sent points; axes ψ₁ to the right, ψ₂ up, each panel scaled to its cloud.</p>
-    <p class="lead f" style="font-size:31px">Down a column (fixed SNR per bit): larger M, points closer together relative to the noise, more symbol errors.</p>
-    <p class="lead f" style="font-size:31px;margin-top:22px">Along a row (fixed M): higher SNR, tighter clouds, fewer errors.</p>
-    <p class="ann f" style="margin-top:22px">SNR here is per bit, E<sub>b,av</sub>/N₀; the theory values use the exact 1 − (1 − P′)² of two PAM decisions</p>
+    <p class="ann" style="margin-bottom:22px">Monte Carlo simulation with minimum-distance decisions: 20 000 symbols per panel, up to 400 of them drawn. Red: sent points; axes <span class="m">\psi_1</span> to the right, <span class="m">\psi_2</span> up, each panel scaled to its cloud.</p>
+    <p class="lead f" style="font-size:31px">Down a column (fixed SNR per bit): larger <span class="m">M</span>, points closer together relative to the noise, more symbol errors.</p>
+    <p class="lead f" style="font-size:31px;margin-top:22px">Along a row (fixed <span class="m">M</span>): higher SNR, tighter clouds, fewer errors.</p>
+    <p class="ann f" style="margin-top:22px">SNR here is per bit, <span class="m">E_{b,\mathrm{av}}/N_0</span>; the theory values use the exact <span class="m">1-(1-P')^2</span> of two PAM decisions</p>
    </div>
   </div>
  </div>
@@ -177,13 +177,13 @@
   <table class="tbl" style="font-size:28px">
    <tr><th>method</th><th>dimensions</th><th><span class="m">d_{\min}^2</span></th><th><span class="m">\bar N_{d_{\min}}</span></th><th><span class="m">\rho</span> (bit/s/Hz)</th></tr>
    <tr><td><b>M-PSK</b></td><td>2 (BPSK: 1)</td><td><span class="m">4E_s\sin^2(\pi/M)</span></td><td>2 (BPSK: 1)</td><td><span class="m">\log_2M</span></td></tr>
-   <tr><td><b>M-FSK</b></td><td>M</td><td><span class="m">2E_s</span></td><td>M − 1</td><td><span class="m">2\log_2M/M</span></td></tr>
-   <tr><td><b>M-ASK</b></td><td>1</td><td><span class="m">12E_{s,\mathrm{av}}/(M^2-1)</span></td><td>2(M − 1)/M</td><td><span class="m">\log_2M</span></td></tr>
+   <tr><td><b>M-FSK</b></td><td><span class="m">M</span></td><td><span class="m">2E_s</span></td><td><span class="m">M-1</span></td><td><span class="m">2\log_2M/M</span></td></tr>
+   <tr><td><b>M-ASK</b></td><td>1</td><td><span class="m">12E_{s,\mathrm{av}}/(M^2-1)</span></td><td><span class="m">2(M-1)/M</span></td><td><span class="m">\log_2M</span></td></tr>
    <tr><td><b>M-QAM</b></td><td>2</td><td><span class="m">6E_{s,\mathrm{av}}/(M-1)</span></td><td><span class="m">4(\sqrt M-1)/\sqrt M</span></td><td><span class="m">\log_2M</span></td></tr>
   </table>
   <div class="result M" style="font-size:40px;margin:22px auto 10px">P_e\approx\bar N_{d_{\min}}\,Q\Big(\sqrt{d_{\min}^2/(2N_0)}\Big),\qquad P_b\approx P_e/\log_2M\ \ \text{(Gray PSK, ASK, QAM)}</div>
-  <p class="ann" style="font-size:28px;margin:0 0 8px">both approximations hold at high SNR; orthogonal M-FSK: P<sub>b</sub> = (M/2)/(M − 1) · P<sub>e</sub></p>
-  <p class="ann" style="font-size:30px;color:#C8102E">Common error: comparing methods at the same E<sub>s</sub>/N₀ or the same M only. Compare P<sub>e</sub> at the same E<sub>b</sub>/N₀, and look at ρ as well.</p>
+  <p class="ann" style="font-size:28px;margin:0 0 8px">both approximations hold at high SNR; orthogonal M-FSK: <span class="m">P_b=(M/2)/(M-1)\cdot P_e</span></p>
+  <p class="ann" style="font-size:30px;color:#C8102E">Common error: comparing methods at the same <span class="m">E_s/N_0</span> or the same <span class="m">M</span> only. Compare <span class="m">P_e</span> at the same <span class="m">E_b/N_0</span>, and look at <span class="m">\rho</span> as well.</p>
  </div>
  <aside>Summary of the chapter.</aside>
 </section>

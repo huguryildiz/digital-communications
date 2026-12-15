@@ -296,7 +296,7 @@ def code_tree(codes, w=520, h=360, dx=None, label='code tree', size=26):
     Yof('')
     X = lambda n: 30 + len(n) * dx
     o = []
-    for n in sorted(nodes, key=len):
+    for n in sorted(nodes, key=lambda n: (len(n), n)):   # fixed order: same drawing on every run
         if n == '': continue
         p = n[:-1]
         stub = n not in real
@@ -306,7 +306,7 @@ def code_tree(codes, w=520, h=360, dx=None, label='code tree', size=26):
             mx, my = (X(p) + X(n)) / 2, (ypos[p] + ypos[n]) / 2
             o.append(T(mx - 4, my + (-10 if n[-1] == '0' else 26), n[-1], 22, color=BLUE))
     inv = {c: s for s, c in codes.items()}
-    for n in nodes:
+    for n in sorted(nodes):   # set order varies between runs; sort it
         if n in inv:
             leaf = n in leaves
             o.append(f'<circle cx="{X(n):.1f}" cy="{ypos[n]:.1f}" r="8" fill="{RED}"/>')

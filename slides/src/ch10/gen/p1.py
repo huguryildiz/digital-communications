@@ -97,8 +97,8 @@ def build():
           ann('A certain event tells us nothing; a rare event tells us a lot.', 30, 'margin-top:30px') + '</div></div>',
           note='The curve is monotonically decreasing and goes to infinity as p goes to zero.')
     slide('Three properties of self-information',
-          steps([(r'0<p_k\le1\ \Rightarrow\ \tfrac1{p_k}\ge1\ \Rightarrow\ \R{I(s_k)\ge0}', 'Property 1: the log of a number ≥ 1 is ≥ 0; equality only at $p_k=1$'),
-                 (r'p_k<p_j\ \Rightarrow\ \tfrac1{p_k}>\tfrac1{p_j}\ \Rightarrow\ \R{I(s_k)>I(s_j)}', 'Property 2: log₂ is increasing, so a smaller probability gives more information'),
+          steps([(r'0<p_k\le1\ \Rightarrow\ \tfrac1{p_k}\ge1\ \Rightarrow\ \R{I(s_k)\ge0}', 'Property 1: the log of a number $\\ge1$ is $\\ge0$; equality only at $p_k=1$'),
+                 (r'p_k<p_j\ \Rightarrow\ \tfrac1{p_k}>\tfrac1{p_j}\ \Rightarrow\ \R{I(s_k)>I(s_j)}', 'Property 2: $\\log_2$ is increasing, so a smaller probability gives more information'),
                  (r'P(s_ks_j)=p_kp_j', 'Property 3: independence makes the joint probability a product'),
                  (r'I(s_ks_j)=-\log_2(p_kp_j)=-\log_2p_k-\log_2p_j=\R{I(s_k)+I(s_j)}', 'Property 3, continued: the log of a product is the sum of logs')], size=42, top=24),
           st='Derivation', note='Each property follows from one fact about the logarithm.')
@@ -115,8 +115,8 @@ def build():
             [('a', 'Find its self-information in bits, nats, Hartleys and trits.'), ('b', 'What happens as $p\\to0$ and at $p=1$?')],
             {'a', 'b'}, 'SOLUTION',
             steps([(r'I=\log_2 8=\R{3\ \text{bits}}', 'base 2'),
-                   (r'I=\ln 8\approx\R{2.079\ \text{nats}}', 'base e'), (r'I=\log_{10}8\approx\R{0.903\ \text{Hartleys}}', 'base 10'),
-                   (r'I=\log_3 8=\tfrac{3}{\log_2 3}\approx\R{1.893\ \text{trits}}', 'change of base: divide by log₂ 3 = 1.585'),
+                   (r'I=\ln 8\approx\R{2.079\ \text{nats}}', 'base $e$'), (r'I=\log_{10}8\approx\R{0.903\ \text{Hartleys}}', 'base 10'),
+                   (r'I=\log_3 8=\tfrac{3}{\log_2 3}\approx\R{1.893\ \text{trits}}', 'change of base: divide by $\\log_2 3=1.585$'),
                    (r'p\to0:\ I\to\infty;\qquad p=1:\ I=0', 'limits: a very rare event is very surprising; a sure one not at all')], size=36, top=14))
     summary('Measuring information',
             [('Self-information', r'I(s_k)=-\log_2 p_k'), ('Range', r'I(s_k)\ge0,\ I=0\iff p_k=1'),
@@ -139,24 +139,24 @@ def build():
                  (r'H(S)=\sum_k\big(-p_k\log_2p_k\big)\ge0', 'a sum of non-negative terms'),
                  (r'H(S)=0\iff p_k=1\text{ for one }k,\ p_k=0\text{ otherwise}', 'each term vanishes only at $p=0$ or $p=1$: no uncertainty')], size=42, top=24),
           st='Derivation · lower bound')
-    slide('Equally likely symbols give log₂ K',
+    slide('Equally likely symbols give $\\log_2K$',
           lead('Put $p_k=1/K$ for every symbol: the case of <b>maximum uncertainty</b>.', 40) +
           steps([(r'H(S)=-\sum_{k=1}^{K}\frac1K\log_2\frac1K', 'definition with $p_k=1/K$'),
-                 (r'=\sum_{k=1}^{K}\frac1K\log_2K', '−log₂(1/K) = log₂ K'),
-                 (r'=K\cdot\frac1K\log_2K=\R{\log_2K}', 'K equal terms')], size=40, top=12) +
+                 (r'=\sum_{k=1}^{K}\frac1K\log_2K', '$-\\log_2(1/K)=\\log_2K$'),
+                 (r'=K\cdot\frac1K\log_2K=\R{\log_2K}', '$K$ equal terms')], size=40, top=12) +
           ann('This shows the value at equal probabilities. The next two slides show that no other distribution gives more.', 32, 'margin-top:34px'),
           st='Derivation · the equal-probability value')
-    slide('A tool: ln x ≤ x − 1',
+    slide('A tool: $\\ln x\\le x-1$',
           '<div style="display:grid;grid-template-columns:720px 1fr;gap:50px;align-items:center">' + fig_lnx() + '<div>' +
           steps([(r'g(x)=x-1-\ln x,\quad x>0', 'gap between the line and the curve'),
                  (r"g'(x)=1-\tfrac1x=0\Rightarrow x=1", 'only stationary point'),
-                 (r"g''(x)=\tfrac1{x^2}>0", 'so x = 1 is a minimum'),
-                 (r'g(x)\ge g(1)=0\Rightarrow\R{\ln x\le x-1}', 'equality only at x = 1')], size=38, top=22, first=0) + '</div></div>',
+                 (r"g''(x)=\tfrac1{x^2}>0", 'so $x=1$ is a minimum'),
+                 (r'g(x)\ge g(1)=0\Rightarrow\R{\ln x\le x-1}', 'equality only at $x=1$')], size=38, top=22, first=0) + '</div></div>',
           st='Derivation', note='This inequality gives the upper bound on entropy and, later, the source-coding theorem and the sign of mutual information.')
-    slide('No source has more than log₂ K bits',
+    slide('No source has more than $\\log_2K$ bits',
           ann('All sums run over the symbols with $p_k>0$; a symbol with $p_k=0$ adds nothing to $H(S)$.', 30, 'margin-bottom:6px') +
           '<div style="display:grid;grid-template-columns:1fr 1fr;gap:40px"><div>' + steps([(r'H(S)-\log_2K=\sum_kp_k\log_2\frac1{p_k}-\sum_kp_k\log_2K', 'write $\\log_2K$ as $\\sum_kp_k\\log_2K$, since $\\sum_kp_k=1$'),
-                 (r'=\sum_kp_k\log_2\frac1{Kp_k}=\frac1{\ln2}\sum_kp_k\ln\frac1{Kp_k}', 'combine the logs; log₂ x = ln x / ln 2')], size=32, top=24, first=0) + '</div><div>' + steps([
+                 (r'=\sum_kp_k\log_2\frac1{Kp_k}=\frac1{\ln2}\sum_kp_k\ln\frac1{Kp_k}', 'combine the logs; $\\log_2x=\\ln x/\\ln 2$')], size=32, top=24, first=0) + '</div><div>' + steps([
                  (r'\le\frac1{\ln2}\sum_kp_k\Big(\frac1{Kp_k}-1\Big)', '$\\ln x\\le x-1$ with $x=1/(Kp_k)$'),
                  (r'=\frac1{\ln2}\Big(\sum_k\frac1K-1\Big)\le\frac1{\ln2}(1-1)=0', 'at most $K$ terms of $1/K$, and $\\sum_kp_k=1$')], size=32, top=24, first=0, start=3) + '</div></div>' +
           '<div style="display:flex;gap:40px;align-items:center;margin-top:16px">' + result(r'0\le H(S)\le\log_2K', 42) +
@@ -174,7 +174,7 @@ def build():
     example('Entropy of a three-symbol source', 'Example', 'EXAMPLE',
             ['A memoryless source has alphabet $S=\\{s_1,s_2,s_3\\}$ with probabilities $\\{0.7,\\,0.2,\\,0.1\\}$.'],
             [('a', 'Find the entropy of the source.'), ('b', 'Compare it with a fixed-length binary code.')], {'a', 'b'}, 'SOLUTION',
-            steps([(r'-0.7\log_20.7=0.3602', 'term of s₁'), (r'-0.2\log_20.2=0.4644', 'term of s₂'), (r'-0.1\log_20.1=0.3322', 'term of s₃'),
+            steps([(r'-0.7\log_20.7=0.3602', 'term of $s_1$'), (r'-0.2\log_20.2=0.4644', 'term of $s_2$'), (r'-0.1\log_20.1=0.3322', 'term of $s_3$'),
                    (r'H(S)=0.3602+0.4644+0.3322=\R{1.1568}', 'add the three terms; unit: bits/symbol'),
                    (r'\text{fixed length: }2\ \text{bits}>1.1568', 'three symbols need 2 bits each (e.g. 01, 10, 11): bits are wasted')], size=38, top=18))
     slide('Extension of a discrete memoryless source',
@@ -183,11 +183,11 @@ def build():
           li('Memoryless: the probability of a block is the product of the symbol probabilities.', 38, True) +
           result(r'H(S^n)=n\,H(S)', 54, 'margin-top:26px;align-self:flex-start') +
           ann('Derivation on the next slide.', 30, 'margin-top:16px'))
-    slide('Why H(Sⁿ) = n H(S)',
+    slide('Why $H(S^n)=nH(S)$',
           steps([(r'H(S^2)=-\sum_{i}\sum_{j}p_ip_j\log_2(p_ip_j)', 'block $(s_i,s_j)$ has probability $p_ip_j$; sums over symbols with $p>0$'),
                  (r'=-\sum_i\sum_jp_ip_j\log_2p_i-\sum_i\sum_jp_ip_j\log_2p_j', 'log of a product is a sum'),
                  (r'=-\sum_ip_i\log_2p_i\Big(\sum_jp_j\Big)-\sum_jp_j\log_2p_j\Big(\sum_ip_i\Big)', 'take out the factor that does not depend on the inner index; each bracket is 1'),
-                 (r'=H(S)+H(S)=\R{2H(S)}', 'both remaining sums are H(S)'),
+                 (r'=H(S)+H(S)=\R{2H(S)}', 'both remaining sums are $H(S)$'),
                  (r'H(S^n)=H(S^{n-1})+H(S)=\dots=\R{nH(S)}', 'a block of $n$ is a block of $n-1$ and one more symbol, independent of it; the same steps apply, so repeat')], size=36, top=6, first=0),
           st='Derivation')
     example('Entropy of the second extension', 'Example', 'EXAMPLE',
@@ -197,7 +197,7 @@ def build():
                   [['$s_1s_1$', '0.49', '$s_2s_1$', '0.14', '$s_3s_1$', '0.07'], ['$s_1s_2$', '0.14', '$s_2s_2$', '0.04', '$s_3s_2$', '0.02'],
                    ['$s_1s_3$', '0.07', '$s_2s_3$', '0.02', '$s_3s_3$', '0.01']], 30, 'margin-bottom:14px') +
             steps([(r'H(S^2)=-\sum_{i=1}^{9}p_i\log_2p_i', 'sum over the 9 blocks of the table'),
-                   (r'=\R{2.3136\ \text{bits/block}}=2\times1.1568\ \checkmark', 'equals 2 H(S), as derived: still 1.1568 bits per source symbol')], size=38, top=16))
+                   (r'=\R{2.3136\ \text{bits/block}}=2\times1.1568\ \checkmark', 'equals $2H(S)$, as derived: still 1.1568 bits per source symbol')], size=38, top=16))
     example('Two sources and the entropy bounds', 'Extra example', 'EXTRA EXAMPLE',
             ['Source A is a fair eight-sided die. Source B has four symbols with probabilities $\\{\\tfrac12,\\tfrac14,\\tfrac18,\\tfrac18\\}$.'],
             [('a', 'Find $H$ of source A and compare with $\\log_2K$.'), ('b', 'Find $H$ of source B and compare with $\\log_2K$.')], {'a', 'b'}, 'SOLUTION',
@@ -218,7 +218,7 @@ def build():
             'the maximum $\\log_2K$ needs <b>equal</b> probabilities; any other distribution gives less.')
 
     # ---------------- Section 4 ----------------
-    opener(4, 'The Source-Coding Theorem', ['Source and channel coding', 'Average codeword length', 'Efficiency', 'Length ≥ entropy'])
+    opener(4, 'The Source-Coding Theorem', ['Source and channel coding', 'Average codeword length', 'Efficiency', 'Length $\\ge$ entropy'])
     slide('Source coding and channel coding',
           fig_chain() +
           '<div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:30px">' +
@@ -267,7 +267,7 @@ def build():
           lead('Let $L_{\\min}$ be the smallest average number of bits per source symbol that any uniquely decodable code can approach, coding single symbols or long blocks. The <span class="term">coding efficiency</span> is', 40) +
           result(r'\eta=\frac{L_{\min}}{\bar L}', 58, 'margin:28px 0;align-self:flex-start') +
           steps([(r'\bar L\ge L_{\min}\ \Rightarrow\ \eta\le1', 'no code beats the minimum'),
-                 (r'\eta\to1', 'the encoder is efficient when η is close to 1')], size=42, top=24) +
+                 (r'\eta\to1', 'the encoder is efficient when $\\eta$ is close to 1')], size=42, top=24) +
           ann('Open question: what is $L_{\\min}$? The source-coding theorem answers it.', 32, 'margin-top:26px'))
     slide('The source-coding theorem',
           lead('Given a DMS of entropy $H(S)$, the average codeword length of <b>any</b> uniquely decodable code satisfies', 40) +
@@ -291,9 +291,9 @@ def build():
                 [['3', 'E T', '0.2180'], ['4', 'A O I N S H R', '0.4790'], ['5', 'D L C U M W F', '0.2086'],
                  ['6', 'G Y P B V', '0.0820'], ['7', 'K', '0.0077'], ['9', 'J X Q Z', '0.0047']], 32) +
           '<div>' + steps([(r'\bar L=\sum_l l\cdot P(\text{length }l)', 'group the letters by codeword length'),
-                 (r'=3(0.218)+4(0.479)+5(0.2086)+\dots', 'lengths 6, 7, 9 add 0.492 + 0.054 + 0.042'),
+                 (r'=3(0.218)+4(0.479)+5(0.2086)+\dots', 'lengths 6, 7, 9 add $0.492+0.054+0.042$'),
                  (r'\bar L\approx\R{4.20\ \text{bits/letter}}', 'sum'),
-                 (r'\eta=\tfrac{4.17}{4.20}\approx0.993', 'H ≈ 4.17 bits/letter from the individual letter probabilities')], size=34, top=12) + '</div></div>' +
+                 (r'\eta=\tfrac{4.17}{4.20}\approx0.993', '$H\\approx4.17$ bits/letter from the individual letter probabilities')], size=34, top=12) + '</div></div>' +
           ann('Huffman code built from the bar-chart frequencies, scaled to add to 1. Its Kraft sum is exactly 1.', 30, 'margin-top:18px'),
           st='Extra example', note='The letter probabilities are those of the bar chart in this section, divided by their total so that they add to 1.')
     example('Efficiency of two codes', 'Extra example', 'EXTRA EXAMPLE',

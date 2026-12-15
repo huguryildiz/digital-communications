@@ -130,7 +130,7 @@ def build():
             f'<div>{fig_speech_pdf()}</div><div>'
             '<p class="lead" style="font-size:36px">In speech, small amplitudes are far more likely than large ones.</p>'
             '<p class="lead f" style="font-size:36px;margin-top:20px">A uniform quantizer spends most of its levels on amplitudes that rarely occur.</p></div></div>'
-            + st('A\\to\\tfrac A2:\\ P_M\\to\\tfrac{P_M}{4}\\ \\Rightarrow\\ \\text{SQNR}_{\\text{dB}}\\ \\text{drops by}\\ 10\\log_{10}4=6.02\\ \\text{dB}', 'uniform quantizer: Δ is fixed, so the noise power Δ²/12 stays and only P_M changes', gap=26, size=40)
+            + st('A\\to\\tfrac A2:\\ P_M\\to\\tfrac{P_M}{4}\\ \\Rightarrow\\ \\text{SQNR}_{\\text{dB}}\\ \\text{drops by}\\ 10\\log_{10}4=6.02\\ \\text{dB}', 'uniform quantizer: $\\Delta$ is fixed, so the noise power $\\Delta^2/12$ stays and only $P_M$ changes', gap=26, size=40)
             + '<p class="ann f" style="margin-top:14px">This holds while the step is small against the signal and nothing overloads. Quiet talkers get a poor SQNR; we want one that does not depend on the signal level.</p></div>')
     out.append(slide(EB5, 'Problems with uniform quantization', body, aside='Slide 29, notes p. 9. Learns: why a fixed step treats small signals badly.'))
 
@@ -165,24 +165,24 @@ def build():
 
     st.reset()
     body = ('<div class="stage"><p class="lead" style="font-size:36px">The expander undoes the compressor: solve <span class="m">|v|=\\ln(1+\\mu|m|)/\\ln(1+\\mu)</span> for <span class="m">|m|</span>.</p>'
-            + st('|v|\\ln(1+\\mu)=\\ln(1+\\mu|m|)', 'multiply both sides by ln(1 + μ)', gap=26)
-            + st('(1+\\mu)^{|v|}=1+\\mu|m|', 'exponentiate both sides: e^{a ln b} = b^a')
-            + st('\\R{|m|=\\frac{(1+\\mu)^{|v|}-1}{\\mu}}', 'subtract 1, divide by μ; the sign of m is the sign of v')
+            + st('|v|\\ln(1+\\mu)=\\ln(1+\\mu|m|)', 'multiply both sides by $\\ln(1+\\mu)$', gap=26)
+            + st('(1+\\mu)^{|v|}=1+\\mu|m|', 'exponentiate both sides: $e^{a\\ln b}=b^a$')
+            + st('\\R{|m|=\\frac{(1+\\mu)^{|v|}-1}{\\mu}}', 'subtract 1, divide by $\\mu$; the sign of $m$ is the sign of $v$')
             + '<p class="ann f" style="margin-top:20px">Check: <span class="m">|v|=0\\Rightarrow|m|=0</span> and <span class="m">|v|=1\\Rightarrow|m|=\\mu/\\mu=1</span>.</p></div>')
     out.append(slide(EB5, 'The μ-law expander', body, st='Derivation', aside='Notes p. 9 (expander formulas are only in the notes). Learns: inverting the μ-law curve.'))
 
     st.reset()
     body = ('<div class="stage"><p class="lead" style="font-size:36px">Invert each piece of the A-law curve. The pieces meet at <span class="m">|v|=1/(1+\\ln A)</span>.</p>'
-            + st('|v|=\\frac{A|m|}{1+\\ln A}\\ \\Rightarrow\\ \\R{|m|=\\frac{|v|(1+\\ln A)}{A}},\\quad |v|\\le\\frac{1}{1+\\ln A}', 'first piece: solve the straight line for |m|', gap=26, size=42)
-            + st('|v|(1+\\ln A)=1+\\ln(A|m|)', 'second piece: multiply by 1 + ln A', size=42)
+            + st('|v|=\\frac{A|m|}{1+\\ln A}\\ \\Rightarrow\\ \\R{|m|=\\frac{|v|(1+\\ln A)}{A}},\\quad |v|\\le\\frac{1}{1+\\ln A}', 'first piece: solve the straight line for $|m|$', gap=26, size=42)
+            + st('|v|(1+\\ln A)=1+\\ln(A|m|)', 'second piece: multiply by $1+\\ln A$', size=42)
             + st('\\ln(A|m|)=|v|(1+\\ln A)-1', 'subtract 1', size=42)
-            + st('\\R{|m|=\\frac{e^{\\,|v|(1+\\ln A)-1}}{A}},\\quad \\frac{1}{1+\\ln A}\\le|v|\\le1', 'exponentiate, divide by A', size=42)
+            + st('\\R{|m|=\\frac{e^{\\,|v|(1+\\ln A)-1}}{A}},\\quad \\frac{1}{1+\\ln A}\\le|v|\\le1', 'exponentiate, divide by $A$', size=42)
             + '</div>')
     out.append(slide(EB5, 'The A-law expander', body, st='Derivation', aside='Notes p. 9. Learns: inverting the A-law curve piece by piece.'))
 
     st.reset()
     body = ('<div class="stage"><p class="lead" style="font-size:36px">For a small step, a uniform step <span class="m">\\Delta</span> in <span class="m">v</span> is about <span class="m">\\Delta/(dv/dm)</span> in <span class="m">m</span>. Near zero the compressor is steep, so the steps there are fine.</p>'
-            + st('\\frac{d|v|}{d|m|}=\\frac{\\mu}{(1+\\mu|m|)\\ln(1+\\mu)}\\ \\xrightarrow{|m|\\to0}\\ \\frac{\\mu}{\\ln(1+\\mu)}=\\frac{255}{5.545}=46.0', 'derivative of ln(1 + μ|m|); μ = 255', gap=24, size=40)
+            + st('\\frac{d|v|}{d|m|}=\\frac{\\mu}{(1+\\mu|m|)\\ln(1+\\mu)}\\ \\xrightarrow{|m|\\to0}\\ \\frac{\\mu}{\\ln(1+\\mu)}=\\frac{255}{5.545}=46.0', 'derivative of $\\ln(1+\\mu|m|)$; $\\mu=255$', gap=24, size=40)
             + st('\\frac{d|v|}{d|m|}\\Big|_{0}=\\frac{A}{1+\\ln A}=\\frac{87.6}{5.473}=16.0', 'A-law: slope of the straight piece', size=40)
             + st('20\\log_{10}46.0\\approx\\R{33.3\\ \\text{dB}},\\qquad 20\\log_{10}16.0\\approx\\R{24.1\\ \\text{dB}}', 'the step shrinks by the slope, the noise power by its square', size=40)
             + '<p class="ann f" style="margin-top:16px">In the small-step model, small inputs gain about 33 dB (μ-law) and 24 dB (A-law) of SQNR over a uniform quantizer with the same bits.</p></div>')
@@ -190,16 +190,16 @@ def build():
 
     st.reset()
     body = ('<div class="stage">'
-            + st('\\mu|m|\\gg1:\\ \\ |v|\\approx\\frac{\\ln(\\mu|m|)}{\\ln(1+\\mu)},\\qquad \\frac{d|v|}{d|m|}\\approx\\frac{1}{|m|\\ln(1+\\mu)}', 'drop the 1 inside the log; derivative of ln|m| is 1/|m|', gap=0, size=40)
-            + st('\\Delta_m\\approx\\frac{\\Delta}{d|v|/d|m|}=\\Delta\\,|m|\\ln(1+\\mu)', 'local step in m: it grows in proportion to |m|', size=40)
-            + st('E[Q^2]\\approx E\\!\\left[\\frac{\\Delta_m^2}{12}\\right]=\\frac{\\Delta^2\\ln^2(1+\\mu)}{12}\\,E[M^2]', 'uniform noise within each local step, averaged over M', size=40)
-            + st('\\text{SQNR}=\\frac{E[M^2]}{E[Q^2]}\\approx\\frac{12}{\\Delta^2\\ln^2(1+\\mu)}=\\frac{3L^2}{\\ln^2(1+\\mu)}', 'E[M²] cancels; Δ = 2/L on [−1, 1]', size=40)
+            + st('\\mu|m|\\gg1:\\ \\ |v|\\approx\\frac{\\ln(\\mu|m|)}{\\ln(1+\\mu)},\\qquad \\frac{d|v|}{d|m|}\\approx\\frac{1}{|m|\\ln(1+\\mu)}', 'drop the 1 inside the log; derivative of $\\ln|m|$ is $1/|m|$', gap=0, size=40)
+            + st('\\Delta_m\\approx\\frac{\\Delta}{d|v|/d|m|}=\\Delta\\,|m|\\ln(1+\\mu)', 'local step in $m$: it grows in proportion to $|m|$', size=40)
+            + st('E[Q^2]\\approx E\\!\\left[\\frac{\\Delta_m^2}{12}\\right]=\\frac{\\Delta^2\\ln^2(1+\\mu)}{12}\\,E[M^2]', 'uniform noise within each local step, averaged over $M$', size=40)
+            + st('\\text{SQNR}=\\frac{E[M^2]}{E[Q^2]}\\approx\\frac{12}{\\Delta^2\\ln^2(1+\\mu)}=\\frac{3L^2}{\\ln^2(1+\\mu)}', '$E[M^2]$ cancels; $\\Delta=2/L$ on $[-1,1]$', size=40)
             + '<p class="ann f" style="margin-top:14px">The signal power cancels: while most of the input lies on the log part and the steps are small, the SQNR does not depend on the input level.</p></div>')
     out.append(slide(EB5, 'Large inputs: an SQNR independent of level', body, st='Derivation · part 1', aside='Derivation added. Learns: the log curve makes noise proportional to signal.', k=0.83))
-    st_ = st('\\mu=255,\\ L=256:\\ 10\\log_{10}\\frac{3(256)^2}{(\\ln256)^2}=\\R{38.06\\ \\text{dB}}', 'μ-law, 8 bits: ln 256 = 5.545', gap=0, size=42)
+    st_ = st('\\mu=255,\\ L=256:\\ 10\\log_{10}\\frac{3(256)^2}{(\\ln256)^2}=\\R{38.06\\ \\text{dB}}', 'μ-law, 8 bits: $\\ln256=5.545$', gap=0, size=42)
     body = ('<div class="stage">' + st_
             + st('\\text{A-law: }\\frac{d|v|}{d|m|}=\\frac{1}{|m|(1+\\ln A)}\\ \\Rightarrow\\ \\text{SQNR}=\\frac{3L^2}{(1+\\ln A)^2}', 'same steps with the log piece of the A-law', size=42)
-            + st('A=87.6,\\ L=256:\\ 10\\log_{10}\\frac{3(256)^2}{(5.473)^2}=\\R{38.17\\ \\text{dB}}', '1 + ln 87.6 = 5.473', size=42)
+            + st('A=87.6,\\ L=256:\\ 10\\log_{10}\\frac{3(256)^2}{(5.473)^2}=\\R{38.17\\ \\text{dB}}', '$1+\\ln87.6=5.473$', size=42)
             + '<p class="lead f" style="margin-top:30px">The constants <span class="m">\\ln(1+\\mu)=5.545</span> and <span class="m">1+\\ln A=5.473</span> are almost equal. So the two laws give <b>nearly the same SQNR</b>.</p></div>')
     out.append(slide(EB5, 'Large inputs: μ-law against A-law', body, st='Derivation · part 2', aside='Slide 33, notes p. 10. Learns: why both laws give nearly the same SQNR, with numbers.'))
 
@@ -212,46 +212,46 @@ def build():
     out.append(slide(EB5, 'SQNR against input level', body, aside=f'Computed figure (sine input, 8 bits). Replaces the speech-clip comparison of slide 33. Learns: companding trades a little peak SQNR for a flat SQNR.'))
 
     body = ('<div class="stage"><div style="display:grid;grid-template-columns:1fr 1fr;gap:40px">'
-            + note('μ-law · μ = 255', 'North America and Japan (T1 telephone systems).', frag=False)
-            + note('A-law · A = 87.6', 'Europe and most other countries (E1 telephone systems).', frag=False, green=True)
+            + note('μ-law · $\\mu=255$', 'North America and Japan (T1 telephone systems).', frag=False)
+            + note('A-law · $A=87.6$', 'Europe and most other countries (E1 telephone systems).', frag=False, green=True)
             + '</div><p class="lead f" style="margin-top:40px">Both are used with 8 bits per sample in digital telephony.</p>'
             '<p class="lead f" style="margin-top:20px">38.06 dB and 38.17 dB are large-input model values. In the lecture test on a recorded speech segment with 8 bits, the measured SQNR is 17.69 dB (μ-law) and 17.70 dB (A-law): again almost equal.</p></div>')
     out.append(slide(EB5, 'Where the two laws are used', body, aside='Slides 32–33, notes p. 9–10. Learns: the standard parameters and where each law is used.'))
 
     st.reset()
-    stmt = 'Use the μ-law with μ = 255 and the A-law with <i>A</i> = 87.6, on inputs scaled to |<i>m</i>| ≤ 1.'
-    qs = [('a', 'Compress <i>m</i> = 0.01 and <i>m</i> = 0.5 with the μ-law.', True), ('b', 'Expand the first result back.', False), ('c', 'Compress <i>m</i> = 0.01 with the A-law.', False)]
-    sol = (solhead('SOLUTION (a)') + st('|v|=\\frac{\\ln(1+255\\cdot0.01)}{\\ln256}=\\frac{\\ln3.55}{\\ln256}=\\frac{1.267}{5.545}=\\R{0.228}', 'μ-law, m = 0.01', gap=0, size=36)
-           + st('|v|=\\frac{\\ln(1+255\\cdot0.5)}{\\ln256}=\\frac{4.856}{5.545}=\\R{0.876}', 'μ-law, m = 0.5', size=36)
+    stmt = 'Use the μ-law with $\\mu=255$ and the A-law with $A=87.6$, on inputs scaled to $|m|\\le1$.'
+    qs = [('a', 'Compress $m=0.01$ and $m=0.5$ with the μ-law.', True), ('b', 'Expand the first result back.', False), ('c', 'Compress $m=0.01$ with the A-law.', False)]
+    sol = (solhead('SOLUTION (a)') + st('|v|=\\frac{\\ln(1+255\\cdot0.01)}{\\ln256}=\\frac{\\ln3.55}{\\ln256}=\\frac{1.267}{5.545}=\\R{0.228}', 'μ-law, $m=0.01$', gap=0, size=36)
+           + st('|v|=\\frac{\\ln(1+255\\cdot0.5)}{\\ln256}=\\frac{4.856}{5.545}=\\R{0.876}', 'μ-law, $m=0.5$', size=36)
            + '<p class="ann f" style="margin-top:16px">The input 0.01 is 1% of positive full scale, but its output is 23% of it.</p>')
     out.append(example(EB5, 'Compressing two samples', 'Extra example · part (a)', 'EXTRA EXAMPLE', stmt, qs, sol))
     st.reset()
-    sol = (solhead('SOLUTION (b), (c)') + st('|m|=\\frac{256^{0.228}-1}{255}=\\frac{3.54-1}{255}=0.0100\\ \\checkmark', 'μ-law expander with |v| = 0.228', gap=0)
-           + st('\\frac{1}{A}=\\frac{1}{87.6}=0.0114\\ \\ge\\ 0.01', 'A-law: m = 0.01 lies on the straight piece')
+    sol = (solhead('SOLUTION (b), (c)') + st('|m|=\\frac{256^{0.228}-1}{255}=\\frac{3.54-1}{255}=0.0100\\ \\checkmark', 'μ-law expander with $|v|=0.228$', gap=0)
+           + st('\\frac{1}{A}=\\frac{1}{87.6}=0.0114\\ \\ge\\ 0.01', 'A-law: $m=0.01$ lies on the straight piece')
            + st('|v|=\\frac{87.6(0.01)}{1+\\ln87.6}=\\frac{0.876}{5.473}=\\R{0.160}', 'straight piece of the A-law')
            + '<p class="ann f" style="margin-top:16px">An input at 1% of positive full scale uses 23% (μ) or 16% (A) of it after compression.</p>')
     out.append(example(EB5, 'Compressing two samples', 'Extra example · parts (b) and (c)', 'EXTRA EXAMPLE', stmt, [('a', qs[0][1], False), ('b', qs[1][1], True), ('c', qs[2][1], True)], sol))
 
     st.reset()
-    stmt = 'An 8-bit μ-law compander (μ = 255) splits the compressed axis −1 ≤ <i>v</i> ≤ 1 into 256 equal cells, so its positive cells end at <i>v</i> = <i>j</i>/128.'
-    qs = [('a', 'Find the input step size near <i>m</i> = 0.', True), ('b', 'Find the input step size near |<i>m</i>| = 1.', False), ('c', 'Compare the two, and with a uniform 8-bit quantizer.', False)]
+    stmt = 'An 8-bit μ-law compander ($\\mu=255$) splits the compressed axis $-1\\le v\\le1$ into 256 equal cells, so its positive cells end at $v=j/128$.'
+    qs = [('a', 'Find the input step size near $m=0$.', True), ('b', 'Find the input step size near $|m|=1$.', False), ('c', 'Compare the two, and with a uniform 8-bit quantizer.', False)]
     sol = (solhead('SOLUTION (a)') + st('\\Delta=\\frac{2}{256}=\\frac{1}{128}=0.00781', 'uniform step on the compressed axis', gap=0)
            + st('\\Delta_m\\approx\\frac{\\Delta}{d|v|/d|m|}=\\frac{0.00781}{46.0}=1.70\\times10^{-4}', 'local estimate with the slope 46.0 at zero')
-           + st('\\Delta_m=\\frac{256^{1/128}-1}{255}=\\frac{2^{1/16}-1}{255}=\\R{1.736\\times10^{-4}}', 'exact: expand the first cell edge v = 1/128')
+           + st('\\Delta_m=\\frac{256^{1/128}-1}{255}=\\frac{2^{1/16}-1}{255}=\\R{1.736\\times10^{-4}}', 'exact: expand the first cell edge $v=1/128$')
            + '<p class="ann f" style="margin-top:16px">The local estimate is about 2% below the exact first cell.</p>')
     out.append(example(EB5, 'Smallest and largest step of an 8-bit μ-law quantizer', 'Extra example · part (a)', 'EXTRA EXAMPLE', stmt, qs, sol))
     st.reset()
     sol = (solhead('SOLUTION (b), (c)') + st('\\frac{d|v|}{d|m|}\\Big|_{1}=\\frac{255}{256(5.545)}=0.180\\ \\Rightarrow\\ \\Delta_m\\approx0.0435', 'local estimate at full scale', gap=0, size=36)
-           + st('\\Delta_m=1-\\frac{256^{127/128}-1}{255}=1-\\frac{245.15-1}{255}=\\R{0.0426}', 'exact: the last cell runs from v = 127/128 to 1', size=36)
+           + st('\\Delta_m=1-\\frac{256^{127/128}-1}{255}=1-\\frac{245.15-1}{255}=\\R{0.0426}', 'exact: the last cell runs from $v=127/128$ to 1', size=36)
            + st('\\frac{0.0426}{1.736\\times10^{-4}}=\\R{245}', 'largest over smallest step', size=36)
-           + '<p class="ann f" style="margin-top:12px">A uniform 8-bit quantizer uses 0.00781 everywhere: the limit μ → 0, where the slope is 1. μ-law trades a step 5.4 times longer at full scale for one 45 times shorter near zero.</p>')
+           + '<p class="ann f" style="margin-top:12px">A uniform 8-bit quantizer uses 0.00781 everywhere: the limit $\\mu\\to0$, where the slope is 1. μ-law trades a step 5.4 times longer at full scale for one 45 times shorter near zero.</p>')
     out.append(example(EB5, 'Smallest and largest step of an 8-bit μ-law quantizer', 'Extra example · parts (b) and (c)', 'EXTRA EXAMPLE', stmt, [('a', qs[0][1], False), ('b', qs[1][1], True), ('c', qs[2][1], True)], sol))
 
     out.append(summary_slide(EB5, 'Companding', [
         ('μ-law', M('|v|=\\frac{\\ln(1+\\mu|m|)}{\\ln(1+\\mu)}', 40)),
         ('μ-law expander', M('|m|=\\frac{(1+\\mu)^{|v|}-1}{\\mu}', 40)),
         ('Large-input SQNR', M('\\frac{3L^2}{\\ln^2(1+\\mu)}\\approx\\frac{3L^2}{(1+\\ln A)^2}', 38)),
-        ('8 bits', '<p class="lead" style="font-size:34px">≈ 38 dB over a wide range of levels; both laws nearly equal.</p>')],
+        ('8 bits', '<p class="lead" style="font-size:34px">$\\approx38$ dB over a wide range of levels; both laws nearly equal.</p>')],
         'quantize without expanding at the receiver; the output is then the compressed curve, not the signal.'))
 
     # ---------------- Section 6
@@ -265,7 +265,7 @@ def build():
     st.reset()
     body = ('<div class="stage">' + pcm
             + '<p class="lead f" style="margin-top:20px"><span class="term">Pulse code modulation</span> (PCM) sends each quantized sample as a binary word. The encoder gives each of the <span class="m">L\\le2^R</span> levels its own <span class="m">R</span>-bit word.</p>'
-            + st('R_b=R\\,f_s', 'R bits for every sample, fs samples every second', gap=26)
+            + st('R_b=R\\,f_s', '$R$ bits for every sample, $f_s$ samples every second', gap=26)
             + st('\\left[\\frac{\\text{bits}}{\\text{sample}}\\right]\\times\\left[\\frac{\\text{samples}}{\\text{s}}\\right]=\\left[\\frac{\\text{bits}}{\\text{s}}\\right]', 'check the units: sample cancels')
             + '</div>')
     out.append(slide(EB6, 'The PCM encoder and the bit rate', body, aside='Slide 34, notes p. 10. Learns: PCM and R_b = R fs. The sources write the bits per sample as v; here R, as in Section 4.'))
@@ -284,7 +284,7 @@ def build():
     st.reset()
     body = ('<div class="stage"><p class="lead" style="font-size:36px">Write the natural binary word as <span class="m">b_1b_2\\cdots b_R</span>, with <span class="m">b_1</span> the most significant bit. The Gray word <span class="m">g_1g_2\\cdots g_R</span> is</p>'
             + M('g_1=b_1,\\qquad g_i=b_{i-1}\\oplus b_i\\quad(i=2,\\ldots,R)', 48, 'margin:24px 0', cls='f')
-            + '<p class="ann f">⊕ is exclusive OR: 0 if the two bits are equal, 1 if they differ.</p>'
+            + '<p class="ann f">$\\oplus$ is exclusive OR: 0 if the two bits are equal, 1 if they differ.</p>'
             + st('11=1011_2:\\ g_1=1,\\ g_2=1\\oplus0=1,\\ g_3=0\\oplus1=1,\\ g_4=1\\oplus1=0', 'apply the rule bit by bit', gap=26, size=42)
             + st('\\R{\\text{Gray}(11)=1110}', 'matches row 11 of the table', size=42)
             + '</div>')
@@ -295,33 +295,33 @@ def build():
            + st('\\text{natural: }0111\\to1000:\\ \\R{4\\ \\text{bits differ}}', 'compare the words bit by bit', size=40)
            + st('\\text{Gray: }0100\\to1100:\\ \\R{1\\ \\text{bit differs}}', 'neighbours differ in one bit', size=40)
            + st('\\text{one bit error in }b_1:\\ 0011\\,(3)\\to1011\\,(11)', 'the reverse view: one wrong bit of natural binary', size=40)
-           + '<p class="ann f" style="margin-top:12px">A wrong first bit moves the natural-binary level by <i>L</i>/2 = 8. Gray code keeps a neighbouring-level change to one bit, but a single bit error can still move far: Gray 0000 → 1000 is level 0 → 15.</p>')
+           + '<p class="ann f" style="margin-top:12px">A wrong first bit moves the natural-binary level by $L/2=8$. Gray code keeps a neighbouring-level change to one bit, but a single bit error can still move far: Gray 0000 → 1000 is level 0 → 15.</p>')
     out.append(example(EB6, 'Bit errors and level errors', 'Extra example', 'EXTRA EXAMPLE',
                        'A 16-level PCM system uses 4-bit words.',
                        [('a', 'Noise moves a sample from level 7 to level 8. How many bits differ in each code?', True), ('b', 'A single bit error hits the first bit of natural binary. How far does level 3 move?', True)], sol, k=0.94))
 
     st.reset()
-    sol = (solhead() + st('R_b=8\\ \\tfrac{\\text{bits}}{\\text{sample}}\\times8000\\ \\tfrac{\\text{samples}}{\\text{s}}=\\R{64\\ \\text{kb/s}}', 'telephone: R_b = R fs', gap=0, size=40)
-           + st('R_b=2\\times16\\times44\\,100=\\R{1.411\\ \\text{Mb/s}}', 'CD: two channels, each R fs', size=40)
-           + st('\\frac{1.411\\times10^6\\times3600}{8\\times10^6}=635\\ \\text{MB per hour}', 'bits per hour, then 8 × 10⁶ bits per MB', size=40)
+    sol = (solhead() + st('R_b=8\\ \\tfrac{\\text{bits}}{\\text{sample}}\\times8000\\ \\tfrac{\\text{samples}}{\\text{s}}=\\R{64\\ \\text{kb/s}}', 'telephone: $R_b=Rf_s$', gap=0, size=40)
+           + st('R_b=2\\times16\\times44\\,100=\\R{1.411\\ \\text{Mb/s}}', 'CD: two channels, each $Rf_s$', size=40)
+           + st('\\frac{1.411\\times10^6\\times3600}{8\\times10^6}=635\\ \\text{MB per hour}', 'bits per hour, then $8\\times10^6$ bits per MB', size=40)
            + st('R=1:\\ R_b=1\\times8000=\\R{8\\ \\text{kb/s}}=f_s', 'limit case: two levels, one bit per sample', size=40))
     out.append(example(EB6, 'Bit rates of telephone and CD audio', 'Extra example · limit case', 'EXTRA EXAMPLE',
                        'Telephone speech: 8000 samples/s, 8 bits per sample. CD audio: two channels, 44 100 samples/s each, 16 bits per sample.',
                        [('a', 'Find the telephone bit rate.', True), ('b', 'Find the CD bit rate and the storage for one hour.', True), ('c', 'Find the telephone bit rate with 1 bit per sample.', True)], sol))
 
     st.reset()
-    sol = (solhead() + st('f_s=1.25\\times2W=1.25\\times8\\ \\text{kHz}=10\\ \\text{kHz}', 'Nyquist rate 2W = 8 kHz, plus 25%', gap=0, size=40)
+    sol = (solhead() + st('f_s=1.25\\times2W=1.25\\times8\\ \\text{kHz}=10\\ \\text{kHz}', 'Nyquist rate $2W=8$ kHz, plus 25%', gap=0, size=40)
            + st('1.76+6.02R\\ge40\\ \\Rightarrow\\ R=7', 'full-load sine, uniform-noise model (earlier example)', size=40)
-           + st('R_b=7\\times10\\,000=\\R{70\\ \\text{kb/s}}', 'R_b = R fs', size=40)
+           + st('R_b=7\\times10\\,000=\\R{70\\ \\text{kb/s}}', '$R_b=Rf_s$', size=40)
            + st('\\text{SQNR}=1.76+6.02(7)=43.9\\ \\text{dB}\\ \\checkmark', 'check: 6 bits would give 37.9 dB, too low', size=40))
     out.append(example(EB6, 'Designing a PCM link', 'Extra example', 'EXTRA EXAMPLE',
-                       'A signal of bandwidth 4 kHz is sampled 25% above its Nyquist rate. A uniform quantizer must give SQNR ≥ 40 dB for a full-load sinusoid.',
+                       'A signal of bandwidth 4 kHz is sampled 25% above its Nyquist rate. A uniform quantizer must give $\\text{SQNR}\\ge40$ dB for a full-load sinusoid.',
                        [('a', 'Find the sampling rate.', True), ('b', 'Find the bits per sample and the bit rate.', True)], sol))
 
     out.append(summary_slide(EB6, 'PCM', [
         ('Levels and bits', M('2^R\\ge L', 44)),
         ('Bit rate', M('R_b=R\\,f_s\\ \\ \\text{bits/s}', 44)),
         ('Gray code', M('g_1=b_1,\\ \\ g_i=b_{i-1}\\oplus b_i', 42)),
-        ('Why Gray', '<p class="lead" style="font-size:34px">A move to a neighbouring level changes one bit, not up to <i>R</i>.</p>')],
+        ('Why Gray', '<p class="lead" style="font-size:34px">A move to a neighbouring level changes one bit, not up to $R$.</p>')],
         'use the Nyquist rate <span class="m">2W</span> as <span class="m">f_s</span> when the system samples faster; <span class="m">R_b</span> uses the actual <span class="m">f_s</span>.'))
     return out

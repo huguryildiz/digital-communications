@@ -188,11 +188,11 @@ def build():
             '<p class="lead" style="font-size:36px">The midrise staircase with <span class="m">L=10</span>, <span class="m">\\Delta=1</span>, on <span class="m">[-5,5]</span>:</p>'
             + M('\\mathbb{Q}(m)=\\begin{cases}4.5, & 4<m\\le 5\\\\ 3.5, & 3<m\\le 4\\\\ \\ \\vdots & \\ \\ \\vdots\\\\ -3.5, & -4<m\\le -3\\\\ -4.5, & -5\\le m\\le -4\\end{cases}', 40, 'margin-top:20px')
             + '</div><div>'
-            + st('k=\\lceil m/\\Delta\\rceil', 'the cell number: m lies in the cell ((k − 1)Δ, kΔ]', gap=0, size=40)
+            + st('k=\\lceil m/\\Delta\\rceil', 'the cell number: $m$ lies in the cell $((k-1)\\Delta,k\\Delta]$', gap=0, size=40)
             + st('\\mathbb{Q}(m)=\\Delta\\left(k-\\tfrac12\\right)', 'midrise: the level is the centre of its cell', size=40)
-            + st('\\mathbb{Q}(2.3)=1\\cdot(3-\\tfrac12)=\\R{2.5}', 'k = ⌈2.3⌉ = 3', size=40)
-            + st('\\mathbb{Q}(-1.7)=1\\cdot(-1-\\tfrac12)=\\R{-1.5}', 'k = ⌈−1.7⌉ = −1: the ceiling rounds up, also for negatives', size=40)
-            + st('\\mathbb{Q}(4)=1\\cdot(4-\\tfrac12)=\\R{3.5}', 'k = ⌈4⌉ = 4: a cell keeps its upper end, as in the table', size=40)
+            + st('\\mathbb{Q}(2.3)=1\\cdot(3-\\tfrac12)=\\R{2.5}', '$k=\\lceil2.3\\rceil=3$', size=40)
+            + st('\\mathbb{Q}(-1.7)=1\\cdot(-1-\\tfrac12)=\\R{-1.5}', '$k=\\lceil-1.7\\rceil=-1$: the ceiling rounds up, also for negatives', size=40)
+            + st('\\mathbb{Q}(4)=1\\cdot(4-\\tfrac12)=\\R{3.5}', '$k=\\lceil4\\rceil=4$: a cell keeps its upper end, as in the table', size=40)
             + '<p class="ann f" style="margin-top:14px">The one exception is the end point <span class="m">m=-5</span>: it joins the lowest cell, <span class="m">k=-4</span>.</p>'
             + '</div></div></div>')
     out.append(slide(EB3, 'The quantizer function', body, aside='Slide 17, notes p. 5. Learns: the staircase as a function, and a formula that finds the level of any input.'))
@@ -217,32 +217,32 @@ def build():
     st.reset()
     body = ('<div class="stage">'
             '<p class="lead" style="font-size:36px">The boundary <span class="m">m_k</span> is the upper limit of cell <span class="m">k-1</span> and the lower limit of cell <span class="m">k</span>. Only these two terms of <span class="m">D</span> contain it.</p>'
-            + st('\\frac{\\partial D}{\\partial m_k}=(m_k-v_{k-1})^2f_M(m_k)-(m_k-v_k)^2f_M(m_k)', 'Leibniz rule: d/dx of ∫ up to x is the integrand at x; at a lower limit it enters with a minus sign', gap=20, size=42)
-            + st('(m_k-v_{k-1})^2=(m_k-v_k)^2', 'set the derivative to zero and divide by f_M(m_k) > 0', size=42)
-            + st('m_k-v_{k-1}=v_k-m_k', 'take square roots; v_{k−1} < m_k < v_k, so both sides are positive', size=42)
-            + st('\\R{m_k=\\tfrac12\\,(v_{k-1}+v_k)}', 'solve for m_k', size=42)
+            + st('\\frac{\\partial D}{\\partial m_k}=(m_k-v_{k-1})^2f_M(m_k)-(m_k-v_k)^2f_M(m_k)', 'Leibniz rule: $d/dx$ of $\\int$ up to $x$ is the integrand at $x$; at a lower limit it enters with a minus sign', gap=20, size=42)
+            + st('(m_k-v_{k-1})^2=(m_k-v_k)^2', 'set the derivative to zero and divide by $f_M(m_k)>0$', size=42)
+            + st('m_k-v_{k-1}=v_k-m_k', 'take square roots; $v_{k-1}<m_k<v_k$, so both sides are positive', size=42)
+            + st('\\R{m_k=\\tfrac12\\,(v_{k-1}+v_k)}', 'solve for $m_k$', size=42)
             + '</div>')
     out.append(slide(EB3, 'Midpoint condition', body, st='Derivation', aside='Derivation added (the result is stated without proof in both sources). Learns: where the midpoint rule comes from.'))
 
     st.reset()
     body = ('<div class="stage">'
             '<p class="lead" style="font-size:36px">The level <span class="m">v_k</span> appears only in the term of cell <span class="m">J_k</span>.</p>'
-            + st('\\frac{\\partial D}{\\partial v_k}=\\int_{J_k}\\frac{\\partial}{\\partial v_k}(m-v_k)^2f_M(m)\\,dm=-2\\int_{J_k}(m-v_k)\\,f_M(m)\\,dm', 'the limits do not depend on v_k; differentiate inside; chain rule', gap=20, size=42)
-            + st('\\int_{J_k}m\\,f_M(m)\\,dm-v_k\\int_{J_k}f_M(m)\\,dm=0', 'set to zero, divide by −2, split the integral; v_k is a constant', size=42)
-            + st('\\R{v_k=\\frac{\\int_{J_k}m\\,f_M(m)\\,dm}{\\int_{J_k}f_M(m)\\,dm}=E[M\\mid M\\in J_k]}', 'solve for v_k; the ratio is the mean of M given that M lies in J_k', size=42)
+            + st('\\frac{\\partial D}{\\partial v_k}=\\int_{J_k}\\frac{\\partial}{\\partial v_k}(m-v_k)^2f_M(m)\\,dm=-2\\int_{J_k}(m-v_k)\\,f_M(m)\\,dm', 'the limits do not depend on $v_k$; differentiate inside; chain rule', gap=20, size=42)
+            + st('\\int_{J_k}m\\,f_M(m)\\,dm-v_k\\int_{J_k}f_M(m)\\,dm=0', 'set to zero, divide by $-2$, split the integral; $v_k$ is a constant', size=42)
+            + st('\\R{v_k=\\frac{\\int_{J_k}m\\,f_M(m)\\,dm}{\\int_{J_k}f_M(m)\\,dm}=E[M\\mid M\\in J_k]}', 'solve for $v_k$; the ratio is the mean of $M$ given that $M$ lies in $J_k$', size=42)
             + '</div>')
     out.append(slide(EB3, 'Centroid condition', body, st='Derivation', aside='Derivation added. Learns: the level is the conditional mean of its cell.'))
 
     st.reset()
-    stmt = 'The input <i>M</i> is uniform on [−1, 1]. Use <i>L</i> = 4 levels.'
-    qs = [('a', 'Find the centroid of a cell (<i>a</i>, <i>b</i>] inside [−1, 1].', True), ('b', 'Check that the uniform midrise quantizer meets both Lloyd–Max conditions.', False)]
-    sol = (solhead('SOLUTION (a)') + st('v=\\frac{\\int_{a}^{b}m\\,\\tfrac12\\,dm}{\\int_{a}^{b}\\tfrac12\\,dm}', 'centroid condition with the flat density ½ on [−1, 1]', gap=0)
-           + st('=\\frac{(b^2-a^2)/4}{(b-a)/2}', 'antiderivatives m²/4 and m/2')
-           + st('=\\frac{(b-a)(b+a)/4}{(b-a)/2}=\\R{\\frac{a+b}{2}}', 'b² − a² = (b − a)(b + a); cancel b − a')
+    stmt = 'The input $M$ is uniform on $[-1,1]$. Use $L=4$ levels.'
+    qs = [('a', 'Find the centroid of a cell $(a,b]$ inside $[-1,1]$.', True), ('b', 'Check that the uniform midrise quantizer meets both Lloyd–Max conditions.', False)]
+    sol = (solhead('SOLUTION (a)') + st('v=\\frac{\\int_{a}^{b}m\\,\\tfrac12\\,dm}{\\int_{a}^{b}\\tfrac12\\,dm}', 'centroid condition with the flat density ½ on $[-1,1]$', gap=0)
+           + st('=\\frac{(b^2-a^2)/4}{(b-a)/2}', 'antiderivatives $m^2/4$ and $m/2$')
+           + st('=\\frac{(b-a)(b+a)/4}{(b-a)/2}=\\R{\\frac{a+b}{2}}', '$b^2-a^2=(b-a)(b+a)$; cancel $b-a$')
            + '<p class="ann f" style="margin-top:16px">For a flat density the centroid is the centre of the cell.</p>')
     out.append(example(EB3, 'Lloyd–Max for a flat density', 'Extra example · special case, part (a)', 'EXTRA EXAMPLE', stmt, qs, sol))
     st.reset()
-    sol = (solhead('SOLUTION (b)') + st('\\text{cells }[-1,-0.5],\\ (-0.5,0],\\ (0,0.5],\\ (0.5,1]', 'four equal cells of width Δ = 2/4 = 0.5', gap=0, size=40)
+    sol = (solhead('SOLUTION (b)') + st('\\text{cells }[-1,-0.5],\\ (-0.5,0],\\ (0,0.5],\\ (0.5,1]', 'four equal cells of width $\\Delta=2/4=0.5$', gap=0, size=40)
            + st('v=-0.75,\\ -0.25,\\ 0.25,\\ 0.75', 'part (a): each level at the centre of its cell, so the centroid condition holds', size=40)
            + st('\\begin{aligned}&\\tfrac12(-0.75-0.25)=-0.5,\\quad \\tfrac12(-0.25+0.25)=0\\\\ &\\tfrac12(0.25+0.75)=0.5\\end{aligned}', 'midpoint condition: each boundary is halfway between its two levels ✓', size=40)
            + '<p class="ann f" style="margin-top:16px">Both conditions hold: for a flat density the uniform midrise quantizer meets the Lloyd–Max conditions.</p>')
@@ -250,17 +250,17 @@ def build():
 
     st.reset()
     sol = (solhead() + st('\\text{midrise: } \\mathbb{Q}(m)=\\Delta\\big(\\lceil m/\\Delta\\rceil-\\tfrac12\\big)', 'the rule of the quantizer-function slide', gap=0, size=36)
-           + st('\\text{midtread: } \\mathbb{Q}(m)=\\Delta\\big\\lfloor m/\\Delta+\\tfrac12\\big\\rfloor', 'rounds to the nearest multiple of Δ', size=36)
-           + st('\\mathbb{Q}(0.3)=0.5,\\ \\ \\mathbb{Q}(-0.3)=-0.5,\\ \\ \\mathbb{Q}(0)=-0.5', 'midrise with Δ = 1: k = ⌈0.3⌉ = 1, ⌈−0.3⌉ = 0, ⌈0⌉ = 0', size=36)
-           + st('\\mathbb{Q}(0.3)=0,\\ \\ \\mathbb{Q}(-0.3)=0,\\ \\ \\mathbb{Q}(0)=0', 'midtread with Δ = 1: ⌊0.8⌋ = 0, ⌊0.2⌋ = 0, ⌊0.5⌋ = 0', size=36)
-           + st('|0.3-0.5|=0.2,\\qquad |0.3-0|=0.3', 'errors for m = 0.3; both stay within Δ/2 = 0.5', size=36)
-           + '<p class="ann f" style="margin-top:14px">(c) Near silence the midrise output jumps between ±0.5 on tiny noise; the midtread output stays at 0.</p>')
+           + st('\\text{midtread: } \\mathbb{Q}(m)=\\Delta\\big\\lfloor m/\\Delta+\\tfrac12\\big\\rfloor', 'rounds to the nearest multiple of $\\Delta$', size=36)
+           + st('\\mathbb{Q}(0.3)=0.5,\\ \\ \\mathbb{Q}(-0.3)=-0.5,\\ \\ \\mathbb{Q}(0)=-0.5', 'midrise with $\\Delta=1$: $k=\\lceil0.3\\rceil=1$, $\\lceil-0.3\\rceil=0$, $\\lceil0\\rceil=0$', size=36)
+           + st('\\mathbb{Q}(0.3)=0,\\ \\ \\mathbb{Q}(-0.3)=0,\\ \\ \\mathbb{Q}(0)=0', 'midtread with $\\Delta=1$: $\\lfloor0.8\\rfloor=0$, $\\lfloor0.2\\rfloor=0$, $\\lfloor0.5\\rfloor=0$', size=36)
+           + st('|0.3-0.5|=0.2,\\qquad |0.3-0|=0.3', 'errors for $m=0.3$; both stay within $\\Delta/2=0.5$', size=36)
+           + '<p class="ann f" style="margin-top:14px">(c) Near silence the midrise output jumps between $\\pm0.5$ on tiny noise; the midtread output stays at 0.</p>')
     out.append(example(EB3, 'Midrise or midtread for a quiet input', 'Extra example', 'EXTRA EXAMPLE',
-                       'Two uniform quantizers with Δ = 1 receive the small inputs <i>m</i> = 0.3, −0.3 and 0.',
-                       [('a', 'Find the midrise and the midtread outputs.', True), ('b', 'Compare the errors for <i>m</i> = 0.3.', True), ('c', 'Which suits a channel that is mostly silent?', True)], sol, k=0.88))
+                       'Two uniform quantizers with $\\Delta=1$ receive the small inputs $m=0.3$, $-0.3$ and 0.',
+                       [('a', 'Find the midrise and the midtread outputs.', True), ('b', 'Compare the errors for $m=0.3$.', True), ('c', 'Which suits a channel that is mostly silent?', True)], sol, k=0.88))
 
     out.append(summary_slide(EB3, 'Quantizers and the Lloyd–Max conditions', [
-        ('Midrise level (−m<sub>max</sub> joins the lowest cell)', M('\\mathbb{Q}(m)=\\Delta\\left(\\lceil m/\\Delta\\rceil-\\tfrac12\\right)', 42)),
+        ('Midrise level ($-m_{\\max}$ joins the lowest cell)', M('\\mathbb{Q}(m)=\\Delta\\left(\\lceil m/\\Delta\\rceil-\\tfrac12\\right)', 42)),
         ('Error to minimize', M('D=\\sum_k\\int_{J_k}(m-v_k)^2f_M(m)\\,dm', 40)),
         ('Midpoint condition', M('m_k=\\tfrac12(v_{k-1}+v_k)', 42)),
         ('Centroid condition', M('v_k=E[M\\mid M\\in J_k]', 42))],
@@ -279,14 +279,14 @@ def build():
             + '<p class="lead" style="font-size:36px">Is <span class="m">E[Q^2]</span> the noise <i>variance</i>? Only if the noise has zero mean. Assume a density that is even, <span class="m">f_M(-m)=f_M(m)</span>, and a symmetric quantizer, <span class="m">\\mathbb{Q}(-m)=-\\mathbb{Q}(m)</span> except at the boundaries (a set of probability zero).</p>'
             + st('E[Q]=E[M]-E[\\mathbb{Q}(M)]', 'expectation is linear', gap=18, size=42)
             + st('E[\\mathbb{Q}(M)]=\\int \\mathbb{Q}(m)\\,f_M(m)\\,dm=0,\\qquad E[M]=0', 'odd function times even function: the two halves cancel', size=42)
-            + st('\\operatorname{Var}(Q)=E[Q^2]-(E[Q])^2=\\R{E[Q^2]}', 'variance formula with E[Q] = 0', size=42)
+            + st('\\operatorname{Var}(Q)=E[Q^2]-(E[Q])^2=\\R{E[Q^2]}', 'variance formula with $E[Q]=0$', size=42)
             + '</div>')
     out.append(slide(EB4, 'Mean-square error and zero-mean noise', body, aside='Slide 18, notes p. 6. Learns: D as an integral; zero mean needs symmetry of both density and quantizer.'))
 
     st.reset()
     body = ('<div class="stage"><p class="lead" style="font-size:38px">Let <span class="m">M</span> be uniform on <span class="m">[-m_{\\max},m_{\\max}]</span> and let a uniform quantizer cover that range with <span class="m">L</span> cells.</p>'
             + st('\\text{range}=m_{\\max}-(-m_{\\max})=2m_{\\max}', 'width of the input range', gap=24, size=42)
-            + st('\\R{\\Delta=\\frac{2m_{\\max}}{L}}', 'L cells of equal width share the range', size=42)
+            + st('\\R{\\Delta=\\frac{2m_{\\max}}{L}}', '$L$ cells of equal width share the range', size=42)
             + f'<div class="f" style="margin-top:20px">{fig_cell()}</div>'
             + '</div>')
     out.append(slide(EB4, 'Step size of a uniform quantizer', body, aside='Slide 19, notes p. 6. Learns: Δ = 2m_max/L and why the noise is bounded by Δ/2.'))
@@ -296,15 +296,15 @@ def build():
             '<p class="lead" style="font-size:36px">When <span class="m">\\Delta</span> is small and the input stays inside the range, its density usually varies little across each cell. We then model the error as uniform over the cell:</p>'
             + M('Q\\sim\\mathcal U\\!\\left(-\\tfrac{\\Delta}{2},\\tfrac{\\Delta}{2}\\right):\\ f_Q(q)=\\tfrac{1}{\\Delta}\\ \\text{for}\\ |q|\\le\\tfrac{\\Delta}{2},\\ 0\\ \\text{otherwise}', 34, 'margin-top:20px', cls='f')
             + f'</div><div class="f">{fig_qpdf()}</div></div>'
-            + st('E[Q^2]=\\int_{-\\Delta/2}^{\\Delta/2}q^2\\,\\frac{1}{\\Delta}\\,dq=\\frac{1}{\\Delta}\\left[\\frac{q^3}{3}\\right]_{-\\Delta/2}^{\\Delta/2}', 'definition of the second moment; antiderivative of q²', gap=20, size=42)
-            + st('=\\frac{1}{\\Delta}\\cdot\\frac{2}{3}\\cdot\\frac{\\Delta^3}{8}=\\R{\\frac{\\Delta^2}{12}}', 'the two limits give (Δ/2)³/3 − (−Δ/2)³/3', size=42)
+            + st('E[Q^2]=\\int_{-\\Delta/2}^{\\Delta/2}q^2\\,\\frac{1}{\\Delta}\\,dq=\\frac{1}{\\Delta}\\left[\\frac{q^3}{3}\\right]_{-\\Delta/2}^{\\Delta/2}', 'definition of the second moment; antiderivative of $q^2$', gap=20, size=42)
+            + st('=\\frac{1}{\\Delta}\\cdot\\frac{2}{3}\\cdot\\frac{\\Delta^3}{8}=\\R{\\frac{\\Delta^2}{12}}', 'the two limits give $(\\Delta/2)^3/3-(-\\Delta/2)^3/3$', size=42)
             + '</div>')
     out.append(slide(EB4, 'The uniform noise model', body, st='Derivation', aside='Slide 20, notes p. 6. Learns: the uniform-noise model and the noise power Δ²/12.', k=0.92))
 
     st.reset()
     body = ('<div class="stage"><p class="lead" style="font-size:38px">With <span class="m">R</span> bits per sample the encoder can name <span class="m">L=2^R</span> levels, so <span class="m">R=\\log_2L</span>.</p>'
-            + st('E[Q^2]=\\frac{\\Delta^2}{12}=\\frac{1}{12}\\left(\\frac{2m_{\\max}}{L}\\right)^2=\\frac{m_{\\max}^2}{3L^2}', 'insert Δ = 2m_max/L; 4/12 = 1/3', gap=24, size=42)
-            + st('E[Q^2]=\\frac{m_{\\max}^2}{3\\cdot 2^{2R}}', 'L² = (2^R)² = 2^{2R}', size=42)
+            + st('E[Q^2]=\\frac{\\Delta^2}{12}=\\frac{1}{12}\\left(\\frac{2m_{\\max}}{L}\\right)^2=\\frac{m_{\\max}^2}{3L^2}', 'insert $\\Delta=2m_{\\max}/L$; $4/12=1/3$', gap=24, size=42)
+            + st('E[Q^2]=\\frac{m_{\\max}^2}{3\\cdot 2^{2R}}', '$L^2=(2^R)^2=2^{2R}$', size=42)
             + st('\\text{SQNR}=\\frac{P_M}{E[Q^2]}=\\frac{P_M}{m_{\\max}^2/(3\\cdot2^{2R})}', 'signal-to-quantization-noise ratio: signal power over noise power', size=42)
             + '<div class="f" style="margin-top:16px">' + result('\\text{SQNR}=\\frac{3P_M}{m_{\\max}^2}\\,2^{2R}', 40, frag=False) + '</div></div>')
     out.append(slide(EB4, 'Signal-to-quantization-noise ratio', body, st='Derivation', aside='Slide 21, notes p. 6–7. Learns: SQNR in terms of the signal power, the range and the number of bits.', k=0.85))
@@ -312,7 +312,7 @@ def build():
     st.reset()
     body = ('<div class="stage">'
             + st('\\text{SQNR}_{\\text{dB}}=10\\log_{10}\\!\\left(\\frac{3P_M}{m_{\\max}^2}\\,2^{2R}\\right)=10\\log_{10}\\frac{3P_M}{m_{\\max}^2}+10\\log_{10}2^{2R}', 'definition of dB; the log of a product is a sum of logs', gap=0, size=40)
-            + st('10\\log_{10}2^{2R}=20R\\log_{10}2=20R\\,(0.301)=6.02R', 'log of a power: log(a^b) = b log a', size=42)
+            + st('10\\log_{10}2^{2R}=20R\\log_{10}2=20R\\,(0.301)=6.02R', 'log of a power: $\\log(a^b)=b\\log a$', size=42)
             + '<div class="f" style="margin-top:30px">' + result('\\text{SQNR}_{\\text{dB}}=10\\log_{10}\\frac{3P_M}{m_{\\max}^2}+6.02R', 48, frag=False)
             + '<p class="lead" style="font-size:36px;margin-top:24px">In this model, each extra bit adds <b class="cr">6.02 dB</b>: it halves <span class="m">\\Delta</span> and divides the noise power by 4.</p></div></div>')
     out.append(slide(EB4, 'SQNR in decibels', body, st='Derivation', aside='Slides 21–22, notes p. 7. Learns: the 6 dB-per-bit rule.'))
@@ -327,43 +327,43 @@ def build():
     out.append(slide(EB4, 'SQNR of a random variable and of a signal', body, aside='Slide 22. Learns: SQNR with expectations and with time averages.'))
 
     # Example 2
-    stmt = 'The signal <i>m</i>(<i>t</i>) = 5 cos <i>t</i> is quantized by a uniform midrise quantizer on [−5, 5].'
-    qs = [('a', 'Find the average power of <i>m</i>(<i>t</i>).', True), ('b', 'Find Δ and the SQNR in dB for 3 bits per sample.', False), ('c', 'Repeat for 4 bits per sample.', False)]
+    stmt = 'The signal $m(t)=5\\cos t$ is quantized by a uniform midrise quantizer on $[-5,5]$.'
+    qs = [('a', 'Find the average power of $m(t)$.', True), ('b', 'Find $\\Delta$ and the SQNR in dB for 3 bits per sample.', False), ('c', 'Repeat for 4 bits per sample.', False)]
     body = ('<div class="stage"><p class="lead" style="font-size:36px">The signal and its quantized versions, with the error <span class="m">m(t)-\\mathbb{Q}(m(t))</span> on the right. Each error stays within <span class="m">\\pm\\Delta/2</span>.</p>'
             f'<div class="f" style="margin-top:20px">{fig_ex2()}</div></div>')
     out.append(slide(EB4, 'SQNR of a quantized sinusoid', body, st='Example 2 · the signals', aside='Slides 23–24 (plots redrawn from the formulas). Learns: what 3-bit and 4-bit quantization do to a sine.'))
     st.reset()
     sol = (solhead('SOLUTION (a)')
            + st('5\\cos t=\\tfrac52e^{jt}+\\tfrac52e^{-jt}\\ \\Rightarrow\\ a_1=a_{-1}=\\tfrac52', 'Fourier series coefficients from Euler', gap=6, size=38)
-           + st('P_M=\\sum_k|a_k|^2=2\\left(\\tfrac52\\right)^2=\\R{\\tfrac{25}{2}\\ \\text{V}^2}', 'Parseval: power is the sum of |a_k|²', size=38, gap=14))
+           + st('P_M=\\sum_k|a_k|^2=2\\left(\\tfrac52\\right)^2=\\R{\\tfrac{25}{2}\\ \\text{V}^2}', 'Parseval: power is the sum of $|a_k|^2$', size=38, gap=14))
     out.append(example(EB4, 'SQNR of a quantized sinusoid', 'Example 2 · part (a)', 'EXAMPLE', stmt, qs, sol, k=0.88))
     st.reset()
-    sol = (solhead('SOLUTION (b), (c)') + st('\\Delta=\\frac{2(5)}{8}=\\R{1.25\\ \\text{V}},\\qquad \\Delta=\\frac{2(5)}{16}=\\R{0.625\\ \\text{V}}', 'Δ = 2m_max/L with m_max = 5 V, L = 8 and L = 16', gap=0, size=40)
-           + st('10\\log_{10}\\frac{3(25/2)}{5^2}=10\\log_{10}1.5=1.76\\ \\text{dB}', 'first term of the dB formula; P_M = 25/2, m_max² = 25', size=40)
+    sol = (solhead('SOLUTION (b), (c)') + st('\\Delta=\\frac{2(5)}{8}=\\R{1.25\\ \\text{V}},\\qquad \\Delta=\\frac{2(5)}{16}=\\R{0.625\\ \\text{V}}', '$\\Delta=2m_{\\max}/L$ with $m_{\\max}=5$ V, $L=8$ and $L=16$', gap=0, size=40)
+           + st('10\\log_{10}\\frac{3(25/2)}{5^2}=10\\log_{10}1.5=1.76\\ \\text{dB}', 'first term of the dB formula; $P_M=25/2$, $m_{\\max}^2=25$', size=40)
            + st('R=3:\\ 1.76+6.02(3)=\\R{19.82\\ \\text{dB}}', 'add 6.02 dB per bit', size=40)
            + st('R=4:\\ 1.76+6.02(4)=\\R{25.84\\ \\text{dB}}', 'one more bit, 6.02 dB more', size=40)
-           + '<p class="ann f" style="margin-top:16px">Check: a direct time average of the error gives 19.09 dB and 25.31 dB. The uniform-noise model is close, and closer as <i>R</i> grows.</p>')
+           + '<p class="ann f" style="margin-top:16px">Check: a direct time average of the error gives 19.09 dB and 25.31 dB. The uniform-noise model is close, and closer as $R$ grows.</p>')
     out.append(example(EB4, 'SQNR of a quantized sinusoid', 'Example 2 · parts (b) and (c)', 'EXAMPLE', stmt, [(a, b, not c) for a, b, c in qs], sol, k=0.92))
 
     # Example 3
-    stmt = 'The input <i>M</i> to a uniform quantizer is uniform on [−1, 1]. The quantizer has 256 levels.'
+    stmt = 'The input $M$ to a uniform quantizer is uniform on $[-1,1]$. The quantizer has 256 levels.'
     qs = [('a', 'Find the signal power and the step size.', True), ('b', 'Find the SQNR in dB.', False)]
     st.reset()
-    sol = (solhead('SOLUTION (a)') + st('P_M=E[M^2]=\\int_{-1}^{1}m^2\\,\\tfrac12\\,dm=\\tfrac12\\left[\\tfrac{m^3}{3}\\right]_{-1}^{1}=\\R{\\tfrac13}', 'second moment; the density is ½ on [−1, 1]', gap=0, size=42)
-           + st('\\Delta=\\frac{2m_{\\max}}{L}=\\frac{2(1)}{256}=\\R{\\frac{1}{128}}', 'step size with m_max = 1', size=42)
-           + st('E[Q^2]=\\frac{\\Delta^2}{12}=\\frac{1}{12\\cdot128^2}=5.09\\times10^{-6}', 'uniform noise; here it is exact, since M is flat in every cell', size=42))
+    sol = (solhead('SOLUTION (a)') + st('P_M=E[M^2]=\\int_{-1}^{1}m^2\\,\\tfrac12\\,dm=\\tfrac12\\left[\\tfrac{m^3}{3}\\right]_{-1}^{1}=\\R{\\tfrac13}', 'second moment; the density is ½ on $[-1,1]$', gap=0, size=42)
+           + st('\\Delta=\\frac{2m_{\\max}}{L}=\\frac{2(1)}{256}=\\R{\\frac{1}{128}}', 'step size with $m_{\\max}=1$', size=42)
+           + st('E[Q^2]=\\frac{\\Delta^2}{12}=\\frac{1}{12\\cdot128^2}=5.09\\times10^{-6}', 'uniform noise; here it is exact, since $M$ is flat in every cell', size=42))
     out.append(example(EB4, 'SQNR for a uniform input', 'Example 3 · part (a)', 'EXAMPLE', stmt, qs, sol))
     sol = (solhead('SOLUTION (b)') + st('\\text{SQNR}=\\frac{P_M}{E[Q^2]}=\\frac{1/3}{1/(12\\cdot128^2)}', 'signal power over noise power', gap=0, size=40)
-           + st('=4\\cdot128^2=65\\,536', '12/3 = 4', size=40)
+           + st('=4\\cdot128^2=65\\,536', '$12/3=4$', size=40)
            + st('10\\log_{10}65\\,536=\\R{48.16\\ \\text{dB}}', 'to decibels', size=40)
-           + st('10\\log_{10}\\frac{3(1/3)}{1^2}+6.02(8)=0+48.16\\ \\text{dB}\\ \\checkmark', 'check with the dB formula: 256 = 2⁸, so R = 8', size=40)
-           + '<p class="ann f" style="margin-top:16px">For a flat input that fills the range, SQNR = 2<sup>2<i>R</i></sup> exactly: 6.02 dB per bit and nothing else.</p>')
+           + st('10\\log_{10}\\frac{3(1/3)}{1^2}+6.02(8)=0+48.16\\ \\text{dB}\\ \\checkmark', 'check with the dB formula: $256=2^8$, so $R=8$', size=40)
+           + '<p class="ann f" style="margin-top:16px">For a flat input that fills the range, $\\text{SQNR}=2^{2R}$ exactly: 6.02 dB per bit and nothing else.</p>')
     out.append(example(EB4, 'SQNR for a uniform input', 'Example 3 · part (b), a check', 'EXAMPLE', stmt, [(a, b, not c) for a, b, c in qs], sol, k=0.93))
 
     # Example 4
-    stmt = ('The input <i>X</i>(<i>t</i>) is a zero-mean, strict-sense stationary Gaussian process with power spectral density <i>S<sub>X</sub></i>(<i>f</i>) = 2 for |<i>f</i>| &lt; 100 Hz and 0 otherwise. '
-            'It is sampled at the Nyquist rate. Each sample is quantized to the levels 0, ±10 and ±30, with boundaries at ±20 and ±40.')
-    qs = [('a', 'Find the signal power and the density of one sample.', True), ('b', 'Find the noise power <i>E</i>[(<i>X</i> − ℚ(<i>X</i>))²].', False), ('c', 'Find the SQNR in dB.', False)]
+    stmt = ('The input $X(t)$ is a zero-mean, strict-sense stationary Gaussian process with power spectral density $S_X(f)=2$ for $|f|&lt;100$ Hz and 0 otherwise. '
+            'It is sampled at the Nyquist rate. Each sample is quantized to the levels 0, $\\pm10$ and $\\pm30$, with boundaries at $\\pm20$ and $\\pm40$.')
+    qs = [('a', 'Find the signal power and the density of one sample.', True), ('b', 'Find the noise power $E[(X-\\mathbb{Q}(X))^2]$.', False), ('c', 'Find the SQNR in dB.', False)]
     body = ('<div class="stage"><div style="display:grid;grid-template-columns:640px 1fr;gap:40px;align-items:center">'
             f'<div>{fig_ex4q()}</div><div><p class="lead" style="font-size:36px">Five levels: <span class="m">0,\\ \\pm10,\\ \\pm30</span>. Boundaries at <span class="m">\\pm20</span> and <span class="m">\\pm40</span>.</p>'
             '<p class="lead f" style="font-size:36px;margin-top:24px">Below, the density of one sample with the same boundaries and levels.</p></div></div>'
@@ -371,59 +371,59 @@ def build():
     out.append(slide(EB4, 'SQNR of a Gaussian source', body, st='Example 4 · the quantizer', aside='Slides 27–28. Learns: the quantizer of Example 4 over the Gaussian density.'))
     st.reset()
     sol = (solhead('SOLUTION (a)') + '<div style="display:flex;gap:20px;align-items:center"><div>'
-           + st('P_X=\\int_{-100}^{100}2\\,df=\\R{400}', 'power is the area under the PSD S_X(f)', gap=0, size=38)
+           + st('P_X=\\int_{-100}^{100}2\\,df=\\R{400}', 'power is the area under the PSD $S_X(f)$', gap=0, size=38)
            + st('P_X=R_X(0)=E[X^2(t)]=\\sigma_X^2', 'zero mean, so the power is the variance', size=38)
-           + st('f_X(x)=\\frac{1}{\\sqrt{800\\pi}}\\,e^{-x^2/800}', 'Gaussian density with σ² = 400: 2πσ² = 800π, 2σ² = 800', size=38)
+           + st('f_X(x)=\\frac{1}{\\sqrt{800\\pi}}\\,e^{-x^2/800}', 'Gaussian density with $\\sigma^2=400$: $2\\pi\\sigma^2=800\\pi$, $2\\sigma^2=800$', size=38)
            + '</div></div>')
     out.append(example(EB4, 'SQNR of a Gaussian source', 'Example 4 · part (a)', 'EXAMPLE', stmt, qs, sol, cols=560, long=True, k=0.86))
 
     st.reset()
     qb = [('a', qs[0][1], False), ('b', qs[1][1], True), ('c', qs[2][1], False)]
     sol = (solhead('SOLUTION (b) · one cell, two integrals') + '<p class="ann" style="margin-bottom:10px">Cell <span class="m">(a,b]</span> with level <span class="m">v</span>; let <span class="m">P=\\Pr\\{a&lt;X\\le b\\}</span>.</p>'
-           + st('f_X\'(x)=-\\frac{x}{\\sigma^2}f_X(x)\\ \\Rightarrow\\ x\\,f_X=-\\sigma^2f_X\'', 'differentiate e^{−x²/(2σ²)} with the chain rule', gap=0, size=36)
-           + st('\\int_a^b x\\,f_X\\,dx=-\\sigma^2\\big[f_X\\big]_a^b=\\sigma^2\\big[f_X(a)-f_X(b)\\big]', 'integrate −σ² f′', size=36)
-           + st('\\int_a^b x^2f_X\\,dx=-\\sigma^2\\big[x f_X\\big]_a^b+\\sigma^2\\!\\int_a^b f_X\\,dx', 'by parts: u = x, dv = −σ² f′ dx', size=36)
-           + st('=\\sigma^2P+\\sigma^2\\big[a f_X(a)-b f_X(b)\\big]', 'the last integral is P', size=36))
+           + st('f_X\'(x)=-\\frac{x}{\\sigma^2}f_X(x)\\ \\Rightarrow\\ x\\,f_X=-\\sigma^2f_X\'', 'differentiate $e^{-x^2/(2\\sigma^2)}$ with the chain rule', gap=0, size=36)
+           + st('\\int_a^b x\\,f_X\\,dx=-\\sigma^2\\big[f_X\\big]_a^b=\\sigma^2\\big[f_X(a)-f_X(b)\\big]', 'integrate $-\\sigma^2f\'$', size=36)
+           + st('\\int_a^b x^2f_X\\,dx=-\\sigma^2\\big[x f_X\\big]_a^b+\\sigma^2\\!\\int_a^b f_X\\,dx', 'by parts: $u=x$, $dv=-\\sigma^2f\'\\,dx$', size=36)
+           + st('=\\sigma^2P+\\sigma^2\\big[a f_X(a)-b f_X(b)\\big]', 'the last integral is $P$', size=36))
     out.append(example(EB4, 'SQNR of a Gaussian source', 'Example 4 · part (b), one cell', 'EXAMPLE', stmt, qb, sol, cols=560, long=True))
     st.reset()
-    sol = (solhead('SOLUTION (b) · one cell, the noise') + st('I=\\int_a^b(x-v)^2f_X\\,dx=\\int_a^b x^2f_X\\,dx-2v\\!\\int_a^b x f_X\\,dx+v^2P', 'expand (x − v)² = x² − 2vx + v²', gap=0, size=36)
+    sol = (solhead('SOLUTION (b) · one cell, the noise') + st('I=\\int_a^b(x-v)^2f_X\\,dx=\\int_a^b x^2f_X\\,dx-2v\\!\\int_a^b x f_X\\,dx+v^2P', 'expand $(x-v)^2=x^2-2vx+v^2$', gap=0, size=36)
            + st('I=(\\sigma^2+v^2)P+\\sigma^2\\big[(a-2v)f_X(a)-(b-2v)f_X(b)\\big]', 'insert the two integrals and collect terms', size=36)
-           + st('P=\\Phi(b/20)-\\Phi(a/20)', 'Φ: standard Gaussian distribution function; σ = 20', size=36)
-           + st('f_X(20)=0.0120985,\\quad f_X(40)=0.0026995', 'density at 1σ and 2σ', size=36))
+           + st('P=\\Phi(b/20)-\\Phi(a/20)', '$\\Phi$: standard Gaussian distribution function; $\\sigma=20$', size=36)
+           + st('f_X(20)=0.0120985,\\quad f_X(40)=0.0026995', 'density at $1\\sigma$ and $2\\sigma$', size=36))
     out.append(example(EB4, 'SQNR of a Gaussian source', 'Example 4 · part (b), one cell', 'EXAMPLE', stmt, qb, sol, cols=560, long=True))
 
     st.reset()
-    tbl = ('<table class="tbl f" style="font-size:30px;margin-top:6px"><tr><th>cell</th><th><i>v</i></th><th>probability</th><th>integral</th></tr>'
-           '<tr><td>(−∞, −40]</td><td>−30</td><td>0.02275</td><td>7.979</td></tr><tr><td>(−40, −20]</td><td>−10</td><td>0.13591</td><td>46.356</td></tr>'
-           '<tr><td>(−20, 20]</td><td>0</td><td>0.68269</td><td>79.499</td></tr><tr><td>(20, 40]</td><td>10</td><td>0.13591</td><td>46.356</td></tr>'
-           '<tr><td>(40, ∞)</td><td>30</td><td>0.02275</td><td>7.979</td></tr></table>')
-    sol = (solhead('SOLUTION (b), (c)') + st('I_{(20,40]}=500(0.135905)+400\\big[0-20(0.0026995)\\big]=67.9526-21.5964=46.356', 'one-cell formula: a = 20, b = 40, v = 10; a − 2v = 0', gap=0, size=29)
+    tbl = ('<table class="tbl f" style="font-size:30px;margin-top:6px"><tr><th>cell</th><th>$v$</th><th>probability</th><th>integral</th></tr>'
+           '<tr><td>$(-\\infty,-40]$</td><td>$-30$</td><td>0.02275</td><td>7.979</td></tr><tr><td>$(-40,-20]$</td><td>$-10$</td><td>0.13591</td><td>46.356</td></tr>'
+           '<tr><td>$(-20,20]$</td><td>0</td><td>0.68269</td><td>79.499</td></tr><tr><td>$(20,40]$</td><td>10</td><td>0.13591</td><td>46.356</td></tr>'
+           '<tr><td>$(40,\\infty)$</td><td>30</td><td>0.02275</td><td>7.979</td></tr></table>')
+    sol = (solhead('SOLUTION (b), (c)') + st('I_{(20,40]}=500(0.135905)+400\\big[0-20(0.0026995)\\big]=67.9526-21.5964=46.356', 'one-cell formula: $a=20$, $b=40$, $v=10$; $a-2v=0$', gap=0, size=29)
            + tbl
            + st('E[(X-\\mathbb{Q}(X))^2]=\\textstyle\\sum I=\\R{188.17}', 'add the five cells of the table', size=36, gap=16)
            + st('\\text{SQNR}=10\\log_{10}\\frac{400}{188.17}=\\R{3.28\\ \\text{dB}}', 'signal power over noise power', size=36, gap=16))
     out.append(example(EB4, 'SQNR of a Gaussian source', 'Example 4 · parts (b) and (c)', 'EXAMPLE', stmt, [('a', qs[0][1], False), ('b', qs[1][1], True), ('c', qs[2][1], True)], sol, cols=560, long=True, k=0.9))
 
     st.reset()
-    sol = (solhead() + st('m_{\\max}=A,\\ P_M=\\tfrac{A^2}{2}\\Rightarrow 10\\log_{10}\\tfrac{3}{2}=1.76\\ \\text{dB}', 'full load: the sine fills the range; power of A cos is A²/2', gap=0, size=40)
+    sol = (solhead() + st('m_{\\max}=A,\\ P_M=\\tfrac{A^2}{2}\\Rightarrow 10\\log_{10}\\tfrac{3}{2}=1.76\\ \\text{dB}', 'full load: the sine fills the range; power of $A\\cos$ is $A^2/2$', gap=0, size=40)
            + st('R=16:\\ 1.76+6.02(16)=\\R{98.1\\ \\text{dB}}', 'dB formula', size=40)
-           + st('1.76+6.02R\\ge 40\\ \\Rightarrow\\ R\\ge\\frac{40-1.76}{6.02}=6.35', 'solve for R', size=40)
+           + st('1.76+6.02R\\ge 40\\ \\Rightarrow\\ R\\ge\\frac{40-1.76}{6.02}=6.35', 'solve for $R$', size=40)
            + st('\\R{R=7\\ \\text{bits}}\\quad(1.76+6.02\\cdot7=43.9\\ \\text{dB})', 'round up to a whole bit; uniform-noise model (a direct average gives 43.7 dB)', size=40))
     out.append(example(EB4, 'How many bits for a target SQNR', 'Extra example', 'EXTRA EXAMPLE',
-                       'A sinusoid fills the full range [−<i>A</i>, <i>A</i>] of a uniform quantizer.',
-                       [('a', 'Find the SQNR with 16 bits per sample.', True), ('b', 'Find the fewest bits that give SQNR ≥ 40 dB.', True)], sol))
+                       'A sinusoid fills the full range $[-A,A]$ of a uniform quantizer.',
+                       [('a', 'Find the SQNR with 16 bits per sample.', True), ('b', 'Find the fewest bits that give $\\text{SQNR}\\ge40$ dB.', True)], sol))
 
     st.reset()
     sol = (solhead('SOLUTION (a)') + st('v=\\frac{\\int_a^b x f_X\\,dx}{P}=\\frac{\\sigma^2\\big[f_X(a)-f_X(b)\\big]}{P}', 'centroid condition with the first integral of Example 4', gap=0, size=40)
            + st('v_{(20,40]}=\\frac{400(0.0120985-0.0026995)}{0.135905}=\\R{27.663}', 'Example 4 values', size=40)
-           + st('v_{(40,\\infty)}=\\frac{400(0.0026995-0)}{0.0227501}=\\R{47.464}', 'f_X(x) → 0 as x → ∞', size=40)
+           + st('v_{(40,\\infty)}=\\frac{400(0.0026995-0)}{0.0227501}=\\R{47.464}', '$f_X(x)\\to0$ as $x\\to\\infty$', size=40)
            + st('\\text{inner cell: } v=0\\ \\Rightarrow\\ \\text{levels } 0,\\ \\pm27.66,\\ \\pm47.46', 'the inner cell is symmetric, so its centroid stays at 0', size=40))
-    stmt5 = 'Keep the boundaries ±20 and ±40 of Example 4, but move each level to the centroid of its cell.'
+    stmt5 = 'Keep the boundaries $\\pm20$ and $\\pm40$ of Example 4, but move each level to the centroid of its cell.'
     out.append(example(EB4, 'Better levels for the Gaussian source', 'Extra example · part (a)', 'EXTRA EXAMPLE', stmt5,
                        [('a', 'Find the new levels.', True), ('b', 'Find the new noise power and SQNR.', False), ('c', 'Is the midpoint condition still met?', False)], sol))
     st.reset()
-    sol = (solhead('SOLUTION (b)') + st('I_k=\\int_{J_k}x^2f_X\\,dx-2v_k\\!\\int_{J_k}x\\,f_X\\,dx+v_k^2P_k', 'expand (x − v_k)² in the noise of cell k', gap=0, size=36)
-           + st('\\int_{J_k}x\\,f_X\\,dx=v_kP_k\\ \\Rightarrow\\ I_k=\\int_{J_k}x^2f_X\\,dx-v_k^2P_k', 'centroid condition: the integral of x f_X over the cell is v_k P_k', size=36)
-           + st('D=\\sum_k I_k=\\sigma^2-\\sum_k v_k^2P_k', 'the cells cover the line, so the x² integrals add to E[X²] = σ²', size=36)
+    sol = (solhead('SOLUTION (b)') + st('I_k=\\int_{J_k}x^2f_X\\,dx-2v_k\\!\\int_{J_k}x\\,f_X\\,dx+v_k^2P_k', 'expand $(x-v_k)^2$ in the noise of cell $k$', gap=0, size=36)
+           + st('\\int_{J_k}x\\,f_X\\,dx=v_kP_k\\ \\Rightarrow\\ I_k=\\int_{J_k}x^2f_X\\,dx-v_k^2P_k', 'centroid condition: the integral of $x\\,f_X$ over the cell is $v_kP_k$', size=36)
+           + st('D=\\sum_k I_k=\\sigma^2-\\sum_k v_k^2P_k', 'the cells cover the line, so the $x^2$ integrals add to $E[X^2]=\\sigma^2$', size=36)
            + '<p class="ann f" style="margin-top:16px">With centroid levels the noise is the signal power minus the power of the levels.</p>')
     qb5 = [('a', 'Find the new levels.', False), ('b', 'Find the new noise power and SQNR.', True), ('c', 'Is the midpoint condition still met?', False)]
     out.append(example(EB4, 'Better levels for the Gaussian source', 'Extra example · part (b), the formula', 'EXTRA EXAMPLE', stmt5, qb5, sol))
@@ -436,12 +436,12 @@ def build():
     sol = (solhead('SOLUTION (c)') + st('m=\\tfrac12(v_{(-20,20]}+v_{(20,40]})=\\tfrac12(0+27.663)=13.83', 'midpoint condition between the two new levels', gap=0, size=38)
            + st('13.83\\ne20', 'the boundary at 20 is not halfway between the new levels: it should move to 13.83')
            + '<p class="lead f" style="margin-top:30px;font-size:34px">Moving the boundaries, then the levels again, and so on, is the <b>Lloyd algorithm</b>.</p>'
-           + '<p class="ann f" style="margin-top:16px">No step can increase <i>D</i>. Repeated, the steps settle close to a quantizer that meets both Lloyd–Max conditions.</p>')
+           + '<p class="ann f" style="margin-top:16px">No step can increase $D$. Repeated, the steps settle close to a quantizer that meets both Lloyd–Max conditions.</p>')
     out.append(example(EB4, 'Better levels for the Gaussian source', 'Extra example · part (c)', 'EXTRA EXAMPLE', stmt5,
                        [('a', 'Find the new levels.', False), ('b', 'Find the new noise power and SQNR.', False), ('c', 'Is the midpoint condition still met?', True)], sol))
 
     out.append(summary_slide(EB4, 'Quantization noise and SQNR', [
-        ('Noise power (small Δ)', M('E[Q^2]=\\frac{\\Delta^2}{12},\\quad \\Delta=\\frac{2m_{\\max}}{L}', 40)),
+        ('Noise power (small $\\Delta$)', M('E[Q^2]=\\frac{\\Delta^2}{12},\\quad \\Delta=\\frac{2m_{\\max}}{L}', 40)),
         ('SQNR', M('\\text{SQNR}=\\frac{3P_M}{m_{\\max}^2}\\,2^{2R}', 42)),
         ('In decibels', M('10\\log_{10}\\frac{3P_M}{m_{\\max}^2}+6.02R', 42)),
         ('Full-load sine', M('1.76+6.02R\\ \\text{dB}', 42))],

@@ -10,7 +10,7 @@ One row per slide, in deck order. Kind: cover, opener, teaching, example or summ
 | 4 | teaching | Advantages of digital communication | why systems convert analog signals to bits; the regenerating repeater. |
 | 5 | teaching | Analog-to-digital conversion in three steps | the sampler–quantizer–encoder chain and what each block removes. |
 | 6 | example | Bits per sample and bits per second · Extra example | Worked solution: (a) How many bits per sample are needed?; (b) What bit rate does the encoder produce? |
-| 7 | example | Word length and number of levels · Extra example · limit case | Worked solution: (a) How many levels do 8-bit and 16-bit words give?; (b) By what factor does the second exceed the first?; (c) What happens for R = 1? |
+| 7 | example | Word length and number of levels · Extra example · limit case | Worked solution: (a) How many levels do 8-bit and 16-bit words give?; (b) By what factor does the second exceed the first?; (c) What happens for R=1? |
 | 8 | summary | Summary · Why digital, and the A/D chain | The key results of the section, one per card, and one common mistake. |
 | 9 | opener | The Sampling Theorem | Start of the section. |
 | 10 | teaching | Impulse-train sampling | the ideal sampler as g(t) times an impulse train; Ts and fs. |
@@ -27,11 +27,11 @@ One row per slide, in deck order. Kind: cover, opener, teaching, example or summ
 | 21 | teaching | Sinc interpolation | what the interpolation formula does, on a plotted example (signal with 6 Hz and 14 Hz terms). |
 | 22 | teaching | The sampling theorem | the theorem in one statement and why practice oversamples. |
 | 23 | example | Sampling rates and a guard band · Example 1 · parts (a) and (b) | Worked solution: (a) Find the Nyquist sampling rate.; (b) A guard band of 10 kHz is placed between the spectral copies. Find the minimum sampling rate. |
-| 24 | example | Sampling rates and a guard band · Example 1 · part (c) | Worked solution: (c) Let y(t) = x(t) cos(80000πt). Find the Nyquist rate of y(t). |
+| 24 | example | Sampling rates and a guard band · Example 1 · part (c) | Worked solution: (c) Let y(t)=x(t)\cos(80000\pi t). Find the Nyquist rate of y(t). |
 | 25 | teaching | Sampling rates and a guard band · Example 1 · part (c), the sampled spectrum | the sampled spectrum of y(t) at 160 kHz. |
 | 26 | example | Aliasing of a tone · Extra example · part (a) | Worked solution: (a) Which lower frequency gives the same samples? |
 | 27 | example | Aliasing of a tone · Extra example · part (b) | Worked solution: (b) What does the filter output? |
-| 28 | example | Nyquist rate of a squared signal · Extra example | Worked solution: (a) Find the Nyquist rate of g(t).; (b) Find the Nyquist rate of g2(t). |
+| 28 | example | Nyquist rate of a squared signal · Extra example | Worked solution: (a) Find the Nyquist rate of g(t).; (b) Find the Nyquist rate of g^2(t). |
 | 29 | example | A tone at the band edge · Extra example · limit case | Worked solution: (a) Find the samples of each tone.; (b) Can both tones be recovered? |
 | 30 | summary | Summary · Sampling and reconstruction | The key results of the section, one per card, and one common mistake. |
 | 31 | opener | Quantization | Start of the section. |
@@ -43,9 +43,9 @@ One row per slide, in deck order. Kind: cover, opener, teaching, example or summ
 | 37 | teaching | Lloyd–Max conditions | the two necessary conditions of an optimal scalar quantizer. |
 | 38 | teaching | Midpoint condition · Derivation | where the midpoint rule comes from. |
 | 39 | teaching | Centroid condition · Derivation | the level is the conditional mean of its cell. |
-| 40 | example | Lloyd–Max for a flat density · Extra example · special case, part (a) | Worked solution: (a) Find the centroid of a cell (a, b] inside [−1, 1]. |
+| 40 | example | Lloyd–Max for a flat density · Extra example · special case, part (a) | Worked solution: (a) Find the centroid of a cell (a,b] inside [-1,1]. |
 | 41 | example | Lloyd–Max for a flat density · Extra example · special case, part (b) | Worked solution: (b) Check that the uniform midrise quantizer meets both Lloyd–Max conditions. |
-| 42 | example | Midrise or midtread for a quiet input · Extra example | Worked solution: (a) Find the midrise and the midtread outputs.; (b) Compare the errors for m = 0.3.; (c) Which suits a channel that is mostly silent? |
+| 42 | example | Midrise or midtread for a quiet input · Extra example | Worked solution: (a) Find the midrise and the midtread outputs.; (b) Compare the errors for m=0.3.; (c) Which suits a channel that is mostly silent? |
 | 43 | summary | Summary · Quantizers and the Lloyd–Max conditions | The key results of the section, one per card, and one common mistake. |
 | 44 | opener | Quantization Noise and SQNR | Start of the section. |
 | 45 | teaching | Quantization noise | the noise q = m − ℚ(m) and its sawtooth shape. |
@@ -57,15 +57,15 @@ One row per slide, in deck order. Kind: cover, opener, teaching, example or summ
 | 51 | teaching | SQNR of a random variable and of a signal | SQNR with expectations and with time averages. |
 | 52 | teaching | SQNR of a quantized sinusoid · Example 2 · the signals | what 3-bit and 4-bit quantization do to a sine. |
 | 53 | example | SQNR of a quantized sinusoid · Example 2 · part (a) | Worked solution: (a) Find the average power of m(t). |
-| 54 | example | SQNR of a quantized sinusoid · Example 2 · parts (b) and (c) | Worked solution: (b) Find Δ and the SQNR in dB for 3 bits per sample.; (c) Repeat for 4 bits per sample. |
+| 54 | example | SQNR of a quantized sinusoid · Example 2 · parts (b) and (c) | Worked solution: (b) Find \Delta and the SQNR in dB for 3 bits per sample.; (c) Repeat for 4 bits per sample. |
 | 55 | example | SQNR for a uniform input · Example 3 · part (a) | Worked solution: (a) Find the signal power and the step size. |
 | 56 | example | SQNR for a uniform input · Example 3 · part (b), a check | Worked solution: (b) Find the SQNR in dB. |
 | 57 | teaching | SQNR of a Gaussian source · Example 4 · the quantizer | the quantizer of Example 4 over the Gaussian density. |
 | 58 | example | SQNR of a Gaussian source · Example 4 · part (a) | Worked solution: (a) Find the signal power and the density of one sample. |
-| 59 | example | SQNR of a Gaussian source · Example 4 · part (b), one cell | Worked solution: (b) Find the noise power E[(X − ℚ(X))²]. |
-| 60 | example | SQNR of a Gaussian source · Example 4 · part (b), one cell | Worked solution: (b) Find the noise power E[(X − ℚ(X))²]. |
-| 61 | example | SQNR of a Gaussian source · Example 4 · parts (b) and (c) | Worked solution: (b) Find the noise power E[(X − ℚ(X))²].; (c) Find the SQNR in dB. |
-| 62 | example | How many bits for a target SQNR · Extra example | Worked solution: (a) Find the SQNR with 16 bits per sample.; (b) Find the fewest bits that give SQNR ≥ 40 dB. |
+| 59 | example | SQNR of a Gaussian source · Example 4 · part (b), one cell | Worked solution: (b) Find the noise power E[(X-\mathbb{Q}(X))^2]. |
+| 60 | example | SQNR of a Gaussian source · Example 4 · part (b), one cell | Worked solution: (b) Find the noise power E[(X-\mathbb{Q}(X))^2]. |
+| 61 | example | SQNR of a Gaussian source · Example 4 · parts (b) and (c) | Worked solution: (b) Find the noise power E[(X-\mathbb{Q}(X))^2].; (c) Find the SQNR in dB. |
+| 62 | example | How many bits for a target SQNR · Extra example | Worked solution: (a) Find the SQNR with 16 bits per sample.; (b) Find the fewest bits that give \text{SQNR}\ge40 dB. |
 | 63 | example | Better levels for the Gaussian source · Extra example · part (a) | Worked solution: (a) Find the new levels. |
 | 64 | example | Better levels for the Gaussian source · Extra example · part (b), the formula | Worked solution: (b) Find the new noise power and SQNR. |
 | 65 | example | Better levels for the Gaussian source · Extra example · part (b), the numbers | Worked solution: (b) Find the new noise power and SQNR. |
@@ -84,10 +84,10 @@ One row per slide, in deck order. Kind: cover, opener, teaching, example or summ
 | 78 | teaching | Large inputs: μ-law against A-law · Derivation · part 2 | why both laws give nearly the same SQNR, with numbers. |
 | 79 | teaching | SQNR against input level | companding trades a little peak SQNR for a flat SQNR. |
 | 80 | teaching | Where the two laws are used | the standard parameters and where each law is used. |
-| 81 | example | Compressing two samples · Extra example · part (a) | Worked solution: (a) Compress m = 0.01 and m = 0.5 with the μ-law. |
-| 82 | example | Compressing two samples · Extra example · parts (b) and (c) | Worked solution: (b) Expand the first result back.; (c) Compress m = 0.01 with the A-law. |
-| 83 | example | Smallest and largest step of an 8-bit μ-law quantizer · Extra example · part (a) | Worked solution: (a) Find the input step size near m = 0. |
-| 84 | example | Smallest and largest step of an 8-bit μ-law quantizer · Extra example · parts (b) and (c) | Worked solution: (b) Find the input step size near |m| = 1.; (c) Compare the two, and with a uniform 8-bit quantizer. |
+| 81 | example | Compressing two samples · Extra example · part (a) | Worked solution: (a) Compress m=0.01 and m=0.5 with the μ-law. |
+| 82 | example | Compressing two samples · Extra example · parts (b) and (c) | Worked solution: (b) Expand the first result back.; (c) Compress m=0.01 with the A-law. |
+| 83 | example | Smallest and largest step of an 8-bit μ-law quantizer · Extra example · part (a) | Worked solution: (a) Find the input step size near m=0. |
+| 84 | example | Smallest and largest step of an 8-bit μ-law quantizer · Extra example · parts (b) and (c) | Worked solution: (b) Find the input step size near |m|=1.; (c) Compare the two, and with a uniform 8-bit quantizer. |
 | 85 | summary | Summary · Companding | The key results of the section, one per card, and one common mistake. |
 | 86 | opener | Pulse Code Modulation | Start of the section. |
 | 87 | teaching | The PCM encoder and the bit rate | PCM and R_b = R fs. The sources write the bits per sample as v; here R, as in Section 4. |
@@ -121,7 +121,7 @@ One row per slide, in deck order. Kind: cover, opener, teaching, example or summ
 | 115 | opener | Image Quantization | Start of the section. |
 | 116 | teaching | Fewer grey levels | the visible effect of coarse quantization; own synthetic image. |
 | 117 | teaching | The pixel quantizer | the pixel quantizer as a shifted midrise quantizer; storage saving. |
-| 118 | example | The top pixel value · Extra example · limit case | Worked solution: (a) Apply the formula to the brightest pixel, x = 255.; (b) What goes wrong, and how is it fixed? |
+| 118 | example | The top pixel value · Extra example · limit case | Worked solution: (a) Apply the formula to the brightest pixel, x=255.; (b) What goes wrong, and how is it fixed? |
 | 119 | example | Three bits per pixel · Extra example | Worked solution: (a) Find the number of levels and the step q.; (b) Find the storage in bits.; (c) Quantize the pixel 100 and bound the error. |
 | 120 | summary | Summary · Image quantization | The key results of the section, one per card, and one common mistake. |
 | 121 | summary | Summary · The transition from analog to digital | The key results of the section, one per card, and one common mistake. |

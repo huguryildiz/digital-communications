@@ -47,13 +47,13 @@ def build():
             steps([(r'7\ \text{blocks}\times(3+1)=28\ \text{bits}', 'roots up to position 6 need 3 bits; 1 innovation bit'),
                    (r'110_2=6\Rightarrow\text{phrase }10', 'the first three bits point to position 6'),
                    (r'10+1=\R{101}', 'append the innovation bit, the last bit of the block'),
-                   (r'18\to28', 'a gain needs phrases longer on average than a 4-bit block; here 18/7 ≈ 2.6 bits per phrase. Long inputs build long phrases')], size=38, top=22))
+                   (r'18\to28', 'a gain needs phrases longer on average than a 4-bit block; here $18/7\\approx2.6$ bits per phrase. Long inputs build long phrases')], size=38, top=22))
     data = [(n, lz_rate(n)) for n in (100, 1000, 10000, 100000, 1000000)]
     slide('Lempel–Ziv on long inputs',
           '<div style="display:grid;grid-template-columns:1fr 760px;gap:40px;align-items:center"><div>' +
           li('With a fixed pointer width, as in the example, every codeword has the <b>same length</b>, which suits synchronous transmission.', 34) +
           li('Practical coders use a fixed pointer, often 12 bits: a codebook of $2^{12}=4096$ phrases.', 34) +
-          li('The gain appears for long inputs from a source with repeated patterns. A reported case: 50 KB from a source with $P(0)=0.9$ shrinks to 32 KB, 32/50 = 64 % of its size.', 34) +
+          li('The gain appears for long inputs from a source with repeated patterns. A reported case: 50 KB from a source with $P(0)=0.9$ shrinks to 32 KB, $32/50=64\\,\\%$ of its size.', 34) +
           lead(f'Simulation: a source with $P(1)=0.1$ has $H=0.469$ bit. Output bits per input bit: {data[1][1]:.2f} for $10^3$ bits, {data[3][1]:.2f} for $10^5$, {data[4][1]:.2f} for $10^6$.', 32, 'margin-top:20px', True) +
           '</div>' + fig_lz_rate(760, 450, data) + '</div>',
           note='Simulated with a pointer just wide enough for the current codebook plus one innovation bit; random seed 1.')
@@ -90,7 +90,7 @@ def build():
     slide('The channel matrix',
           lead('Collect the transition probabilities in a $J\\times K$ matrix: one row per input, one column per output.', 38) +
           M(r'\mathbf P=\begin{bmatrix}p(y_0|x_0)&p(y_1|x_0)&\cdots&p(y_{K-1}|x_0)\\p(y_0|x_1)&p(y_1|x_1)&\cdots&p(y_{K-1}|x_1)\\\vdots&&&\vdots\\p(y_0|x_{J-1})&p(y_1|x_{J-1})&\cdots&p(y_{K-1}|x_{J-1})\end{bmatrix}', 38, 'margin:20px 0') +
-          steps([(r'\sum_{k=0}^{K-1}p(y_k|x_j)=1\quad\text{for every }j', 'given x_j, the channel delivers exactly one of the K outputs: each row adds to 1')], size=40, top=10))
+          steps([(r'\sum_{k=0}^{K-1}p(y_k|x_j)=1\quad\text{for every }j', 'given $x_j$, the channel delivers exactly one of the $K$ outputs: each row adds to 1')], size=40, top=10))
     slide('Input, joint and output distributions',
           steps([(r'p(x_j)=P(X=x_j),\quad j=0,\dots,J-1', 'input distribution: the a priori probabilities, chosen by the transmitter'),
                  (r'p(x_j,y_k)=P(Y=y_k|X=x_j)\,P(X=x_j)=p(y_k|x_j)\,p(x_j)', 'joint distribution: definition of conditional probability'),
@@ -114,24 +114,24 @@ def build():
             ['A bit either arrives correctly or is lost and marked as an erasure $e$, with probability $\\varepsilon=0.2$. Inputs are equally likely.',
              fig_bec(480, 270)],
             [('a', 'Write the channel matrix.'), ('b', 'Find the output distribution.')], {'a', 'b'}, 'SOLUTION',
-            steps([(r'\mathbf P=\begin{bmatrix}0.8&0.2&0\\0&0.2&0.8\end{bmatrix}', 'columns: outputs 0, e, 1; each row adds to 1'),
+            steps([(r'\mathbf P=\begin{bmatrix}0.8&0.2&0\\0&0.2&0.8\end{bmatrix}', 'columns: outputs 0, $e$, 1; each row adds to 1'),
                    (r'P(Y=0)=0.8(0.5)=0.4', 'only input 0 can give output 0'),
                    (r'P(Y=e)=0.2(0.5)+0.2(0.5)=0.2', 'either input can be erased'),
                    (r'P(Y=1)=0.4;\quad 0.4+0.2+0.4=1\ \checkmark', 'check')], size=40, top=22))
     summary('Discrete memoryless channels',
-            [('Transition probability', r'p(y_k|x_j)=P(Y=y_k|X=x_j)'), ('Rows of P', r'\textstyle\sum_kp(y_k|x_j)=1'),
+            [('Transition probability', r'p(y_k|x_j)=P(Y=y_k|X=x_j)'), ('Rows of $\\mathbf P$', r'\textstyle\sum_kp(y_k|x_j)=1'),
              ('Joint', r'p(x_j,y_k)=p(y_k|x_j)p(x_j)'), ('Output', r'\textstyle p(y_k)=\sum_jp(y_k|x_j)p(x_j)')],
             'the rows of the channel matrix add to 1; the columns need not (in the BSC they happen to).')
 
     # ---------------- Section 11 ----------------
-    opener(11, 'Mutual Information', ['Conditional entropy', 'I(X;Y)', 'Symmetry', 'Non-negativity', 'Joint entropy'])
+    opener(11, 'Mutual Information', ['Conditional entropy', '$I(X;Y)$', 'Symmetry', 'Non-negativity', 'Joint entropy'])
     slide('Conditional entropy',
           lead('After we see the output $Y=y_k$, some uncertainty about the input remains:', 38) +
           M(r'H(X|Y=y_k)=\sum_{j=0}^{J-1}p(x_j|y_k)\log_2\frac1{p(x_j|y_k)}', 44, 'margin:18px 0') +
           ann('for outputs with $p(y_k)>0$; terms with $p(x_j|y_k)=0$ add nothing', 28, 'margin-top:-8px') +
           lead('This number depends on which $y_k$ arrives. Averaged over the random output, it gives the <span class="term">conditional entropy</span>:', 36, frag=True) +
           steps([(r'H(X|Y)=\sum_{k=0}^{K-1}H(X|Y=y_k)\,p(y_k)', 'average over y_k'),
-                 (r'=\sum_{k}\sum_{j}p(x_j|y_k)p(y_k)\log_2\frac1{p(x_j|y_k)}=\R{\sum_k\sum_jp(x_j,y_k)\log_2\frac1{p(x_j|y_k)}}', 'p(x_j|y_k) p(y_k) = p(x_j, y_k)')], size=38, top=14),
+                 (r'=\sum_{k}\sum_{j}p(x_j|y_k)p(y_k)\log_2\frac1{p(x_j|y_k)}=\R{\sum_k\sum_jp(x_j,y_k)\log_2\frac1{p(x_j|y_k)}}', '$p(x_j|y_k)\\,p(y_k)=p(x_j,y_k)$')], size=38, top=14),
           note='H(X|Y) is the uncertainty about the channel input that remains after the channel output has been observed.')
     slide('Mutual information',
           '<div style="display:grid;grid-template-columns:1fr 1fr;gap:40px">' +
@@ -141,30 +141,30 @@ def build():
           li('Symmetry: $I(X;Y)=I(Y;X)$.', 38, True) + li('Non-negativity: $I(X;Y)\\ge0$. Observing the output never adds uncertainty about the input on average.', 38, True))
     slide('Mutual information as one double sum',
           steps([(r'H(X)=\sum_jp(x_j)\log_2\frac1{p(x_j)}\underbrace{\sum_kp(y_k|x_j)}_{=1}', 'insert a sum equal to 1 (rows of the channel matrix)'),
-                 (r'=\sum_j\sum_kp(x_j,y_k)\log_2\frac1{p(x_j)}', 'p(y_k|x_j) p(x_j) = p(x_j, y_k)'),
-                 (r'I(X;Y)=\sum_j\sum_kp(x_j,y_k)\Big[\log_2\frac1{p(x_j)}-\log_2\frac1{p(x_j|y_k)}\Big]', 'subtract H(X|Y), found at the start of this section; only pairs with p(x_j, y_k) > 0 appear, so every log is defined'),
+                 (r'=\sum_j\sum_kp(x_j,y_k)\log_2\frac1{p(x_j)}', '$p(y_k|x_j)\\,p(x_j)=p(x_j,y_k)$'),
+                 (r'I(X;Y)=\sum_j\sum_kp(x_j,y_k)\Big[\log_2\frac1{p(x_j)}-\log_2\frac1{p(x_j|y_k)}\Big]', 'subtract $H(X|Y)$, found at the start of this section; only pairs with $p(x_j,y_k)>0$ appear, so every log is defined'),
                  (r'\R{I(X;Y)=\sum_j\sum_kp(x_j,y_k)\log_2\frac{p(x_j|y_k)}{p(x_j)}}\quad(\star)', 'difference of logs')], size=34, top=8),
           st='Derivation')
     slide('Mutual information is symmetric',
-          steps([(r'I(Y;X)=\sum_j\sum_kp(x_j,y_k)\log_2\frac{p(y_k|x_j)}{p(y_k)}\quad(\star\star)', 'same steps with the roles of X and Y exchanged'),
+          steps([(r'I(Y;X)=\sum_j\sum_kp(x_j,y_k)\log_2\frac{p(y_k|x_j)}{p(y_k)}\quad(\star\star)', 'same steps with the roles of $X$ and $Y$ exchanged'),
                  (r'p(x_j,y_k)=p(x_j|y_k)p(y_k)=p(y_k|x_j)p(x_j)', 'two ways to write the joint probability (Bayes’ rule)'),
-                 (r'\frac{p(x_j|y_k)}{p(x_j)}=\frac{p(y_k|x_j)}{p(y_k)}', 'divide by p(x_j) p(y_k); only pairs with p(x_j, y_k) > 0 appear, so both are > 0'),
+                 (r'\frac{p(x_j|y_k)}{p(x_j)}=\frac{p(y_k|x_j)}{p(y_k)}', 'divide by $p(x_j)\\,p(y_k)$; only pairs with $p(x_j,y_k)>0$ appear, so both are $>0$'),
                  (r'(\star)=(\star\star)\ \Rightarrow\ \R{I(X;Y)=I(Y;X)}', 'the two sums have the same terms')], size=40, top=24),
           st='Derivation')
     slide('Mutual information is never negative',
           lead('All sums run over the set $A$ of pairs with $p(x_j,y_k)>0$; the other pairs add nothing.', 32) +
-          steps([(r'-I(X;Y)=\sum_j\sum_kp(x_j,y_k)\log_2\frac{p(x_j)p(y_k)}{p(x_j,y_k)}', 'flip the fraction in (⋆); p(x_j|y_k) = p(x_j, y_k)/p(y_k)'),
-                 (r'\le\frac1{\ln2}\sum_j\sum_kp(x_j,y_k)\Big(\frac{p(x_j)p(y_k)}{p(x_j,y_k)}-1\Big)', 'ln x ≤ x − 1'),
-                 (r'=\frac1{\ln2}\Big(\sum_{A}p(x_j)p(y_k)-1\Big)\le0', 'over all pairs the products add to 1, over A to at most 1'),
+          steps([(r'-I(X;Y)=\sum_j\sum_kp(x_j,y_k)\log_2\frac{p(x_j)p(y_k)}{p(x_j,y_k)}', 'flip the fraction in $(\\star)$; $p(x_j|y_k)=p(x_j,y_k)/p(y_k)$'),
+                 (r'\le\frac1{\ln2}\sum_j\sum_kp(x_j,y_k)\Big(\frac{p(x_j)p(y_k)}{p(x_j,y_k)}-1\Big)', '$\\ln x\\le x-1$'),
+                 (r'=\frac1{\ln2}\Big(\sum_{A}p(x_j)p(y_k)-1\Big)\le0', 'over all pairs the products add to 1, over $A$ to at most 1'),
                  (r'\R{I(X;Y)\ge0},\ \text{equality}\iff p(x_j,y_k)=p(x_j)p(y_k)', 'zero exactly when input and output are independent')], size=36, top=12),
           st='Derivation')
     slide('Joint entropy',
           '<div style="display:grid;grid-template-columns:1fr 760px;gap:30px;align-items:center"><div>' +
           lead('The <span class="term">joint entropy</span> is the average information in learning $X$ and $Y$ together:', 32) +
           M(r'H(X,Y)=\sum_j\sum_kp(x_j,y_k)\log_2\frac1{p(x_j,y_k)}', 38, 'margin-bottom:10px') +
-          steps([(r'\log_2\tfrac1{p(x_j,y_k)}=\log_2\tfrac1{p(x_j)}+\log_2\tfrac1{p(y_k|x_j)}', 'p(x_j, y_k) = p(x_j) p(y_k|x_j)'),
-                 (r'H(X,Y)=H(X)+H(Y|X)', 'average both sides over p(x_j, y_k)'),
-                 (r'\R{H(X,Y)=H(X)+H(Y)-I(X;Y)}', 'H(Y|X) = H(Y) − I(Y;X) and symmetry')], size=34, top=14, first=0) + '</div>' +
+          steps([(r'\log_2\tfrac1{p(x_j,y_k)}=\log_2\tfrac1{p(x_j)}+\log_2\tfrac1{p(y_k|x_j)}', '$p(x_j,y_k)=p(x_j)\\,p(y_k|x_j)$'),
+                 (r'H(X,Y)=H(X)+H(Y|X)', 'average both sides over $p(x_j,y_k)$'),
+                 (r'\R{H(X,Y)=H(X)+H(Y)-I(X;Y)}', '$H(Y|X)=H(Y)-I(Y;X)$ and symmetry')], size=34, top=14, first=0) + '</div>' +
           fig_venn() + '</div>',
           st='Derivation', note='The circles are areas that add: each identity of this section can be read off the picture.')
     example('Mutual information of a binary symmetric channel', 'Extra example', 'EXTRA EXAMPLE',
@@ -173,19 +173,19 @@ def build():
             steps([(r'H(X)=1\ \text{bit}', 'equally likely inputs'),
                    (r'p(x_0|y_0)=\tfrac{0.9(0.5)}{0.5}=0.9', 'Bayes’ rule; likewise $p(x_1|y_1)=0.9$ by symmetry'), (r'H(X|Y)=H(0.1)=0.469', 'each output leaves posteriors 0.9 and 0.1'),
                    (r'I(X;Y)=1-0.469=\R{0.531\ \text{bits}}', 'definition'),
-                   (r'H(Y)-H(Y|X)=1-H(0.1)=0.531\ \checkmark', 'p(y₀) = 1/2; each row of P has entropy H(0.1)')], size=36, top=12))
+                   (r'H(Y)-H(Y|X)=1-H(0.1)=0.531\ \checkmark', '$p(y_0)=1/2$; each row of $\\mathbf P$ has entropy $H(0.1)$')], size=36, top=12))
     example('All the entropies of one channel', 'Extra example', 'EXTRA EXAMPLE',
             ['A BSC with $p=0.1$ is driven with $q=P(X=0)=0.8$. Give every answer in bits.'],
             [('a', 'Find $H(X)$, $H(Y)$ and $H(Y|X)$.'), ('b', 'Find $I(X;Y)$, $H(X|Y)$, $H(X,Y)$.')], {'a', 'b'}, 'SOLUTION',
             steps([(r'H(X)=H(0.8)=0.722', 'binary entropy of the input'),
-                   (r'H(Y)=H(0.74)=0.827', 'p(y₀) = 0.74 from section 10'),
+                   (r'H(Y)=H(0.74)=0.827', '$p(y_0)=0.74$ from section 10'),
                    (r'H(Y|X)=0.8H(0.1)+0.2H(0.1)=0.469', 'each input sees the same flip probability'),
-                   (r'I(X;Y)=0.827-0.469=\R{0.358}', 'H(Y) − H(Y|X)'), (r'H(X|Y)=0.722-0.358=\R{0.364}', 'H(X) − I(X;Y)'),
-                   (r'H(X,Y)=0.722+0.469=\R{1.191}', 'chain rule H(X) + H(Y|X)')], size=34, top=6))
+                   (r'I(X;Y)=0.827-0.469=\R{0.358}', '$H(Y)-H(Y|X)$'), (r'H(X|Y)=0.722-0.358=\R{0.364}', '$H(X)-I(X;Y)$'),
+                   (r'H(X,Y)=0.722+0.469=\R{1.191}', 'chain rule $H(X)+H(Y|X)$')], size=34, top=6))
     example('Two limit cases', 'Extra example · limit cases', 'EXTRA EXAMPLE',
             ['Check the definitions on two extreme channels with input entropy $H(X)$.'],
             [('a', 'A noiseless channel: $Y=X$.'), ('b', 'A useless channel: $Y$ independent of $X$ (a BSC with $p=0.5$).')], {'a', 'b'}, 'SOLUTION',
-            steps([(r'Y=X\Rightarrow H(X|Y)=0', 'seeing Y fixes X: no uncertainty remains'),
+            steps([(r'Y=X\Rightarrow H(X|Y)=0', 'seeing $Y$ fixes $X$: no uncertainty remains'),
                    (r'I(X;Y)=H(X)-0=\R{H(X)}', 'all the input information gets through'),
                    (r'p(x_j|y_k)=p(x_j)\Rightarrow H(X|Y)=H(X)', 'independence: the output says nothing about the input'),
                    (r'I(X;Y)=\R{0}', 'the equality case of non-negativity')], size=40, top=22))
@@ -200,21 +200,21 @@ def build():
           lead('The channel fixes $p(y_k|x_j)$; the transmitter is free to choose $p(x_j)$. <span class="term">Channel capacity</span> is the largest mutual information it can obtain in one use of the channel:', 36) +
           result(r'C=\max_{\{p(x_j)\}}I(X;Y)\quad\text{bits/channel use}', 48, 'margin:24px 0;align-self:flex-start') +
           ann('subject to $p(x_j)\\ge0$ for all $j$ and $\\sum_jp(x_j)=1$', 30) +
-          steps([(r'C=\max_{\{p(x_j)\}}\sum_j\sum_kp(y_k|x_j)p(x_j)\log_2\frac{p(y_k|x_j)}{\sum_ip(y_k|x_i)p(x_i)}', 'use (⋆⋆) with p(x_j, y_k) = p(y_k|x_j) p(x_j) and p(y_k) by total probability; terms with p(x_j, y_k) = 0 are left out')], size=38, top=24),
+          steps([(r'C=\max_{\{p(x_j)\}}\sum_j\sum_kp(y_k|x_j)p(x_j)\log_2\frac{p(y_k|x_j)}{\sum_ip(y_k|x_i)p(x_i)}', 'use $(\\star\\star)$ with $p(x_j,y_k)=p(y_k|x_j)\\,p(x_j)$ and $p(y_k)$ by total probability; terms with $p(x_j,y_k)=0$ are left out')], size=38, top=24),
           note='Capacity depends on the channel only: the maximisation removes the input distribution.')
     example('Capacity of the BSC: equal inputs', 'Example · part (a)', 'EXAMPLE',
             ['Find the mutual information of a BSC with crossover probability $p$.', fig_bsc(480, 240)],
             [('a', 'Equally likely inputs.'), ('b', 'Any input distribution $q$, $1-q$.')], {'a'}, 'SOLUTION (a)',
             steps([(r'p(y_0)=p(y_1)=0.5', 'equally likely inputs, as in section 10'),
-                   (r'I=2\cdot0.5(1-p)\log_2\tfrac{1-p}{0.5}+2\cdot0.5\,p\log_2\tfrac{p}{0.5}', 'four terms of (⋆⋆): two with 1 − p, two with p'),
-                   (r'=(1-p)\big[1+\log_2(1-p)\big]+p\big[1+\log_2p\big]', 'log₂(a/0.5) = 1 + log₂ a'),
+                   (r'I=2\cdot0.5(1-p)\log_2\tfrac{1-p}{0.5}+2\cdot0.5\,p\log_2\tfrac{p}{0.5}', 'four terms of $(\\star\\star)$: two with $1-p$, two with $p$'),
+                   (r'=(1-p)\big[1+\log_2(1-p)\big]+p\big[1+\log_2p\big]', '$\\log_2(a/0.5)=1+\\log_2a$'),
                    (r'=1+p\log_2p+(1-p)\log_2(1-p)=\R{1-H(p)}', 'collect terms; binary entropy function')], size=36, top=20))
     slide('Capacity of the BSC: the best input',
           '<div style="display:grid;grid-template-columns:1fr 770px;gap:30px;align-items:center"><div>' +
           steps([(r'I(X;Y)=H(Y)-H(Y|X)', 'symmetry of mutual information'),
-                 (r'H(Y|X)=q\,H(p)+(1-q)\,H(p)=H(p)', 'each input flips with the same probability p'),
-                 (r'H(Y)\le1,\ \text{equality at}\ q=\tfrac12', 'binary output; p(y₀) = q(1 − p) + (1 − q)p equals 1/2 at q = 1/2, and only there unless p = 1/2'),
-                 (r'\R{C=1-H(p)}\ \text{at}\ q=\tfrac12', 'only H(Y) depends on q')], size=36, top=18, first=0) + '</div>' +
+                 (r'H(Y|X)=q\,H(p)+(1-q)\,H(p)=H(p)', 'each input flips with the same probability $p$'),
+                 (r'H(Y)\le1,\ \text{equality at}\ q=\tfrac12', 'binary output; $p(y_0)=q(1-p)+(1-q)p$ equals 1/2 at $q=1/2$, and only there unless $p=1/2$'),
+                 (r'\R{C=1-H(p)}\ \text{at}\ q=\tfrac12', 'only $H(Y)$ depends on $q$')], size=36, top=18, first=0) + '</div>' +
           fig_bsc_q() + '</div>',
           st='Example · part (b)', note='Equally likely inputs are the best choice for every p; at p = 0.5 every q gives I = 0, so every q is equally good.')
     slide('Capacity of the BSC against the crossover probability',
@@ -243,26 +243,26 @@ def build():
     example('Capacity of the Z-channel', 'Example (2/3)', 'EXAMPLE',
             ['Input 0 always arrives as 0. Input 1 arrives as 1 or as 0, each with probability 0.5. Let $q=P(X=0)$.'],
             [('a', 'Find the output distribution.'), ('b', 'Find $I(X;Y)$ as a function of $q$.'), ('c', 'Find the capacity and the best $q$.')], {'b'}, 'SOLUTION (b)',
-            steps([(r'H(Y)=-\tfrac{1+q}2\log_2\tfrac{1+q}2-\tfrac{1-q}2\log_2\tfrac{1-q}2', 'binary entropy of P(Y = 0) = (1 + q)/2'),
-                   (r'=1-\tfrac{1+q}2\log_2(1+q)-\tfrac{1-q}2\log_2(1-q)', 'log₂(a/2) = log₂ a − 1, and the weights add to 1'),
+            steps([(r'H(Y)=-\tfrac{1+q}2\log_2\tfrac{1+q}2-\tfrac{1-q}2\log_2\tfrac{1-q}2', 'binary entropy of $P(Y=0)=(1+q)/2$'),
+                   (r'=1-\tfrac{1+q}2\log_2(1+q)-\tfrac{1-q}2\log_2(1-q)', '$\\log_2(a/2)=\\log_2a-1$, and the weights add to 1'),
                    (r'I=H(Y)-H(Y|X)=H(Y)-(1-q)', 'symmetry of mutual information'),
                    (r'\R{I(q)=q-\tfrac{1+q}2\log_2(1+q)-\tfrac{1-q}2\log_2(1-q)}', 'subtract')], size=36, top=20))
-    slide('Check: the Z-channel I(q) from the double sum',
+    slide('Check: the Z-channel $I(q)$ from the double sum',
           lead('Put the four transition probabilities into $I=\\sum_j\\sum_kp(y_k|x_j)p(x_j)\\log_2\\frac{p(y_k|x_j)}{p(y_k)}$:', 34) +
-          steps([(r'x_0\to y_0:\ q\log_2\tfrac{1}{0.5(1+q)}=q\log_2\tfrac{2}{1+q}', 'p(y₀|x₀) = 1, P(Y = 0) = 0.5(1 + q)'),
-                 (r'x_0\to y_1:\ 0', 'p(y₁|x₀) = 0: the term is left out'),
-                 (r'x_1\to y_0:\ 0.5(1-q)\log_2\tfrac{0.5}{0.5(1+q)}=0.5(1-q)\log_2\tfrac1{1+q}', 'p(y₀|x₁) = 0.5'),
-                 (r'x_1\to y_1:\ 0.5(1-q)\log_2\tfrac{0.5}{0.5(1-q)}=0.5(1-q)\log_2\tfrac1{1-q}', 'p(y₁|x₁) = 0.5, P(Y = 1) = 0.5(1 − q)'),
-                 (r'\R{I(q)=q-\tfrac{1+q}2\log_2(1+q)-\tfrac{1-q}2\log_2(1-q)}', 'add; log₂(2/(1+q)) = 1 − log₂(1+q); the same I(q) as before')], size=32, top=10),
+          steps([(r'x_0\to y_0:\ q\log_2\tfrac{1}{0.5(1+q)}=q\log_2\tfrac{2}{1+q}', '$p(y_0|x_0)=1$, $P(Y=0)=0.5(1+q)$'),
+                 (r'x_0\to y_1:\ 0', '$p(y_1|x_0)=0$: the term is left out'),
+                 (r'x_1\to y_0:\ 0.5(1-q)\log_2\tfrac{0.5}{0.5(1+q)}=0.5(1-q)\log_2\tfrac1{1+q}', '$p(y_0|x_1)=0.5$'),
+                 (r'x_1\to y_1:\ 0.5(1-q)\log_2\tfrac{0.5}{0.5(1-q)}=0.5(1-q)\log_2\tfrac1{1-q}', '$p(y_1|x_1)=0.5$, $P(Y=1)=0.5(1-q)$'),
+                 (r'\R{I(q)=q-\tfrac{1+q}2\log_2(1+q)-\tfrac{1-q}2\log_2(1-q)}', 'add; $\\log_2(2/(1+q))=1-\\log_2(1+q)$; the same $I(q)$ as before')], size=32, top=10),
           st='Example · check of part (b)')
     example('Capacity of the Z-channel', 'Example (3/3)', 'EXAMPLE',
             ['Input 0 always arrives as 0. Input 1 arrives as 1 or as 0, each with probability 0.5. Let $q=P(X=0)$.'],
             [('a', 'Find the output distribution.'), ('b', 'Find $I(X;Y)$ as a function of $q$.'), ('c', 'Find the capacity and the best $q$.')], {'c'}, 'SOLUTION (c)',
-            steps([(r'\tfrac{d}{dq}\big[\tfrac{1+q}2\log_2(1+q)\big]=\tfrac12\log_2(1+q)+\tfrac1{2\ln2}', 'product rule; d/dq log₂(1+q) = 1/((1+q) ln 2)'),
+            steps([(r'\tfrac{d}{dq}\big[\tfrac{1+q}2\log_2(1+q)\big]=\tfrac12\log_2(1+q)+\tfrac1{2\ln2}', 'product rule; $d/dq\\,\\log_2(1+q)=1/((1+q)\\ln 2)$'),
                    (r'\tfrac{d}{dq}\big[\tfrac{1-q}2\log_2(1-q)\big]=-\tfrac12\log_2(1-q)-\tfrac1{2\ln2}', 'the same rule for the second product'),
-                   (r"I'(q)=1-\tfrac12\log_2(1+q)+\tfrac12\log_2(1-q)=0", 'subtract both from dq/dq = 1; the 1/(2 ln 2) terms cancel'),
+                   (r"I'(q)=1-\tfrac12\log_2(1+q)+\tfrac12\log_2(1-q)=0", 'subtract both from $dq/dq=1$; the $1/(2\\ln 2)$ terms cancel'),
                    (r'\log_2\tfrac{1-q}{1+q}=-2\Rightarrow\tfrac{1-q}{1+q}=\tfrac14\Rightarrow q^*=0.6', 'solve'),
-                   (r'C=0.6-0.8\log_21.6-0.2\log_20.4=\R{0.3219}', 'evaluate I at q* = 0.6; bits per channel use')], size=32, top=10))
+                   (r'C=0.6-0.8\log_21.6-0.2\log_20.4=\R{0.3219}', 'evaluate $I$ at $q^*=0.6$; bits per channel use')], size=32, top=10))
     slide('The Z-channel prefers the reliable input',
           '<div style="display:grid;grid-template-columns:740px 1fr;gap:50px;align-items:center">' + fig_z_cap() + '<div>' +
           li('Capacity $C=0.3219$ bit per use at $P(X=0)=0.6$, $P(X=1)=0.4$.', 34, True) +
@@ -272,20 +272,20 @@ def build():
     example('Capacity of the binary erasure channel', 'Extra example', 'EXTRA EXAMPLE',
             ['A bit is erased with probability $\\varepsilon$ and otherwise arrives correctly. Let $q=P(X=0)$.'],
             [('a', 'Find $H(X|Y)$.'), ('b', 'Find the capacity.'), ('c', 'Evaluate for $\\varepsilon=0.2$.')], {'a', 'b', 'c'}, 'SOLUTION',
-            steps([(r'y\in\{0,1\}\Rightarrow H(X|Y=y)=0', 'an unerased output (probability 1 − ε > 0) gives the input exactly'),
-                   (r'y=e\Rightarrow p(x_0|e)=\tfrac{\varepsilon q}{\varepsilon}=q,\ \ H(X|Y=e)=H(X)', 'for ε > 0, Bayes’ rule: an erasure tells nothing new'),
-                   (r'H(X|Y)=\varepsilon H(X)\Rightarrow I=(1-\varepsilon)H(X)', 'weight by P(Y = e) = ε'),
-                   (r'C=1-\varepsilon\ \text{at}\ q=\tfrac12;\quad \varepsilon=0.2:\ \R{C=0.8}\ \text{bits/use}', 'H(X) ≤ 1 with equality at q = 1/2; at ε = 0, C = 1, and at ε = 1, C = 0 for every q')], size=36, top=20))
+            steps([(r'y\in\{0,1\}\Rightarrow H(X|Y=y)=0', 'an unerased output (probability $1-\\varepsilon>0$) gives the input exactly'),
+                   (r'y=e\Rightarrow p(x_0|e)=\tfrac{\varepsilon q}{\varepsilon}=q,\ \ H(X|Y=e)=H(X)', 'for $\\varepsilon>0$, Bayes’ rule: an erasure tells nothing new'),
+                   (r'H(X|Y)=\varepsilon H(X)\Rightarrow I=(1-\varepsilon)H(X)', 'weight by $P(Y=e)=\\varepsilon$'),
+                   (r'C=1-\varepsilon\ \text{at}\ q=\tfrac12;\quad \varepsilon=0.2:\ \R{C=0.8}\ \text{bits/use}', '$H(X)\\le1$ with equality at $q=1/2$; at $\\varepsilon=0$, $C=1$, and at $\\varepsilon=1$, $C=0$ for every $q$')], size=36, top=20))
     example('Capacity numbers for the BSC', 'Extra example', 'EXTRA EXAMPLE',
             ['Use $C=1-H(p)$.'],
             [('a', 'Find $C$ for $p=0.1$ and $p=0.9$.'), ('b', 'Find $C$ for $p=0.01$.'), ('c', 'Check the limit $p\\to0$.')], {'a', 'b', 'c'}, 'SOLUTION',
-            steps([(r'H(0.1)=H(0.9)=0.469\Rightarrow C=\R{0.531}', 'H(p) = H(1 − p): both channels have the same capacity'),
-                   (r'H(0.01)=0.0664+0.0144=0.0808', '−0.01 log₂ 0.01 − 0.99 log₂ 0.99'),
+            steps([(r'H(0.1)=H(0.9)=0.469\Rightarrow C=\R{0.531}', '$H(p)=H(1-p)$: both channels have the same capacity'),
+                   (r'H(0.01)=0.0664+0.0144=0.0808', '$-0.01\\log_2 0.01-0.99\\log_2 0.99$'),
                    (r'C=1-0.0808=\R{0.919}', 'a 1 % error rate costs about 8 % of the capacity'),
                    (r'p\to0:\ H(p)\to0,\ C\to1', 'a noiseless binary channel carries one bit per use')], size=38, top=22))
     summary('Channel capacity',
             [('Definition', r'C=\max_{p(x)}I(X;Y)'), ('BSC', r'C=1-H(p),\ q=\tfrac12'),
-             ('Z-channel, 1 → 0 w.p. 0.5', r'C=0.3219\ \text{at}\ P(X=0)=0.6'), ('Erasure channel', r'C=1-\varepsilon')],
+             ('Z-channel, $1\\to0$ w.p. 0.5', r'C=0.3219\ \text{at}\ P(X=0)=0.6'), ('Erasure channel', r'C=1-\varepsilon')],
             'capacity is a maximum over the <b>input distribution</b> for a fixed channel; do not maximise over the channel parameter $p$.')
 
     # ---------------- Section 13 ----------------
@@ -297,9 +297,9 @@ def build():
           li('Power is energy per bit times bits per second: $P=E_bR_b$; at $R_b=C$, $P=E_bC$.', 36, True) +
           ann('This result is also called the Shannon–Hartley law.', 30, 'margin-top:14px'))
     slide('Where the capacity law comes from',
-          steps([(r'2B\ \text{samples per second}', 'a signal of bandwidth B is fixed by 2B samples per second (sampling theorem)'),
+          steps([(r'2B\ \text{samples per second}', 'a signal of bandwidth $B$ is fixed by $2B$ samples per second (sampling theorem)'),
                  (r'\sigma^2=N_0B,\quad \text{received power}=P+N_0B', 'noise power in the band; signal and noise are independent, so powers add'),
-                 (r'\#\text{levels}\approx\sqrt{\frac{P+N_0B}{N_0B}}', 'rough picture: amplitudes span about √(P + N₀B); noise blurs each level over about √(N₀B)'),
+                 (r'\#\text{levels}\approx\sqrt{\frac{P+N_0B}{N_0B}}', 'rough picture: amplitudes span about $\\sqrt{P+N_0B}$; noise blurs each level over about $\\sqrt{N_0B}$'),
                  (r'\log_2\sqrt{1+\tfrac{P}{N_0B}}=\tfrac12\log_2\Big(1+\tfrac{P}{N_0B}\Big)\ \text{bits/sample}', 'bits needed to name one distinguishable level'),
                  (r'C=2B\cdot\tfrac12\log_2\Big(1+\tfrac{P}{N_0B}\Big)=\R{B\log_2\Big(1+\tfrac{P}{N_0B}\Big)}', 'bits per sample times samples per second')], size=36, top=14),
           st='Derivation · a heuristic counting argument',
@@ -311,25 +311,25 @@ def build():
           '<p class="lead" style="font-size:34px;margin-top:26px;color:#1C2A5E;font-weight:700">' + tx('Why the limit is $C$: counting over $n$ uses of a discrete memoryless channel') + '</p>' +
           steps([(r'\approx2^{nH(Y)}\ \text{typical output words}', 'input words drawn with a fixed distribution; long output words'),
                  (r'\approx2^{nH(Y|X)}\ \text{outputs per input word}', 'the noise spreads each typical input word over this many outputs'),
-                 (r'\#\text{input words}\lesssim2^{n[H(Y)-H(Y|X)]}=2^{nI(X;Y)}\le2^{nC}', 'heuristic count for large n: the receiver can separate words only if their output sets barely overlap; C in bits per channel use')], size=34, top=14),
+                 (r'\#\text{input words}\lesssim2^{n[H(Y)-H(Y|X)]}=2^{nI(X;Y)}\le2^{nC}', 'heuristic count for large $n$: the receiver can separate words only if their output sets barely overlap; $C$ in bits per channel use')], size=34, top=14),
           note='For the band-limited channel there are 2B channel uses per second, which turns bits per use into the bits per second of the capacity law.')
-    slide('Capacity in terms of Eb/N0',
+    slide('Capacity in terms of $E_b/N_0$',
           lead('Let $\\rho=R_b/B$, the <span class="term">bandwidth efficiency</span> in bits/s/Hz. At the limit $R_b=C$, so $\\rho=C/B$.', 38) +
-          steps([(r'\frac CB=\log_2\Big(1+\frac{E_bC}{N_0B}\Big)', 'divide the capacity law by B and use P = E_b C'),
+          steps([(r'\frac CB=\log_2\Big(1+\frac{E_bC}{N_0B}\Big)', 'divide the capacity law by $B$ and use $P=E_bC$'),
                  (r'2^{\rho}=1+\frac{E_b}{N_0}\rho', 'take 2 to the power of both sides'),
                  (r'\R{\frac{E_b}{N_0}=\frac{2^{\rho}-1}{\rho}}', 'solve for E_b/N_0')], size=44, top=28) +
           ann('Every bandwidth efficiency $\\rho$ needs at least this $E_b/N_0$; this is the boundary curve $R_b=C$.', 32, 'margin-top:26px'),
           st='Derivation')
     slide('The Shannon limit',
           '<div style="display:grid;grid-template-columns:1fr 1fr;gap:50px"><div>' +
-          '<p class="lead" style="font-size:34px;color:#1C2A5E;font-weight:700">Smallest E<sub>b</sub>/N<sub>0</sub> (B → ∞, ρ → 0)</p>' +
-          steps([(r'\lim_{\rho\to0}\frac{2^\rho-1}{\rho}=\lim_{\rho\to0}\frac{2^\rho\ln2}{1}', "0/0 form: L'Hôpital's rule; d/dρ 2^ρ = 2^ρ ln 2"),
-                 (r'=\ln2\approx0.693', 'set ρ = 0; since 2^ρ ≥ 1 + ρ ln 2, (2^ρ − 1)/ρ ≥ ln 2: this is the minimum'),
+          '<p class="lead" style="font-size:34px;color:#1C2A5E;font-weight:700">' + tx('Smallest $E_b/N_0$ $(B\\to\\infty,\\ \\rho\\to0)$') + '</p>' +
+          steps([(r'\lim_{\rho\to0}\frac{2^\rho-1}{\rho}=\lim_{\rho\to0}\frac{2^\rho\ln2}{1}', "$0/0$ form: L'Hôpital's rule; $d/d\\rho\\,2^\\rho=2^\\rho\\ln 2$"),
+                 (r'=\ln2\approx0.693', 'set $\\rho=0$; since $2^\\rho\\ge1+\\rho\\ln 2$, $(2^\\rho-1)/\\rho\\ge\\ln 2$: this is the minimum'),
                  (r'10\log_{10}(\ln2)\approx\R{-1.59\ \text{dB}}', 'below this no reliable transmission is possible')], size=36, top=16, first=10) +
-          '</div><div><p class="lead" style="font-size:34px;color:#1C2A5E;font-weight:700">Largest C for a given P</p>' +
+          '</div><div><p class="lead" style="font-size:34px;color:#1C2A5E;font-weight:700">' + tx('Largest $C$ for a given $P$') + '</p>' +
           steps([(r'x=\frac P{N_0B}\to0\ \text{as}\ B\to\infty', 'the SNR in a very wide band goes to zero'),
-                 (r'\ln(1+x)\approx x\Rightarrow C\approx B\frac{x}{\ln2}', 'first term of the series; log₂ = ln / ln 2'),
-                 (r'C_\infty=\frac P{N_0}\log_2e', 'B cancels; ln(1 + x) ≤ x, so C < C∞ for every B: more bandwidth helps less and less')], size=36, top=16, first=10, start=4) + '</div></div>',
+                 (r'\ln(1+x)\approx x\Rightarrow C\approx B\frac{x}{\ln2}', 'first term of the series; $\\log_2=\\ln/\\ln 2$'),
+                 (r'C_\infty=\frac P{N_0}\log_2e', '$B$ cancels; $\\ln(1+x)\\le x$, so $C<C_\\infty$ for every $B$: more bandwidth helps less and less')], size=36, top=16, first=10, start=4) + '</div></div>',
           st='Derivation')
     slide('The bandwidth-efficiency diagram',
           '<div style="display:grid;grid-template-columns:1000px 1fr;gap:30px;align-items:center">' + fig_bwe() + '<div>' +
@@ -350,21 +350,21 @@ def build():
             [('a', 'Convert the SNR.'), ('b', 'Find the capacity.'), ('c', 'Find the bandwidth efficiency.')], {'a', 'b', 'c'}, 'SOLUTION',
             steps([(r'10^{30/10}=1000', 'dB to a ratio'),
                    (r'C=3100\log_2(1+1000)', 'capacity law'),
-                   (r'=3100\times9.967=\R{30.9\ \text{kb/s}}', 'log₂ 1001 = 9.967'),
+                   (r'=3100\times9.967=\R{30.9\ \text{kb/s}}', '$\\log_2 1001=9.967$'),
                    (r'\rho=C/B=9.97\ \text{bits/s/Hz}', 'deep in the bandwidth-limited region')], size=40, top=22))
     example('How far is 16-QAM from capacity?', 'Extra example', 'EXTRA EXAMPLE',
             ['Use $E_b/N_0=(2^\\rho-1)/\\rho$.'],
             [('a', 'Find the minimum $E_b/N_0$ for $\\rho=1,2,4$.'), ('b', 'Uncoded 16-QAM needs 14.0 dB for symbol error probability $10^{-5}$. Find the gap.')], {'a', 'b'}, 'SOLUTION',
             steps([(r'\rho=1:\ \tfrac{1}{1}=1\to\R{0\ \text{dB}}', 'one bit per second per hertz'),
-                   (r'\rho=2:\ \tfrac32=1.5\to\R{1.76\ \text{dB}}', '10 log₁₀ 1.5 = 1.76 dB'),
-                   (r'\rho=4:\ \tfrac{15}4=3.75\to\R{5.74\ \text{dB}}', '16-QAM carries 4 bits per symbol; with bandwidth B = R_s, ρ = 4'),
-                   (r'14.0-5.74\approx\R{8.3\ \text{dB}}', 'distance to the Shannon bound: room for channel coding at the same ρ')], size=40, top=22))
+                   (r'\rho=2:\ \tfrac32=1.5\to\R{1.76\ \text{dB}}', '$10\\log_{10}1.5=1.76\\ \\mathrm{dB}$'),
+                   (r'\rho=4:\ \tfrac{15}4=3.75\to\R{5.74\ \text{dB}}', '16-QAM carries 4 bits per symbol; with bandwidth $B=R_s$, $\\rho=4$'),
+                   (r'14.0-5.74\approx\R{8.3\ \text{dB}}', 'distance to the Shannon bound: room for channel coding at the same $\\rho$')], size=40, top=22))
     example('More bandwidth, limited gain', 'Extra example · limit case', 'EXTRA EXAMPLE',
             ['A link has $P/N_0=10^4$ Hz.'],
             [('a', 'Find $C$ for $B=10$ kHz.'), ('b', 'Find $C_\\infty$.'), ('c', 'Check the Shannon limit at $C_\\infty$.')], {'a', 'b', 'c'}, 'SOLUTION',
-            steps([(r'C=10^4\log_2\big(1+\tfrac{10^4}{10^4}\big)=\R{10\ \text{kb/s}}', 'SNR = 1 in this band'),
+            steps([(r'C=10^4\log_2\big(1+\tfrac{10^4}{10^4}\big)=\R{10\ \text{kb/s}}', '$\\mathrm{SNR}=1$ in this band'),
                    (r'C_\infty=10^4\log_2e=\R{14.4\ \text{kb/s}}', 'infinite bandwidth adds only 44 %'),
-                   (r'\tfrac{E_b}{N_0}=\tfrac{P/N_0}{C_\infty}=\tfrac{10^4}{14427}=0.693', 'P = E_b C'),
+                   (r'\tfrac{E_b}{N_0}=\tfrac{P/N_0}{C_\infty}=\tfrac{10^4}{14427}=0.693', '$P=E_bC$'),
                    (r'\approx\ln2,\ \text{i.e.}\ -1.59\ \text{dB}\ \checkmark', 'the Shannon limit')], size=40, top=22))
     summary('Shannon’s capacity law',
             [('Capacity law', r'C=B\log_2\big(1+\tfrac{P}{N_0B}\big)'), ('Coding theorem', r'R_b<C\Rightarrow P_e\to0\ \text{possible}'),

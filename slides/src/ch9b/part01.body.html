@@ -29,9 +29,9 @@
  <div class="stage">
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
    <div class="card"><h3>Signal vector</h3><div class="M" style="font-size:34px;margin:0">s_i(t)=\sum_{k=1}^{K}s_{ik}\,\psi_k(t),\quad \bar{s}_i=[s_{i1},\dots,s_{iK}]</div><p class="ann" style="margin-top:8px">orthonormal basis functions; energy = squared length of the vector</p></div>
-   <div class="card"><h3>Received vector</h3><div class="M" style="font-size:40px;margin:0">\bar{r}=\bar{s}_i+\bar{n},\qquad n_k\sim\mathcal{N}\!\left(0,\tfrac{N_0}{2}\right)</div><p class="ann" style="margin-top:8px">white Gaussian noise of two-sided power spectral density N₀/2 gives independent Gaussian coordinates</p></div>
+   <div class="card"><h3>Received vector</h3><div class="M" style="font-size:40px;margin:0">\bar{r}=\bar{s}_i+\bar{n},\qquad n_k\sim\mathcal{N}\!\left(0,\tfrac{N_0}{2}\right)</div><p class="ann" style="margin-top:8px">white Gaussian noise of two-sided power spectral density <span class="m">N_0/2</span> gives independent Gaussian coordinates</p></div>
    <div class="card"><h3>Optimum rule, equal priors</h3><div class="M" style="font-size:40px;margin:0">\hat{s}=\arg\min_{s_i}\ \lVert\bar{r}-\bar{s}_i\rVert</div><p class="ann" style="margin-top:8px">maximum likelihood (ML) = minimum distance; boundaries are perpendicular bisectors</p></div>
-   <div class="card"><h3>Gaussian tail</h3><div class="M" style="font-size:40px;margin:0">Q(x)=\frac{1}{\sqrt{2\pi}}\int_x^{\infty}e^{-t^2/2}\,dt</div><p class="ann" style="margin-top:8px">if X ~ N(μ, σ²), then P(X &gt; x) = Q((x − μ)/σ)</p></div>
+   <div class="card"><h3>Gaussian tail</h3><div class="M" style="font-size:40px;margin:0">Q(x)=\frac{1}{\sqrt{2\pi}}\int_x^{\infty}e^{-t^2/2}\,dt</div><p class="ann" style="margin-top:8px">if <span class="m">X\sim N(\mu,\sigma^2)</span>, then <span class="m">P(X&gt;x)=Q((x-\mu)/\sigma)</span></p></div>
   </div>
  </div>
  <aside>One-line recall of the 9A results the chapter uses.</aside>
@@ -41,10 +41,10 @@
  <div class="hd" data-s="Recall" data-t="Error probability from distances" data-st="Results of Chapter 9A used in this chapter"></div>
  <div class="stage">
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
-   <div class="card" style="padding:14px 26px"><h3>Two points at distance d, equal priors</h3><div class="M" style="font-size:31px;margin:0">P(\text{error})=Q\!\left(\sqrt{\frac{d^{2}}{2N_0}}\right)</div><p class="ann" style="margin-top:6px">the noise must cross d/2; its standard deviation is √(N₀/2)</p></div>
-   <div class="card" style="padding:14px 26px"><h3>Union bound, simplified</h3><div class="M" style="font-size:31px;margin:0">P_e\le (M-1)\,Q\!\left(\sqrt{\frac{d_{\min}^{2}}{2N_0}}\right)</div><p class="ann" style="margin-top:6px">d<sub>min</sub>: smallest distance between points. Summing only over the neighbours N<sub>ML</sub>(k) that bound the region gives the intelligent union bound.</p></div>
+   <div class="card" style="padding:14px 26px"><h3>Two points at distance <span class="m">d</span>, equal priors</h3><div class="M" style="font-size:31px;margin:0">P(\text{error})=Q\!\left(\sqrt{\frac{d^{2}}{2N_0}}\right)</div><p class="ann" style="margin-top:6px">the noise must cross <span class="m">d/2</span>; its standard deviation is <span class="m">\sqrt{N_0/2}</span></p></div>
+   <div class="card" style="padding:14px 26px"><h3>Union bound, simplified</h3><div class="M" style="font-size:31px;margin:0">P_e\le (M-1)\,Q\!\left(\sqrt{\frac{d_{\min}^{2}}{2N_0}}\right)</div><p class="ann" style="margin-top:6px"><span class="m">d_{\min}</span>: smallest distance between points. Summing only over the neighbours <span class="m">N_{\mathrm{ML}}(k)</span> that bound the region gives the intelligent union bound.</p></div>
    <div class="card" style="padding:14px 26px"><h3>Nearest-neighbour approximation</h3><div class="M" style="font-size:31px;margin:0">P_e\approx \bar N_{d_{\min}}\,Q\!\left(\sqrt{\frac{d_{\min}^{2}}{2N_0}}\right)</div><p class="ann" style="margin-top:6px">only the closest points count; accurate at high SNR</p></div>
-   <div class="card" style="padding:14px 26px"><h3>Average neighbour count</h3><div class="M" style="font-size:31px;margin:0">\bar N_{d_{\min}}=\frac{1}{M}\sum_{k=1}^{M}N_{d_{\min}}(k)</div><p class="ann" style="margin-top:6px">N<sub>dmin</sub>(k): points at distance d<sub>min</sub> from point k</p></div>
+   <div class="card" style="padding:14px 26px"><h3>Average neighbour count</h3><div class="M" style="font-size:31px;margin:0">\bar N_{d_{\min}}=\frac{1}{M}\sum_{k=1}^{M}N_{d_{\min}}(k)</div><p class="ann" style="margin-top:6px"><span class="m">N_{d_{\min}}(k)</span>: points at distance <span class="m">d_{\min}</span> from point <span class="m">k</span></p></div>
   </div>
  </div>
  <aside>One-line recall of the 9A error-probability results. In this chapter each modulation method only needs its own d_min and neighbour count.</aside>

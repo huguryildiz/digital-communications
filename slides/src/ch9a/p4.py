@@ -37,7 +37,7 @@ def fig_bisector():
     s += line(*a.P(*si), *a.P(*sj), GREY, 2.5, '8 6')
     s += line(*a.P(*p1), *a.P(*p2), GREEN, 4)
     s += dot(*a.P(*si), 13) + dot(*a.P(*sj), 13) + T(a.X(si[0]) - 16, a.Y(si[1]) + 8, 's̄_i', 32, 'end', BLUE) + T(a.X(sj[0]) + 16, a.Y(sj[1]) + 8, 's̄_j', 32, 'start', BLUE)
-    s += dot(*a.P(*m), 7, INK) + T(a.X(m[0]) + 16, a.Y(m[1]) + 34, 'midpoint', 26, 'start')
+    s += dot(*a.P(*m), 7, INK) + T(a.X(m[0]) - 20, a.Y(m[1]) + 8, 'midpoint', 26, 'end')
     s += T(a.X(p1[0]) + 10, a.Y(p1[1]) + 10, 'boundary', 26, 'start', GREEN)
     return svg(540, 400, 'Points s_i and s_j joined by a dashed segment; the green boundary passes through its midpoint at a right angle; the side of s_j is shaded', s)
 
@@ -93,7 +93,7 @@ def fig_three_msg():
     s += line(*a.P(0, 0), *a.P(1.6, 1.6), GREEN, 3) + line(*a.P(0, 0), *a.P(1.6, -1.6), GREEN, 3) + line(*a.P(0, 0), *a.P(-1.6, 0), GREEN, 3)
     for u, v, nm, dx in [(1, 0, 's̄_1', 14), (0, 1, 's̄_2', 14), (0, -1, 's̄_3', 14)]:
         s += dot(*a.P(u, v), 12) + T(a.X(u) + dx, a.Y(v) - 16, nm, 28, 'start', BLUE)
-    s += T(a.X(1.15), a.Y(.35), 'R_1', 30) + T(a.X(-.9), a.Y(.9), 'R_2', 30) + T(a.X(-.9), a.Y(-.9), 'R_3', 30)
+    s += T(a.X(.72), a.Y(.2), 'R_1', 30) + T(a.X(-.9), a.Y(.9), 'R_2', 30) + T(a.X(-.9), a.Y(-.9), 'R_3', 30)
     return svg(500, 440, 'Three messages: s1 at (sqrtT, 0), s2 at (0, sqrtT), s3 at (0, −sqrtT); R1 is the wedge |r2| < r1; R2 is above both the line r2 = r1 and the r1 axis; R3 is its mirror image', s, top=-10)
 
 
@@ -183,20 +183,20 @@ def build():
     A(slide(S8, 'Binary transmission: the threshold', f'''
   <div style="display:grid;grid-template-columns:900px 1fr;gap:30px;align-items:start">
    <div>{fig_binary()}
-    {ann('for r̄ between the points, d_0 + d_1 = d; μ is measured from s_1 toward s_0, with λ* = d/2 − μ; extreme priors can put λ* outside the two points')}</div>
+    {ann('for $\\bar r$ between the points, $d_0+d_1=d$; $\\mu$ is measured from $s_1$ toward $s_0$, with $\\lambda^*=d/2-\\mu$; extreme priors can put $\\lambda^*$ outside the two points')}</div>
    <div>
-    {step(1, r"d_1^2-d_0^2\ \underset{s_0}{\overset{s_1}{\lessgtr}}\ N_0\ln\frac{P(s_1)}{P(s_0)}", 'MAP: decide s_1 when its metric is smaller', 34, 0)}
-    {step(2, r"d_1=\mu,\ d_0=d-\mu:\ \ d_1^2-d_0^2=2d\mu-d^2", 'μ²−(d−μ)², expanded', 32)}
+    {step(1, r"d_1^2-d_0^2\ \underset{s_0}{\overset{s_1}{\lessgtr}}\ N_0\ln\frac{P(s_1)}{P(s_0)}", 'MAP: decide $s_1$ when its metric is smaller', 34, 0)}
+    {step(2, r"d_1=\mu,\ d_0=d-\mu:\ \ d_1^2-d_0^2=2d\mu-d^2", '$\\mu^2-(d-\\mu)^2$, expanded', 32)}
    </div>
   </div>
-  <div class="f" style="margin-top:6px">{step(3, r"\R{\mu^*=\frac d2+\frac{N_0}{2d}\ln\frac{P(s_1)}{P(s_0)}}:\quad \mu^*\begin{cases}=d/2,&P(s_0)=P(s_1)\\ >d/2,&P(s_1)>P(s_0)\\ <d/2,&P(s_1)<P(s_0)\end{cases}", 'solve 2dμ − d² = N₀ ln(P(s_1)/P(s_0)) for μ; then R_1 = {r > λ*}, λ* = d/2 − μ*', 36, 0)}</div>''',
+  <div class="f" style="margin-top:6px">{step(3, r"\R{\mu^*=\frac d2+\frac{N_0}{2d}\ln\frac{P(s_1)}{P(s_0)}}:\quad \mu^*\begin{cases}=d/2,&P(s_0)=P(s_1)\\ >d/2,&P(s_1)>P(s_0)\\ <d/2,&P(s_1)<P(s_0)\end{cases}", 'solve $2d\\mu-d^2=N_0\\ln(P(s_1)/P(s_0))$ for $\\mu$; then $R_1=\\{r>\\lambda^*\\}$, $\\lambda^*=d/2-\\mu^*$', 36, 0)}</div>''',
             note='Binary MAP threshold, derived.'))
     A(slide(S8, 'Equal priors: perpendicular bisectors', f'''
   <div style="display:grid;grid-template-columns:1fr 540px;gap:40px;align-items:center">
    <div>
-    {step(1, r"\lVert\bar r-\bar s_i\rVert^2=\lVert\bar r-\bar s_j\rVert^2", 'boundary between R_i and R_j: equal distances', 38, 0)}
-    {step(2, r"-2\bar r\cdot\bar s_i+E_i=-2\bar r\cdot\bar s_j+E_j\ \Rightarrow\ \R{\bar r\cdot(\bar s_j-\bar s_i)=\tfrac12(E_j-E_i)}", 'expand both sides; ‖r̄‖² cancels: a straight line (a hyperplane in N dimensions); for M > 2 only the part where no third point is closer is a boundary', 36)}
-    {step(3, r"\bar r=\tfrac12(\bar s_i+\bar s_j):\ \ \tfrac12(\bar s_i+\bar s_j)\cdot(\bar s_j-\bar s_i)=\tfrac12(E_j-E_i)\ \checkmark", 'the midpoint lies on it; the line is normal to s̄_j − s̄_i', 36)}
+    {step(1, r"\lVert\bar r-\bar s_i\rVert^2=\lVert\bar r-\bar s_j\rVert^2", 'boundary between $R_i$ and $R_j$: equal distances', 38, 0)}
+    {step(2, r"-2\bar r\cdot\bar s_i+E_i=-2\bar r\cdot\bar s_j+E_j\ \Rightarrow\ \R{\bar r\cdot(\bar s_j-\bar s_i)=\tfrac12(E_j-E_i)}", 'expand both sides; $\\lVert\\bar r\\rVert^2$ cancels: a straight line (a hyperplane in $N$ dimensions); for $M>2$ only the part where no third point is closer is a boundary', 36)}
+    {step(3, r"\bar r=\tfrac12(\bar s_i+\bar s_j):\ \ \tfrac12(\bar s_i+\bar s_j)\cdot(\bar s_j-\bar s_i)=\tfrac12(E_j-E_i)\ \checkmark", 'the midpoint lies on it; the line is normal to $\\bar s_j-\\bar s_i$', 36)}
    </div>
    <div class="f">{fig_bisector()}</div>
   </div>''', note='Decision boundaries are perpendicular bisectors (stated without proof in both sources); derived.'))
@@ -212,22 +212,22 @@ def build():
               'Binary set with $d=2$ ($s_0=-1$, $s_1=+1$) and $P(s_0)=P(s_1)=0.5$. Decide for <b>(A)</b> $r=0.4$ and <b>(B)</b> $r=-0.6$.',
               [('a', 'Find the threshold.'), ('b', 'Decide in cases A and B.')], 'ab', 'SOLUTION',
               step(1, r"\ln\tfrac{0.5}{0.5}=0\ \Rightarrow\ \mu^*=\tfrac d2=1", 'the threshold is the midpoint 0', 40, 0)
-              + step(2, r"\text{A: } d_1^2-d_0^2=0.6^2-1.4^2=-1.6<0\ \Rightarrow\ \R{s_1}", 'd_1 = |0.4 − 1|, d_0 = |0.4 + 1|', 40)
-              + step(3, r"\text{B: } d_1^2-d_0^2=1.6^2-0.4^2=2.4>0\ \Rightarrow\ \R{s_0}", 'r = −0.6 is closer to s_0', 40),
+              + step(2, r"\text{A: } d_1^2-d_0^2=0.6^2-1.4^2=-1.6<0\ \Rightarrow\ \R{s_1}", '$d_1=|0.4-1|$, $d_0=|0.4+1|$', 40)
+              + step(3, r"\text{B: } d_1^2-d_0^2=1.6^2-0.4^2=2.4>0\ \Rightarrow\ \R{s_0}", '$r=-0.6$ is closer to $s_0$', 40),
               'Numeric example with equal priors.'))
     A(example(S8, 'Binary decisions with unequal priors', 'Example · unequal priors', 'EXAMPLE',
               'Same set ($d=2$), now with $N_0=5$, $P(s_0)=0.6$, $P(s_1)=0.4$. Decide for <b>(A)</b> $r=0.4$ and <b>(B)</b> $r=-0.6$.',
               [('a', 'Find the threshold.'), ('b', 'Decide in cases A and B.')], 'ab', 'SOLUTION',
-              step(1, r"c=N_0\ln\tfrac{0.4}{0.6}=-2.03,\quad \mu^*=1+\tfrac54\ln\tfrac{0.4}{0.6}=0.49", 'R_1 shrinks: λ* = 1 − 0.49 = 0.51, so R_1 = {r > 0.51}', 40, 0)
-              + step(2, r"\text{A: } -1.6>-2.03\ \Rightarrow\ \R{s_0}", 'r = 0.4 < λ* = 0.51', 40)
-              + step(3, r"\text{B: } 2.4>-2.03\ \Rightarrow\ \R{s_0}", 'decide s_1 only if d_1² − d_0² < c', 40),
+              step(1, r"c=N_0\ln\tfrac{0.4}{0.6}=-2.03,\quad \mu^*=1+\tfrac54\ln\tfrac{0.4}{0.6}=0.49", '$R_1$ shrinks: $\\lambda^*=1-0.49=0.51$, so $R_1=\\{r>0.51\\}$', 40, 0)
+              + step(2, r"\text{A: } -1.6>-2.03\ \Rightarrow\ \R{s_0}", '$r=0.4<\\lambda^*=0.51$', 40)
+              + step(3, r"\text{B: } 2.4>-2.03\ \Rightarrow\ \R{s_0}", 'decide $s_1$ only if $d_1^2-d_0^2<c$', 40),
               'Numeric example with unequal priors: case A changes its decision.', panel_w=560))
     A(example(S8, 'Three levels, unequal priors', 'Extra example', 'EXTRA EXAMPLE',
               'Points $-2$, $0$, $2$ on one axis with priors $0.25$, $0.5$, $0.25$ and $N_0=1$.',
               [('a', 'Find the MAP boundaries.'), ('b', 'Compare with equal priors.')], 'ab', 'SOLUTION',
               step(1, r"(r+2)^2-\ln0.25=r^2-\ln0.5\ \Rightarrow\ 4r+4=\ln0.5", 'boundary between −2 and 0: equal MAP metrics', 38, 0)
-              + step(2, r"r=\frac{-0.693-4}{4}=\R{-1.173},\ \ \text{and } \R{+1.173}\text{ by symmetry}", 'solve for r', 34)
-              + step(3, r"\mu^*=\tfrac d2+\tfrac{N_0}{2d}\ln\tfrac{0.5}{0.25}=1+\tfrac14\ln2=1.173\ \checkmark", 'binary formula from 0, with d = 2; equal priors give ±1', 38),
+              + step(2, r"r=\frac{-0.693-4}{4}=\R{-1.173},\ \ \text{and } \R{+1.173}\text{ by symmetry}", 'solve for $r$', 34)
+              + step(3, r"\mu^*=\tfrac d2+\tfrac{N_0}{2d}\ln\tfrac{0.5}{0.25}=1+\tfrac14\ln2=1.173\ \checkmark", 'binary formula from 0, with $d=2$; equal priors give $\\pm1$', 38),
               'Extra example, added.', extra_panel=f'<div style="margin-top:16px">{fig_three_level().replace('width="900" height="230"', 'width="560" height="143"')}</div>', panel_w=600))
     A(summary(S8, 'Decision regions',
               [('MAP region', r"R_i=\{\bar r:\ D^2_i-N_0\ln P(s_i)\le D^2_j-N_0\ln P(s_j)\ \forall j\neq i\}"),
@@ -254,12 +254,12 @@ def build():
     {tbox('Reminder', lead('$Y\\sim\\mathcal N(m,\\sigma^2)$: $P(Y>y)=Q\\big(\\frac{y-m}{\\sigma}\\big)$, $Q(-x)=1-Q(x)$.', 'font-size:28px'), style='margin-top:14px')}</div>
   </div>
   <div>
-   {step(1, r"P(C\mid s_1)=P\Big(\tfrac d2+n>\lambda^*\Big)=P(n>-\mu)=\R{1-Q\Big(\frac{\mu}{\sqrt{N_0/2}}\Big)}", 'r = d/2 + n; correct when r lies in R_1', 32, 0)}
-   {step(2, r"P(C\mid s_0)=P\Big(-\tfrac d2+n<\lambda^*\Big)=P(n<d-\mu)=\R{1-Q\Big(\frac{d-\mu}{\sqrt{N_0/2}}\Big)}", 'r = −d/2 + n; correct when r lies in R_0', 32)}
+   {step(1, r"P(C\mid s_1)=P\Big(\tfrac d2+n>\lambda^*\Big)=P(n>-\mu)=\R{1-Q\Big(\frac{\mu}{\sqrt{N_0/2}}\Big)}", '$r=d/2+n$; correct when $r$ lies in $R_1$', 32, 0)}
+   {step(2, r"P(C\mid s_0)=P\Big(-\tfrac d2+n<\lambda^*\Big)=P(n<d-\mu)=\R{1-Q\Big(\frac{d-\mu}{\sqrt{N_0/2}}\Big)}", '$r=-d/2+n$; correct when $r$ lies in $R_0$', 32)}
   </div>''', note='Binary case: conditional probabilities of a correct decision.'))
     A(slide(S9, 'Binary case: error probability', f'''
   {step(3, r"P(C)=P(s_0)\Big[1-Q\Big(\tfrac{d-\mu}{\sqrt{N_0/2}}\Big)\Big]+P(s_1)\Big[1-Q\Big(\tfrac{\mu}{\sqrt{N_0/2}}\Big)\Big]", 'average the two conditional probabilities', 40, 0)}
-  {step(4, r"\R{P_e=1-P(C)=P(s_0)\,Q\Big(\frac{d-\mu}{\sqrt{N_0/2}}\Big)+P(s_1)\,Q\Big(\frac{\mu}{\sqrt{N_0/2}}\Big)}", 'P(s_0) + P(s_1) = 1', 42)}
+  {step(4, r"\R{P_e=1-P(C)=P(s_0)\,Q\Big(\frac{d-\mu}{\sqrt{N_0/2}}\Big)+P(s_1)\,Q\Big(\frac{\mu}{\sqrt{N_0/2}}\Big)}", '$P(s_0)+P(s_1)=1$', 42)}
   {step(5, r"P(s_0)=P(s_1)=\tfrac12,\ \mu=\tfrac d2:\ \ P_e=Q\Big(\frac{d/2}{\sqrt{N_0/2}}\Big)=\R{Q\Big(\sqrt{\frac{d^2}{2N_0}}\Big)}", 'equal priors: the two terms are equal', 42)}''',
             note='Binary error probability with any priors, and with equal priors.'))
     A(slide(S9, 'What the error probability depends on', f'''
@@ -274,7 +274,7 @@ def build():
   </div>''', note='Energy per bit form; dependence on geometry only.'))
     A(slide(S9, 'General expression for the error probability', f'''
   {step(1, r"P(\bar r\in R_i\mid s_i\ \text{sent})=\underbrace{\int_{R_i}}_{\B{N\text{-dimensional}}}\underbrace{f_{\bar r}(\bar r\mid s_i)}_{\B{\text{likelihood}}}\,d\bar r", 'probability of a region = integral of the conditional density over it', 42, 0)}
-  {step(2, r"\R{P_e=1-\frac1M\sum_{i=1}^M\int_{R_i}f_{\bar r}(\bar r\mid s_i)\,d\bar r}", 'equally likely symbols: P(s_i) = 1/M', 44)}
+  {step(2, r"\R{P_e=1-\frac1M\sum_{i=1}^M\int_{R_i}f_{\bar r}(\bar r\mid s_i)\,d\bar r}", 'equally likely symbols: $P(s_i)=1/M$', 44)}
   <div class="f" style="margin-top:24px">{tbox('Difficulty', lead('Each term is an $N$-dimensional integral over a region whose edges are generally not aligned with the axes. Closed forms are rare, so section 10 bounds $P_e$ instead.', 'font-size:34px'))}</div>''',
             note='General Pe in terms of likelihood functions.'))
     A(slide(S9, 'Three messages', f'''
@@ -287,43 +287,43 @@ def build():
     A(slide(S9, 'Three messages · basis and regions', f'''
   <div style="display:grid;grid-template-columns:1fr 500px;gap:30px;align-items:start">
    <div>
-    {step(1, r"\int_0^T s_1(t)s_2(t)\,dt=\tfrac T2-\tfrac T2=0,\ \ s_3(t)=-s_2(t)\ \Rightarrow\ \R{N=2}", 's_1 ⊥ s_2; s_3 adds no direction', 36, 0)}
-    {step(2, r"\psi_1(t)=\tfrac{s_1(t)}{\sqrt T},\ \psi_2(t)=\tfrac{s_2(t)}{\sqrt T};\ \ \bar s_1=(\sqrt T,0),\ \bar s_2=(0,\sqrt T),\ \bar s_3=(0,-\sqrt T)", 'both have energy T; normalize', 34)}
+    {step(1, r"\int_0^T s_1(t)s_2(t)\,dt=\tfrac T2-\tfrac T2=0,\ \ s_3(t)=-s_2(t)\ \Rightarrow\ \R{N=2}", '$s_1\\perp s_2$; $s_3$ adds no direction', 36, 0)}
+    {step(2, r"\psi_1(t)=\tfrac{s_1(t)}{\sqrt T},\ \psi_2(t)=\tfrac{s_2(t)}{\sqrt T};\ \ \bar s_1=(\sqrt T,0),\ \bar s_2=(0,\sqrt T),\ \bar s_3=(0,-\sqrt T)", 'both have energy $T$; normalize', 34)}
     {step(3, r"\bar r\cdot\bar s_1=\sqrt T\,r_1,\quad \bar r\cdot\bar s_2=\sqrt T\,r_2,\quad \bar r\cdot\bar s_3=-\sqrt T\,r_2", 'equal priors and energies: largest correlation', 34)}
     {step(4, r"R_1:\ r_1>|r_2|;\quad R_2:\ r_2>r_1,\ r_2>0;\quad R_3:\ -r_2>r_1,\ r_2<0", 'compare the three correlations pairwise', 34)}
    </div>
    <div class="f">{fig_three_msg()}</div>
   </div>''', st='Solution (1/3)', cls='tint', note='Three messages: dimension, basis, constellation and decision regions.'))
-    A(slide(S9, 'Three messages · error probability of s₁', f'''
-  {step(5, r"\bar r=(\sqrt T+n_1,\ n_2):\quad \text{correct}\iff \underbrace{n_1-n_2}_{\B{x}}>-\sqrt T\ \text{and}\ \underbrace{n_1+n_2}_{\B{y}}>-\sqrt T", 'R_1: r_1 > r_2 and r_1 > −r_2', 38, 0)}
-  {step(6, r"\mathrm{Var}(x)=\mathrm{Var}(y)=N_0,\quad \mathrm{Cov}(x,y)=\mathrm{Var}(n_1)-\mathrm{Var}(n_2)=0", 'x and y are jointly Gaussian and uncorrelated: independent', 38)}
-  {step(7, r"P(C\mid s_1)=\Big[1-Q\Big(\sqrt{\tfrac{T}{N_0}}\Big)\Big]^2\ \Rightarrow\ \R{P(e\mid s_1)=2Q\Big(\sqrt{\tfrac{T}{N_0}}\Big)-Q^2\Big(\sqrt{\tfrac{T}{N_0}}\Big)}", 'P(x > −√T) = 1 − Q(√T/√N₀); multiply the two', 38)}''',
+    A(slide(S9, 'Three messages · error probability of $s_1$', f'''
+  {step(5, r"\bar r=(\sqrt T+n_1,\ n_2):\quad \text{correct}\iff \underbrace{n_1-n_2}_{\B{x}}>-\sqrt T\ \text{and}\ \underbrace{n_1+n_2}_{\B{y}}>-\sqrt T", '$R_1$: $r_1>r_2$ and $r_1>-r_2$', 38, 0)}
+  {step(6, r"\mathrm{Var}(x)=\mathrm{Var}(y)=N_0,\quad \mathrm{Cov}(x,y)=\mathrm{Var}(n_1)-\mathrm{Var}(n_2)=0", '$x$ and $y$ are jointly Gaussian and uncorrelated: independent', 38)}
+  {step(7, r"P(C\mid s_1)=\Big[1-Q\Big(\sqrt{\tfrac{T}{N_0}}\Big)\Big]^2\ \Rightarrow\ \R{P(e\mid s_1)=2Q\Big(\sqrt{\tfrac{T}{N_0}}\Big)-Q^2\Big(\sqrt{\tfrac{T}{N_0}}\Big)}", '$P(x>-\\sqrt T)=1-Q(\\sqrt T/\\sqrt{N_0})$; multiply the two', 38)}''',
             st='Solution (2/3)', cls='tint', note='Three messages: exact error probability of s1. The sum 2Q(√(T/N0)) counts the overlap of the two error events twice, so it is only an upper bound.'))
     A(slide(S9, 'Three messages · the most vulnerable message', f'''
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:44px">
    <div>
-    {step(8, r"\text{error}\mid s_2:\ \{n_2<-\sqrt T\}\cup\{n_1-n_2>\sqrt T\}", 'r_2 < 0 or r_1 > r_2', 34, 0)}
-    {step(9, r"P(e\mid s_2)\le Q\Big(\sqrt{\tfrac{2T}{N_0}}\Big)+Q\Big(\sqrt{\tfrac{T}{N_0}}\Big)", 'Var(n_2) = N₀/2, Var(n_1 − n_2) = N₀; the events overlap, so the sum is an upper bound', 34)}
-    {step(10, r"P(e\mid s_3)=P(e\mid s_2)", 'mirror symmetry about the r_1 axis', 34)}
+    {step(8, r"\text{error}\mid s_2:\ \{n_2<-\sqrt T\}\cup\{n_1-n_2>\sqrt T\}", '$r_2<0$ or $r_1>r_2$', 34, 0)}
+    {step(9, r"P(e\mid s_2)\le Q\Big(\sqrt{\tfrac{2T}{N_0}}\Big)+Q\Big(\sqrt{\tfrac{T}{N_0}}\Big)", '$\\mathrm{Var}(n_2)=N_0/2$, $\\mathrm{Var}(n_1-n_2)=N_0$; the events overlap, so the sum is an upper bound', 34)}
+    {step(10, r"P(e\mid s_3)=P(e\mid s_2)", 'mirror symmetry about the $r_1$ axis', 34)}
    </div>
    <div class="f">
-    {step(11, r"\begin{aligned}R_2&\supset\text{a }90^\circ\text{ wedge about }\bar s_2\\ R_1&=\text{a }90^\circ\text{ wedge about }\bar s_1\end{aligned}", 'both points are √T from the apex; the noise looks the same in every direction', 32, 0)}
-    {step(12, r"\R{P(e\mid s_1)>P(e\mid s_2)=P(e\mid s_3)}", 's_1 is the most vulnerable message, at every SNR', 34)}
-    {step(13, r"\tfrac{T}{N_0}=4:\ \ 0.0450\ \text{vs}\ 0.0237\ (\le 0.0251)", 'check: s_1 exact; s_2 by numerical integration, with its bound', 32)}
+    {step(11, r"\begin{aligned}R_2&\supset\text{a }90^\circ\text{ wedge about }\bar s_2\\ R_1&=\text{a }90^\circ\text{ wedge about }\bar s_1\end{aligned}", 'both points are $\\sqrt T$ from the apex; the noise looks the same in every direction', 32, 0)}
+    {step(12, r"\R{P(e\mid s_1)>P(e\mid s_2)=P(e\mid s_3)}", '$s_1$ is the most vulnerable message, at every SNR', 34)}
+    {step(13, r"\tfrac{T}{N_0}=4:\ \ 0.0450\ \text{vs}\ 0.0237\ (\le 0.0251)", 'check: $s_1$ exact; $s_2$ by numerical integration, with its bound', 32)}
    </div>
   </div>''', st='Solution (3/3)', cls='tint', note='Three messages: s2 and s3, and the comparison. Numbers: Q(2) = 0.02275. The exact P(e|s2) = 0.02366 is Q(b) + ∫₀^∞ φ(z − b) Q(z) dz with b = √(2T/N0) and φ the standard normal density, evaluated numerically.'))
     A(example(S9, 'MAP threshold against the midpoint', 'Extra example', 'EXTRA EXAMPLE',
               'Binary set $s_{0,1}=\\mp1$ ($d=2$), $N_0=1$, $P(s_0)=0.7$, $P(s_1)=0.3$.',
               [('a', 'Find $\\mu^*$ and $P_e$ of the MAP receiver.'), ('b', 'Find $P_e$ with the midpoint threshold.'), ('c', 'Compare.')], 'abc', 'SOLUTION',
               step(1, r"\mu^*=1+\tfrac14\ln\tfrac37=0.788,\qquad \sqrt{N_0/2}=0.707", 'binary threshold formula', 38, 0)
-              + step(2, r"P_e=0.7\,Q(1.714)+0.3\,Q(1.115)=\R{0.0700}", 'general binary result: (d − μ*)/σ = 1.212/0.707, μ*/σ = 0.788/0.707', 38)
+              + step(2, r"P_e=0.7\,Q(1.714)+0.3\,Q(1.115)=\R{0.0700}", 'general binary result: $(d-\\mu^*)/\\sigma=1.212/0.707$, $\\mu^*/\\sigma=0.788/0.707$', 38)
               + step(3, r"\mu=1:\ \ P_e=Q(\sqrt2)=\R{0.0786}>0.0700\ \checkmark", 'the midpoint ignores the priors and does worse, as MAP optimality says', 38),
               'Extra example, added.'))
     A(example(S9, 'Energy needed for a target error rate', 'Extra example', 'EXTRA EXAMPLE',
               'Antipodal binary signalling, equal priors, optimum receiver.',
               [('a', 'Find $E_b/N_0$ for $P_e=10^{-5}$.'), ('b', 'Express it in dB.')], 'ab', 'SOLUTION',
-              step(1, r"Q(x)=10^{-5}\ \Rightarrow\ x=4.2649", 'invert Q (table or software)', 42, 0)
-              + step(2, r"\sqrt{2E_b/N_0}=4.2649\ \Rightarrow\ E_b/N_0=\tfrac{4.2649^2}{2}=\R{9.09}", 'P_e = Q(√(2E_b/N₀))', 40)
+              step(1, r"Q(x)=10^{-5}\ \Rightarrow\ x=4.2649", 'invert $Q$ (table or software)', 42, 0)
+              + step(2, r"\sqrt{2E_b/N_0}=4.2649\ \Rightarrow\ E_b/N_0=\tfrac{4.2649^2}{2}=\R{9.09}", '$P_e=Q(\\sqrt{2E_b/N_0})$', 40)
               + step(3, r"10\log_{10}9.09=\R{9.6\ \text{dB}}", 'decibels', 42),
               'Extra example, added.', panel_w=560))
     A(summary(S9, 'Error probability from decision regions',
@@ -349,14 +349,14 @@ def build():
   </div>''', note='Union of error events and the union inequality, derived for two events; the figure shows the four-point case.'))
     A(slide(S10, 'Pairwise error probability', f'''
   {lead('$P(s_k\\to s_j)=P(A_{kj})$: the error probability of a binary system that uses only $s_k$ and $s_j$, equally likely.', 'font-size:36px')}
-  {step(1, r"\bar u=\frac{\bar s_j-\bar s_k}{d_{kj}},\qquad n_u=\bar n\cdot\bar u\sim\mathcal N\big(0,\tfrac{N_0}{2}\big)", 'project the noise on the line from s̄_k to s̄_j; Var = (N₀/2) Σ u_i² = N₀/2', 40)}
-  {step(2, r"A_{kj}\iff n_u>\frac{d_{kj}}{2}", 'r̄ crosses the perpendicular bisector, d_kj/2 from s̄_k', 40)}
+  {step(1, r"\bar u=\frac{\bar s_j-\bar s_k}{d_{kj}},\qquad n_u=\bar n\cdot\bar u\sim\mathcal N\big(0,\tfrac{N_0}{2}\big)", 'project the noise on the line from $\\bar s_k$ to $\\bar s_j$; $\\mathrm{Var}=(N_0/2)\\sum_i u_i^2=N_0/2$', 40)}
+  {step(2, r"A_{kj}\iff n_u>\frac{d_{kj}}{2}", '$\\bar r$ crosses the perpendicular bisector, $d_{kj}/2$ from $\\bar s_k$', 40)}
   {step(3, r"\R{P(s_k\to s_j)=Q\Big(\frac{d_{kj}/2}{\sqrt{N_0/2}}\Big)=Q\Big(\sqrt{\frac{d_{kj}^2}{2N_0}}\Big)},\quad d_{kj}=\lVert\bar s_k-\bar s_j\rVert", 'the binary result of section 9', 40)}''',
             note='Pairwise error probability, derived by projecting the noise.'))
     A(slide(S10, 'Union bound', f'''
   {step(1, r"P(\text{error}\mid s_k)\le\sum_{j\neq k}Q\Big(\sqrt{\frac{d_{kj}^2}{2N_0}}\Big)", 'union inequality + pairwise probabilities', 40, 0)}
   {step(2, r"\R{P_e=\frac1M\sum_{k=1}^M P(\text{error}\mid s_k)\le\frac1M\sum_{k=1}^M\sum_{j\neq k}Q\Big(\sqrt{\frac{d_{kj}^2}{2N_0}}\Big)}", 'equally likely symbols: the general union bound in AWGN', 40)}
-  {step(3, r"d_{\min}=\min_{k\neq j}d_{kj},\ \ Q\text{ decreasing}\ \Rightarrow\ \R{P_e\le(M-1)\,Q\Big(\sqrt{\frac{d_{\min}^2}{2N_0}}\Big)}", 'each of the M − 1 terms is at most the d_min term; then average', 40)}''',
+  {step(3, r"d_{\min}=\min_{k\neq j}d_{kj},\ \ Q\text{ decreasing}\ \Rightarrow\ \R{P_e\le(M-1)\,Q\Big(\sqrt{\frac{d_{\min}^2}{2N_0}}\Big)}", 'each of the $M-1$ terms is at most the $d_{\\min}$ term; then average', 40)}''',
             note='Union bound, its general form and its d_min form.'))
     A(slide(S10, 'Intelligent union bound and nearest neighbours', f'''
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:50px">
@@ -367,7 +367,7 @@ def build():
    <div class="f">{sub('Nearest-neighbour approximation')}
     {lead('Keep only the $N_{d_{\\min}}(k)$ neighbours at distance $d_{\\min}$; their terms dominate at high SNR.', 'font-size:32px')}
     {M(r"\begin{aligned}P_e&\approx\bar N_{d_{\min}}\,Q\Big(\sqrt{\frac{d_{\min}^2}{2N_0}}\Big)\\ \bar N_{d_{\min}}&=\frac1M\sum_{k=1}^M N_{d_{\min}}(k)\end{aligned}", 36, 'result', 'margin-top:14px')}
-    {ann('N̄ is the average number of nearest neighbours per point')}
+    {ann('$\\bar N$ is the average number of nearest neighbours per point')}
    </div>
   </div>''', note='Variants of the union bound.'))
     A(slide(S10, 'Example 6 · four points on a square', f'''
@@ -379,8 +379,8 @@ def build():
     A(slide(S10, 'Example 6 · general union bound', f'''
   <div style="display:grid;grid-template-columns:1fr 470px;gap:40px;align-items:start">
    <div>
-    {step(1, r"d_{12}=d_{13}=d,\qquad d_{14}=\sqrt2\,d", 'two sides and one diagonal from s̄_1', 40, 0)}
-    {step(2, r"P(\text{error}\mid s_1)\le 2Q\Big(\sqrt{\frac{d^2}{2N_0}}\Big)+Q\Big(\sqrt{\frac{2d^2}{2N_0}}\Big)", 'one Q term per other point', 40)}
+    {step(1, r"d_{12}=d_{13}=d,\qquad d_{14}=\sqrt2\,d", 'two sides and one diagonal from $\\bar s_1$', 40, 0)}
+    {step(2, r"P(\text{error}\mid s_1)\le 2Q\Big(\sqrt{\frac{d^2}{2N_0}}\Big)+Q\Big(\sqrt{\frac{2d^2}{2N_0}}\Big)", 'one $Q$ term per other point', 40)}
     {step(3, r"\R{P_e\le 2Q\Big(\sqrt{\frac{d^2}{2N_0}}\Big)+Q\Big(\sqrt{\frac{d^2}{N_0}}\Big)}", 'by symmetry every point gives the same bound', 40)}
    </div>
    <div>{fig_square(False)}</div>
@@ -388,25 +388,25 @@ def build():
     A(slide(S10, 'Example 6 · tighter bounds', f'''
   <div style="display:grid;grid-template-columns:1fr 820px;gap:20px;align-items:start">
    <div>
-    {step(4, r"N_{\mathrm{ML}}(s_1)=\{s_2,s_3\}\ \Rightarrow\ \R{P_e\le 2Q\Big(\sqrt{\tfrac{d^2}{2N_0}}\Big)}", 'R_1 is a quadrant; its edges are the bisectors with s_2 and s_3', 34, 0)}
-    {step(5, r"\bar N_{d_{\min}}=2\ \Rightarrow\ P_e\approx2Q\Big(\sqrt{\tfrac{d^2}{2N_0}}\Big)", 'd_min = d; two nearest neighbours per point', 34)}
-    {step(6, r"P_e=2Q(x)-Q^2(x),\ \ x=\tfrac{d}{\sqrt{2N_0}}", 'exact: 1 − (1 − Q(x))², the two coordinates are independent', 34)}
+    {step(4, r"N_{\mathrm{ML}}(s_1)=\{s_2,s_3\}\ \Rightarrow\ \R{P_e\le 2Q\Big(\sqrt{\tfrac{d^2}{2N_0}}\Big)}", '$R_1$ is a quadrant; its edges are the bisectors with $s_2$ and $s_3$', 34, 0)}
+    {step(5, r"\bar N_{d_{\min}}=2\ \Rightarrow\ P_e\approx2Q\Big(\sqrt{\tfrac{d^2}{2N_0}}\Big)", '$d_{\\min}=d$; two nearest neighbours per point', 34)}
+    {step(6, r"P_e=2Q(x)-Q^2(x),\ \ x=\tfrac{d}{\sqrt{2N_0}}", 'exact: $1-(1-Q(x))^2$, the two coordinates are independent', 34)}
    </div>
    <div class="f">{fig_bounds()}</div>
   </div>
-  {ann('as d grows all three agree; for small d the general union bound exceeds 1 and is of no use', 'margin-top:6px')}''',
+  {ann('as $d$ grows all three agree; for small $d$ the general union bound exceeds 1 and is of no use', 'margin-top:6px')}''',
             st='Solution (2/2)', cls='tint', note='Example 6: intelligent union bound, nearest-neighbour approximation, and the exact value for comparison.'))
     A(example(S10, 'Union bound for 8-PSK', 'Extra example', 'EXTRA EXAMPLE',
               '8-PSK with symbol energy $E_s$ (radius $\\sqrt{E_s}$), equally likely symbols, $E_s/N_0=10$.',
               [('a', 'Find the distances from $\\bar s_0$.'), ('b', 'Evaluate the union bound.'), ('c', 'Evaluate the nearest-neighbour approximation.')], 'abc', 'SOLUTION',
-              step(1, r"d_{0k}=2\sqrt{E_s}\sin\tfrac{k\pi}{8},\quad \frac{d_{0k}^2}{2N_0}=20\sin^2\tfrac{k\pi}{8}", 'chord of a circle; k = 1, …, 7', 38, 0)
-              + step(2, r"\begin{aligned}P_e&\le 2\big[Q(1.7114)+Q(3.1623)+Q(4.1317)\big]\\&\quad+Q(4.4721)=\R{0.0886}\end{aligned}", 'pairs k and 8 − k are equal; symmetry: every point gives the same sum', 34)
-              + step(3, r"P_e\approx 2Q(1.7114)=\R{0.0870}", 'd_min at k = 1 and k = 7: two neighbours; the other terms add only 0.0016', 38),
+              step(1, r"d_{0k}=2\sqrt{E_s}\sin\tfrac{k\pi}{8},\quad \frac{d_{0k}^2}{2N_0}=20\sin^2\tfrac{k\pi}{8}", 'chord of a circle; $k=1,\\dots,7$', 38, 0)
+              + step(2, r"\begin{aligned}P_e&\le 2\big[Q(1.7114)+Q(3.1623)+Q(4.1317)\big]\\&\quad+Q(4.4721)=\R{0.0886}\end{aligned}", 'pairs $k$ and $8-k$ are equal; symmetry: every point gives the same sum', 34)
+              + step(3, r"P_e\approx 2Q(1.7114)=\R{0.0870}", '$d_{\\min}$ at $k=1$ and $k=7$: two neighbours; the other terms add only 0.0016', 38),
               'Extra example, added. Q(1.7114) = 0.0435, Q(3.1623) = 7.8e-4, Q(4.1317) = 1.8e-5, Q(4.4721) = 3.9e-6.'))
     A(example(S10, 'Union bound against the exact value', 'Extra example', 'EXTRA EXAMPLE',
               'Three-message set of section 9, message $s_1$, with $a=\\sqrt{T/N_0}$.',
               [('a', 'Compare the union bound $2Q(a)$ with the exact $2Q(a)-Q^2(a)$.'), ('b', 'Check two SNRs.')], 'ab', 'SOLUTION',
-              step(1, r"2Q(a)-\big[2Q(a)-Q^2(a)\big]=Q^2(a)", 'the overlap P(A_12 ∩ A_13) counted twice', 40, 0)
+              step(1, r"2Q(a)-\big[2Q(a)-Q^2(a)\big]=Q^2(a)", 'the overlap $P(A_{12}\\cap A_{13})$ counted twice', 40, 0)
               + step(2, r"a=2:\ \ 0.0455\ \text{vs}\ 0.0450", 'high SNR: the overlap is negligible', 40)
               + step(3, r"a=0.5:\ \ 0.617\ \text{vs}\ 0.522", 'low SNR: the bound is loose', 40),
               'Extra example, added. Q(2) = 0.02275, Q(0.5) = 0.3085.'))

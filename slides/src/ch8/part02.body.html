@@ -67,7 +67,7 @@
    <p class="q"><b>(c)</b> Find the sampled value <span class="m">y(T)</span>.</p>
   </div>
   <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION (b), 0 ≤ t ≤ T</p></div>
+   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION (b), <span class="m">0\le t\le T</span></p></div>
    <div class="nstep f"><span class="n">2</span><div><div class="M" style="font-size:35px;margin:0">y(t)=\int s(\tau)\,h(t-\tau)\,d\tau=\int s(\tau)\,s(T-t+\tau)\,d\tau</div><p class="ann">convolution, with <span class="m">h(t-\tau)=s(T-(t-\tau))</span></p></div></div>
    <div class="nstep f" style="margin-top:22px"><span class="n">3</span><div><div class="M" style="font-size:40px;margin:0">y(t)=\frac{A^2}{T^2}\int_0^{t}\tau\,(T-t+\tau)\,d\tau</div><p class="ann">both factors are non-zero only for <span class="m">0\le\tau\le t</span></p></div></div>
    <div class="nstep f" style="margin-top:22px"><span class="n">4</span><div><div class="M" style="font-size:40px;margin:0">\begin{aligned}y(t)&amp;=\frac{A^2}{T^2}\left[(T-t)\frac{\tau^2}{2}+\frac{\tau^3}{3}\right]_0^{t}\\ &amp;=\R{\frac{A^2}{T^2}\left(\frac{Tt^2}{2}-\frac{t^3}{6}\right)}\end{aligned}</div><p class="ann">antiderivative at the limits, then collect the <span class="m">t^3</span> terms</p></div></div>
@@ -204,7 +204,7 @@
    <svg width="180" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 48px"><rect width="180" height="8" fill="#C8102E"/></svg>
    <p class="op-n">Section 3</p>
    <p class="op-t" style="margin-top:20px">Matched-Filter Demodulator</p>
-   <div class="gvs" style="margin-top:44px"><span class="gv">Basis function ψ(t)</span><span class="gv">Polar NRZ</span><span class="gv">y = sₘ + n</span><span class="gv">Manchester</span></div>
+   <div class="gvs" style="margin-top:44px"><span class="gv"><span class="m">\text{Basis function }\psi(t)</span></span><span class="gv">Polar NRZ</span><span class="gv"><span class="m">y=s_m+n</span></span><span class="gv">Manchester</span></div>
   </div>
   <p class="bignum">3</p>
  </div>
@@ -350,7 +350,7 @@
    <svg width="180" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 48px"><rect width="180" height="8" fill="#C8102E"/></svg>
    <p class="op-n">Section 4</p>
    <p class="op-t" style="margin-top:20px">Correlator Demodulator</p>
-   <div class="gvs" style="margin-top:44px"><span class="gv">Multiply by ψ(t)</span><span class="gv">Integrate</span><span class="gv">Same sample at the bit end</span></div>
+   <div class="gvs" style="margin-top:44px"><span class="gv"><span class="m">\text{Multiply by }\psi(t)</span></span><span class="gv">Integrate</span><span class="gv">Same sample at the bit end</span></div>
   </div>
   <p class="bignum">4</p>
  </div>

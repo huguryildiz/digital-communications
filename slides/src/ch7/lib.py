@@ -36,7 +36,8 @@ def slide(eb, title, body, st=None, cls='', aside='', k=1):
     """One teaching slide; body is the HTML under the title."""
     body = shrink(body, k)
     c = 'slide' + (' ' + cls if cls else '')
-    return f'<section class="{c}" data-p="">\n {head(eb, title, st)}\n {body}\n <aside>{aside}</aside>\n</section>\n'
+    # $...$ in the title and body is inline maths; the speaker notes stay plain text
+    return f'<section class="{c}" data-p="">\n {dollars(head(eb, title, st))}\n {dollars(body)}\n <aside>{aside}</aside>\n</section>\n'
 
 
 def opener(n, name, blurb=''):
@@ -80,7 +81,17 @@ def m(tex):
     return f'<span class="m">{tex}</span>'
 
 
+def dollars(h):
+    """Inline maths written as $...$ becomes a KaTeX span."""
+    return re.sub(r'\$([^$]+)\$', lambda mm: m(mm.group(1)), h)
+
+
 def annfmt(t):
+    """Annotation text: $...$ parts are kept as maths, the rest gets the plain sub/superscript markup."""
+    return ''.join(p if len(p) > 1 and p[0] == p[-1] == '$' else _plainfmt(p) for p in re.split(r'(\$[^$]*\$)', t))
+
+
+def _plainfmt(t):
     """Plain-text annotation: x_{ab} or x_ab as subscript, a^{bc} or a^b as superscript."""
     t = re.sub(r'_\{([^}]*)\}', r'<sub>\1</sub>', t)
     t = re.sub(r'\^\{([^}]*)\}', r'<sup>\1</sup>', t)

@@ -49,10 +49,10 @@ def fig_8psk():
     for i in range(8):
         u, v = math.cos(math.pi * i / 4), math.sin(math.pi * i / 4)
         s += dot(*a.P(u, v), 12)
-        lx, ly = (u * 1.22, v * 1.22) if i % 2 else (u * 1.25 + (.14 if v else 0), v * 1.25 + (0 if v else .16))
+        lx, ly = (u * 1.36, v * 1.36) if i % 2 else (u * 1.25 + (.14 if abs(v) > 1e-9 else 0), v * 1.25 + (0 if abs(v) > 1e-9 else .27))
         s += T(a.X(lx), a.Y(ly) + 10, f's̄_{i}', 30, 'middle', BLUE)
     s += line(*a.P(0, 0), *a.P(math.cos(math.pi / 4), math.sin(math.pi / 4)), RED, 3, arrow=True)
-    s += T(a.X(.18), a.Y(.08), 'π/4', 26, 'start', RED)
+    s += T(a.X(.3), a.Y(.12), 'π/4', 26, 'start', RED)
     return svg(540, 480, '8-PSK: eight points equally spaced on a circle of radius A sqrt(T/2), at angles i pi/4', s, top=-10)
 
 
@@ -128,31 +128,31 @@ def build():
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:56px">
    <div>{sub('Step 1 · first basis function')}
     {step(1, r"E_1=\int s_1^2(t)\,dt,\qquad \R{\psi_1(t)=\frac{s_1(t)}{\sqrt{E_1}}}", 'unit energy: divide by the square root of the energy', 40, 6)}
-    {step(2, r"s_{11}=\int s_1(t)\psi_1(t)\,dt=\sqrt{E_1}", 's_1(t) = s_11 ψ_1(t): the coordinate of s_1 on ψ_1', 40)}
+    {step(2, r"s_{11}=\int s_1(t)\psi_1(t)\,dt=\sqrt{E_1}", '$s_1(t)=s_{11}\\psi_1(t)$: the coordinate of $s_1$ on $\\psi_1$', 40)}
    </div>
    <div>{sub('Step 2 · second basis function')}
-    {step(3, r"s_{21}=\int s_2(t)\psi_1(t)\,dt", 'correlation of s_2 with ψ_1 (its projection)', 40, 6)}
-    {step(4, r"g_2(t)=s_2(t)-s_{21}\psi_1(t)", 'subtract the part along ψ_1', 40)}
-    {step(5, r"E_{g_2}=\int g_2^2(t)\,dt,\qquad \R{\psi_2(t)=\frac{g_2(t)}{\sqrt{E_{g_2}}}}", 'normalize the residual (if $E_{g_2}=0$, s_2 adds no new function)', 40)}
-    {step(6, r"s_{22}=\int s_2(t)\psi_2(t)\,dt=\sqrt{E_{g_2}}", 'the coordinate of s_2 on ψ_2', 40)}
+    {step(3, r"s_{21}=\int s_2(t)\psi_1(t)\,dt", 'correlation of $s_2$ with $\\psi_1$ (its projection)', 40, 6)}
+    {step(4, r"g_2(t)=s_2(t)-s_{21}\psi_1(t)", 'subtract the part along $\\psi_1$', 40)}
+    {step(5, r"E_{g_2}=\int g_2^2(t)\,dt,\qquad \R{\psi_2(t)=\frac{g_2(t)}{\sqrt{E_{g_2}}}}", 'normalize the residual (if $E_{g_2}=0$, $s_2$ adds no new function)', 40)}
+    {step(6, r"s_{22}=\int s_2(t)\psi_2(t)\,dt=\sqrt{E_{g_2}}", 'the coordinate of $s_2$ on $\\psi_2$', 40)}
    </div>
   </div>''', note='Gram–Schmidt steps 1 and 2.'))
     A(slide(S4, 'Why the residual is orthogonal', f'''
   {lead('We claimed that $g_2(t)$ is orthogonal to $\\psi_1(t)$. Check it with one integral.', 'font-size:38px')}
-  {step(1, r"\int g_2(t)\psi_1(t)\,dt=\int s_2(t)\psi_1(t)\,dt-s_{21}\int\psi_1^2(t)\,dt", 'substitute g_2(t) = s_2(t) − s_21 ψ_1(t); s_21 is a number', 44)}
-  {step(2, r"=s_{21}-s_{21}\cdot 1=\R{0}", 'definition of s_21 and unit energy of ψ_1', 44)}
-  {step(3, r"s_{22}=\int s_2(t)\psi_2(t)\,dt=\int\big(g_2(t)+s_{21}\psi_1(t)\big)\frac{g_2(t)}{\sqrt{E_{g_2}}}dt=\frac{E_{g_2}}{\sqrt{E_{g_2}}}=\R{\sqrt{E_{g_2}}}", 'for E_g2 > 0; the ψ_1 term integrates to zero by step 2', 42)}''',
+  {step(1, r"\int g_2(t)\psi_1(t)\,dt=\int s_2(t)\psi_1(t)\,dt-s_{21}\int\psi_1^2(t)\,dt", 'substitute $g_2(t)=s_2(t)-s_{21}\\psi_1(t)$; $s_{21}$ is a number', 44)}
+  {step(2, r"=s_{21}-s_{21}\cdot 1=\R{0}", 'definition of $s_{21}$ and unit energy of $\\psi_1$', 44)}
+  {step(3, r"s_{22}=\int s_2(t)\psi_2(t)\,dt=\int\big(g_2(t)+s_{21}\psi_1(t)\big)\frac{g_2(t)}{\sqrt{E_{g_2}}}dt=\frac{E_{g_2}}{\sqrt{E_{g_2}}}=\R{\sqrt{E_{g_2}}}", 'for $E_{g_2}>0$; the $\\psi_1$ term integrates to zero by step 2', 42)}''',
             note='Orthogonality of the Gram–Schmidt residual, derived.'))
-    A(slide(S4, 'Step k and the stopping rule', f'''
+    A(slide(S4, 'Step $k$ and the stopping rule', f'''
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:56px">
-   <div>{sub('Step k · next basis function')}
-    {step(1, r"s_{ki}=\int s_k(t)\psi_i(t)\,dt,\quad i=1,\dots,L", 'L basis functions found so far', 38, 6)}
+   <div>{sub('Step $k$ · next basis function')}
+    {step(1, r"s_{ki}=\int s_k(t)\psi_i(t)\,dt,\quad i=1,\dots,L", '$L$ basis functions found so far', 38, 6)}
     {step(2, r"g_k(t)=s_k(t)-\sum_{i=1}^{L}s_{ki}\psi_i(t)", 'remove every projection', 38)}
-    {step(3, r"E_{g_k}>0:\ \R{\psi_{L+1}=\frac{g_k}{\sqrt{E_{g_k}}}},\ \ L\to L+1", 'normalize; E_gk = ∫ g_k²(t) dt', 38)}
+    {step(3, r"E_{g_k}>0:\ \R{\psi_{L+1}=\frac{g_k}{\sqrt{E_{g_k}}}},\ \ L\to L+1", 'normalize; $E_{g_k}=\\int g_k^2(t)\\,dt$', 38)}
    </div>
    <div>{sub('Check and stop')}
-    {step(4, r"\begin{aligned}&\int g_k(t)\psi_j(t)\,dt\\&\quad=s_{kj}-\sum_{i\le L}s_{ki}\underbrace{\int\psi_i(t)\psi_j(t)\,dt}_{\B{1\text{ only if } i=j}}=0\end{aligned}", 'for every j ≤ L, the functions found before step 3: the residual is orthogonal', 36, 6)}
-    {step(5, r"g_k(t)=0\ \Rightarrow\ \text{no new basis function}", 's_k is already a combination of earlier ψ’s', 36)}
+    {step(4, r"\begin{aligned}&\int g_k(t)\psi_j(t)\,dt\\&\quad=s_{kj}-\sum_{i\le L}s_{ki}\underbrace{\int\psi_i(t)\psi_j(t)\,dt}_{\B{1\text{ only if } i=j}}=0\end{aligned}", 'for every $j\\le L$, the functions found before step 3: the residual is orthogonal', 36, 6)}
+    {step(5, r"g_k(t)=0\ \Rightarrow\ \text{no new basis function}", '$s_k$ is already a combination of earlier $\\psi$’s', 36)}
     {step(6, r"\R{N\le M}", 'each signal adds at most one function', 38)}
    </div>
   </div>''', note='General Gram–Schmidt step; residual orthogonality and dimension bound, derived.'))
@@ -162,17 +162,17 @@ def build():
     A(slide(S4, 'Example 3 · steps 1 and 2', f'''
   <div style="display:grid;grid-template-columns:1fr 880px;gap:30px;align-items:start">
    <div style="padding-right:20px">
-    {step(1, r"\begin{aligned}&E_1=\int_0^2 1^2\,dt=2\\ &\psi_1(t)=\tfrac{1}{\sqrt2}s_1(t),\quad s_{11}=\sqrt2\end{aligned}", 'step 1: normalize s_1', 38, 0)}
-    {step(2, r"s_{21}=\int_0^3 s_2(t)\psi_1(t)\,dt=0\ \Rightarrow\ g_2(t)=s_2(t)", 's_2 and ψ_1 never overlap', 38)}
-    {step(3, r"E_{g_2}=\int_2^3 1^2\,dt=1,\quad \psi_2(t)=s_2(t),\quad s_{22}=1", 'step 2: g_2 already has unit energy', 38)}
+    {step(1, r"\begin{aligned}&E_1=\int_0^2 1^2\,dt=2\\ &\psi_1(t)=\tfrac{1}{\sqrt2}s_1(t),\quad s_{11}=\sqrt2\end{aligned}", 'step 1: normalize $s_1$', 38, 0)}
+    {step(2, r"s_{21}=\int_0^3 s_2(t)\psi_1(t)\,dt=0\ \Rightarrow\ g_2(t)=s_2(t)", '$s_2$ and $\\psi_1$ never overlap', 38)}
+    {step(3, r"E_{g_2}=\int_2^3 1^2\,dt=1,\quad \psi_2(t)=s_2(t),\quad s_{22}=1", 'step 2: $g_2$ already has unit energy', 38)}
    </div>
    <div class="f">{fig_ex3_basis()}</div>
   </div>''', st='Solution (1/2)', cls='tint', note='Example 3, steps 1 and 2.'))
     A(slide(S4, 'Example 3 · step 3 and constellation', f'''
   <div style="display:grid;grid-template-columns:1fr 460px;gap:40px;align-items:start">
    <div>
-    {step(4, r"s_{31}=\int_0^2 1\cdot\tfrac{1}{\sqrt2}\,dt=\sqrt2,\qquad s_{32}=\int_2^3 1\cdot1\,dt=1", 'projections of s_3', 38, 0)}
-    {step(5, r"g_3(t)=s_3(t)-\sqrt2\,\psi_1(t)-\psi_2(t)=s_3(t)-s_1(t)-s_2(t)=\R{0}", 'no new basis function: N = 2', 38)}
+    {step(4, r"s_{31}=\int_0^2 1\cdot\tfrac{1}{\sqrt2}\,dt=\sqrt2,\qquad s_{32}=\int_2^3 1\cdot1\,dt=1", 'projections of $s_3$', 38, 0)}
+    {step(5, r"g_3(t)=s_3(t)-\sqrt2\,\psi_1(t)-\psi_2(t)=s_3(t)-s_1(t)-s_2(t)=\R{0}", 'no new basis function: $N=2$', 38)}
     {step(6, r"\bar s_1=(\sqrt2,0),\quad \bar s_2=(0,1),\quad \bar s_3=(\sqrt2,1)", 'coordinates of the three signals', 38)}
    </div>
    <div class="f">{fig_ex3_const()}</div>
@@ -182,24 +182,24 @@ def build():
   {M(r"s_i(t)=A\cos\!\Big(2\pi f_ct-\frac{\pi}{4}\,i\Big),\qquad i=0,1,\dots,7,\quad 0\le t\le T,\quad f_cT\in\mathbb Z", 46, style='margin:10px 0 0 40px')}
   <div style="margin-top:30px">{ul(['(a) Find the orthonormal basis with the Gram–Schmidt procedure.', '(b) Draw the signal constellation.'], 40)}</div>
   <div class="f" style="margin-top:24px">{tbox('First move', M(r"s_i(t)=A\cos\!\big(\tfrac{\pi}{4}i\big)\cos(2\pi f_ct)+A\sin\!\big(\tfrac{\pi}{4}i\big)\sin(2\pi f_ct)", 44))}
-   {ann('cos(α − β) = cos α cos β + sin α sin β: every signal mixes the same two carriers')}</div>''',
+   {ann('$\\cos(\\alpha-\\beta)=\\cos\\alpha\\cos\\beta+\\sin\\alpha\\sin\\beta$: every signal mixes the same two carriers')}</div>''',
             st='Problem', cls='tint', note='Home exercise (8-PSK), solved on the next three slides.'))
     A(slide(S4, '8-PSK · step 1', f'''
-  {step(1, r"s_0(t)=A\cos(0)\cos(2\pi f_ct)+A\sin(0)\sin(2\pi f_ct)=A\cos(2\pi f_ct)", 'i = 0 in the expanded form', 42, 0)}
-  {step(2, r"E_0=A^2\int_0^T\tfrac12\big[1+\cos(4\pi f_ct)\big]dt=\frac{A^2T}{2}", 'cos² x = ½(1 + cos 2x); the cosine integrates to zero since f_c T is an integer', 42)}
+  {step(1, r"s_0(t)=A\cos(0)\cos(2\pi f_ct)+A\sin(0)\sin(2\pi f_ct)=A\cos(2\pi f_ct)", '$i=0$ in the expanded form', 42, 0)}
+  {step(2, r"E_0=A^2\int_0^T\tfrac12\big[1+\cos(4\pi f_ct)\big]dt=\frac{A^2T}{2}", '$\\cos^2x=\\tfrac12(1+\\cos 2x)$; the cosine integrates to zero since $f_cT$ is an integer', 42)}
   {step(3, r"\R{\psi_1(t)=\frac{s_0(t)}{\sqrt{E_0}}=\sqrt{\tfrac2T}\cos(2\pi f_ct)},\qquad s_{01}=A\sqrt{T/2}", 'normalize', 42)}''',
             st='Solution (1/3)', cls='tint', note='8-PSK, Gram–Schmidt step 1.'))
     A(slide(S4, '8-PSK · step 2', f'''
-  {step(4, r"s_1(t)=\tfrac{A}{\sqrt2}\cos(2\pi f_ct)+\tfrac{A}{\sqrt2}\sin(2\pi f_ct)", 'i = 1: cos(π/4) = sin(π/4) = 1/√2', 40, 0)}
-  {step(5, r"s_{11}=\tfrac{A}{\sqrt2}\sqrt{\tfrac2T}\underbrace{\int_0^T\cos^2}_{\B{T/2}}+\tfrac{A}{\sqrt2}\sqrt{\tfrac2T}\underbrace{\int_0^T\sin\cos}_{\B{0}}=\frac{A\sqrt T}{2}", 'project s_1 on ψ_1; sin·cos integrates to zero (Example 2)', 40, 18)}
-  {step(6, r"g_1(t)=s_1(t)-s_{11}\psi_1(t)=\tfrac{A}{\sqrt2}\sin(2\pi f_ct),\qquad E_{g_1}=\tfrac{A^2}{2}\cdot\tfrac T2=\tfrac{A^2T}{4}", 'the cosine part cancels; sin² integrates to T/2', 40, 18)}
+  {step(4, r"s_1(t)=\tfrac{A}{\sqrt2}\cos(2\pi f_ct)+\tfrac{A}{\sqrt2}\sin(2\pi f_ct)", '$i=1$: $\\cos(\\pi/4)=\\sin(\\pi/4)=1/\\sqrt2$', 40, 0)}
+  {step(5, r"s_{11}=\tfrac{A}{\sqrt2}\sqrt{\tfrac2T}\underbrace{\int_0^T\cos^2}_{\B{T/2}}+\tfrac{A}{\sqrt2}\sqrt{\tfrac2T}\underbrace{\int_0^T\sin\cos}_{\B{0}}=\frac{A\sqrt T}{2}", 'project $s_1$ on $\\psi_1$; $\\sin\\cdot\\cos$ integrates to zero (Example 2)', 40, 18)}
+  {step(6, r"g_1(t)=s_1(t)-s_{11}\psi_1(t)=\tfrac{A}{\sqrt2}\sin(2\pi f_ct),\qquad E_{g_1}=\tfrac{A^2}{2}\cdot\tfrac T2=\tfrac{A^2T}{4}", 'the cosine part cancels; $\\sin^2$ integrates to $T/2$', 40, 18)}
   {step(7, r"\R{\psi_2(t)=\frac{g_1(t)}{\sqrt{E_{g_1}}}=\sqrt{\tfrac2T}\sin(2\pi f_ct)}", 'normalize', 40, 18)}''',
             st='Solution (2/3)', cls='tint', note='8-PSK, Gram–Schmidt step 2.'))
     A(slide(S4, '8-PSK · step 3 and constellation', f'''
   <div style="display:grid;grid-template-columns:1fr 540px;gap:30px;align-items:start">
    <div>
-    {step(8, r"s_i(t)=A\sqrt{\tfrac T2}\Big[\cos\!\big(\tfrac{\pi}{4}i\big)\psi_1(t)+\sin\!\big(\tfrac{\pi}{4}i\big)\psi_2(t)\Big]", 'write both carriers with ψ_1 and ψ_2', 38, 0)}
-    {step(9, r"g_i(t)=0\ \text{for } i=2,\dots,7\ \Rightarrow\ \R{N=2,\ M=8}", 'every signal already lies in the plane of ψ_1, ψ_2', 38)}
+    {step(8, r"s_i(t)=A\sqrt{\tfrac T2}\Big[\cos\!\big(\tfrac{\pi}{4}i\big)\psi_1(t)+\sin\!\big(\tfrac{\pi}{4}i\big)\psi_2(t)\Big]", 'write both carriers with $\\psi_1$ and $\\psi_2$', 38, 0)}
+    {step(9, r"g_i(t)=0\ \text{for } i=2,\dots,7\ \Rightarrow\ \R{N=2,\ M=8}", 'every signal already lies in the plane of $\\psi_1$, $\\psi_2$', 38)}
     {step(10, r"\bar s_i=A\sqrt{\tfrac T2}\Big(\cos\tfrac{\pi i}{4},\,\sin\tfrac{\pi i}{4}\Big),\quad E_i=\frac{A^2T}{2}", 'equal energy: all points on one circle', 38)}
    </div>
    <div class="f">{fig_8psk()}</div>
@@ -214,10 +214,10 @@ def build():
     A(example(S4, 'Example 3 in reverse order', 'Extra example · part (a)', 'EXTRA EXAMPLE',
               'Apply the Gram–Schmidt procedure to the signals of Example 3 in the order $s_3$, $s_2$, $s_1$.',
               [('a', 'Find the basis.'), ('b', 'Find the vectors and compare the distances with Example 3.')], 'a', 'SOLUTION (a)',
-              step(1, r"E_3=3,\quad \psi_1(t)=\tfrac{1}{\sqrt3}s_3(t),\quad s_{21}=\int_2^3\tfrac{1}{\sqrt3}dt=\tfrac{1}{\sqrt3}", 'start from s_3 (height 1 on [0, 3))', 34, 0)
-              + step(2, r"g_2(t)=s_2(t)-\tfrac13 s_3(t)=\begin{cases}-\tfrac13,&0\le t<2\\ \tfrac23,&2\le t<3\end{cases}", 'remove the part of s_2 along ψ_1', 34)
-              + step(3, r"E_{g_2}=2\cdot\tfrac19+1\cdot\tfrac49=\tfrac23,\qquad \psi_2(t)=\frac{g_2(t)}{\sqrt{2/3}}", 'height² × width on each interval', 34)
-              + step(4, r"g_3(t)=s_1(t)-\tfrac23 s_3(t)+g_2(t)=s_1(t)+s_2(t)-s_3(t)=\R{0}", 'projections of s_1: 2/√3 and −√(2/3); N = 2 again', 32),
+              step(1, r"E_3=3,\quad \psi_1(t)=\tfrac{1}{\sqrt3}s_3(t),\quad s_{21}=\int_2^3\tfrac{1}{\sqrt3}dt=\tfrac{1}{\sqrt3}", 'start from $s_3$ (height 1 on $[0,3)$)', 34, 0)
+              + step(2, r"g_2(t)=s_2(t)-\tfrac13 s_3(t)=\begin{cases}-\tfrac13,&0\le t<2\\ \tfrac23,&2\le t<3\end{cases}", 'remove the part of $s_2$ along $\\psi_1$', 34)
+              + step(3, r"E_{g_2}=2\cdot\tfrac19+1\cdot\tfrac49=\tfrac23,\qquad \psi_2(t)=\frac{g_2(t)}{\sqrt{2/3}}", '$\\text{height}^2\\times\\text{width}$ on each interval', 34)
+              + step(4, r"g_3(t)=s_1(t)-\tfrac23 s_3(t)+g_2(t)=s_1(t)+s_2(t)-s_3(t)=\R{0}", 'projections of $s_1$: $2/\\sqrt3$ and $-\\sqrt{2/3}$; $N=2$ again', 32),
               'Extra example, added.'))
     A(example(S4, 'Example 3 in reverse order', 'Extra example · part (b)', 'EXTRA EXAMPLE',
               'Apply the Gram–Schmidt procedure to the signals of Example 3 in the order $s_3$, $s_2$, $s_1$.',
@@ -230,9 +230,9 @@ def build():
     A(example(S4, 'A pulse and a ramp', 'Extra example', 'EXTRA EXAMPLE',
               'On $0\\le t<1$, let $s_1(t)=1$ and $s_2(t)=t$.',
               [('a', 'Find the basis by Gram–Schmidt.'), ('b', 'Find $\\bar s_2$ and check its energy.')], 'ab', 'SOLUTION',
-              step(1, r"E_1=1,\quad \psi_1(t)=1,\quad s_{21}=\int_0^1 t\,dt=\tfrac12", 'step 1, then the projection of s_2', 35, 0)
+              step(1, r"E_1=1,\quad \psi_1(t)=1,\quad s_{21}=\int_0^1 t\,dt=\tfrac12", 'step 1, then the projection of $s_2$', 35, 0)
               + step(2, r"g_2(t)=t-\tfrac12,\quad E_{g_2}=\int_0^1\big(t-\tfrac12\big)^2dt=\tfrac1{12}", 'remove the mean value of the ramp', 35)
-              + step(3, r"\psi_2(t)=\sqrt{12}\,\big(t-\tfrac12\big),\qquad \bar s_2=\big(\tfrac12,\tfrac{1}{\sqrt{12}}\big)", 'normalize; s_22 = √E_g2', 35)
+              + step(3, r"\psi_2(t)=\sqrt{12}\,\big(t-\tfrac12\big),\qquad \bar s_2=\big(\tfrac12,\tfrac{1}{\sqrt{12}}\big)", 'normalize; $s_{22}=\\sqrt{E_{g_2}}$', 35)
               + step(4, r"\lVert\bar s_2\rVert^2=\tfrac14+\tfrac1{12}=\tfrac13=\int_0^1t^2dt\ \checkmark", 'energy check', 35),
               'Extra example, added.'))
     A(summary(S4, 'Gram–Schmidt procedure',
@@ -252,15 +252,15 @@ def build():
   {M(r"s_i(t)=\sum_{k=1}^N s_{ik}\psi_k(t),\qquad s_{ik}=\int_0^T s_i(t)\psi_k(t)\,dt", 44, 'result', 'display:inline-block;margin:6px 0 20px 40px')}
   <div class="f">{ul(['The channel adds zero-mean white Gaussian noise (AWGN), independent of the symbol sent:'], 38)}
    {M(r"r(t)=s_i(t)+n(t),\qquad S_n(f)=\frac{N_0}{2},\qquad E[n(t)n(u)]=\frac{N_0}{2}\delta(t-u)", 44, style='margin-left:40px')}
-   {ann('Chapter 8: a two-sided PSD N₀/2 means the autocorrelation is an impulse of weight N₀/2', 'margin-left:40px')}</div>''',
+   {ann('Chapter 8: a two-sided PSD $N_0/2$ means the autocorrelation is an impulse of weight $N_0/2$', 'margin-left:40px')}</div>''',
             note='Transmitted symbols, priors and the AWGN channel.'))
     A(slide(S5, 'Correlator outputs', f'''
   <div style="display:grid;grid-template-columns:1fr 500px;gap:40px;align-items:start">
    <div>
     {lead('Pass $r(t)$ through the analyzer of section 2: a bank of $N$ correlators.', 'font-size:38px')}
-    {step(1, r"r_k=\int_0^T r(t)\psi_k(t)\,dt=\int_0^T\big[s_i(t)+n(t)\big]\psi_k(t)\,dt", 'output of correlator k', 40)}
+    {step(1, r"r_k=\int_0^T r(t)\psi_k(t)\,dt=\int_0^T\big[s_i(t)+n(t)\big]\psi_k(t)\,dt", 'output of correlator $k$', 40)}
     {step(2, r"=\underbrace{\int_0^T s_i(t)\psi_k(t)\,dt}_{\B{s_{ik}}}+\underbrace{\int_0^T n(t)\,\psi_k(t)\,dt}_{\B{n_k}}=\R{s_{ik}+n_k}", 'split the integral', 40)}
-    {step(3, r"\bar r=\bar s_i+\bar n,\qquad \bar n=(n_1,\dots,n_N)", 'collect the N outputs', 40)}
+    {step(3, r"\bar r=\bar s_i+\bar n,\qquad \bar n=(n_1,\dots,n_N)", 'collect the $N$ outputs', 40)}
    </div>
    <div>{fig_corr_bank()}</div>
   </div>''', note='Correlator outputs: signal coordinate plus noise coordinate.'))
@@ -273,8 +273,8 @@ def build():
     A(slide(S5, 'The noise outside the signal space', f'''
   {lead('Define $n_0(t)$ as the part of the noise that the correlators cannot see:', 'font-size:30px')}
   {M(r"n(t)=\sum_{k=1}^N n_k\psi_k(t)+n_0(t)\quad\Rightarrow\quad r(t)=\sum_{k=1}^N r_k\psi_k(t)+n_0(t)", 33, style='margin:6px 0 8px 40px')}
-  {step(1, r"E[n_0(t)\,n_j]=E[n(t)n_j]-\sum_k\psi_k(t)E[n_kn_j]", 'substitute n_0(t) = n(t) − Σ n_k ψ_k(t)', 31)}
-  {step(2, r"=\frac{N_0}{2}\psi_j(t)-\frac{N_0}{2}\psi_j(t)=\R{0}", 'E[n(t)n_j] = (N₀/2)ψ_j(t) by sifting; E[n_k n_j] from the last slide', 31)}
+  {step(1, r"E[n_0(t)\,n_j]=E[n(t)n_j]-\sum_k\psi_k(t)E[n_kn_j]", 'substitute $n_0(t)=n(t)-\\sum_k n_k\\psi_k(t)$', 31)}
+  {step(2, r"=\frac{N_0}{2}\psi_j(t)-\frac{N_0}{2}\psi_j(t)=\R{0}", '$E[n(t)n_j]=(N_0/2)\\psi_j(t)$ by sifting; $E[n_kn_j]$ from the last slide', 31)}
   <div class="f" style="margin-top:20px">{tbox('Result', lead('$n_0(t)$ and the $n_j$ are linear operations on the same Gaussian noise, so they are jointly Gaussian; uncorrelated, they are independent. The noise is independent of the symbol sent. It carries <b>no information</b> about $s_i$: the decision can use $\\bar r$ alone.', 'font-size:30px'))}</div>''',
             note='The noise outside the signal space is irrelevant to the decision; derived (both sources state it).'))
     A(slide(S5, 'The vector channel', f'''
@@ -292,34 +292,34 @@ def build():
   {lead('Each $n_k$ is a linear operation on Gaussian noise, so $\\bar n$ is jointly Gaussian (Chapter 8). Its covariance is $C=\\sigma^2I$ with $\\sigma^2=N_0/2$.', 'font-size:36px')}
   {step(1, r"f_{\bar n}(\bar n)=\frac{1}{(2\pi)^{N/2}|C|^{1/2}}\exp\!\Big(-\tfrac12\bar n^{\mathsf T}C^{-1}\bar n\Big)", 'multivariate Gaussian density, zero mean', 40)}
   {step(2, r"|C|=\sigma^{2N},\ \ C^{-1}=\tfrac{1}{\sigma^2}I\ \Rightarrow\ f_{\bar n}=\frac{1}{(2\pi\sigma^2)^{N/2}}\exp\!\Big(-\sum_{k=1}^N\frac{n_k^2}{2\sigma^2}\Big)", 'diagonal covariance', 40)}
-  {step(3, r"=\prod_{k=1}^N\frac{1}{\sqrt{2\pi\sigma^2}}e^{-n_k^2/2\sigma^2}=\R{\prod_{k=1}^N f(n_k)}", 'exponential of a sum is a product: independent, each N(0, N₀/2)', 40)}''',
+  {step(3, r"=\prod_{k=1}^N\frac{1}{\sqrt{2\pi\sigma^2}}e^{-n_k^2/2\sigma^2}=\R{\prod_{k=1}^N f(n_k)}", 'exponential of a sum is a product: independent, each $\\mathcal N(0,N_0/2)$', 40)}''',
             note='For jointly Gaussian variables, uncorrelated implies independent; derived.'))
     A(slide(S5, 'Joint PDF of the noise vector', f'''
   <div style="display:grid;grid-template-columns:1fr 920px;gap:30px;align-items:center">
    <div style="padding-right:30px">
     {lead('Put $\\sigma^2=N_0/2$, so $2\\sigma^2=N_0$:', 'font-size:38px')}
     {M(r"\begin{aligned}f_{\bar n}(\bar n)&=(\pi N_0)^{-N/2}\\&\quad\times\exp\!\Big(-\frac{\lVert\bar n\rVert^2}{N_0}\Big)\end{aligned}", 42, 'result', 'margin-top:16px')}
-    {ann('the density depends on the length of n̄ only: every direction is equally likely', 'margin-top:12px')}
+    {ann('the density depends on the length of $\\bar n$ only: every direction is equally likely', 'margin-top:12px')}
     <div style="margin-top:10px">{fig_marginal()}</div>
    </div>
    <div class="f">{fig_contours()}
-    {ann('both pairs have the same N(0, 1) marginals (left); only the joint shape differs', 'text-align:center')}</div>
+    {ann('both pairs have the same $\\mathcal N(0,1)$ marginals (left); only the joint shape differs', 'text-align:center')}</div>
   </div>''', note='Multivariate normal density of the noise vector. Contours of an uncorrelated and a correlated pair, for comparison.'))
     A(example(S5, 'Noise vector probabilities', 'Extra example', 'EXTRA EXAMPLE',
               'Two-dimensional noise vector with $N_0=2$.',
               [('a', 'Find the variance of $n_1$.'), ('b', 'Find $P(n_1>1)$.'), ('c', 'Find $P(n_1>1,\\ n_2>1)$.')], 'abc', 'SOLUTION',
-              step(1, r"\sigma^2=\frac{N_0}{2}=1", 'each coordinate is N(0, N₀/2)', 42, 0)
-              + step(2, r"P(n_1>1)=Q\Big(\frac{1-0}{1}\Big)=Q(1)=\R{0.1587}", 'P(X > x) = Q((x − mean)/σ)', 42)
-              + step(3, r"P(n_1>1,\,n_2>1)=Q(1)\,Q(1)=\R{0.0252}", 'n_1 and n_2 are independent: multiply', 42)
+              step(1, r"\sigma^2=\frac{N_0}{2}=1", 'each coordinate is $\\mathcal N(0,N_0/2)$', 42, 0)
+              + step(2, r"P(n_1>1)=Q\Big(\frac{1-0}{1}\Big)=Q(1)=\R{0.1587}", '$P(X>x)=Q((x-\\text{mean})/\\sigma)$', 42)
+              + step(3, r"P(n_1>1,\,n_2>1)=Q(1)\,Q(1)=\R{0.0252}", '$n_1$ and $n_2$ are independent: multiply', 42)
               + step(4, r"0.0252<0.1587", 'check: both events together are rarer than one of them', 42),
               'Extra example, added. Q(1) = 0.158655.'))
     A(example(S5, 'Correlating with an unnormalized waveform', 'Extra example', 'EXTRA EXAMPLE',
               'Let $z=\\int_0^T n(t)\\,s(t)\\,dt$, where $s(t)$ has energy $E$ and $n(t)$ is white with PSD $N_0/2$.',
               [('a', 'Find $\\mathrm{Var}(z)$.'), ('b', 'Check the case $E=1$.')], 'ab', 'SOLUTION',
-              step(1, r"E[z^2]=\int\!\!\int E[n(\tau)n(u)]\,s(\tau)s(u)\,d\tau\,du", 'z has zero mean, so the variance is E[z²]', 40, 0)
-              + step(2, r"=\frac{N_0}{2}\int_0^T s^2(u)\,du=\R{\frac{N_0E}{2}}", 'sifting, as for E[n_j n_k]', 40)
-              + step(3, r"E=1:\ \ \mathrm{Var}(z)=\frac{N_0}{2}\ \checkmark", 's(t) = ψ_k(t) gives back Var(n_k)', 40)
-              + step(4, r"s\to c\,s:\ \ \mathrm{Var}\to c^2\,\mathrm{Var}", 'Var(aX) = a² Var(X): scaling the reference scales the noise', 40),
+              step(1, r"E[z^2]=\int\!\!\int E[n(\tau)n(u)]\,s(\tau)s(u)\,d\tau\,du", '$z$ has zero mean, so the variance is $E[z^2]$', 40, 0)
+              + step(2, r"=\frac{N_0}{2}\int_0^T s^2(u)\,du=\R{\frac{N_0E}{2}}", 'sifting, as for $E[n_jn_k]$', 40)
+              + step(3, r"E=1:\ \ \mathrm{Var}(z)=\frac{N_0}{2}\ \checkmark", '$s(t)=\\psi_k(t)$ gives back $\\mathrm{Var}(n_k)$', 40)
+              + step(4, r"s\to c\,s:\ \ \mathrm{Var}\to c^2\,\mathrm{Var}", '$\\mathrm{Var}(aX)=a^2\\,\\mathrm{Var}(X)$: scaling the reference scales the noise', 40),
               'Extra example, added. Used again in Example 5.'))
     A(summary(S5, 'Optimum receiver in AWGN',
               [('Correlator output', r"r_k=s_{ik}+n_k,\ \ \bar r=\bar s_i+\bar n"),

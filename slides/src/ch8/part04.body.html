@@ -8,7 +8,7 @@
    <svg width="180" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 48px"><rect width="180" height="8" fill="#C8102E"/></svg>
    <p class="op-n">Section 6</p>
    <p class="op-t" style="margin-top:20px">Intersymbol Interference</p>
-   <div class="gvs" style="margin-top:44px"><span class="gv">Band-limited channel</span><span class="gv">Overall pulse p(t)</span><span class="gv">Desired term</span><span class="gv">ISI</span><span class="gv">Noise</span></div>
+   <div class="gvs" style="margin-top:44px"><span class="gv">Band-limited channel</span><span class="gv">Overall pulse <span class="m">p(t)</span></span><span class="gv">Desired term</span><span class="gv">ISI</span><span class="gv">Noise</span></div>
   </div>
   <p class="bignum">6</p>
  </div>
@@ -183,7 +183,7 @@
  <div class="stage" style="justify-content:flex-start">
   <p class="lead" style="font-size:30px;margin-bottom:4px">Polar raised-cosine pulses of roll-off <span class="m">\alpha</span> (Section 10), one bit interval around the sampling time. SNR: signal power over the variance of the noise added to each sample.</p>
   <div style="display:grid;grid-template-columns:110px 1536px;gap:4px 16px;align-items:center">
-   <p></p><div style="display:grid;grid-template-columns:repeat(4,384px)"><p class="lead" style="font-size:28px;text-align:center;margin:0">no noise</p><p class="lead" style="font-size:28px;text-align:center;margin:0">SNR = 10 dB</p><p class="lead" style="font-size:28px;text-align:center;margin:0">SNR = 30 dB</p><p class="lead" style="font-size:28px;text-align:center;margin:0">SNR = 50 dB</p></div>
+   <p></p><div style="display:grid;grid-template-columns:repeat(4,384px)"><p class="lead" style="font-size:28px;text-align:center;margin:0">no noise</p><p class="lead" style="font-size:28px;text-align:center;margin:0"><span class="m">\text{SNR}=10\ \text{dB}</span></p><p class="lead" style="font-size:28px;text-align:center;margin:0"><span class="m">\text{SNR}=30\ \text{dB}</span></p><p class="lead" style="font-size:28px;text-align:center;margin:0"><span class="m">\text{SNR}=50\ \text{dB}</span></p></div>
    <p class="lead" style="font-size:28px"><span class="m">\alpha=0</span></p>
    <svg id="c8-eyerow0" width="1536" height="195" aria-label="Eye diagrams for roll-off 0: no noise, then SNR 10, 30 and 50 dB"></svg>
    <p class="lead" style="font-size:28px"><span class="m">\alpha=0.5</span></p>
@@ -497,7 +497,7 @@
    <svg width="180" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 48px"><rect width="180" height="8" fill="#C8102E"/></svg>
    <p class="op-n">Section 10</p>
    <p class="op-t" style="margin-top:20px">Raised-Cosine Spectrum</p>
-   <div class="gvs" style="margin-top:44px"><span class="gv">Roll-off factor α</span><span class="gv">Bandwidth (1+α)W</span><span class="gv">Faster decay</span><span class="gv">Square-root raised cosine</span></div>
+   <div class="gvs" style="margin-top:44px"><span class="gv">Roll-off factor <span class="m">\alpha</span></span><span class="gv">Bandwidth <span class="m">(1+\alpha)W</span></span><span class="gv">Faster decay</span><span class="gv">Square-root raised cosine</span></div>
   </div>
   <p class="bignum">10</p>
  </div>
@@ -523,9 +523,9 @@
   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:44px;margin:0">B_T=2W-f_1=2W-(1-\alpha)W=\R{(1+\alpha)W}</div><p class="ann">edge of the spectrum; <span class="m">f_1=(1-\alpha)W</span></p></div></div>
   <div class="nstep f" style="margin-top:26px"><span class="n">2</span><div><div class="M" style="font-size:44px;margin:0">B_T-W=\R{\alpha W}</div><p class="ann">the <span class="term">excess bandwidth</span> beyond the Nyquist bandwidth</p></div></div>
   <div class="f" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;margin-top:34px">
-   <div class="card"><h3>α = 0</h3><p class="lead" style="font-size:34px"><span class="m">f_1=W</span>, <span class="m">B_T=W</span>: the ideal Nyquist channel.</p></div>
-   <div class="card"><h3>α = 0.5</h3><p class="lead" style="font-size:34px"><span class="m">f_1=W/2</span>, <span class="m">B_T=1.5W</span>.</p></div>
-   <div class="card"><h3>α = 1</h3><p class="lead" style="font-size:34px"><span class="m">f_1=0</span>, <span class="m">B_T=2W</span>: no flat part.</p></div>
+   <div class="card"><h3><span class="m">\alpha=0</span></h3><p class="lead" style="font-size:34px"><span class="m">f_1=W</span>, <span class="m">B_T=W</span>: the ideal Nyquist channel.</p></div>
+   <div class="card"><h3><span class="m">\alpha=0.5</span></h3><p class="lead" style="font-size:34px"><span class="m">f_1=W/2</span>, <span class="m">B_T=1.5W</span>.</p></div>
+   <div class="card"><h3><span class="m">\alpha=1</span></h3><p class="lead" style="font-size:34px"><span class="m">f_1=0</span>, <span class="m">B_T=2W</span>: no flat part.</p></div>
   </div>
   <p class="lead f" style="margin-top:28px;font-size:36px"><span class="m">\alpha</span> sets how sharp the filter is: small <span class="m">\alpha</span>, sharp edge; large <span class="m">\alpha</span>, gentle edge.</p>
  </div>
@@ -667,7 +667,7 @@
   <div class="solv">
    <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
    <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:35px;margin:0">\alpha=0:\ \ \frac{\cos0}{1-0}=1\ \Rightarrow\ p(t)=\mathrm{sinc}(2Wt)</div></div></div>
-   <div class="nstep f" style="margin-top:10px"><span class="n">2</span><div><div class="M" style="font-size:32px;margin:0">\begin{aligned}t=\tfrac{T_b}{2}=\tfrac{1}{4W}:\ \ &amp;\frac{\cos(2\pi Wt)}{1-16W^2t^2}\\&amp;\to\frac{-2\pi W\sin(\pi/2)}{-32W^2t}\Big|_{t=\frac{1}{4W}}=\frac{-2\pi W}{-8W}=\frac{\pi}{4}\end{aligned}</div><p class="ann">0/0, so L’Hôpital: differentiate top and bottom in <span class="m">t</span></p></div></div>
+   <div class="nstep f" style="margin-top:10px"><span class="n">2</span><div><div class="M" style="font-size:32px;margin:0">\begin{aligned}t=\tfrac{T_b}{2}=\tfrac{1}{4W}:\ \ &amp;\frac{\cos(2\pi Wt)}{1-16W^2t^2}\\&amp;\to\frac{-2\pi W\sin(\pi/2)}{-32W^2t}\Big|_{t=\frac{1}{4W}}=\frac{-2\pi W}{-8W}=\frac{\pi}{4}\end{aligned}</div><p class="ann"><span class="m">0/0</span>, so L’Hôpital: differentiate top and bottom in <span class="m">t</span></p></div></div>
    <div class="nstep f" style="margin-top:10px"><span class="n">3</span><div><div class="M" style="font-size:35px;margin:0">p(T_b/2)=\mathrm{sinc}(\tfrac12)\cdot\tfrac{\pi}{4}=\frac{2}{\pi}\cdot\frac{\pi}{4}=\R{\tfrac12}</div><p class="ann"><span class="m">\mathrm{sinc}(\frac12)=\frac{\sin(\pi/2)}{\pi/2}</span></p></div></div>
    <div class="nstep f" style="margin-top:10px"><span class="n">4</span><div><div class="M" style="font-size:35px;margin:0">P(W)=\frac{1}{4W}=\frac{T_b}{2}\ \Rightarrow\ \sqrt{P(W)}=\R{\sqrt{T_b/2}}</div><p class="ann">the roll-off is at half height at <span class="m">f=W</span></p></div></div>
   </div>

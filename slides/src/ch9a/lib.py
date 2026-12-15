@@ -204,19 +204,21 @@ class Ax:
     def P(self, u, v):
         return self.X(u), self.Y(v)
 
-    def axes(self, xl='t', yl='', xt=(), yt=(), size=30, lsize=34, ext=24):
+    def axes(self, xl='t', yl='', xt=(), yt=(), size=30, lsize=34, ext=24, xshift=(), yright=False):
         """Arrowed axes through the origin with tick labels [(value, text)]."""
         X0, Y0 = self.X(max(self.ur[0], min(0, self.ur[1]))), self.Y(max(self.vr[0], min(0, self.vr[1])))
         s = line(self.x0 - 6, Y0, self.x0 + self.w + ext, Y0, arrow=True)
         s += line(X0, self.y0 + self.h + 6, X0, self.y0 - ext, arrow=True)
         s += T(self.x0 + self.w + ext + 8, Y0 + 10, xl, lsize, 'start', italic=True)
-        s += T(X0 + 10, self.y0 - ext - 6, yl, lsize, 'start', italic=True)
+        # keep the y-axis title inside the frame: its baseline never rises above 1.2 x its font size
+        s += T(X0 + 10, max(self.y0 - ext - 6, 1.2 * lsize), yl, lsize, 'start', italic=True)
         for u, t in xt:
             s += line(self.X(u), Y0 - 7, self.X(u), Y0 + 7, w=2)
-            s += T(self.X(u), Y0 + 38, t, size)
+            # a tick label whose tick is crossed by the waveform moves right of the crossing
+            s += T(self.X(u) + (16 if u in xshift else 0), Y0 + 38, t, size)
         for v, t in yt:
             s += line(X0 - 7, self.Y(v), X0 + 7, self.Y(v), w=2)
-            s += T(X0 - 14, self.Y(v) + 10, t, size, 'end')
+            s += T(X0 + 14, self.Y(v) + 10, t, size, 'start') if yright else T(X0 - 14, self.Y(v) + 10, t, size, 'end')
         return s
 
     def pwc(self, segs, color=BLUE, w=4):
@@ -236,7 +238,9 @@ class Ax:
 def wave_panel(x0, y0, w, h, segs, tr, vr, name, xt, yt, color=BLUE):
     """One small waveform plot with its name above the vertical axis."""
     a = Ax(x0, y0, w, h, tr, vr)
-    return a.axes('t', name, xt, yt) + a.pwc(segs, color)
+    # ticks where a segment below the axis starts or ends are crossed by its vertical edge
+    xs = {u for t0, t1, lv in segs if lv < 0 for u in (t0, t1)}
+    return a.axes('t', name, xt, yt, xshift=xs) + a.pwc(segs, color)
 
 
 def blocks(boxes, wires, labels=()):

@@ -8,7 +8,7 @@
    <div class="tile M f" style="font-size:38px;margin:0">s_0(t)=0</div>
   </div>
   <div class="M f" style="font-size:36px;margin:8px 0 4px">\int_0^{T_b}\!s_1^2\,dt=E,\quad \int_0^{T_b}\!s_0^2\,dt=0,\quad E_b=\frac{E+0}{2}=\frac{E}{2}\ \Rightarrow\ \R{E=2E_b}</div>
-  <p class="ann f">f<sub>c</sub>T<sub>b</sub> an integer; E is the energy of the "on" burst, E<sub>b</sub> the energy per bit averaged over equally likely bits</p>
+  <p class="ann f"><span class="m">f_cT_b</span> an integer; <span class="m">E</span> is the energy of the "on" burst, <span class="m">E_b</span> the energy per bit averaged over equally likely bits</p>
   <svg class="f" data-fig="baskWave" width="1640" height="330" viewBox="0 0 1640 330" style="width:1300px;height:262px;margin-top:6px" aria-label="BASK waveform for bits 1 0 1 0: carrier on for a one, off for a zero"></svg>
  </div>
  <aside>BASK signal pair, energies and waveform.</aside>
@@ -25,7 +25,7 @@
   <div class="f" style="display:grid;grid-template-columns:1100px 1fr;gap:40px;align-items:center;margin-top:24px">
    <svg data-fig="baskConst" width="1100" height="230" viewBox="0 0 1100 230" aria-label="BASK constellation: s0 at zero, s1 at square root of 2Eb, decision line at the midpoint"></svg>
    <div><p class="lead" style="font-size:34px">Equal priors: threshold at the midpoint</p>
-   <div class="M" style="font-size:36px;margin:8px 0 0">\lambda=\frac{\sqrt{2E_b}}{2}=\sqrt{\frac{E_b}{2}}</div><p class="ann">r &gt; λ: decide s₁ &nbsp;·&nbsp; r &lt; λ: decide s₀</p></div>
+   <div class="M" style="font-size:36px;margin:8px 0 0">\lambda=\frac{\sqrt{2E_b}}{2}=\sqrt{\frac{E_b}{2}}</div><p class="ann"><span class="m">r&gt;\lambda</span>: decide <span class="m">s_1</span> &nbsp;·&nbsp; <span class="m">r&lt;\lambda</span>: decide <span class="m">s_0</span></p></div>
   </div>
  </div>
  <aside>BASK constellation; the threshold is halfway between the two points.</aside>
@@ -34,10 +34,10 @@
 <section class="slide" data-p="">
  <div class="hd" data-s="Binary Modulation" data-t="Error probability of BASK" data-st="Derivation"></div>
  <div class="stage">
-  <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:36px;margin:0">P(e|s_0)=P\Big(0+n>\tfrac{\sqrt{2E_b}}{2}\Big)=Q\!\left(\frac{\sqrt{2E_b}/2}{\sqrt{N_0/2}}\right)</div><p class="ann" style="margin-top:4px">r = n when s₀ is sent; error if r passes the threshold; divide by the standard deviation</p></div></div>
+  <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:36px;margin:0">P(e|s_0)=P\Big(0+n>\tfrac{\sqrt{2E_b}}{2}\Big)=Q\!\left(\frac{\sqrt{2E_b}/2}{\sqrt{N_0/2}}\right)</div><p class="ann" style="margin-top:4px"><span class="m">r=n</span> when <span class="m">s_0</span> is sent; error if <span class="m">r</span> passes the threshold; divide by the standard deviation</p></div></div>
   <div class="nstep f" style="margin-top:2px"><span class="n">2</span><div><div class="M" style="font-size:36px;margin:0">\frac{\sqrt{2E_b}/2}{\sqrt{N_0/2}}=\sqrt{\frac{2E_b/4}{N_0/2}}=\sqrt{\frac{E_b}{N_0}}</div><p class="ann" style="margin-top:4px">put both under one square root and simplify</p></div></div>
   <div class="nstep f" style="margin-top:2px"><span class="n">3</span><div><div class="M" style="font-size:36px;margin:0">P(e|s_1)=P\Big(\sqrt{2E_b}+n<\tfrac{\sqrt{2E_b}}{2}\Big)=P\Big(n<-\tfrac{\sqrt{2E_b}}{2}\Big)=Q\!\left(\sqrt{\frac{E_b}{N_0}}\right)</div><p class="ann" style="margin-top:4px">symmetry of the Gaussian density</p></div></div>
-  <div class="nstep f" style="margin-top:2px"><span class="n">4</span><div><div class="M" style="font-size:36px;margin:0">P_e=\tfrac12P(e|s_0)+\tfrac12P(e|s_1)=\R{Q\!\left(\sqrt{\frac{E_b}{N_0}}\right)}</div><p class="ann" style="margin-top:4px">equal priors; the same as BFSK, because the distance is the same, √(2E<sub>b</sub>)</p></div></div>
+  <div class="nstep f" style="margin-top:2px"><span class="n">4</span><div><div class="M" style="font-size:36px;margin:0">P_e=\tfrac12P(e|s_0)+\tfrac12P(e|s_1)=\R{Q\!\left(\sqrt{\frac{E_b}{N_0}}\right)}</div><p class="ann" style="margin-top:4px">equal priors; the same as BFSK, because the distance is the same, <span class="m">\sqrt{2E_b}</span></p></div></div>
  </div>
  <aside>Derivation of the BASK error probability.</aside>
 </section>
@@ -54,7 +54,7 @@
    </table>
    <svg data-fig="binPe" width="920" height="520" viewBox="0 0 920 520" style="width:880px;height:497px" aria-label="Error probability against Eb/N0 in dB: BPSK lies 3 dB to the left of the common BASK and BFSK curve"></svg>
   </div>
-  <p class="ann f" style="margin-top:14px;font-size:32px">BPSK has the largest distance for the same bit energy: BFSK and BASK need twice the E<sub>b</sub>/N₀, 3 dB more, for the same P<sub>e</sub>.</p>
+  <p class="ann f" style="margin-top:14px;font-size:32px">BPSK has the largest distance for the same bit energy: BFSK and BASK need twice the <span class="m">E_b/N_0</span>, 3 dB more, for the same <span class="m">P_e</span>.</p>
  </div>
  <aside>Comparison of the three binary schemes.</aside>
 </section>
@@ -77,14 +77,14 @@
  <div class="ex">
   <div class="panel">
    <div class="ph"><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx">An amplifier can put at most energy E into one bit interval. BPSK uses this energy in every bit; BASK uses it only for bit 1.</p>
-   <p class="q on"><b>(a)</b> Find the distance d of each scheme in terms of E.</p>
+   <p class="gx">An amplifier can put at most energy <span class="m">E</span> into one bit interval. BPSK uses this energy in every bit; BASK uses it only for bit 1.</p>
+   <p class="q on"><b>(a)</b> Find the distance <span class="m">d</span> of each scheme in terms of <span class="m">E</span>.</p>
    <p class="q on"><b>(b)</b> How many dB is BASK behind BPSK?</p>
   </div>
   <div class="solv">
    <div class="srow"><p>SOLUTION</p></div>
    <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:38px;margin:0">\begin{aligned}\text{BPSK: }&\pm\sqrt{E}\ \Rightarrow\ d=2\sqrt{E}\\ \text{BASK: }&0,\ \sqrt{E}\ \Rightarrow\ d=\sqrt{E}\end{aligned}</div><p class="ann" style="margin-top:4px">each point sits at √(its energy) from the origin</p></div></div>
-   <div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><div class="M" style="font-size:38px;margin:0">\frac{d^2_{\text{BPSK}}}{d^2_{\text{BASK}}}=\frac{4E}{E}=4\ \to\ \R{6\ \text{dB}}</div><p class="ann" style="margin-top:4px">P<sub>e</sub> depends on d²/(2N₀): a factor 4 in d² is 10 log₁₀ 4 ≈ 6 dB</p></div></div>
+   <div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><div class="M" style="font-size:38px;margin:0">\frac{d^2_{\text{BPSK}}}{d^2_{\text{BASK}}}=\frac{4E}{E}=4\ \to\ \R{6\ \text{dB}}</div><p class="ann" style="margin-top:4px"><span class="m">P_e</span> depends on <span class="m">d^2/(2N_0)</span>: a factor 4 in <span class="m">d^2</span> is <span class="m">10\log_{10}4\approx6</span> dB</p></div></div>
    <div class="nstep f" style="margin-top:18px"><span class="n">3</span><div><div class="M" style="font-size:38px;margin:0">E_b:\ E\ \text{vs}\ \tfrac{E}{2}\ \Rightarrow\ 6-3=3\ \text{dB}</div><p class="ann" style="margin-top:4px">at equal average energy per bit: half of the 6 dB came from BASK sending nothing on bit 0</p></div></div>
    <p class="ann f" style="margin-top:12px;color:#C8102E">Common error: comparing schemes at equal peak energy and calling it 3 dB. The 3 dB gap holds at equal average energy per bit.</p>
   </div>
@@ -96,12 +96,12 @@
  <div class="hd" data-s="Binary Modulation" data-t="Summary" data-st="Binary modulation"></div>
  <div class="stage">
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">
-   <div class="card"><h3>BPSK: antipodal (±), d = 2√E<sub>b</sub></h3><div class="M" style="font-size:44px;margin:0">P_e=Q\big(\sqrt{2E_b/N_0}\big)</div></div>
-   <div class="card"><h3>BFSK: orthogonal, d = √(2E<sub>b</sub>)</h3><div class="M" style="font-size:44px;margin:0">P_e=Q\big(\sqrt{E_b/N_0}\big)</div></div>
-   <div class="card"><h3>BASK: on-off, d = √(2E<sub>b</sub>)</h3><div class="M" style="font-size:44px;margin:0">P_e=Q\big(\sqrt{E_b/N_0}\big)</div></div>
+   <div class="card"><h3>BPSK: antipodal (<span class="m">\pm</span>), <span class="m">d=2\sqrt{E_b}</span></h3><div class="M" style="font-size:44px;margin:0">P_e=Q\big(\sqrt{2E_b/N_0}\big)</div></div>
+   <div class="card"><h3>BFSK: orthogonal, <span class="m">d=\sqrt{2E_b}</span></h3><div class="M" style="font-size:44px;margin:0">P_e=Q\big(\sqrt{E_b/N_0}\big)</div></div>
+   <div class="card"><h3>BASK: on-off, <span class="m">d=\sqrt{2E_b}</span></h3><div class="M" style="font-size:44px;margin:0">P_e=Q\big(\sqrt{E_b/N_0}\big)</div></div>
    <div class="card"><h3>Any two points, equal priors</h3><div class="M" style="font-size:44px;margin:0">P_e=Q\big(\sqrt{d^2/(2N_0)}\big)</div></div>
   </div>
-  <p class="ann" style="margin-top:22px;font-size:32px;color:#C8102E">Common error: using the peak energy of BASK as E<sub>b</sub>. With E = 2E<sub>b</sub> the distance is √(2E<sub>b</sub>), not √E<sub>b</sub>.</p>
+  <p class="ann" style="margin-top:22px;font-size:32px;color:#C8102E">Common error: using the peak energy of BASK as <span class="m">E_b</span>. With <span class="m">E=2E_b</span> the distance is <span class="m">\sqrt{2E_b}</span>, not <span class="m">\sqrt{E_b}</span>.</p>
  </div>
  <aside>Summary of the binary section.</aside>
 </section>

@@ -8,7 +8,7 @@
    <svg width="180" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 48px"><rect width="180" height="8" fill="#C8102E"/></svg>
    <p class="op-n">Section 5</p>
    <p class="op-t" style="margin-top:20px">Probability of Error</p>
-   <div class="gvs" style="margin-top:44px"><span class="gv">Noise variance N₀/2</span><span class="gv">Threshold λ</span><span class="gv">Optimum threshold</span><span class="gv">Q-function</span><span class="gv">Error curve</span></div>
+   <div class="gvs" style="margin-top:44px"><span class="gv">Noise variance <span class="m">N_0/2</span></span><span class="gv">Threshold <span class="m">\lambda</span></span><span class="gv">Optimum threshold</span><span class="gv">Q-function</span><span class="gv">Error curve</span></div>
   </div>
   <p class="bignum">5</p>
  </div>
@@ -195,7 +195,7 @@
 </section>
 
 <section class="slide" data-p="S29 · N21">
- <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Probability of Error</p></div><h2>Error probability given s₀</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Probability of Error</p></div><h2>Error probability given <span class="m">s_0</span></h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
   <p class="lead">Term (i): <span class="m">y\,|\,s_0\sim\mathcal{N}\big(-\sqrt{E_b},\,N_0/2\big)</span>.</p>
   <div class="nstep f" style="margin-top:28px"><span class="n">1</span><div><div class="M" style="font-size:44px;margin:0">P(y&gt;0\,|\,s_0)=Q\!\left(\frac{0-(-\sqrt{E_b})}{\sqrt{N_0/2}}\right)</div><p class="ann">tail of a Gaussian with <span class="m">\mu=-\sqrt{E_b}</span>, <span class="m">\sigma=\sqrt{N_0/2}</span></p></div></div>
@@ -206,7 +206,7 @@
 </section>
 
 <section class="slide" data-p="S30 · N21">
- <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Probability of Error</p></div><h2>Error probability given s₁, and the average</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Probability of Error</p></div><h2>Error probability given <span class="m">s_1</span>, and the average</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
   <div class="nstep f"><span class="n">4</span><div><div class="M" style="font-size:40px;margin:0">P(y&lt;0\,|\,s_1)=1-P(y&gt;0\,|\,s_1)=1-Q\!\left(\frac{0-\sqrt{E_b}}{\sqrt{N_0/2}}\right)=1-Q\!\left(-\sqrt{2E_b/N_0}\right)</div><p class="ann">complement; tail with <span class="m">\mu=+\sqrt{E_b}</span></p></div></div>
   <div class="nstep f" style="margin-top:18px"><span class="n">5</span><div><div class="M" style="font-size:42px;margin:0">P(y&lt;0\,|\,s_1)=1-\Big[1-Q\big(\sqrt{2E_b/N_0}\big)\Big]=Q\big(\sqrt{2E_b/N_0}\big)</div><p class="ann"><span class="m">Q(-x)=1-Q(x)</span></p></div></div>

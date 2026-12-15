@@ -234,21 +234,21 @@ def build():
     out.append(slide(EB1, 'Analog-to-digital conversion in three steps', body, aside='Slide 3, notes p. 2. Learns: the sampler–quantizer–encoder chain and what each block removes.', k=0.95))
 
     st.reset()
-    sol = (solhead() + st('2^R\\ge L\\ \\Rightarrow\\ R_{\\min}=\\lceil\\log_2 L\\rceil', 'R bits give 2 × 2 × … × 2 = 2^R different words; each level needs its own word', frag=True, gap=0)
-           + st('2^9=512<1000\\le 1024=2^{10}\\ \\Rightarrow\\ \\R{R=10}', 'R must be a whole number, so round log₂1000 ≈ 9.97 up')
+    sol = (solhead() + st('2^R\\ge L\\ \\Rightarrow\\ R_{\\min}=\\lceil\\log_2 L\\rceil', '$R$ bits give $2\\times2\\times\\cdots\\times2=2^R$ different words; each level needs its own word', frag=True, gap=0)
+           + st('2^9=512<1000\\le 1024=2^{10}\\ \\Rightarrow\\ \\R{R=10}', '$R$ must be a whole number, so round $\\log_2 1000\\approx9.97$ up')
            + st('8000\\ \\tfrac{\\text{samples}}{\\text{s}}\\times 10\\ \\tfrac{\\text{bits}}{\\text{sample}}=\\R{80\\,000\\ \\text{bits/s}}', 'multiply the two rates; the units sample cancel', size=36))
     out.append(example(EB1, 'Bits per sample and bits per second', 'Extra example', 'EXTRA EXAMPLE',
                        'A sensor signal is sampled 8000 times per second. The quantizer must provide at least 1000 distinct levels.',
                        [('a', 'How many bits per sample are needed?', True), ('b', 'What bit rate does the encoder produce?', True)], sol))
 
     st.reset()
-    sol = (solhead() + st('L=2^8=\\R{256},\\qquad L=2^{16}=\\R{65\\,536}', 'every one of the 2^R words names a level', gap=0)
+    sol = (solhead() + st('L=2^8=\\R{256},\\qquad L=2^{16}=\\R{65\\,536}', 'every one of the $2^R$ words names a level', gap=0)
            + st('\\frac{65\\,536}{256}=2^{8}=256', 'eight more bits: 256 times as many levels')
            + st('R=1:\\ L=2^1=\\R{2},\\quad R_b=1\\cdot f_s=\\R{f_s}', 'limit case: one bit tells only above or below a threshold')
            + '<p class="ann f" style="margin-top:16px">Each added bit doubles the number of levels and adds <span class="m">f_s</span> bits/s to the bit rate.</p>')
     out.append(example(EB1, 'Word length and number of levels', 'Extra example · limit case', 'EXTRA EXAMPLE',
-                       'An encoder writes every sample as a word of <i>R</i> bits and uses all 2<sup><i>R</i></sup> words.',
-                       [('a', 'How many levels do 8-bit and 16-bit words give?', True), ('b', 'By what factor does the second exceed the first?', True), ('c', 'What happens for <i>R</i> = 1?', True)], sol))
+                       'An encoder writes every sample as a word of $R$ bits and uses all $2^R$ words.',
+                       [('a', 'How many levels do 8-bit and 16-bit words give?', True), ('b', 'By what factor does the second exceed the first?', True), ('c', 'What happens for $R=1$?', True)], sol))
 
     out.append(summary_slide(EB1, 'Why digital, and the A/D chain', [
         ('Digital advantage', '<p class="lead" style="font-size:34px">A repeater regenerates bits, so noise does not add up from hop to hop.</p>'),
@@ -269,31 +269,31 @@ def build():
     st.reset()
     body = ('<div class="stage">'
             + st('g_\\delta(t)=g(t)\\,p(t)', 'definition of the ideal sampled signal', gap=0)
-            + st('=g(t)\\sum_{n=-\\infty}^{\\infty}\\delta(t-nT_s)=\\sum_{n=-\\infty}^{\\infty}g(t)\\,\\delta(t-nT_s)', 'insert p(t); g(t) does not depend on n, so it moves inside the sum')
+            + st('=g(t)\\sum_{n=-\\infty}^{\\infty}\\delta(t-nT_s)=\\sum_{n=-\\infty}^{\\infty}g(t)\\,\\delta(t-nT_s)', 'insert $p(t)$; $g(t)$ does not depend on $n$, so it moves inside the sum')
             + st('g(t)\\,\\delta(t-t_0)=g(t_0)\\,\\delta(t-t_0)', 'sampling property: an impulse only sees the value at its own time')
-            + st('\\R{g_\\delta(t)=\\sum_{n=-\\infty}^{\\infty}g(nT_s)\\,\\delta(t-nT_s)}', 'apply step 3 with t₀ = nTs to every term')
+            + st('\\R{g_\\delta(t)=\\sum_{n=-\\infty}^{\\infty}g(nT_s)\\,\\delta(t-nT_s)}', 'apply step 3 with $t_0=nT_s$ to every term')
             + '</div>')
     out.append(slide(EB2, 'The sampled signal as weighted impulses', body, st='Derivation', aside='Slide 4, notes p. 2. Learns: the sampled signal is a train of impulses weighted by the samples.'))
 
     st.reset()
     body = ('<div class="stage"><p class="lead" style="font-size:38px">The impulse train is periodic, so its transform comes from its Fourier series.</p>'
-            + st('p(t)=\\sum_{k=-\\infty}^{\\infty}a_k\\,e^{\\,j2\\pi k f_s t}', 'Fourier series of a signal with period Ts', gap=14, size=40)
-            + st('a_k=\\frac{1}{T_s}\\int_{-T_s/2}^{T_s/2}\\delta(t)\\,e^{-j2\\pi k f_s t}\\,dt=\\frac{1}{T_s}e^{0}=\\frac{1}{T_s}', 'coefficient formula over one period; only δ(t) lies inside; sifting property', gap=18, size=40)
+            + st('p(t)=\\sum_{k=-\\infty}^{\\infty}a_k\\,e^{\\,j2\\pi k f_s t}', 'Fourier series of a signal with period $T_s$', gap=14, size=40)
+            + st('a_k=\\frac{1}{T_s}\\int_{-T_s/2}^{T_s/2}\\delta(t)\\,e^{-j2\\pi k f_s t}\\,dt=\\frac{1}{T_s}e^{0}=\\frac{1}{T_s}', 'coefficient formula over one period; only $\\delta(t)$ lies inside; sifting property', gap=18, size=40)
             + st('e^{\\,j2\\pi f_0t}\\ \\longleftrightarrow\\ \\delta(f-f_0)', 'transform pair from Fourier analysis', gap=18, size=40)
-            + st('\\R{P(f)=\\frac{1}{T_s}\\sum_{k=-\\infty}^{\\infty}\\delta(f-kf_s)}', 'transform the series term by term with step 3, f₀ = k fs', gap=18, size=40)
+            + st('\\R{P(f)=\\frac{1}{T_s}\\sum_{k=-\\infty}^{\\infty}\\delta(f-kf_s)}', 'transform the series term by term with step 3, $f_0=kf_s$', gap=18, size=40)
             + '</div>')
     out.append(slide(EB2, 'Fourier transform of the impulse train', body, st='Derivation', aside='Slide 5, notes p. 2. Learns: an impulse train in time is an impulse train in frequency, spacing fs, weight 1/Ts.', k=0.9))
 
     st.reset()
     body = ('<div class="stage">'
             + st('g_\\delta(t)=g(t)\\,p(t)\\ \\longleftrightarrow\\ G_\\delta(f)=G(f)*P(f)', 'multiplication in time is convolution in frequency', gap=0)
-            + st('G_\\delta(f)=\\frac{1}{T_s}\\sum_{n=-\\infty}^{\\infty}G(f)*\\delta(f-nf_s)', 'insert P(f); convolution is linear, so it goes inside the sum')
-            + st('G(f)*\\delta(f-nf_s)=\\int_{-\\infty}^{\\infty}G(\\theta)\\,\\delta(f-nf_s-\\theta)\\,d\\theta', 'convolution integral, with θ as the dummy variable')
+            + st('G_\\delta(f)=\\frac{1}{T_s}\\sum_{n=-\\infty}^{\\infty}G(f)*\\delta(f-nf_s)', 'insert $P(f)$; convolution is linear, so it goes inside the sum')
+            + st('G(f)*\\delta(f-nf_s)=\\int_{-\\infty}^{\\infty}G(\\theta)\\,\\delta(f-nf_s-\\theta)\\,d\\theta', 'convolution integral, with $\\theta$ as the dummy variable')
             + '</div>')
     out.append(slide(EB2, 'Spectrum of the sampled signal', body, st='Derivation · part 1', aside='Slide 6, notes p. 2–3. Learns: convolution with P(f).'))
     body = ('<div class="stage">'
-            + st('\\delta(f-nf_s-\\theta)=\\delta\\big(\\theta-(f-nf_s)\\big)', 'the impulse is even: δ(x) = δ(−x)', gap=0)
-            + st('\\int_{-\\infty}^{\\infty}G(\\theta)\\,\\delta\\big(\\theta-(f-nf_s)\\big)\\,d\\theta=G(f-nf_s)', 'sifting property: the integral picks the value at θ = f − n fs')
+            + st('\\delta(f-nf_s-\\theta)=\\delta\\big(\\theta-(f-nf_s)\\big)', 'the impulse is even: $\\delta(x)=\\delta(-x)$', gap=0)
+            + st('\\int_{-\\infty}^{\\infty}G(\\theta)\\,\\delta\\big(\\theta-(f-nf_s)\\big)\\,d\\theta=G(f-nf_s)', 'sifting property: the integral picks the value at $\\theta=f-nf_s$')
             + st('G_\\delta(f)=\\frac{1}{T_s}\\sum_{n=-\\infty}^{\\infty}G(f-nf_s)', 'put step 5 back into step 2')
             + '<div class="f" style="margin-top:24px;display:flex;gap:40px;align-items:center">' + result('G_\\delta(f)=f_s\\sum_{n=-\\infty}^{\\infty}G(f-nf_s)', 44, frag=False)
             + '<p class="ann">copies of <span class="m">G(f)</span>, scaled by <span class="m">f_s</span>,<br>centred at every multiple of <span class="m">f_s</span></p></div></div>')
@@ -304,9 +304,9 @@ def build():
     out.append(slide(EB2, 'Three sampling rates', body, aside='Slides 7–8, notes p. 3. Learns: oversampling, Nyquist-rate sampling and aliasing seen in the spectrum.'))
 
     body = ('<div class="stage"><div style="display:grid;grid-template-columns:1fr 1fr;gap:34px">'
-            + note('Case I · f<sub>s</sub> &gt; 2W', 'Oversampling. The copies are apart. A gap of <span class="m">f_s-2W</span> separates them.', frag=False)
-            + note('Case II · f<sub>s</sub> = 2W', 'Nyquist-rate sampling. The copies just touch at <span class="m">\\pm W</span>.', frag=True)
-            + note('Case III · f<sub>s</sub> &lt; 2W', 'Undersampling. For a spectrum that fills the band, the copies overlap and add. This is <b>aliasing</b>: high frequencies fold onto low ones.', frag=True, green=True)
+            + note('Case I · $f_s&gt;2W$', 'Oversampling. The copies are apart. A gap of <span class="m">f_s-2W</span> separates them.', frag=False)
+            + note('Case II · $f_s=2W$', 'Nyquist-rate sampling. The copies just touch at <span class="m">\\pm W</span>.', frag=True)
+            + note('Case III · $f_s&lt;2W$', 'Undersampling. For a spectrum that fills the band, the copies overlap and add. This is <b>aliasing</b>: high frequencies fold onto low ones.', frag=True, green=True)
             + note('Nyquist rate', '<span class="m">f_s=2W</span>, twice the highest frequency. Its period <span class="m">1/(2W)</span> is the Nyquist interval.', frag=True, green=True)
             + '</div><p class="lead f" style="margin-top:34px">After aliasing, <span class="m">G(f)</span> can no longer be cut out of <span class="m">G_\\delta(f)</span>: the original signal is lost.</p></div>')
     out.append(slide(EB2, 'Oversampling, Nyquist rate and aliasing', body, aside='Slides 7–8, notes p. 3. Learns: names of the three cases; why aliasing cannot be undone.'))
@@ -320,27 +320,27 @@ def build():
 
     st.reset()
     body = ('<div class="stage"><div style="display:grid;grid-template-columns:1fr 820px;gap:30px;align-items:center"><div>'
-            + st('h(t)=\\int_{-W}^{W}\\frac{1}{2W}\\,e^{\\,j2\\pi f t}\\,df', 'inverse transform of H(f) for fs = 2W, so Ts = 1/(2W)', gap=0, size=42)
-            + st('=\\frac{1}{2W}\\cdot\\frac{e^{\\,j2\\pi Wt}-e^{-j2\\pi Wt}}{j2\\pi t}', 'antiderivative of e^{j2πft} in f, at f = W and f = −W', size=42)
-            + st('=\\frac{1}{2W}\\cdot\\frac{\\sin(2\\pi Wt)}{\\pi t}=\\frac{\\sin(2\\pi Wt)}{2\\pi Wt}', 'Euler: e^{jx} − e^{−jx} = 2j sin x', size=42)
-            + st('\\R{h(t)=\\operatorname{sinc}(2Wt)},\\quad \\operatorname{sinc}(x)=\\frac{\\sin(\\pi x)}{\\pi x}', 'definition of sinc with x = 2Wt; steps 2–3 need t ≠ 0', size=42)
-            + st('h(0)=\\int_{-W}^{W}\\frac{1}{2W}\\,df=1=\\operatorname{sinc}(0)', 'at t = 0 integrate directly; sinc(0) = 1 by its limit', size=42)
+            + st('h(t)=\\int_{-W}^{W}\\frac{1}{2W}\\,e^{\\,j2\\pi f t}\\,df', 'inverse transform of $H(f)$ for $f_s=2W$, so $T_s=1/(2W)$', gap=0, size=42)
+            + st('=\\frac{1}{2W}\\cdot\\frac{e^{\\,j2\\pi Wt}-e^{-j2\\pi Wt}}{j2\\pi t}', 'antiderivative of $e^{j2\\pi ft}$ in $f$, at $f=W$ and $f=-W$', size=42)
+            + st('=\\frac{1}{2W}\\cdot\\frac{\\sin(2\\pi Wt)}{\\pi t}=\\frac{\\sin(2\\pi Wt)}{2\\pi Wt}', 'Euler: $e^{jx}-e^{-jx}=2j\\sin x$', size=42)
+            + st('\\R{h(t)=\\operatorname{sinc}(2Wt)},\\quad \\operatorname{sinc}(x)=\\frac{\\sin(\\pi x)}{\\pi x}', 'definition of sinc with $x=2Wt$; steps 2–3 need $t\\ne0$', size=42)
+            + st('h(0)=\\int_{-W}^{W}\\frac{1}{2W}\\,df=1=\\operatorname{sinc}(0)', 'at $t=0$ integrate directly; $\\operatorname{sinc}(0)=1$ by its limit', size=42)
             + f'</div><div class="f">{fig_sinc_h()}</div></div></div>')
     out.append(slide(EB2, 'Impulse response of the ideal low-pass filter', body, st='Derivation', aside='Slide 10, notes p. 3. Learns: h(t) = sinc(2Wt), and its zeros at multiples of 1/(2W).', k=0.72))
 
     st.reset()
     body = ('<div class="stage">'
             + st('G_r(f)=G_\\delta(f)H(f)\\ \\longleftrightarrow\\ g_r(t)=g_\\delta(t)*h(t)', 'the filter output; product in frequency is convolution in time', gap=0)
-            + st('g_r(t)=\\int_{-\\infty}^{\\infty}\\sum_{n}g(nT_s)\\,\\delta(\\tau-nT_s)\\,\\operatorname{sinc}\\big(2W(t-\\tau)\\big)\\,d\\tau', 'convolution integral with g_δ from the earlier derivation')
+            + st('g_r(t)=\\int_{-\\infty}^{\\infty}\\sum_{n}g(nT_s)\\,\\delta(\\tau-nT_s)\\,\\operatorname{sinc}\\big(2W(t-\\tau)\\big)\\,d\\tau', 'convolution integral with $g_\\delta$ from the earlier derivation')
             + st('=\\sum_{n}g(nT_s)\\int_{-\\infty}^{\\infty}\\operatorname{sinc}\\big(2W(t-\\tau)\\big)\\,\\delta(\\tau-nT_s)\\,d\\tau', 'the samples are numbers; swap the sum and the integral')
             + '</div>')
-    out.append(slide(EB2, 'Rebuilding g(t) from its samples', body, st='Derivation · part 1', aside='Slides 10–11, notes p. 3–4. Learns: the filter output as a convolution.'))
+    out.append(slide(EB2, 'Rebuilding $g(t)$ from its samples', body, st='Derivation · part 1', aside='Slides 10–11, notes p. 3–4. Learns: the filter output as a convolution.'))
     body = ('<div class="stage">'
-            + st('\\int_{-\\infty}^{\\infty}\\operatorname{sinc}\\big(2W(t-\\tau)\\big)\\,\\delta(\\tau-nT_s)\\,d\\tau=\\operatorname{sinc}\\big(2W(t-nT_s)\\big)', 'sifting property at τ = nTs', gap=0, size=40)
+            + st('\\int_{-\\infty}^{\\infty}\\operatorname{sinc}\\big(2W(t-\\tau)\\big)\\,\\delta(\\tau-nT_s)\\,d\\tau=\\operatorname{sinc}\\big(2W(t-nT_s)\\big)', 'sifting property at $\\tau=nT_s$', gap=0, size=40)
             + st('g_r(t)=\\sum_{n=-\\infty}^{\\infty}g(nT_s)\\,\\operatorname{sinc}\\big(2W(t-nT_s)\\big)', 'step 4 inside step 3', gap=20, size=40)
-            + st('2W\\,nT_s=2W\\cdot\\frac{n}{2W}=n', 'at the Nyquist rate Ts = 1/(2W)', gap=20, size=40)
+            + st('2W\\,nT_s=2W\\cdot\\frac{n}{2W}=n', 'at the Nyquist rate $T_s=1/(2W)$', gap=20, size=40)
             + '<div class="f" style="margin-top:24px">' + result('g(t)=\\sum_{n=-\\infty}^{\\infty}g\\!\\left(\\frac{n}{2W}\\right)\\operatorname{sinc}(2Wt-n)', 46, frag=False) + '</div></div>')
-    out.append(slide(EB2, 'Rebuilding g(t) from its samples', body, st='Derivation · part 2', aside='Slide 11, notes p. 4. Learns: the interpolation formula.', k=0.9))
+    out.append(slide(EB2, 'Rebuilding $g(t)$ from its samples', body, st='Derivation · part 2', aside='Slide 11, notes p. 4. Learns: the interpolation formula.', k=0.9))
 
     body = ('<div class="stage"><div style="display:grid;grid-template-columns:1140px 1fr;gap:30px;align-items:center">'
             f'<div>{fig_interp()}</div><div>'
@@ -357,21 +357,21 @@ def build():
     out.append(slide(EB2, 'The sampling theorem', body, aside='Slide 12, notes p. 4. Learns: the theorem in one statement and why practice oversamples.'))
 
     # Example 1
-    stmt = 'A baseband signal <i>x</i>(<i>t</i>) has a bandwidth of 40 kHz: its highest frequency is 40 kHz.'
+    stmt = 'A baseband signal $x(t)$ has a bandwidth of 40 kHz: its highest frequency is 40 kHz.'
     qs = [('a', 'Find the Nyquist sampling rate.', True), ('b', 'A guard band of 10 kHz is placed between the spectral copies. Find the minimum sampling rate.', True),
-          ('c', 'Let <i>y</i>(<i>t</i>) = <i>x</i>(<i>t</i>) cos(80000π<i>t</i>). Find the Nyquist rate of <i>y</i>(<i>t</i>).', False)]
+          ('c', 'Let $y(t)=x(t)\\cos(80000\\pi t)$. Find the Nyquist rate of $y(t)$.', False)]
     st.reset()
     sol = (solhead('SOLUTION (a), (b)') + st('f_s=2W=2(40\\ \\text{kHz})=\\R{80\\ \\text{kHz}}', 'Nyquist rate: twice the highest frequency', gap=0, size=42)
-           + st('f_s-W=W+10\\ \\text{kHz}', 'the next copy starts at fs − W; it must sit 10 kHz above W', size=42)
-           + st('f_s=2(40)+10=\\R{90\\ \\text{kHz}}', 'solve step 2 for fs', size=42)
+           + st('f_s-W=W+10\\ \\text{kHz}', 'the next copy starts at $f_s-W$; it must sit 10 kHz above $W$', size=42)
+           + st('f_s=2(40)+10=\\R{90\\ \\text{kHz}}', 'solve step 2 for $f_s$', size=42)
            + f'<div class="f" style="margin-top:12px">{fig_ex1b()}</div>')
     out.append(example(EB2, 'Sampling rates and a guard band', 'Example 1 · parts (a) and (b)', 'EXAMPLE', stmt, qs, sol))
     qs2 = [(a, b, not c) for a, b, c in qs]
     st.reset()
-    sol = (solhead('SOLUTION (c)') + st('\\cos(2\\pi f_ct)=\\tfrac12 e^{\\,j2\\pi f_ct}+\\tfrac12 e^{-j2\\pi f_ct},\\quad f_c=40\\ \\text{kHz}', 'Euler; 80000π t = 2π(40 000)t', gap=0, size=40)
-           + st('Y(f)=\\tfrac12X(f-f_c)+\\tfrac12X(f+f_c)', 'multiplying by e^{j2πfct} shifts the spectrum by fc', size=40)
+    sol = (solhead('SOLUTION (c)') + st('\\cos(2\\pi f_ct)=\\tfrac12 e^{\\,j2\\pi f_ct}+\\tfrac12 e^{-j2\\pi f_ct},\\quad f_c=40\\ \\text{kHz}', 'Euler; $80000\\pi t=2\\pi(40\\,000)t$', gap=0, size=40)
+           + st('Y(f)=\\tfrac12X(f-f_c)+\\tfrac12X(f+f_c)', 'multiplying by $e^{j2\\pi f_ct}$ shifts the spectrum by $f_c$', size=40)
            + f'<div class="f" style="margin-top:12px">{fig_ex1c()}</div>'
-           + st('f_{\\max}=f_c+W=80\\ \\text{kHz}\\ \\Rightarrow\\ f_s=\\R{160\\ \\text{kHz}}', 'highest frequency of Y, then the Nyquist rate', size=40))
+           + st('f_{\\max}=f_c+W=80\\ \\text{kHz}\\ \\Rightarrow\\ f_s=\\R{160\\ \\text{kHz}}', 'highest frequency of $Y$, then the Nyquist rate', size=40))
     out.append(example(EB2, 'Sampling rates and a guard band', 'Example 1 · part (c)', 'EXAMPLE', stmt, qs2, sol))
     body = ('<div class="stage"><p class="lead">Sampled at <span class="m">f_s=160</span> kHz, the spectrum of <span class="m">y(t)</span> repeats every 160 kHz.</p>'
             f'<div class="f" style="margin-top:24px">{fig_ex1c_sampled()}</div>'
@@ -380,44 +380,44 @@ def build():
 
     # extra examples
     st.reset()
-    sol = (solhead() + st('\\cos\\!\\left(2\\pi\\,7000\\,\\tfrac{n}{10\\,000}\\right)=\\cos(2\\pi\\,0.7\\,n)', 'sample at t = n/fs', gap=0, size=38)
-           + st('=\\cos(2\\pi n-2\\pi\\,0.3\\,n)=\\cos(2\\pi\\,0.3\\,n)', 'cos(2πn − x) = cos x for every integer n', size=38, gap=16)
+    sol = (solhead() + st('\\cos\\!\\left(2\\pi\\,7000\\,\\tfrac{n}{10\\,000}\\right)=\\cos(2\\pi\\,0.7\\,n)', 'sample at $t=n/f_s$', gap=0, size=38)
+           + st('=\\cos(2\\pi n-2\\pi\\,0.3\\,n)=\\cos(2\\pi\\,0.3\\,n)', '$\\cos(2\\pi n-x)=\\cos x$ for every integer $n$', size=38, gap=16)
            + st('=\\cos\\!\\left(2\\pi\\,3000\\,\\tfrac{n}{10\\,000}\\right)\\ \\Rightarrow\\ \\R{3\\ \\text{kHz}}', 'the same samples as a 3 kHz tone', size=38, gap=16)
            + f'<div class="f" style="margin-top:8px">{fig_alias()}</div>')
-    stmt = ('A tone cos(2π·7000<i>t</i>) is sampled at <i>f<sub>s</sub></i> = 10 kHz, below its Nyquist rate of 14 kHz. '
-            'The samples go to an ideal low-pass filter with gain <i>T<sub>s</sub></i> and cutoff 5 kHz.')
+    stmt = ('A tone $\\cos(2\\pi\\cdot7000t)$ is sampled at $f_s=10$ kHz, below its Nyquist rate of 14 kHz. '
+            'The samples go to an ideal low-pass filter with gain $T_s$ and cutoff 5 kHz.')
     qs = [('a', 'Which lower frequency gives the same samples?', True), ('b', 'What does the filter output?', False)]
     out.append(example(EB2, 'Aliasing of a tone', 'Extra example · part (a)', 'EXTRA EXAMPLE', stmt, qs, sol))
     st.reset()
     sol = (solhead('SOLUTION (b)') + st('\\cos(2\\pi f_0t)\\ \\longleftrightarrow\\ \\tfrac12\\delta(f-f_0)+\\tfrac12\\delta(f+f_0),\\quad f_0=7\\ \\text{kHz}', 'spectrum of the tone: two lines', gap=0, size=36)
-           + st('G_\\delta(f)=f_s\\sum_n \\tfrac12\\big[\\delta(f-7-10n)+\\delta(f+7-10n)\\big]', 'sampling copies the lines every fs = 10 kHz (f in kHz)', size=34)
-           + st('|f|&lt;5:\\quad f=7-10=-3,\\quad f=-7+10=3', 'only n = ±1 puts a line inside the passband', size=36)
-           + st('T_s\\cdot f_s\\cdot\\tfrac12\\big[\\delta(f-3)+\\delta(f+3)\\big]\\ \\Rightarrow\\ \\R{\\cos(2\\pi\\,3000\\,t)}', 'gain Ts cancels fs; two half-lines at ±3 kHz are a cosine', size=36)
+           + st('G_\\delta(f)=f_s\\sum_n \\tfrac12\\big[\\delta(f-7-10n)+\\delta(f+7-10n)\\big]', 'sampling copies the lines every $f_s=10$ kHz ($f$ in kHz)', size=34)
+           + st('|f|&lt;5:\\quad f=7-10=-3,\\quad f=-7+10=3', 'only $n=\\pm1$ puts a line inside the passband', size=36)
+           + st('T_s\\cdot f_s\\cdot\\tfrac12\\big[\\delta(f-3)+\\delta(f+3)\\big]\\ \\Rightarrow\\ \\R{\\cos(2\\pi\\,3000\\,t)}', 'gain $T_s$ cancels $f_s$; two half-lines at $\\pm3$ kHz are a cosine', size=36)
            + '<p class="ann f" style="margin-top:16px">The output is the 3 kHz alias, not the 7 kHz tone that was sent.</p>')
     out.append(example(EB2, 'Aliasing of a tone', 'Extra example · part (b)', 'EXTRA EXAMPLE', stmt, [(a, b, not c) for a, b, c in qs], sol, k=0.95))
 
     st.reset()
-    sol = (solhead() + st('\\operatorname{sinc}(at)\\ \\longleftrightarrow\\ \\frac{1}{a}\\operatorname{rect}\\!\\left(\\frac{f}{a}\\right),\\quad a=200', 'transform pair; rect(u) = 1 for |u| < ½', gap=0, size=40)
-           + st('|f|<100\\ \\Rightarrow\\ W=100\\ \\text{Hz},\\ f_s=\\R{200\\ \\text{Hz}}', 'the rect has width a = 200 Hz, half on each side', size=40)
+    sol = (solhead() + st('\\operatorname{sinc}(at)\\ \\longleftrightarrow\\ \\frac{1}{a}\\operatorname{rect}\\!\\left(\\frac{f}{a}\\right),\\quad a=200', 'transform pair; $\\operatorname{rect}(u)=1$ for $|u|<\\tfrac12$', gap=0, size=40)
+           + st('|f|<100\\ \\Rightarrow\\ W=100\\ \\text{Hz},\\ f_s=\\R{200\\ \\text{Hz}}', 'the rect has width $a=200$ Hz, half on each side', size=40)
            + st('g^2(t)\\ \\longleftrightarrow\\ G(f)*G(f)', 'product in time is convolution in frequency', size=40)
-           + st('W=100+100=200\\ \\text{Hz}\\ \\Rightarrow\\ f_s=\\R{400\\ \\text{Hz}}', 'G * G is nonzero for |f| < 100 + 100: the half-widths add', size=40))
+           + st('W=100+100=200\\ \\text{Hz}\\ \\Rightarrow\\ f_s=\\R{400\\ \\text{Hz}}', '$G*G$ is nonzero for $|f|<100+100$: the half-widths add', size=40))
     out.append(example(EB2, 'Nyquist rate of a squared signal', 'Extra example', 'EXTRA EXAMPLE',
-                       'Let <i>g</i>(<i>t</i>) = sinc(200<i>t</i>), with sinc(<i>x</i>) = sin(π<i>x</i>)/(π<i>x</i>).',
-                       [('a', 'Find the Nyquist rate of <i>g</i>(<i>t</i>).', True), ('b', 'Find the Nyquist rate of <i>g</i><sup>2</sup>(<i>t</i>).', True)], sol))
+                       'Let $g(t)=\\operatorname{sinc}(200t)$, with $\\operatorname{sinc}(x)=\\sin(\\pi x)/(\\pi x)$.',
+                       [('a', 'Find the Nyquist rate of $g(t)$.', True), ('b', 'Find the Nyquist rate of $g^2(t)$.', True)], sol))
 
     st.reset()
-    sol = (solhead() + st('\\cos\\!\\left(2\\pi W\\tfrac{n}{2W}\\right)=\\cos(\\pi n)=(-1)^n', 'sample times t = n/(2W)', gap=0, size=40)
+    sol = (solhead() + st('\\cos\\!\\left(2\\pi W\\tfrac{n}{2W}\\right)=\\cos(\\pi n)=(-1)^n', 'sample times $t=n/(2W)$', gap=0, size=40)
            + st('\\sin\\!\\left(2\\pi W\\tfrac{n}{2W}\\right)=\\sin(\\pi n)=0', 'every sample of the sine is zero', size=40)
            + f'<div class="f" style="margin-top:8px">{fig_edge()}</div>'
-           + '<p class="ann f" style="margin-top:4px">The sine is lost. A tone at <i>f</i><sub>0</sub> needs <span class="m">f_s&gt;2f_0</span>; the theorem asks for no content at <span class="m">|f|=W</span>.</p>')
+           + '<p class="ann f" style="margin-top:4px">The sine is lost. A tone at $f_0$ needs <span class="m">f_s&gt;2f_0</span>; the theorem asks for no content at <span class="m">|f|=W</span>.</p>')
     out.append(example(EB2, 'A tone at the band edge', 'Extra example · limit case', 'EXTRA EXAMPLE',
-                       'Sample cos(2π<i>W</i><i>t</i>) and sin(2π<i>W</i><i>t</i>) at exactly <i>f<sub>s</sub></i> = 2<i>W</i>.',
+                       'Sample $\\cos(2\\pi Wt)$ and $\\sin(2\\pi Wt)$ at exactly $f_s=2W$.',
                        [('a', 'Find the samples of each tone.', True), ('b', 'Can both tones be recovered?', True)], sol))
 
     out.append(summary_slide(EB2, 'Sampling and reconstruction', [
         ('Sampled spectrum', M('G_\\delta(f)=f_s\\sum_n G(f-nf_s)', 42)),
         ('Nyquist rate', M('f_s\\ge 2W\\quad(\\text{no aliasing})', 42)),
-        ('Ideal filter at f<sub>s</sub> = 2W', M('h(t)=\\operatorname{sinc}(2Wt)', 42)),
-        ('Interpolation at f<sub>s</sub> = 2W', M('g(t)=\\sum_n g\\!\\left(\\tfrac{n}{2W}\\right)\\operatorname{sinc}(2Wt-n)', 40))],
+        ('Ideal filter at $f_s=2W$', M('h(t)=\\operatorname{sinc}(2Wt)', 42)),
+        ('Interpolation at $f_s=2W$', M('g(t)=\\sum_n g\\!\\left(\\tfrac{n}{2W}\\right)\\operatorname{sinc}(2Wt-n)', 40))],
         'use the bandwidth of the message for a modulated signal; the highest frequency is <span class="m">f_c+W</span>, not <span class="m">W</span>.'))
     return out
