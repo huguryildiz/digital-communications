@@ -5,7 +5,7 @@ Published Claude Slides deck for this chapter.
 | Field | Value |
 | --- | --- |
 | Slug | `f727e814-e075-4d51-869f-d0ec943a3bec` |
-| Version | `1797193296-0951` |
+| Version | `1797295678-ba01` |
 | URL | https://claude.ai/artifact/XX9pPPNNM1KwezAwc47Gpj |
 | Slides | 119 |
 | Files | 510 (deck.json, deck.css, 119 slide pages, 389 drawings) |
