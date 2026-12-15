@@ -166,7 +166,7 @@ def summary_slide(eb, st, cards, mistake):
     kinds = ['card', 'card red', 'card gold', 'card']
     cs = ''.join(f'<div class="{kinds[i % 4]}" style="padding:22px 30px"><h3>{t}</h3>{h}</div>' for i, (t, h) in enumerate(cards))
     body = (f'<div class="stage" style="justify-content:flex-start"><div style="display:grid;grid-template-columns:1fr 1fr;gap:26px">{cs}</div>'
-            f'{err(mistake, frag=False)}</div>')
+            f'{err(mistake, frag=False) if mistake else ""}</div>')
     return slide(eb, 'Summary', body, st=st, cls='dark', aside=f'Summary of {eb.lower()}.')
 
 

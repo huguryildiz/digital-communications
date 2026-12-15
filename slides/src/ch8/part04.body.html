@@ -64,46 +64,7 @@
  <aside>Slide 37, notes p.24. The channel here is a Gaussian-shaped low-pass response; the pulses are drawn to scale.</aside>
 </section>
 
-<section class="slide tint" data-p="S36">
- <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Intersymbol Interference</p></div><h2>A pulse with two side samples</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx">The overall pulse has <span class="m">p(0)=1</span>, <span class="m">p(\pm T_b)=0.2</span> and <span class="m">p(kT_b)=0</span> for <span class="m">|k|\ge2</span>. Take <span class="m">\mu=1</span> and no noise.</p>
-   <p class="q on"><b>(a)</b> Find <span class="m">y(t_i)</span> for neighbours <span class="m">1,\,1,\,1</span> (bit <span class="m">i</span> in the middle).</p>
-   <p class="q on"><b>(b)</b> Find it for <span class="m">0,\,1,\,0</span>. Which case is worst?</p>
-   <svg id="c8-twotap" style="margin-top:14px" class="f" width="500" height="250" aria-label="A smooth pulse p(t) with peak 1 at 0 and value 0.2 at plus and minus Tb"></svg>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep f"><span class="n">1</span><div><p class="Mt" style="font-size:40px;margin:0;text-align:left;line-height:1.5;white-space:nowrap"><span class="m">y(t_i)=a_i+0.2\,a_{i-1}+0.2\,a_{i+1}</span></p><p class="ann">only the two neighbours reach sample <span class="m">i</span></p></div></div>
-   <div class="nstep f" style="margin-top:24px"><span class="n">2</span><div><p class="Mt" style="font-size:40px;margin:0;text-align:left;line-height:1.5;white-space:nowrap"><span class="m">(1,1,1):\ \ 1+0.2+0.2=\R{1.4}</span></p><p class="ann">the neighbours push the sample up</p></div></div>
-   <div class="nstep f" style="margin-top:24px"><span class="n">3</span><div><p class="Mt" style="font-size:40px;margin:0;text-align:left;line-height:1.5;white-space:nowrap"><span class="m">(0,1,0):\ \ 1-0.2-0.2=\R{0.6}</span></p><p class="ann"><span class="m">a=-1</span> for each 0: the neighbours pull it down</p></div></div>
-   <p class="lead f" style="font-size:34px;margin-top:20px">Worst case: <span class="m">0.6</span>, only 60 % of the clean value. For <span class="m">a_i=-1</span> the worst case is <span class="m">-0.6</span>.</p>
-  </div>
- </div>
- <aside>Extra example, added.</aside>
-</section>
 
-<section class="slide tint" data-p="S36–S37">
- <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Intersymbol Interference</p></div><h2>ISI and noise together</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx">The same pulse, with Gaussian noise of standard deviation <span class="m">\sigma=0.2</span> on each sample and threshold 0.</p>
-   <p class="q on"><b>(a)</b> Find the error probability given <span class="m">b_i=1</span> for the worst neighbours, and with no ISI.</p>
-   <p class="q on"><b>(b)</b> What if the side samples were 0.5?</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:38px;margin:0">\begin{aligned}P(y&lt;0)&amp;=P(n&lt;-0.6)=Q\!\left(\frac{0.6}{0.2}\right)\\&amp;=Q(3)=\R{1.35\times10^{-3}}\end{aligned}</div><p class="ann">worst case: the sample is <span class="m">0.6+n</span></p></div></div>
-   <div class="nstep f" style="margin-top:8px"><span class="n">2</span><div><div class="M" style="font-size:38px;margin:0">\text{no ISI: }Q\!\left(\frac{1}{0.2}\right)=Q(5)=2.87\times10^{-7}</div><p class="ann">check: side samples <span class="m">\to0</span> give back the ISI-free result</p></div></div>
-   <div class="nstep f" style="margin-top:8px"><span class="n">3</span><div><div class="M" style="font-size:38px;margin:0">1-0.5-0.5=0\ \Rightarrow\ P(y&lt;0)=Q(0)=\R{\tfrac12}</div><p class="ann">limit case: the worst pattern is a coin toss</p></div></div>
-   <p class="note f" style="margin-top:12px;font-size:30px"><b>Common error:</b> raising the transmit power does not remove ISI: it scales the wanted pulse and its tails alike.</p>
-  </div>
- </div>
- <aside>Extra example, added. The ISI costs about four orders of magnitude here.</aside>
-</section>
 
 <section class="slide dark" data-p="S35–S37">
  <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Intersymbol Interference</p></div><h2>Summary</h2><p class="st">Intersymbol interference</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
@@ -191,49 +152,7 @@
  <aside>Slide 41, notes p.27. Left column: the transmitted signal. Larger alpha: thinner traces and a wider eye, so the sampling time is less critical. Noise thickens all traces; at 10 dB the alpha = 0 eye is nearly closed, at 50 dB the eyes look noise-free.</aside>
 </section>
 
-<section class="slide tint" data-p="S39">
- <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Eye Diagram</p></div><h2>Eye of the two-side-sample pulse</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx">Polar signalling with the pulse <span class="m">p(0)=1</span>, <span class="m">p(\pm T_b)=0.2</span>, <span class="m">p(kT_b)=0</span> for <span class="m">|k|\ge2</span>, <span class="m">\mu=1</span>, no noise.</p>
-   <p class="q on"><b>(a)</b> List all sample values at the centre of the eye.</p>
-   <p class="q on"><b>(b)</b> Find the vertical opening and how much of it ISI closes.</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep f"><span class="n">1</span><div><p class="Mt" style="font-size:40px;margin:0;text-align:left;line-height:1.5;white-space:nowrap"><span class="m">a_i+0.2(a_{i-1}+a_{i+1}),\ \ a_{i-1}+a_{i+1}\in\{-2,0,2\}</span></p><p class="ann">the neighbour sum takes three values</p></div></div>
-   <div class="nstep f" style="margin-top:22px"><span class="n">2</span><div><div class="M" style="font-size:40px;margin:0">\begin{aligned}a_i=+1&amp;:\ \{0.6,\,1,\,1.4\}\\a_i=-1&amp;:\ \{-1.4,\,-1,\,-0.6\}\end{aligned}</div><p class="ann">three trace levels on each side at the sampling time</p></div></div>
-   <div class="nstep f" style="margin-top:22px"><span class="n">3</span><div><p class="Mt" style="font-size:40px;margin:0;text-align:left;line-height:1.5;white-space:nowrap"><span class="m">\text{opening}=0.6-(-0.6)=\R{1.2},\ \ \text{ideal}=2</span></p><p class="ann">innermost traces of the two sides</p></div></div>
-   <p class="lead f" style="font-size:34px;margin-top:18px">ISI closes the eye by <span class="m">(2-1.2)/2=\R{40\ \%}</span>.</p>
-  </div>
- </div>
- <aside>Extra example, added; same pulse as in the ISI section.</aside>
-</section>
 
-<section class="slide tint" data-p="S39–S41">
- <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Eye Diagram</p></div><h2>Sampling a little late</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx">Raised-cosine pulses (Section 10) are sampled <span class="m">0.1\,T_b</span> late. The worst-case ISI is the sum of <span class="m">|p(kT_b+0.1T_b)|</span> over <span class="m">k\ne0</span>.</p>
-   <p class="q on"><b>(a)</b> Compare <span class="m">\alpha=0</span>, 0.5 and 1.</p>
-   <p class="q on"><b>(b)</b> What does the eye diagram show for this?</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <table class="tbl f" style="font-size:30px;width:900px">
-    <tr><th>roll-off <span class="m">\alpha</span></th><th>desired <span class="m">p(0.1T_b)</span></th><th>ISI, <span class="m">|k|\le10</span></th><th>ISI, <span class="m">|k|\le100</span></th></tr>
-    <tr><td>0</td><td>0.984</td><td>0.579</td><td>1.023</td></tr>
-    <tr><td>0.5</td><td>0.981</td><td>0.196</td><td>0.197</td></tr>
-    <tr><td>1</td><td>0.974</td><td>0.078</td><td>0.079</td></tr>
-   </table>
-   <div class="nstep f" style="margin-top:24px"><span class="n">1</span><div><p class="lead" style="font-size:34px">For <span class="m">\alpha=0</span> the sum keeps growing with more terms: the worst case can exceed the desired value.</p></div></div>
-   <div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><p class="lead" style="font-size:34px">Larger <span class="m">\alpha</span>: the neighbouring pulses add far less at the late sampling time, so a timing error costs little.</p></div></div>
-  </div>
- </div>
- <aside>Extra example, added. Sums computed numerically from the raised-cosine pulse formula.</aside>
-</section>
 
 <section class="slide dark" data-p="S38–S41">
  <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Eye Diagram</p></div><h2>Summary</h2><p class="st">Eye diagram</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
@@ -302,63 +221,8 @@
  <aside>Slide 43, notes p.25. Nyquist's criterion in the frequency domain.</aside>
 </section>
 
-<section class="slide tint" data-p="S43">
- <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Nyquist Criterion</p></div><h2>Rectangular pulse</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx">The pulse <span class="m">p(t)=1</span> for <span class="m">|t|&lt;T_b/2</span>, zero elsewhere. Its spectrum is <span class="m">P(f)=T_b\,\mathrm{sinc}(fT_b)</span>, with <span class="m">\mathrm{sinc}(x)=\frac{\sin\pi x}{\pi x}</span> and <span class="m">\mathrm{sinc}(0)=1</span>.</p>
-   <p class="q on"><b>(a)</b> Check the time-domain condition.</p>
-   <p class="q on"><b>(b)</b> Check the frequency-domain sum at <span class="m">f=0</span> and <span class="m">f=R_b/2</span>.</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:35px;margin:0">p(0)=1,\quad p(kT_b)=0\ \ (k\ne0)</div><p class="ann">every other sample lies outside the pulse</p></div></div>
-   <div class="nstep f" style="margin-top:4px"><span class="n">2</span><div><div class="M" style="font-size:35px;margin:0">f=0:\ \ \sum_nT_b\,\mathrm{sinc}(-n)=T_b\cdot1=T_b</div><p class="ann"><span class="m">\mathrm{sinc}(n)=0</span> for every integer <span class="m">n\ne0</span></p></div></div>
-   <div class="nstep f" style="margin-top:4px"><span class="n">3</span><div><div class="M" style="font-size:35px;margin:0">\begin{aligned}f=\tfrac{R_b}{2}:\ \ &amp;T_b\sum_n\mathrm{sinc}\!\left(\tfrac12-n\right)\\&amp;=T_b\cdot\frac{2}{\pi}\cdot2\Big(1-\tfrac13+\tfrac15-\cdots\Big)\end{aligned}</div><p class="ann"><span class="m">\mathrm{sinc}(\tfrac12-n)=\frac{(-1)^n}{\pi(\frac12-n)}</span>; terms <span class="m">n</span> and <span class="m">1-n</span> are equal</p></div></div>
-   <div class="nstep f" style="margin-top:4px"><span class="n">4</span><div><div class="M" style="font-size:35px;margin:0">=T_b\cdot\frac{4}{\pi}\cdot\frac{\pi}{4}=\R{T_b}</div><p class="ann">Leibniz series <span class="m">1-\tfrac13+\tfrac15-\cdots=\tfrac{\pi}{4}</span></p></div></div>
-  </div>
- </div>
- <aside>Extra example, added: both forms of the criterion agree. The rectangle meets the criterion but needs a very wide band.</aside>
-</section>
 
-<section class="slide tint" data-p="S43">
- <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Nyquist Criterion</p></div><h2>Triangular pulse</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx">The pulse <span class="m">p(t)=1-|t|/T_b</span> for <span class="m">|t|\le T_b</span>, zero elsewhere. Its spectrum is <span class="m">P(f)=T_b\,\mathrm{sinc}^2(fT_b)</span>.</p>
-   <p class="q on"><b>(a)</b> Check the time-domain condition.</p>
-   <p class="q on"><b>(b)</b> Check the frequency-domain sum at <span class="m">f=R_b/2</span>.</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:33px;margin:0">\begin{aligned}&amp;p(0)=1,\quad p(\pm T_b)=1-1=0,\\&amp;p(kT_b)=0\ \ (|k|\ge2)\end{aligned}</div><p class="ann">the triangle ends exactly at the neighbouring sampling times</p></div></div>
-   <div class="nstep f" style="margin-top:2px"><span class="n">2</span><div><div class="M" style="font-size:33px;margin:0">\begin{aligned}\mathrm{sinc}^2\!\left(\tfrac12-n\right)&amp;=\frac{1}{\pi^2(\frac12-n)^2}\\&amp;=\frac{4}{\pi^2(2n-1)^2}\end{aligned}</div><p class="ann"><span class="m">\sin^2</span> of an odd multiple of <span class="m">\pi/2</span> is 1</p></div></div>
-   <div class="nstep f" style="margin-top:2px"><span class="n">3</span><div><div class="M" style="font-size:33px;margin:0">\begin{aligned}T_b\sum_n\frac{4}{\pi^2(2n-1)^2}&amp;=T_b\cdot\frac{4}{\pi^2}\cdot2\cdot\frac{\pi^2}{8}\\&amp;=\R{T_b}\end{aligned}</div><p class="ann">each odd square appears twice; <span class="m">1+\tfrac19+\tfrac1{25}+\cdots=\tfrac{\pi^2}{8}</span></p></div></div>
-  </div>
- </div>
- <aside>Extra example, added: the triangle (the rectangle convolved with itself) also has zero ISI.</aside>
-</section>
 
-<section class="slide tint" data-p="S42–S43">
- <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Nyquist Criterion</p></div><h2>A pulse that fails</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx">The pulse of the ISI example: <span class="m">p(0)=1</span>, <span class="m">p(\pm T_b)=0.2</span>, other samples zero.</p>
-   <p class="q on"><b>(a)</b> Find <span class="m">P_\delta(f)</span>.</p>
-   <p class="q on"><b>(b)</b> Show that the frequency-domain condition fails.</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:40px;margin:0">p_\delta(t)=\delta(t)+0.2\,\delta(t-T_b)+0.2\,\delta(t+T_b)</div><p class="ann">three non-zero samples</p></div></div>
-   <div class="nstep f" style="margin-top:22px"><span class="n">2</span><div><div class="M" style="font-size:40px;margin:0">\begin{aligned}P_\delta(f)&amp;=1+0.2e^{-j2\pi fT_b}+0.2e^{j2\pi fT_b}\\&amp;=1+0.4\cos(2\pi fT_b)\end{aligned}</div><p class="ann">transform each impulse; Euler: <span class="m">e^{jx}+e^{-jx}=2\cos x</span></p></div></div>
-   <div class="nstep f" style="margin-top:22px"><span class="n">3</span><div><p class="lead" style="font-size:36px"><span class="m">P_\delta(f)</span> swings between 0.6 and 1.4; it is not the constant 1. The pulse has ISI.</p><p class="ann">the swing 0.6 to 1.4 matches the eye levels found earlier</p></div></div>
-  </div>
- </div>
- <aside>Extra example, added.</aside>
-</section>
 
 <section class="slide dark" data-p="S42–S43">
  <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Nyquist Criterion</p></div><h2>Summary</h2><p class="st">Nyquist criterion</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
@@ -432,43 +296,7 @@
  <aside>Slide 45, notes p.26.</aside>
 </section>
 
-<section class="slide tint" data-p="S44">
- <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Ideal Nyquist Channel</p></div><h2>Bandwidth and bit rate</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx">Ideal Nyquist signalling.</p>
-   <p class="q on"><b>(a)</b> Find the bandwidth needed for <span class="m">R_b=10\ \text{kb/s}</span>.</p>
-   <p class="q on"><b>(b)</b> A channel passes <span class="m">0</span> to <span class="m">3.4\ \text{kHz}</span>. Find the highest bit rate with zero ISI.</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:42px;margin:0">W=\frac{R_b}{2}=\frac{10^4}{2}=\R{5\ \text{kHz}}</div><p class="ann">Nyquist bandwidth</p></div></div>
-   <div class="nstep f" style="margin-top:26px"><span class="n">2</span><div><div class="M" style="font-size:42px;margin:0">R_b=2W=2(3400)=\R{6.8\ \text{kb/s}}</div><p class="ann">the bandwidth is the limit; double it for the rate</p></div></div>
-   <div class="nstep f" style="margin-top:26px"><span class="n">3</span><div><div class="M" style="font-size:42px;margin:0">T_b=\frac{1}{6800}=147\ \mu\text{s}</div><p class="ann">check: the zeros of <span class="m">\mathrm{sinc}(2Wt)</span> are <span class="m">1/(2W)=147\ \mu\text{s}</span> apart</p></div></div>
-  </div>
- </div>
- <aside>Extra example, added. Common error: R_b = W; binary pulses need only half the bit rate as bandwidth.</aside>
-</section>
 
-<section class="slide tint" data-p="S45">
- <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Ideal Nyquist Channel</p></div><h2>A small timing error</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx">Sinc pulses are sampled at <span class="m">t=kT_b+0.1T_b</span>. The worst-case ISI is <span class="m">\sum_{k\ne0}|p(kT_b+0.1T_b)|</span>.</p>
-   <p class="q on"><b>(a)</b> Find the size of each ISI term for large <span class="m">|k|</span>.</p>
-   <p class="q on"><b>(b)</b> Does the sum stay bounded?</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:40px;margin:0">\begin{aligned}|p(kT_b+0.1T_b)|&amp;=\frac{|\sin(\pi k+0.1\pi)|}{\pi|k+0.1|}\\&amp;=\frac{0.309}{\pi|k+0.1|}\end{aligned}</div><p class="ann"><span class="m">p(t)=\mathrm{sinc}(t/T_b)</span>; <span class="m">|\sin(\pi k+x)|=|\sin x|</span></p></div></div>
-   <div class="nstep f" style="margin-top:12px"><span class="n">2</span><div><div class="M" style="font-size:40px;margin:0">\sum_{1\le|k|\le K}\frac{0.0984}{|k+0.1|}\approx0.0984\cdot2\ln K\ \xrightarrow{K\to\infty}\ \infty</div><p class="ann">terms fall like <span class="m">1/|k|</span>: a harmonic series diverges</p></div></div>
-   <div class="nstep f" style="margin-top:12px"><span class="n">3</span><div><p class="lead" style="font-size:34px">Numbers: 0.58 for <span class="m">|k|\le10</span>, 1.02 for <span class="m">|k|\le100</span>, against a desired term of 0.98. A long unlucky pattern flips the bit with no noise at all.</p></div></div>
-  </div>
- </div>
- <aside>Extra example, added; compare with 0.20 and 0.08 for raised cosines with alpha = 0.5 and 1.</aside>
-</section>
 
 <section class="slide dark" data-p="S44–S45">
  <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Ideal Nyquist Channel</p></div><h2>Summary</h2><p class="st">Ideal Nyquist channel</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
@@ -541,7 +369,7 @@
  <aside>Slides 46–47, notes p.26. Derivation on the next four slides.</aside>
 </section>
 
-<section class="slide" data-p="S46 · N26">
+<section class="slide" data-p="added; result on S46 · N26">
  <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Raised-Cosine Spectrum</p></div><h2>Deriving the pulse (1/4)</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
   <p class="lead" style="font-size:38px">Idea: build <span class="m">P(f)</span> by smoothing the rectangle of the ideal Nyquist channel. Take <span class="m">0&lt;\alpha\le1</span>.</p>
@@ -552,7 +380,7 @@
  <aside>Added derivation: the notes refer the derivation of p(t) to a textbook problem.</aside>
 </section>
 
-<section class="slide" data-p="S46 · N26">
+<section class="slide" data-p="added; result on S46 · N26">
  <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Raised-Cosine Spectrum</p></div><h2>Deriving the pulse (2/4)</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
   <p class="lead" style="font-size:38px"><span class="m">R(f-\nu)=\frac{1}{2W}</span> when <span class="m">f-W\le\nu\le f+W</span>. Take <span class="m">f\ge0</span>.</p>
@@ -563,7 +391,7 @@
  <aside>Added derivation. For f &lt; 0 the result follows by symmetry, since R and D are even.</aside>
 </section>
 
-<section class="slide" data-p="S46 · N26">
+<section class="slide" data-p="added; result on S46 · N26">
  <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Raised-Cosine Spectrum</p></div><h2>Deriving the pulse (3/4)</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
   <div class="nstep f"><span class="n">7</span><div><div class="M" style="font-size:40px;margin:0">p(t)=\mathcal{F}^{-1}\{R\}\cdot\mathcal{F}^{-1}\{D\}=\mathrm{sinc}(2Wt)\cdot d(t)</div><p class="ann">convolution in frequency is a product in time; the first factor is the sinc pulse of Section 9</p></div></div>
@@ -574,14 +402,14 @@
  <aside>Added derivation.</aside>
 </section>
 
-<section class="slide" data-p="S46 · N26">
+<section class="slide" data-p="added; result on S46 · N26">
  <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Raised-Cosine Spectrum</p></div><h2>Deriving the pulse (4/4)</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
   <div class="nstep f"><span class="n">11</span><div><div class="M" style="font-size:40px;margin:0">(a\pm b)\alpha W=\frac{\pi}{2}\pm2\pi\alpha Wt\ \Rightarrow\ \sin(\cdot)=\cos(2\pi\alpha Wt)</div><p class="ann"><span class="m">\sin(\frac{\pi}{2}\pm x)=\cos x</span></p></div></div>
   <div class="nstep f" style="margin-top:22px"><span class="n">12</span><div><div class="M" style="font-size:40px;margin:0">d(t)=\frac{\pi}{4\alpha W}\cos(2\pi\alpha Wt)\,\frac{2a}{a^2-b^2}</div><p class="ann"><span class="m">\frac{1}{a+b}+\frac{1}{a-b}=\frac{2a}{a^2-b^2}</span></p></div></div>
   <div class="nstep f" style="margin-top:22px"><span class="n">13</span><div><div class="M" style="font-size:40px;margin:0">\frac{\pi}{4\alpha W}\cdot\frac{2a}{a^2-b^2}=\frac{\pi^2/(4\alpha^2W^2)}{\pi^2/(4\alpha^2W^2)-4\pi^2t^2}=\frac{1}{1-16\alpha^2W^2t^2}</div><p class="ann">put in <span class="m">a</span>, <span class="m">b</span>; divide top and bottom by <span class="m">\pi^2/(4\alpha^2W^2)</span></p></div></div>
   <div class="result M f" style="font-size:48px;margin:20px 0 0">p(t)=\mathrm{sinc}(2Wt)\,\frac{\cos(2\pi\alpha Wt)}{1-16\alpha^2W^2t^2}</div>
-  <p class="ann f" style="font-size:28px">At <span class="m">t=\pm\frac{1}{4\alpha W}</span> the fraction is <span class="m">0/0</span>; its limit is <span class="m">\pi/4</span>, so <span class="m">p=\frac{\pi}{4}\mathrm{sinc}\!\left(\frac{1}{2\alpha}\right)</span> there (L’Hôpital, as in the special-values example).</p>
+  <p class="ann f" style="font-size:28px">At <span class="m">t=\pm\frac{1}{4\alpha W}</span> the fraction is <span class="m">0/0</span>; its limit is <span class="m">\pi/4</span>, so <span class="m">p=\frac{\pi}{4}\mathrm{sinc}\!\left(\frac{1}{2\alpha}\right)</span> there (L’Hôpital).</p>
  </div>
  <aside>Added derivation. At t = 1/(4 alpha W) the fraction is 0/0; its limit is pi/4.</aside>
 </section>
@@ -612,64 +440,8 @@
  <aside>Slide 48, notes p.27. With an ideal channel H(f) = constant; G and C are real and even, so C = G* and the receive filter is the matched filter of Section 2.</aside>
 </section>
 
-<section class="slide tint" data-p="S47">
- <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Raised-Cosine Spectrum</p></div><h2>Bandwidth for a given rate</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx">Raised-cosine signalling at <span class="m">R_b=1\ \text{Mb/s}</span> with roll-off <span class="m">\alpha=0.25</span>.</p>
-   <p class="q on"><b>(a)</b> Find <span class="m">W</span>, <span class="m">f_1</span> and the transmission bandwidth.</p>
-   <p class="q on"><b>(b)</b> Find the excess bandwidth.</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:42px;margin:0">\begin{aligned}W&amp;=\frac{R_b}{2}=500\ \text{kHz}\\f_1&amp;=(1-0.25)W=375\ \text{kHz}\end{aligned}</div></div></div>
-   <div class="nstep f" style="margin-top:26px"><span class="n">2</span><div><div class="M" style="font-size:42px;margin:0">B_T=(1+\alpha)W=1.25(500)=\R{625\ \text{kHz}}</div></div></div>
-   <div class="nstep f" style="margin-top:26px"><span class="n">3</span><div><p class="Mt" style="font-size:42px;margin:0;text-align:left;line-height:1.5;white-space:nowrap"><span class="m">\alpha W=\R{125\ \text{kHz}}</span></p><p class="ann">check: <span class="m">B_T-W=625-500=125\ \text{kHz}</span></p></div></div>
-  </div>
- </div>
- <aside>Extra example, added.</aside>
-</section>
 
-<section class="slide tint" data-p="S47">
- <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Raised-Cosine Spectrum</p></div><h2>Bit rate for a given bandwidth</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx">A channel passes <span class="m">|f|\le B=4\ \text{kHz}</span>. Raised-cosine pulses must fit inside it.</p>
-   <p class="q on"><b>(a)</b> Find the highest bit rate for <span class="m">\alpha=0.6</span>.</p>
-   <p class="q on"><b>(b)</b> Repeat for <span class="m">\alpha=0</span> and <span class="m">\alpha=1</span>.</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:42px;margin:0">\begin{aligned}B&amp;=(1+\alpha)W=(1+\alpha)\frac{R_b}{2}\\\Rightarrow\ R_b&amp;=\frac{2B}{1+\alpha}\end{aligned}</div><p class="ann">transmission bandwidth with <span class="m">W=R_b/2</span>, solved for <span class="m">R_b</span></p></div></div>
-   <div class="nstep f" style="margin-top:24px"><span class="n">2</span><div><div class="M" style="font-size:42px;margin:0">\alpha=0.6:\ \ R_b=\frac{8000}{1.6}=\R{5\ \text{kb/s}}</div></div></div>
-   <div class="nstep f" style="margin-top:24px"><span class="n">3</span><div><div class="M" style="font-size:42px;margin:0">\begin{aligned}\alpha=0&amp;:\ 8\ \text{kb/s}\ \ (\text{ideal Nyquist})\\\alpha=1&amp;:\ 4\ \text{kb/s}\end{aligned}</div><p class="ann">limit checks: <span class="m">\alpha=0</span> gives back <span class="m">R_b=2B</span></p></div></div>
-  </div>
- </div>
- <aside>Extra example, added. The price of the smooth roll-off is bit rate in a fixed band.</aside>
-</section>
 
-<section class="slide tint" data-p="S46–S48">
- <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Raised-Cosine Spectrum</p></div><h2>Special values of the pulse</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx">Use <span class="m">p(t)=\mathrm{sinc}(2Wt)\frac{\cos(2\pi\alpha Wt)}{1-16\alpha^2W^2t^2}</span> with <span class="m">T_b=1/(2W)</span>.</p>
-   <p class="q on"><b>(a)</b> Show that <span class="m">\alpha=0</span> gives the sinc pulse.</p>
-   <p class="q on"><b>(b)</b> Find <span class="m">p(T_b/2)</span> for <span class="m">\alpha=1</span>.</p>
-   <p class="q on"><b>(c)</b> Find the SRRC response at <span class="m">f=W</span>.</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:35px;margin:0">\alpha=0:\ \ \frac{\cos0}{1-0}=1\ \Rightarrow\ p(t)=\mathrm{sinc}(2Wt)</div></div></div>
-   <div class="nstep f" style="margin-top:10px"><span class="n">2</span><div><div class="M" style="font-size:32px;margin:0">\begin{aligned}t=\tfrac{T_b}{2}=\tfrac{1}{4W}:\ \ &amp;\frac{\cos(2\pi Wt)}{1-16W^2t^2}\\&amp;\to\frac{-2\pi W\sin(\pi/2)}{-32W^2t}\Big|_{t=\frac{1}{4W}}=\frac{-2\pi W}{-8W}=\frac{\pi}{4}\end{aligned}</div><p class="ann"><span class="m">0/0</span>, so L’Hôpital: differentiate top and bottom in <span class="m">t</span></p></div></div>
-   <div class="nstep f" style="margin-top:10px"><span class="n">3</span><div><div class="M" style="font-size:35px;margin:0">p(T_b/2)=\mathrm{sinc}(\tfrac12)\cdot\tfrac{\pi}{4}=\frac{2}{\pi}\cdot\frac{\pi}{4}=\R{\tfrac12}</div><p class="ann"><span class="m">\mathrm{sinc}(\frac12)=\frac{\sin(\pi/2)}{\pi/2}</span></p></div></div>
-   <div class="nstep f" style="margin-top:10px"><span class="n">4</span><div><div class="M" style="font-size:35px;margin:0">P(W)=\frac{1}{4W}=\frac{T_b}{2}\ \Rightarrow\ \sqrt{P(W)}=\R{\sqrt{T_b/2}}</div><p class="ann">the roll-off is at half height at <span class="m">f=W</span></p></div></div>
-  </div>
- </div>
- <aside>Extra example, added.</aside>
-</section>
 
 <section class="slide dark" data-p="S46–S48">
  <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Raised-Cosine Spectrum</p></div><h2>Summary</h2><p class="st">Raised-cosine spectrum</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>

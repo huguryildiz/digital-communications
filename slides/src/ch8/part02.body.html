@@ -56,7 +56,7 @@
  <aside>Slides 10–11.</aside>
 </section>
 
-<section class="slide tint" data-p="S11">
+<section class="slide tint" data-p="added; integral on S11">
  <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">The Matched Filter</p></div><h2>Filter matched to a ramp</h2><p class="st">Example · part (b)</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="ex" style="grid-template-columns:560px 1fr">
   <div class="panel">
@@ -73,7 +73,7 @@
    <div class="nstep f" style="margin-top:22px"><span class="n">4</span><div><div class="M" style="font-size:40px;margin:0">\begin{aligned}y(t)&amp;=\frac{A^2}{T^2}\left[(T-t)\frac{\tau^2}{2}+\frac{\tau^3}{3}\right]_0^{t}\\ &amp;=\R{\frac{A^2}{T^2}\left(\frac{Tt^2}{2}-\frac{t^3}{6}\right)}\end{aligned}</div><p class="ann">antiderivative at the limits, then collect the <span class="m">t^3</span> terms</p></div></div>
   </div>
  </div>
- <aside>Slide 11. For T &lt;= t &lt;= 2T the overlap is t - T &lt;= tau &lt;= T; see the next slide.</aside>
+ <aside>Added closed form; slide 11 gives the convolution integral and the plot. For T &lt;= t &lt;= 2T the overlap is t - T &lt;= tau &lt;= T; see the next slide.</aside>
 </section>
 
 <section class="slide tint" data-p="S11">
@@ -121,65 +121,8 @@
  <aside>Slide 13, notes p.15–16. A hertz is one per second, so W/Hz = (J/s)·s = J.</aside>
 </section>
 
-<section class="slide tint" data-p="S11">
- <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">The Matched Filter</p></div><h2>Rectangular pulse</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx">A rectangular pulse <span class="m">g(t)=A</span> on <span class="m">0\le t\le T</span>, with <span class="m">A=10\ \text{mV}</span>, <span class="m">T=1\ \text{ms}</span> (1 Ω load). White noise: <span class="m">N_0=2\times10^{-9}\ \text{W/Hz}</span>.</p>
-   <p class="q on"><b>(a)</b> Find the matched filter and the output peak.</p>
-   <p class="q on"><b>(b)</b> Find the best output SNR in dB.</p>
-   <svg id="c8-rectout" style="margin-top:12px" class="f" width="460" height="230" aria-label="Matched-filter output for a rectangular pulse: a triangle rising from 0 to A squared T at t = T and back to 0 at 2T"></svg>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-     <div class="nstep f"><span class="n">1</span><div><p class="Mt" style="font-size:38px;margin:0;text-align:left;line-height:1.5;white-space:nowrap"><span class="m">h(t)=g(T-t)=A,\ \ 0\le t\le T</span></p><p class="ann">a rectangle reversed is the same rectangle</p></div></div>
-     <div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><div class="M" style="font-size:38px;margin:0">g_0(T)=\int_0^TA\cdot A\,dt=A^2T=E</div><p class="ann">signal part of the output: a triangle with its peak at <span class="m">T</span>; with noise <span class="m">y(T)=E+n(T)</span></p></div></div>
-     <div class="nstep f" style="margin-top:18px"><span class="n">3</span><div><p class="Mt" style="font-size:38px;margin:0;text-align:left;line-height:1.5;white-space:nowrap"><span class="m">E=(10^{-2})^2(10^{-3})=10^{-7}\ \text{J}</span></p></div></div>
-     <div class="nstep f" style="margin-top:18px"><span class="n">4</span><div><div class="M" style="font-size:38px;margin:0">\frac{2E}{N_0}=\frac{2\times10^{-7}}{2\times10^{-9}}=100\to\R{20\ \text{dB}}</div></div></div>
-  </div>
- </div>
- <aside>Extra example, added. Common error: sampling the output at the middle of the pulse (T/2), where it is only half the peak.</aside>
-</section>
 
-<section class="slide tint" data-p="S8">
- <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">The Matched Filter</p></div><h2>A filter that is not matched</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx">The ramp <span class="m">s(t)=At/T</span>, <span class="m">0\le t\le T</span>, passes a plain integrator <span class="m">h(t)=1</span> on <span class="m">0\le t\le T</span> instead of its matched filter.</p>
-   <p class="q on"><b>(a)</b> Find <span class="m">(\text{SNR})_o</span> at <span class="m">t=T</span>.</p>
-   <p class="q on"><b>(b)</b> Compare it with the bound <span class="m">2E/N_0</span>.</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:35px;margin:0">g_0(T)=\int_0^T s(\tau)h(T-\tau)\,d\tau=\int_0^T\frac{A\tau}{T}d\tau=\frac{AT}{2}</div><p class="ann">convolution at <span class="m">t=T</span>; <span class="m">h(T-\tau)=1</span> on the whole pulse</p></div></div>
-   <div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><div class="M" style="font-size:35px;margin:0">E[n^2]=\frac{N_0}{2}\int_0^T1^2\,dt=\frac{N_0T}{2}</div><p class="ann">noise power, with <span class="m">\int|H|^2df=\int|h|^2dt</span> (Parseval)</p></div></div>
-   <div class="nstep f" style="margin-top:18px"><span class="n">3</span><div><div class="M" style="font-size:35px;margin:0">(\text{SNR})_o=\frac{A^2T^2/4}{N_0T/2}=\frac{A^2T}{2N_0}</div></div></div>
-   <div class="nstep f" style="margin-top:18px"><span class="n">4</span><div><div class="M" style="font-size:35px;margin:0">\frac{2E}{N_0}=\frac{2A^2T}{3N_0}\ \Rightarrow\ \text{ratio}=\frac{3}{4}\to\R{1.25\ \text{dB loss}}</div><p class="ann">check: the integrator stays below the bound, as Schwarz says</p></div></div>
-  </div>
- </div>
- <aside>Extra example, added. 10 log10(4/3) = 1.25 dB.</aside>
-</section>
 
-<section class="slide tint" data-p="S8">
- <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">The Matched Filter</p></div><h2>Same energy, same SNR</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx">Two pulses on <span class="m">0\le t\le T</span>: a rectangle of height 1 and a ramp <span class="m">\sqrt{3}\,t/T</span>. Each feeds its own matched filter.</p>
-   <p class="q on"><b>(a)</b> Find the energy of each pulse.</p>
-   <p class="q on"><b>(b)</b> Which gives the larger output SNR?</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:42px;margin:0">E_{\text{rect}}=\int_0^T1^2\,dt=T</div></div></div>
-   <div class="nstep f" style="margin-top:24px"><span class="n">2</span><div><div class="M" style="font-size:42px;margin:0">E_{\text{ramp}}=\int_0^T\frac{3t^2}{T^2}dt=\frac{3}{T^2}\cdot\frac{T^3}{3}=T</div><p class="ann">the factor <span class="m">\sqrt3</span> was chosen to make the energies equal</p></div></div>
-   <div class="nstep f" style="margin-top:24px"><span class="n">3</span><div><p class="lead" style="font-size:36px">Both give <span class="m">2E/N_0=\R{2T/N_0}</span>: <b>a tie</b>.</p><p class="ann">the matched SNR sees only the energy, not the shape</p></div></div>
-  </div>
- </div>
- <aside>Extra example, added. Common error: thinking a "taller" or "sharper" pulse gives a better matched-filter SNR; only energy counts.</aside>
-</section>
 
 <section class="slide dark" data-p="S3–S13">
  <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">The Matched Filter</p></div><h2>Summary</h2><p class="st">The matched filter</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
@@ -288,44 +231,7 @@
  <aside>Slide 18, notes p.17. Why the zero threshold is optimum for equal priors is shown in Section 5.</aside>
 </section>
 
-<section class="slide tint" data-p="S14">
- <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Matched-Filter Demodulator</p></div><h2>Numbers for polar NRZ</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx">Polar NRZ with <span class="m">A=5\ \text{mV}</span> and bit rate <span class="m">R_b=10\ \text{kb/s}</span>, into 1 Ω.</p>
-   <p class="q on"><b>(a)</b> Find <span class="m">T_b</span>, <span class="m">s_0</span> and <span class="m">s_1</span>.</p>
-   <p class="q on"><b>(b)</b> Find the bit energy <span class="m">E_b</span>.</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:42px;margin:0">T_b=\frac{1}{R_b}=\frac{1}{10^4}=0.1\ \text{ms}</div></div></div>
-   <div class="nstep f" style="margin-top:24px"><span class="n">2</span><div><div class="M" style="font-size:36px;margin:0">\begin{aligned}s_1&amp;=A\sqrt{T_b}=(5\times10^{-3})(10^{-2})=\R{5\times10^{-5}\ \sqrt{\text{J}}}\\ s_0&amp;=-s_1=\R{-5\times10^{-5}\ \sqrt{\text{J}}}\end{aligned}</div><p class="ann"><span class="m">\sqrt{10^{-4}}=10^{-2}</span>; unit: <span class="m">\text{V}\sqrt{\text{s}}=\sqrt{\text{J}}</span> for 1 Ω</p></div></div>
-   <div class="nstep f" style="margin-top:24px"><span class="n">3</span><div><div class="M" style="font-size:42px;margin:0">E_b=s_1^2=A^2T_b=\R{2.5\times10^{-9}\ \text{J}}</div><p class="ann">check: <span class="m">\int_0^{T_b}A^2dt=A^2T_b</span>, the same</p></div></div>
-  </div>
- </div>
- <aside>Extra example, added. Common error: writing s1 = A; the matched-filter sample is A times root Tb, the coefficient on the unit-energy basis.</aside>
-</section>
 
-<section class="slide tint" data-p="S17">
- <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Matched-Filter Demodulator</p></div><h2>Manchester basis function</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx">Manchester: <span class="m">\psi(t)=+1/\sqrt{T_b}</span> on <span class="m">[0,T_b/2)</span> and <span class="m">-1/\sqrt{T_b}</span> on <span class="m">[T_b/2,T_b)</span>.</p>
-   <p class="q on"><b>(a)</b> Check that <span class="m">\psi</span> has unit energy.</p>
-   <p class="q on"><b>(b)</b> For bit 1 (<span class="m">s_m=1</span>), find the signal part of the output at <span class="m">t=T_b/2</span>.</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:40px;margin:0">E_\psi=\frac{1}{T_b}\cdot\frac{T_b}{2}+\frac{1}{T_b}\cdot\frac{T_b}{2}=1</div><p class="ann">square of each half times its length</p></div></div>
-   <div class="nstep f" style="margin-top:22px"><span class="n">2</span><div><div class="M" style="font-size:40px;margin:0">y_s\!\left(\tfrac{T_b}{2}\right)=\int_0^{T_b/2}\psi(\tau)\,\psi\!\left(\tfrac{T_b}{2}+\tau\right)d\tau</div><p class="ann">step 4 of the output derivation with <span class="m">t=T_b/2</span>; overlap <span class="m">0\le\tau\le T_b/2</span></p></div></div>
-   <div class="nstep f" style="margin-top:22px"><span class="n">3</span><div><div class="M" style="font-size:40px;margin:0">=\frac{1}{\sqrt{T_b}}\cdot\Big(-\frac{1}{\sqrt{T_b}}\Big)\cdot\frac{T_b}{2}=\R{-\tfrac12}</div><p class="ann">first factor in the first half, second factor in the second half</p></div></div>
-   <p class="lead f" style="font-size:34px;margin-top:18px">Check: the Manchester “1” output dips to <span class="m">-1/2</span> at <span class="m">T_b/2</span>, then rises to 1 at <span class="m">T_b</span>.</p>
-  </div>
- </div>
- <aside>Extra example, added; agrees with the third row of the single-bit figure.</aside>
-</section>
 
 <section class="slide dark" data-p="S14–S18">
  <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Matched-Filter Demodulator</p></div><h2>Summary</h2><p class="st">Matched-filter demodulator</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
@@ -381,44 +287,7 @@
  <aside>Slides 19–20, notes p.17.</aside>
 </section>
 
-<section class="slide tint" data-p="S20">
- <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Correlator Demodulator</p></div><h2>Rectangular basis: a special case</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx">Take the rectangular basis <span class="m">\psi(t)=1/\sqrt{T_b}</span> on <span class="m">[0,T_b]</span> and no noise.</p>
-   <p class="q on"><b>(a)</b> Find the correlator output <span class="m">y(t)</span> for <span class="m">0\le t\le T_b</span>.</p>
-   <p class="q on"><b>(b)</b> Find the matched-filter output on the same interval and compare.</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:42px;margin:0">y_{\text{cor}}(t)=s_m\int_0^t\frac{1}{T_b}d\tau=s_m\frac{t}{T_b}</div><p class="ann">correlator, step 2 without noise</p></div></div>
-   <div class="nstep f" style="margin-top:26px"><span class="n">2</span><div><div class="M" style="font-size:38px;margin:0">y_{\text{MF}}(t)=s_m\int_0^t\psi(\tau)\psi(T_b-t+\tau)\,d\tau=s_m\frac{t}{T_b}</div><p class="ann">both factors equal <span class="m">1/\sqrt{T_b}</span> on the overlap <span class="m">0\le\tau\le t</span></p></div></div>
-   <div class="nstep f" style="margin-top:26px"><span class="n">3</span><div><p class="lead" style="font-size:36px">For a rectangle the two outputs are equal at <b>every</b> <span class="m">t\le T_b</span>, both reaching <span class="m">s_m</span> at <span class="m">T_b</span>.</p></div></div>
-  </div>
- </div>
- <aside>Extra example, added: the special case where the two receivers coincide throughout the bit.</aside>
-</section>
 
-<section class="slide tint" data-p="S20">
- <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Correlator Demodulator</p></div><h2>Ramp basis: different inside the bit</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx">Take the ramp basis <span class="m">\psi(t)=\sqrt3\,t/T_b^{3/2}</span> on <span class="m">[0,T_b]</span> (unit energy) and no noise.</p>
-   <p class="q on"><b>(a)</b> Find both outputs, divided by <span class="m">s_m</span>, at <span class="m">t=T_b/2</span>.</p>
-   <p class="q on"><b>(b)</b> Find them at <span class="m">t=T_b</span>.</p>
-   <svg id="c8-corrvsmf" style="margin-top:18px" class="f" width="500" height="265" aria-label="Signal part over s_m against t for the ramp basis: correlator t cubed over Tb cubed, matched filter rises faster; both reach 1 at Tb; at Tb/2 they are 0.125 and 0.3125"></svg>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-     <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:36px;margin:0">\text{cor: }\int_0^t\frac{3\tau^2}{T_b^3}d\tau=\frac{t^3}{T_b^3}\to\frac18</div></div></div>
-     <div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><div class="M" style="font-size:36px;margin:0">\text{MF: }\frac{3}{T_b^3}\Big(\frac{T_bt^2}{2}-\frac{t^3}{6}\Big)\to\frac{5}{16}</div><p class="ann">the ramp output with <span class="m">A^2/T^2\to3/T_b^3</span></p></div></div>
-     <div class="nstep f" style="margin-top:18px"><span class="n">3</span><div><div class="M" style="font-size:36px;margin:0">t=T_b:\ \ 1\ \text{and}\ 3\Big(\frac12-\frac16\Big)=1</div><p class="ann">equal at the sampling time</p></div></div>
-  </div>
- </div>
- <aside>Extra example, added. At Tb/2: 1/8 = 0.125 against 5/16 = 0.3125.</aside>
-</section>
 
 <section class="slide dark" data-p="S19–S20">
  <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Correlator Demodulator</p></div><h2>Summary</h2><p class="st">Correlator demodulator</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>

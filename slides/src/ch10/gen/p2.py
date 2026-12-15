@@ -54,21 +54,6 @@ def build():
               + T(300, 270, 'prefix (instantaneous)', 28, color=GREEN, weight=700) + T(300, 310, 'Code II', 26, color=RED),
               'Nested sets: prefix codes inside uniquely decodable codes inside all codes; Code II, Code III and Code I as examples') + '</div>' +
           tbox('Why prefix codes', 'Every prefix code is uniquely decodable, and it decodes without delay. We use prefix codes from now on.', style='margin-top:26px'))
-    example('Testing and using a prefix code', 'Extra example', 'EXTRA EXAMPLE',
-            ['A four-symbol source uses the code $s_0=0$, $s_1=10$, $s_2=110$, $s_3=1110$.'],
-            [('a', 'Is it a prefix code?'), ('b', 'Decode 1101110010.'), ('c', 'Can a codeword be shortened?')], {'a', 'b', 'c'}, 'SOLUTION',
-            steps([(r'0,\ 10,\ 110,\ 1110', 'no codeword is the start of another: prefix code'),
-                   (r'110|1110|0|10\to\R{s_2s_3s_0s_1}', 'read bits until a codeword is complete, then start again'),
-                   (r'1110\to111', '111 is not a codeword and starts no other one'),
-                   (r'0,10,110,111', 'still a prefix code, one bit shorter for $s_3$; this is Code II')], size=40, top=22))
-    example('Building a prefix code from a tree', 'Extra example', 'EXTRA EXAMPLE',
-            ['A source has probabilities $\\{0.4,\\,0.3,\\,0.15,\\,0.1,\\,0.05\\}$. Give the codewords as the leaves of a tree with lengths 1, 2, 3, 4, 4.'],
-            [('a', 'Write the codewords.'), ('b', 'Find $\\bar L$.'), ('c', 'Find $H(S)$ and $\\eta$.')], {'a', 'b', 'c'}, 'SOLUTION',
-            steps([(r'0,\ 10,\ 110,\ 1110,\ 1111', 'take the upper branch as a leaf at each depth'),
-                   (r'\bar L=0.4+0.6+0.45+0.4+0.2=2.05', '$p_kl_k$ for lengths 1, 2, 3, 4, 4; bits/symbol'),
-                   (r'H(S)=0.529+0.521+0.411+0.332+0.216', 'terms $-p\\log_2 p$, rounded'),
-                   (r'H(S)\approx2.009\ \text{bits/symbol}', 'add'),
-                   (r'\eta=2.009/2.05\approx\R{0.980}', 'efficiency')], size=34, top=10))
     summary('Prefix codes',
             [('Prefix condition', r'\text{no codeword starts another}'), ('Tree test', r'\text{every codeword is a leaf}'),
              ('Hierarchy', r'\text{prefix}\subset\text{uniquely decodable}'), ('Decoding', r'\text{prefix}\Rightarrow\text{no delay}')],
@@ -110,27 +95,6 @@ def build():
                  (r'=\frac1{\ln2}\Big(\sum_k2^{-l_k}-1\Big)\le0', '$\\sum_kp_k=1$, then the Kraft inequality'),
                  (r'\R{\bar L\ge H(S)}', 'equality only when every $x=1$, as $\\ln x=x-1$ only there: $p_k=2^{-l_k}$ for every $k$')], size=36, top=10),
           st='Derivation', note='This completes the proof promised in section 4.')
-    example('Lengths that cannot work', 'Extra example', 'EXTRA EXAMPLE',
-            ['A designer wants a prefix code for four symbols with lengths 1, 2, 2, 3.'],
-            [('a', 'Apply the Kraft inequality.'), ('b', 'Explain the result with the code tree.')], {'a', 'b'}, 'SOLUTION',
-            steps([(r'2^{-1}+2^{-2}+2^{-2}+2^{-3}=1.125>1', 'the budget is exceeded'),
-                   (r'\text{no prefix code with lengths }1,2,2,3', 'Kraft is necessary'),
-                   (r'0\ \Rightarrow\ \text{only }10,\ 11\ \text{remain at depth 2}', 'after 0 the whole upper half of the tree is used'),
-                   (r'10,\ 11\ \text{used}\Rightarrow\text{no free node at depth 3}', 'the fourth codeword has nowhere to go')], size=38, top=22))
-    example('Constructing a code from lengths', 'Extra example', 'EXTRA EXAMPLE',
-            ['Five symbols need lengths 1, 3, 3, 3, 3.'],
-            [('a', 'Check the Kraft inequality.'), ('b', 'Construct a prefix code.')], {'a', 'b'}, 'SOLUTION',
-            steps([(r'2^{-1}+4\cdot2^{-3}=0.5+0.5=1', 'Kraft holds with equality'),
-                   (r'l=1:\ 0', 'first free node at depth 1'),
-                   (r'l=3:\ 100,\ 101,\ 110,\ 111', 'the four free nodes at depth 3 below 1'),
-                   (r'\{0,100,101,110,111\}', 'every leaf of the depth-3 tree is used once')], size=40, top=22))
-    example('A code with a spare leaf', 'Extra example', 'EXTRA EXAMPLE',
-            ['Five symbols with probabilities $\\{0.3,\\,0.3,\\,0.2,\\,0.1,\\,0.1\\}$ get the code 00, 01, 100, 101, 110.'],
-            [('a', 'Evaluate the Kraft sum.'), ('b', 'Improve the code; find the gain in $\\bar L$.')], {'a', 'b'}, 'SOLUTION',
-            steps([(r'2\cdot2^{-2}+3\cdot2^{-3}=0.875<1', 'one eighth of the budget is unused (leaf 111)'),
-                   (r'\bar L=0.6(2)+0.4(3)=2.4', 'average length of the given code'),
-                   (r'110\to11', '11 is free: no other codeword starts with 11 once 110 is removed'),
-                   (r'\bar L=0.6(2)+0.3(3)+0.1(2)=\R{2.3}', 'Kraft sum is now 1; the code saves 0.1 bit per symbol')], size=38, top=22))
     summary('The Kraft inequality',
             [('Kraft', r'\sum_k2^{-l_k}\le1'), ('Meaning', r'\text{lengths share a budget of }1'),
              ('Converse', r'\text{sum}\le1\Rightarrow\text{a prefix code exists}'), ('Consequence', r'\bar L\ge H(S)')],
@@ -166,21 +130,6 @@ def build():
           ann('$\\bar L_n$ is the average codeword length of the best (Huffman) prefix code for blocks of $n$ symbols. Plot: source $\\{0.7,0.2,0.1\\}$; the approach is not monotone.', 30, 'margin-top:20px') + '</div>' +
           fig_ln_over_n() + '</div>',
           st='Derivation', note='The plotted points are Huffman codes (section 8) for the source {0.7, 0.2, 0.1} and its extensions.')
-    example('A Shannon code for the three-symbol source', 'Extra example', 'EXTRA EXAMPLE',
-            ['The source $\\{0.7,\\,0.2,\\,0.1\\}$ has $H(S)=1.1568$ bits.'],
-            [('a', 'Find the Shannon lengths and check Kraft.'), ('b', 'Find $\\bar L$ and check the bounds.'), ('c', 'Compare with the code 0, 10, 11.')],
-            {'a', 'b', 'c'}, 'SOLUTION',
-            steps([(r'\lceil0.515\rceil=1,\ \lceil2.32\rceil=3,\ \lceil3.32\rceil=4', '$l_k=\\lceil\\log_2(1/p_k)\\rceil$'),
-                   (r'2^{-1}+2^{-3}+2^{-4}=0.6875\le1', 'a prefix code exists: 0, 100, 1010'),
-                   (r'\bar L=0.7+0.6+0.4=1.7<2.1568', 'inside the bounds $[1.1568,\\ 2.1568)$'),
-                   (r'1.3<1.7', 'Shannon lengths guarantee the bound but are not the best code')], size=38, top=20))
-    example('A dyadic source at the lower bound', 'Extra example · limit case', 'EXTRA EXAMPLE',
-            ['The source $\\{\\tfrac12,\\tfrac14,\\tfrac18,\\tfrac18\\}$ is dyadic.'],
-            [('a', 'Find the Shannon lengths.'), ('b', 'Check that $\\bar L=H(S)$.')], {'a', 'b'}, 'SOLUTION',
-            steps([(r'l_k=\log_2\tfrac1{p_k}=1,2,3,3', 'no rounding is needed'),
-                   (r'\sum_k2^{-l_k}=\tfrac12+\tfrac14+\tfrac18+\tfrac18=1', 'Kraft with equality: code 0, 10, 110, 111'),
-                   (r'\bar L=\tfrac12+\tfrac24+\tfrac38+\tfrac38=1.75', 'average length'),
-                   (r'H(S)=1.75\Rightarrow\bar L=H(S)\ \checkmark', 'the lower bound is reached, as derived for dyadic sources')], size=40, top=22))
     summary('Bounds for prefix codes',
             [('Best prefix code', r'H(S)\le\bar L<H(S)+1'), ('Shannon lengths', r'l_k=\lceil\log_2(1/p_k)\rceil'),
              ('Dyadic source', r'p_k=2^{-l_k}\Rightarrow\bar L=H(S)'), ('Extension', r'\bar L_n^{\text{best}}/n\to H(S)')],
@@ -240,33 +189,6 @@ def build():
                  (r'K=2:\ \{0,1\}\ \text{is optimal}', 'repeat the merge down to two entries; one bit each cannot be improved')], size=36, top=10) +
           tbox('Result', 'Huffman coding gives the smallest $\\bar L$ of all prefix codes for the source; with sections 6 and 7, $H(S)\\le\\bar L_{\\text{Huffman}}<H(S)+1$.', style='margin-top:16px'),
           st='Derivation (2/2)')
-    example('Huffman code of a dyadic source', 'Extra example · limit case', 'EXTRA EXAMPLE',
-            ['Construct a Huffman code for $s_1,\\dots,s_4$ with probabilities $\\{\\tfrac12,\\tfrac14,\\tfrac18,\\tfrac18\\}$.'],
-            [('a', 'Run the algorithm.'), ('b', 'Compare $\\bar L$ with $H(S)$.')], {'a', 'b'}, 'SOLUTION',
-            steps([(r'\tfrac18+\tfrac18=\tfrac14:\ \{\tfrac12,\tfrac14,\tfrac14\}', 'merge $s_3$ (bit 0) and $s_4$ (bit 1)'),
-                   (r'\tfrac14+\tfrac14=\tfrac12:\ \{\tfrac12,\tfrac12\}', 'merge $s_2$ (bit 0) and the entry $\\{s_3,s_4\\}$ (bit 1)'),
-                   (r'\tfrac12+\tfrac12=1', '$s_1$ gets 0, the entry $\\{s_2,s_3,s_4\\}$ gets 1'),
-                   (r'0,\ 10,\ 110,\ 111', 'read the bits backwards, last merge first'),
-                   (r'\bar L=1.75=H(S)\ \text{bits/symbol}', 'a dyadic source: Huffman reaches the entropy exactly')], size=36, top=12))
-    fig3, code3 = fig_huffman([0.3, 0.25, 0.15, 0.12, 0.1, 0.08], ['s0', 's1', 's2', 's3', 's4', 's5'], True, 1100, 500)
-    slide('Huffman code for six symbols',
-          '<div style="display:grid;grid-template-columns:1100px 1fr;gap:30px;align-items:start">' + fig3 + '<div style="margin-top:20px">' +
-          M(r'\bar L=0.55(2)+0.45(3)=2.45', 36, cls='f') + ann('two codewords of 2 bits, four of 3 bits', 26) +
-          M(r'H(S)=2.422', 36, 'margin-top:20px', cls='f') + ann('sum of $-p\\log_2 p$', 26) +
-          M(r'\eta=\tfrac{2.422}{2.45}=\R{0.989}', 36, 'margin-top:20px', cls='f') +
-          M(r'\begin{aligned}\textstyle\sum_k2^{-l_k}&=2\cdot\tfrac14+4\cdot\tfrac18\\&=1\end{aligned}', 32, 'margin-top:20px', cls='f') + ann('Kraft with equality: no leaf is wasted', 26) + '</div></div>',
-          st='Extra example · source $\\{0.3,0.25,0.15,0.12,0.1,0.08\\}$')
-    ext = [('$s_1s_1$', '0.49', '0'), ('$s_1s_2$', '0.14', '100'), ('$s_2s_1$', '0.14', '101'), ('$s_1s_3$', '0.07', '1100'),
-           ('$s_3s_1$', '0.07', '1101'), ('$s_2s_2$', '0.04', '1110'), ('$s_3s_2$', '0.02', '11110'), ('$s_2s_3$', '0.02', '111110'), ('$s_3s_3$', '0.01', '111111')]
-    example('Huffman coding of the second extension', 'Extra example', 'EXTRA EXAMPLE',
-            ['The source $\\{0.7,0.2,0.1\\}$ is coded in blocks of two symbols with a Huffman code for $S^2$.',
-             table(['Block', 'Prob.', 'Code', 'Block', 'Prob.', 'Code'], [list(ext[i]) + (list(ext[i + 5]) if i + 5 < 9 else ['', '', '']) for i in range(5)], 22, 'margin-top:4px')],
-            [('a', 'Find $\\bar L_2$ and the bits per source symbol.'), ('b', 'Compare with coding single symbols.')], {'a', 'b'}, 'SOLUTION',
-            steps([(r'\bar L_2=0.49(1)+0.28(3)+0.18(4)+0.02(5)+0.03(6)', 'group codewords of equal length'),
-                   (r'=0.49+0.84+0.72+0.10+0.18=2.33', 'bits per block'),
-                   (r'\bar L_2/2=1.165', 'bits per source symbol'), (r'\eta=\tfrac{1.1568}{1.165}=\R{0.993}', 'efficiency against $H(S)=1.1568$'),
-                   (r'\text{single symbols: }\bar L=1.3,\ \eta=0.890', 'code 0, 10, 11; blocks bring the length close to $H(S)$')], size=34, top=8),
-            panel_cls='panel long')
     summary('Huffman coding',
             [('Rule', r'\text{merge the two least probable entries}'), ('Optimality', r'\textstyle\bar L_{\text{H}}=\min_{\text{prefix codes}}\sum_kp_kl_k'),
              ('Bounds', r'H(S)\le\bar L_{\text{H}}<H(S)+1'), ('Variance', r'\sigma^2=\sum_kp_k(l_k-\bar L)^2')],

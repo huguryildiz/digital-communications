@@ -86,42 +86,4 @@
  <aside>BPSK transmitter and coherent correlator receiver. The cos θ step uses the same product-to-sum identity as the energy derivation.</aside>
 </section>
 
-<section class="slide tint" data-p="">
- <div class="hd" data-s="Binary Modulation" data-t="A BPSK link with units" data-st="Extra example"></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx">A BPSK signal reaches the receiver with carrier amplitude 1 mV (on a 1 Ω load). The bit rate is 1 Mb/s and the noise has <span class="m">N_0=5\times10^{-14}</span> W/Hz.</p>
-   <p class="q on"><b>(a)</b> Find the energy per bit.</p>
-   <p class="q on"><b>(b)</b> Find <span class="m">E_b/N_0</span> in dB.</p>
-   <p class="q on"><b>(c)</b> Find the bit error probability.</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><p>SOLUTION</p></div>
-   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:38px;margin:0">E_b=\frac{a^2T_b}{2}=\frac{(10^{-3})^2(10^{-6})}{2}=5\times10^{-13}\ \text{J}</div><p class="ann" style="margin-top:4px">amplitude <span class="m">a=\sqrt{2E_b/T_b}</span>; <span class="m">T_b=1/R_b=1\ \mu\mathrm{s}</span></p></div></div>
-   <div class="nstep f" style="margin-top:22px"><span class="n">2</span><div><div class="M" style="font-size:38px;margin:0">\frac{E_b}{N_0}=\frac{5\times10^{-13}}{5\times10^{-14}}=10\ \to\ 10\ \text{dB}</div><p class="ann" style="margin-top:4px">J divided by W/Hz = W·s is a pure number</p></div></div>
-   <div class="nstep f" style="margin-top:22px"><span class="n">3</span><div><div class="M" style="font-size:38px;margin:0">P_e=Q(\sqrt{20})=Q(4.47)\approx\R{3.9\times10^{-6}}</div><p class="ann" style="margin-top:4px">BPSK result; about 4 wrong bits in every million</p></div></div>
-  </div>
- </div>
- <aside>Extra example, added. Q(4.472) = 3.87e-6.</aside>
-</section>
 
-<section class="slide tint" data-p="">
- <div class="hd" data-s="Binary Modulation" data-t="SNR needed for a target error rate" data-st="Extra example"></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx">A BPSK link must reach a bit error probability of <span class="m">10^{-6}</span>.</p>
-   <p class="q on"><b>(a)</b> Find the smallest <span class="m">E_b/N_0</span>, as a ratio and in dB.</p>
-   <p class="q on"><b>(b)</b> How much more <span class="m">E_b/N_0</span> does <span class="m">10^{-6}</span> need than <span class="m">10^{-5}</span>?</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><p>SOLUTION</p></div>
-   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:38px;margin:0">Q(x)=10^{-6}\ \Rightarrow\ x\approx4.753</div><p class="ann" style="margin-top:4px">invert the Q-function (table or calculator)</p></div></div>
-   <div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><div class="M" style="font-size:38px;margin:0">\frac{E_b}{N_0}=\frac{4.753^2}{2}=11.3\ \to\ \R{10.5\ \text{dB}}</div><p class="ann" style="margin-top:4px"><span class="m">\sqrt{2E_b/N_0}=4.753</span>: square, divide by 2, then <span class="m">10\log_{10}</span></p></div></div>
-   <div class="nstep f" style="margin-top:18px"><span class="n">3</span><div><div class="M" style="font-size:38px;margin:0">10^{-5}:\ x\approx4.265,\ \ \frac{E_b}{N_0}=9.09\to9.6\ \text{dB}</div><p class="ann" style="margin-top:4px">factor <span class="m">11.3/9.09\approx1.24</span>, only 0.9 dB for ten times fewer errors</p></div></div>
-   <p class="ann f" style="margin-top:14px;color:#C8102E">Common error: setting <span class="m">Q(E_b/N_0)=10^{-6}</span>. The argument is <span class="m">\sqrt{2E_b/N_0}</span>, a ratio, not dB.</p>
-  </div>
- </div>
- <aside>Extra example, added. Inverse Q values 4.7534 and 4.2649.</aside>
-</section>

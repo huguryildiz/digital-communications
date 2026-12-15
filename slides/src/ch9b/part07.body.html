@@ -138,25 +138,6 @@
  <aside>Error curves of M-ASK; required values computed from the formula.</aside>
 </section>
 
-<section class="slide tint" data-p="">
- <div class="hd" data-s="M-ASK" data-t="8-ASK, and the case M = 2" data-st="Extra example · includes a limit case"></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx">An 8-ASK link runs at <span class="m">E_{b,\mathrm{av}}/N_0=15</span> dB.</p>
-   <p class="q on"><b>(a)</b> Find the symbol error probability.</p>
-   <p class="q on"><b>(b)</b> Put <span class="m">M=2</span> into the M-ASK formula. Which binary scheme do you get?</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><p>SOLUTION</p></div>
-   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:36px;margin:0">\frac{6\cdot3\cdot31.62}{63}=9.035,\quad \sqrt{9.035}=3.006</div><p class="ann" style="margin-top:4px"><span class="m">15\ \mathrm{dB}=31.6</span>; <span class="m">\log_28=3</span>; <span class="m">M^2-1=63</span></p></div></div>
-   <div class="nstep f" style="margin-top:16px"><span class="n">2</span><div><div class="M" style="font-size:33px;margin:0">P_e=\tfrac{2\cdot7}{8}\,Q(3.006)=1.75\times1.324\times10^{-3}=\R{2.3\times10^{-3}}</div><p class="ann" style="margin-top:4px">M-ASK formula</p></div></div>
-   <div class="nstep f" style="margin-top:16px"><span class="n">3</span><div><div class="M" style="font-size:36px;margin:0">M=2:\ \tfrac{2\cdot1}{2}\,Q\Big(\sqrt{\tfrac{6E_b}{3N_0}}\Big)=Q\Big(\sqrt{\tfrac{2E_b}{N_0}}\Big)</div><p class="ann" style="margin-top:4px">points at <span class="m">\pm A</span>: antipodal, so 2-ASK is BPSK</p></div></div>
-   <p class="ann f" style="margin-top:12px;color:#C8102E">Common error: expecting the BASK result <span class="m">Q\big(\sqrt{E_b/N_0}\big)</span>. BASK puts its points at 0 and <span class="m">\sqrt{2E_b}</span>; symmetric M-ASK at <span class="m">M=2</span> does not.</p>
-  </div>
- </div>
- <aside>Extra example, added. Q(3.006) = 1.324e-3.</aside>
-</section>
 
 <section class="slide dark" data-p="">
  <div class="hd" data-s="M-ASK" data-t="Summary" data-st="M-ary amplitude-shift keying"></div>

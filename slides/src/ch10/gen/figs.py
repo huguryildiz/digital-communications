@@ -257,12 +257,6 @@ def fig_z(w=620, h=360):
                    'Z-channel: input 0 always arrives as 0; input 1 arrives as 1 or as 0 with probability 0.5 each')
 
 
-def fig_bec(w=620, h=380):
-    return channel([X_(0) + ' = 0', X_(1) + ' = 1'], [it('y') + ' = 0', it('y') + ' = ' + it('e'), it('y') + ' = 1'],
-                   [(0, 0, '1 − ' + it('ε'), 0.5, -14), (1, 2, '1 − ' + it('ε'), 0.5, 34), (0, 1, it('ε'), 0.5, -8), (1, 1, it('ε'), 0.5, 34)],
-                   w, h, 'Binary erasure channel: a bit arrives intact with probability 1-epsilon or as an erasure e with probability epsilon')
-
-
 def fig_dmc(w=1000, h=330):
     o = ''
     for k, s in enumerate([X_(0), X_(1), '⋮', it('x') + sub('J−1', 20)]):

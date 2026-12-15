@@ -72,25 +72,6 @@
  <aside>General binary rule and the meaning of coherent detection.</aside>
 </section>
 
-<section class="slide tint" data-p="">
- <div class="hd" data-s="Binary Modulation" data-t="BASK under a peak-energy limit" data-st="Extra example"></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx">An amplifier can put at most energy <span class="m">E</span> into one bit interval. BPSK uses this energy in every bit; BASK uses it only for bit 1.</p>
-   <p class="q on"><b>(a)</b> Find the distance <span class="m">d</span> of each scheme in terms of <span class="m">E</span>.</p>
-   <p class="q on"><b>(b)</b> How many dB is BASK behind BPSK?</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><p>SOLUTION</p></div>
-   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:38px;margin:0">\begin{aligned}\text{BPSK: }&\pm\sqrt{E}\ \Rightarrow\ d=2\sqrt{E}\\ \text{BASK: }&0,\ \sqrt{E}\ \Rightarrow\ d=\sqrt{E}\end{aligned}</div><p class="ann" style="margin-top:4px">each point sits at √(its energy) from the origin</p></div></div>
-   <div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><div class="M" style="font-size:38px;margin:0">\frac{d^2_{\text{BPSK}}}{d^2_{\text{BASK}}}=\frac{4E}{E}=4\ \to\ \R{6\ \text{dB}}</div><p class="ann" style="margin-top:4px"><span class="m">P_e</span> depends on <span class="m">d^2/(2N_0)</span>: a factor 4 in <span class="m">d^2</span> is <span class="m">10\log_{10}4\approx6</span> dB</p></div></div>
-   <div class="nstep f" style="margin-top:18px"><span class="n">3</span><div><div class="M" style="font-size:38px;margin:0">E_b:\ E\ \text{vs}\ \tfrac{E}{2}\ \Rightarrow\ 6-3=3\ \text{dB}</div><p class="ann" style="margin-top:4px">at equal average energy per bit: half of the 6 dB came from BASK sending nothing on bit 0</p></div></div>
-   <p class="ann f" style="margin-top:12px;color:#C8102E">Common error: comparing schemes at equal peak energy and calling it 3 dB. The 3 dB gap holds at equal average energy per bit.</p>
-  </div>
- </div>
- <aside>Extra example, added.</aside>
-</section>
 
 <section class="slide dark" data-p="">
  <div class="hd" data-s="Binary Modulation" data-t="Summary" data-st="Binary modulation"></div>

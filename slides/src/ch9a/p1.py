@@ -117,15 +117,6 @@ def fig_qpsk():
     return svg(470, 440, 'QPSK constellation: s1 at (−1, 1), s2 at (1, 1), s3 at (−1, −1), s4 at (1, −1)', s, top=-10)
 
 
-def fig_projection():
-    a = Ax(80, 40, 420, 280, (0, 2.3), (-.2, 2.3))
-    s = a.axes('t', '', [(1, '1'), (2, '2')], [(.5, '1/2'), (1.5, '3/2'), (2, '2')])
-    s += a.curve(lambda t: t, 0, 2, 2, BLUE) + T(a.X(1.95) + 4, a.Y(2) - 8, 'x(t)', 30, 'end', BLUE)
-    s += path([a.P(0, 0), a.P(0, .5), a.P(1, .5), a.P(1, 1.5), a.P(2, 1.5), a.P(2, 0)], RED, 4, dash='12 7')
-    s += T(a.X(1.55), a.Y(1.5) + 36, 'x̂(t)', 30, 'middle', RED)
-    return svg(600, 360, 'The ramp x(t) = t on 0 to 2 in blue and its projection, the staircase 1/2 then 3/2, dashed red', s, style='width:450px;height:270px')
-
-
 # ---------- slides ----------
 def build():
     out = []
@@ -197,29 +188,12 @@ def build():
     {step(6, r"s(t)=\R{\operatorname{Re}\{\tilde x(t)\,e^{j2\pi f_ct}\}}", 'same signal as forms 1 and 2', 38)}
    </div>
   </div>''', note='The three forms describe the same bandpass signal. Signal space, next, is a more convenient way to study modulation schemes.'))
-    A(example(S1, 'One bandpass signal in three forms', 'Extra example', 'EXTRA EXAMPLE',
-              'A bandpass signal is $s(t)=3\\cos(2\\pi f_ct)-4\\sin(2\\pi f_ct)$.',
-              [('a', 'Find $x_I$, $x_Q$ and the complex envelope.'), ('b', 'Write $s(t)$ in magnitude–phase form and check it.')], 'ab', 'SOLUTION',
-              step(1, r"x_I=3,\qquad x_Q=4", 'match with $x_I\\cos-x_Q\\sin$: the minus sign belongs to the form', 42, 0)
-              + step(2, r"\tilde x=3+j4", '$x_I+jx_Q$', 42)
-              + step(3, r"a=\sqrt{3^2+4^2}=\R{5},\quad \theta=\tan^{-1}\tfrac43=\R{53.13^\circ}", '$x_I>0$ and $x_Q>0$, so the angle is in the first quadrant', 42)
-              + step(4, r"5\cos 53.13^\circ=3.00\ \checkmark,\quad 5\sin 53.13^\circ=4.00\ \checkmark", 'check: $s(t)=5\\cos(2\\pi f_ct+53.13^\\circ)$', 42),
-              'Extra example, added.', panel_w=560))
-    A(example(S1, 'The quadrant of the phase', 'Extra example', 'EXTRA EXAMPLE',
-              'A bandpass signal is $s(t)=-\\cos(2\\pi f_ct)-\\sqrt3\\,\\sin(2\\pi f_ct)$.',
-              [('a', 'Find $a$ and $\\theta$.'), ('b', 'Check the result.')], 'ab', 'SOLUTION',
-              step(1, r"x_I=-1,\qquad x_Q=\sqrt3", 'match with $x_I\\cos-x_Q\\sin$', 36, 0)
-              + step(2, r"a=\sqrt{1+3}=\R{2}", 'magnitude', 36)
-              + step(3, r"\tan^{-1}\tfrac{\sqrt3}{-1}=-60^\circ\ \text{(wrong quadrant)}", '$x_I<0$: the calculator angle points the wrong way', 36)
-              + step(4, r"\theta=180^\circ-60^\circ=\R{120^\circ}", '$x_I+jx_Q$ lies in the second quadrant', 36)
-              + step(5, r"2\cos120^\circ=-1\ \checkmark,\quad 2\sin120^\circ=\sqrt3\ \checkmark", 'check against $x_I$ and $x_Q$', 36),
-              'Extra example, added.'))
     A(summary(S1, 'Why signal space',
               [('Orthogonal waveforms', r"s_0,s_1\neq0,\ \int_0^T s_0(t)s_1(t)\,dt=0\Rightarrow N=2"),
                ('Magnitude–phase', r"s=a\cos(2\pi f_ct+\theta)"),
                ('Quadrature', r"s=x_I\cos(2\pi f_ct)-x_Q\sin(2\pi f_ct)"),
                ('Complex envelope', r"s=\operatorname{Re}\{(x_I+jx_Q)e^{j2\pi f_ct}\}")],
-              'take $\\theta=\\tan^{-1}(x_Q/x_I)$ when $x_I<0$; add $180^\\circ$, since the angle of $x_I+jx_Q$ sets the quadrant.',
+              None,
               'Summary of section 1.'))
 
     # ===== Section 2 =====
@@ -310,29 +284,12 @@ def build():
     {step(5, r"\R{M=4,\quad N=2}", 'four signals live in a two-dimensional space', 42)}
    </div>
   </div>''', st='Solution', cls='tint', note='Example 1, solution.'))
-    A(example(S2, 'Inner product and energy two ways', 'Extra example', 'EXTRA EXAMPLE',
-              'Use the basis of Example 1. Let $x(t)=2\\psi_1(t)-\\psi_2(t)$ and $y(t)=\\psi_1(t)+3\\psi_2(t)$.',
-              [('a', 'Find $\\int x(t)y(t)\\,dt$ from the vectors.'), ('b', 'Check it with the waveforms.'), ('c', 'Find $E_x$ both ways.')], 'abc', 'SOLUTION',
-              step(1, r"\bar x\cdot\bar y=(2)(1)+(-1)(3)=\R{-1}", 'key property', 36, 0)
-              + step(2, r"\begin{aligned}x&=2,\ y=1 \text{ on } [0,1)\\ x&=-1,\ y=3 \text{ on } [1,2)\end{aligned}", 'read the waveforms from the pulses', 35)
-              + step(3, r"\int xy\,dt=(2)(1)(1)+(-1)(3)(1)=-1\ \checkmark", 'height $\\times$ height $\\times$ width, per interval', 35)
-              + step(4, r"E_x=2^2+(-1)^2=\R{5}=\int x^2(t)\,dt=4+1\ \checkmark", 'squared length, then the integral', 35),
-              'Extra example, added.'))
-    A(example(S2, 'A signal outside the span', 'Extra example', 'EXTRA EXAMPLE',
-              'Project $x(t)=t$, $0\\le t\\le2$, onto the basis of Example 1.',
-              [('a', 'Find $x_1$, $x_2$.'), ('b', 'Compare $\\lVert\\bar x\\rVert^2$ with $E_x$.'), ('c', 'Explain the gap.')], 'abc', 'SOLUTION',
-              step(1, r"x_1=\int_0^1 t\,dt=\tfrac12,\quad x_2=\int_1^2 t\,dt=\tfrac32", 'projection formula', 35, 0)
-              + step(2, r"\lVert\bar x\rVert^2=\tfrac14+\tfrac94=\tfrac52,\quad E_x=\int_0^2t^2dt=\tfrac83", 'the two numbers differ', 35)
-              + step(3, r"\tfrac83-\tfrac52=\tfrac16=\int_0^1(t-\tfrac12)^2dt+\int_1^2(t-\tfrac32)^2dt", 'energy of the residual $x-\\hat x$: $1/12+1/12$', 34)
-              + step(4, r"\R{x(t)\notin\text{span}\{\psi_1,\psi_2\}}", 'the projection keeps only the part inside the space', 35),
-              'Extra example, added. The residual is orthogonal to both basis functions; the same idea removes most of the noise later.',
-              extra_panel=f'<div style="margin-top:20px">{fig_projection()}</div>'))
     A(summary(S2, 'Vectors and orthonormal bases',
               [('Orthonormal', r"\int\psi_j(t)\psi_k(t)\,dt=\begin{cases}1,&j=k\\0,&j\ne k\end{cases}"),
                ('Projection', r"x_k=\int x(t)\psi_k(t)\,dt"),
                ('Key property', r"\int x(t)y(t)\,dt=\bar x\cdot\bar y"),
                ('Energy', r"E_x=\lVert\bar x\rVert^2=\textstyle\sum_k x_k^2")],
-              'apply $E_x=\\lVert\\bar x\\rVert^2$ only to a signal inside the span of the basis; outside it, the coordinates miss the residual energy.',
+              None,
               'Summary of section 2.', gap=8))
 
     # ===== Section 3 =====
@@ -391,22 +348,6 @@ def build():
      'The geometry sets the <b>performance</b>: with ML detection in AWGN of a given $N_0$, each pair of points at the same distance has the same pairwise error probability.',
      'The geometry also sets the <b>receiver structure</b>; only the basis functions inside it, and which signal sits at which point, change.'], 40)}</div>''',
             note='Remarks: performance and receiver structure depend on the geometry.'))
-    A(example(S3, 'Distances in QPSK', 'Extra example', 'EXTRA EXAMPLE',
-              'Use the QPSK set of Example 2.',
-              [('a', 'Find $d_{12}$, $d_{13}$, $d_{14}$ and $d_{\\min}$.'), ('b', 'Check $d_{12}$ with the waveforms.')], 'ab', 'SOLUTION',
-              step(1, r"d_{12}=\lVert(-2,0)\rVert=2,\quad d_{13}=\lVert(0,2)\rVert=2", 'subtract the vectors', 40, 0)
-              + step(2, r"d_{14}=\lVert(-2,2)\rVert=2\sqrt2,\qquad \R{d_{\min}=2}", 'the diagonal pair is farthest', 40)
-              + step(3, r"s_1(t)-s_2(t)=-2\sqrt{2/T}\cos(2\pi f_ct)=-2\psi_1(t)", 'the sine parts cancel', 40)
-              + step(4, r"\int_0^T(s_1(t)-s_2(t))^2dt=4\int_0^T\psi_1^2(t)\,dt=4=d_{12}^2\ \checkmark", 'unit energy of $\\psi_1$', 38),
-              'Extra example, added.', panel_w=560))
-    A(example(S3, 'Average energy of an unequal-energy set', 'Extra example', 'EXTRA EXAMPLE',
-              'Four equally likely points: $(1,0),\\ (-1,0),\\ (0,2),\\ (0,-2)$.',
-              [('a', 'Find each energy and the average energy $E_s$.'), ('b', 'Find $d_{\\min}$.')], 'ab', 'SOLUTION',
-              step(1, r"E=1,\ 1,\ 4,\ 4", 'squared length of each point', 42, 0)
-              + step(2, r"E_s=\tfrac14(1+1+4+4)=\R{2.5}", 'average over equally likely symbols', 42)
-              + step(3, r"\lVert(1,0)-(0,2)\rVert=\sqrt5,\quad \lVert(1,0)-(-1,0)\rVert=2", 'the closest pair lies on the $\\psi_1$ axis', 42)
-              + step(4, r"\R{d_{\min}=2}\ \ (\text{the pair }(0,\pm2)\text{ is }4\text{ apart})", 'compare all three kinds of pair', 42),
-              'Extra example, added.', panel_w=560))
     A(summary(S3, 'Constellation, energy and distance',
               [('Energy', r"E_i=\lVert\bar s_i\rVert^2=\textstyle\sum_j s_{ij}^2"),
                ('Distance', r"d_{ik}^2=\int(s_i(t)-s_k(t))^2dt=\lVert\bar s_i-\bar s_k\rVert^2"),

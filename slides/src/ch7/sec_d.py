@@ -287,24 +287,7 @@ def build():
            + f'<div class="f" style="margin-top:14px">{fig_ex5_nrz()}</div>')
     out.append(example(EB7, 'Sampling, quantizing and line coding a pulse', 'Example 5 · part (c)', 'EXAMPLE', stmt, [(a, b, a == 'c') for a, b, c in qs], sol, cols=480, long=True))
 
-    st.reset()
-    bits2 = [1, 0, 1, 1, 0, 0, 0, 1]
-    sol = (solhead() + f'<div class="f">{fig_codes(bits2, codes=[("bipolar RZ (AMI)", "ami"), ("Manchester", "man")], w=1000, rowh=170, scale=0.9)}</div>'
-           + st('\\text{AMI: }\\big[(+A)+(-A)+(+A)+(-A)\\big]\\tfrac{T_b}{2}=0', 'four half-bit pulses of alternating sign: their areas cancel', gap=4, size=38)
-           + st('\\text{Manchester: }(+A)\\tfrac{T_b}{2}+(-A)\\tfrac{T_b}{2}=0', 'in every bit, so in all 8 bits; $\\text{average}=\\text{area}/8T_b=0$', size=38))
-    out.append(example(EB7, 'AMI and Manchester waveforms', 'Extra example', 'EXTRA EXAMPLE',
-                       'Send the bits 1 0 1 1 0 0 0 1.',
-                       [('a', 'Draw the AMI and the Manchester waveforms.', True), ('b', 'Show that both have zero average over the 8 bits.', True)], sol, k=0.93))
 
-    st.reset()
-    sol = (solhead() + st('T_b=\\frac{1}{R_b}=1\\ \\mu\\text{s}', 'bit time', gap=0, size=40)
-           + st('\\operatorname{sinc}^2(fT_b)=0\\ \\text{at}\\ f=\\tfrac{1}{T_b}\\ \\Rightarrow\\ \\text{NRZ: }\\R{1\\ \\text{MHz}}', 'first zero of $\\operatorname{sinc}^2$ for the full-width pulse', size=40)
-           + st('\\operatorname{sinc}^2\\!\\big(\\tfrac{fT_b}{2}\\big)=0\\ \\text{at}\\ f=\\tfrac{2}{T_b}\\ \\Rightarrow\\ \\R{2\\ \\text{MHz}}', 'unipolar RZ and Manchester: the half-width pulse puts the first zero twice as far out', size=40)
-           + st('\\sin^2(\\pi fT_b)=0\\ \\text{at}\\ f=\\tfrac{1}{T_b}\\ \\Rightarrow\\ \\text{AMI: }\\R{1\\ \\text{MHz}}', 'AMI\'s extra factor zeroes it already at $1/T_b$', size=40)
-           + '<p class="ann f" style="margin-top:12px">Check at $f=0$: the AMI and Manchester formulas give 0, which matches their zero average.</p>')
-    out.append(example(EB7, 'Bandwidth of the line codes', 'Extra example', 'EXTRA EXAMPLE',
-                       'Bits are sent at $R_b=1$ Mb/s. Take the bandwidth to be the first zero of the PSD above $f=0$.',
-                       [('a', 'Find this bandwidth for each of the five codes.', True)], sol, k=0.9))
 
     out.append(summary_slide(EB7, 'Line codes', [
         ('Pulse rule (zero-mean, uncorrelated symbols)', M('S(f)=\\sigma_a^2\\,\\frac{|P(f)|^2}{T_b}', 42)),
@@ -330,31 +313,14 @@ def build():
             + '<p class="ann f" style="margin-top:12px">Pixel-by-pixel rounding is scalar quantization; quantizing blocks of pixels together is vector quantization. Coarse quantization is lossy compression; JPEG, for example, quantizes transform coefficients of pixel blocks.</p></div>')
     out.append(slide(EB8, 'The pixel quantizer', body, aside='Notes p. 12 (formula only in the notes). Learns: the pixel quantizer as a shifted midrise quantizer; storage saving.', k=0.92))
 
-    st.reset()
-    sol = (solhead() + st('q=\\frac{255-0}{4}=63.75', 'with $x_{\\max}=255$', gap=0, size=40)
-           + st('\\left\\lfloor\\frac{255}{63.75}\\right\\rfloor=\\lfloor4\\rfloor=4', 'the brightest pixel falls in cell 4, but cells are 0 … 3', size=40)
-           + st('\\mathbb{Q}(255)=4(63.75)+31.9=286.9>255', 'outside the range', size=40)
-           + st('k=\\min\\!\\left(\\left\\lfloor\\tfrac{x-x_{\\min}}{q}\\right\\rfloor,\\,L-1\\right)\\ \\Rightarrow\\ \\mathbb{Q}(255)=\\R{223.1}', 'fix: clip the cell number to $L-1$', size=40))
-    out.append(example(EB8, 'The top pixel value', 'Extra example · limit case', 'EXTRA EXAMPLE',
-                       'Quantize an 8-bit image to $L=4$ levels with $x_{\\min}=0$ and $x_{\\max}=255$.',
-                       [('a', 'Apply the formula to the brightest pixel, $x=255$.', True), ('b', 'What goes wrong, and how is it fixed?', True)], sol))
 
-    st.reset()
-    sol = (solhead() + st('L=2^3=8,\\quad q=\\frac{256-0}{8}=\\R{32}', '$x_{\\min}=0$, $x_{\\max}=256$', gap=0)
-           + st('512\\times512\\times3=\\R{786\\,432\\ \\text{bits}}', 'three bits for each of the 262 144 pixels')
-           + st('\\mathbb{Q}(100)=\\lfloor100/32\\rfloor\\cdot32+16=3\\cdot32+16=112', 'cell 3 of 0 … 7')
-           + st('|x-\\mathbb{Q}(x)|\\le\\frac q2=\\R{16}', 'the level sits at the centre of a cell of width 32')
-           + '<p class="ann f" style="margin-top:16px">3 bits instead of 8 save 62.5% of the storage; the error can reach 16 grey values.</p>')
-    out.append(example(EB8, 'Three bits per pixel', 'Extra example', 'EXTRA EXAMPLE',
-                       'A $512\\times512$ grey-scale image with values 0 … 255 is stored with 3 bits per pixel.',
-                       [('a', 'Find the number of levels and the step $q$.', True), ('b', 'Find the storage in bits.', True), ('c', 'Quantize the pixel 100 and bound the error.', True)], sol))
 
     out.append(summary_slide(EB8, 'Image quantization', [
         ('Pixel quantizer', M('\\mathbb{Q}(x)=x_{\\min}+q\\big(\\min(\\lfloor (x-x_{\\min})/q\\rfloor,L-1)+\\tfrac12\\big)', 30)),
         ('Step', M('q=(x_{\\max}-x_{\\min})/L', 42)),
         ('Storage', M('N_{\\text{pixels}}\\times\\lceil\\log_2L\\rceil\\ \\text{bits}', 42)),
         ('Effect', '<p class="lead" style="font-size:34px">Few levels: flat bands and false contours.</p>')],
-        'let <span class="m">x=x_{\\max}</span> into cell <span class="m">L</span>; clip the cell number to <span class="m">L-1</span>.'))
+        None))
 
     out.append(summary_slide('Chapter Summary', 'The transition from analog to digital', [
         ('Sampling', M('\\begin{aligned}&f_s\\ge2W\\\\ &g(t)=\\sum_n g\\!\\left(\\tfrac{n}{2W}\\right)\\operatorname{sinc}(2Wt-n)\\ \\ (f_s=2W)\\end{aligned}', 28)),

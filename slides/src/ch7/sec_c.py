@@ -201,7 +201,7 @@ def build():
             + st('\\text{A-law: }\\frac{d|v|}{d|m|}=\\frac{1}{|m|(1+\\ln A)}\\ \\Rightarrow\\ \\text{SQNR}=\\frac{3L^2}{(1+\\ln A)^2}', 'same steps with the log piece of the A-law', size=42)
             + st('A=87.6,\\ L=256:\\ 10\\log_{10}\\frac{3(256)^2}{(5.473)^2}=\\R{38.17\\ \\text{dB}}', '$1+\\ln87.6=5.473$', size=42)
             + '<p class="lead f" style="margin-top:30px">The constants <span class="m">\\ln(1+\\mu)=5.545</span> and <span class="m">1+\\ln A=5.473</span> are almost equal. So the two laws give <b>nearly the same SQNR</b>.</p></div>')
-    out.append(slide(EB5, 'Large inputs: μ-law against A-law', body, st='Derivation · part 2', aside='Slide 33, notes p. 10. Learns: why both laws give nearly the same SQNR, with numbers.'))
+    out.append(slide(EB5, 'Large inputs: μ-law against A-law', body, st='Derivation · part 2', aside='Added analysis: slide 33 and notes p. 10 state the result with a speech example only. Learns: why both laws give nearly the same SQNR, with numbers.'))
 
     fig, o = fig_sqnr()
     body = ('<div class="stage"><div style="display:grid;grid-template-columns:1380px 1fr;gap:20px;align-items:center">'
@@ -218,34 +218,7 @@ def build():
             '<p class="lead f" style="margin-top:20px">38.06 dB and 38.17 dB are large-input model values. In the lecture test on a recorded speech segment with 8 bits, the measured SQNR is 17.69 dB (μ-law) and 17.70 dB (A-law): again almost equal.</p></div>')
     out.append(slide(EB5, 'Where the two laws are used', body, aside='Slides 32–33, notes p. 9–10. Learns: the standard parameters and where each law is used.'))
 
-    st.reset()
-    stmt = 'Use the μ-law with $\\mu=255$ and the A-law with $A=87.6$, on inputs scaled to $|m|\\le1$.'
-    qs = [('a', 'Compress $m=0.01$ and $m=0.5$ with the μ-law.', True), ('b', 'Expand the first result back.', False), ('c', 'Compress $m=0.01$ with the A-law.', False)]
-    sol = (solhead('SOLUTION (a)') + st('|v|=\\frac{\\ln(1+255\\cdot0.01)}{\\ln256}=\\frac{\\ln3.55}{\\ln256}=\\frac{1.267}{5.545}=\\R{0.228}', 'μ-law, $m=0.01$', gap=0, size=36)
-           + st('|v|=\\frac{\\ln(1+255\\cdot0.5)}{\\ln256}=\\frac{4.856}{5.545}=\\R{0.876}', 'μ-law, $m=0.5$', size=36)
-           + '<p class="ann f" style="margin-top:16px">The input 0.01 is 1% of positive full scale, but its output is 23% of it.</p>')
-    out.append(example(EB5, 'Compressing two samples', 'Extra example · part (a)', 'EXTRA EXAMPLE', stmt, qs, sol))
-    st.reset()
-    sol = (solhead('SOLUTION (b), (c)') + st('|m|=\\frac{256^{0.228}-1}{255}=\\frac{3.54-1}{255}=0.0100\\ \\checkmark', 'μ-law expander with $|v|=0.228$', gap=0)
-           + st('\\frac{1}{A}=\\frac{1}{87.6}=0.0114\\ \\ge\\ 0.01', 'A-law: $m=0.01$ lies on the straight piece')
-           + st('|v|=\\frac{87.6(0.01)}{1+\\ln87.6}=\\frac{0.876}{5.473}=\\R{0.160}', 'straight piece of the A-law')
-           + '<p class="ann f" style="margin-top:16px">An input at 1% of positive full scale uses 23% (μ) or 16% (A) of it after compression.</p>')
-    out.append(example(EB5, 'Compressing two samples', 'Extra example · parts (b) and (c)', 'EXTRA EXAMPLE', stmt, [('a', qs[0][1], False), ('b', qs[1][1], True), ('c', qs[2][1], True)], sol))
 
-    st.reset()
-    stmt = 'An 8-bit μ-law compander ($\\mu=255$) splits the compressed axis $-1\\le v\\le1$ into 256 equal cells, so its positive cells end at $v=j/128$.'
-    qs = [('a', 'Find the input step size near $m=0$.', True), ('b', 'Find the input step size near $|m|=1$.', False), ('c', 'Compare the two, and with a uniform 8-bit quantizer.', False)]
-    sol = (solhead('SOLUTION (a)') + st('\\Delta=\\frac{2}{256}=\\frac{1}{128}=0.00781', 'uniform step on the compressed axis', gap=0)
-           + st('\\Delta_m\\approx\\frac{\\Delta}{d|v|/d|m|}=\\frac{0.00781}{46.0}=1.70\\times10^{-4}', 'local estimate with the slope 46.0 at zero')
-           + st('\\Delta_m=\\frac{256^{1/128}-1}{255}=\\frac{2^{1/16}-1}{255}=\\R{1.736\\times10^{-4}}', 'exact: expand the first cell edge $v=1/128$')
-           + '<p class="ann f" style="margin-top:16px">The local estimate is about 2% below the exact first cell.</p>')
-    out.append(example(EB5, 'Smallest and largest step of an 8-bit μ-law quantizer', 'Extra example · part (a)', 'EXTRA EXAMPLE', stmt, qs, sol))
-    st.reset()
-    sol = (solhead('SOLUTION (b), (c)') + st('\\frac{d|v|}{d|m|}\\Big|_{1}=\\frac{255}{256(5.545)}=0.180\\ \\Rightarrow\\ \\Delta_m\\approx0.0435', 'local estimate at full scale', gap=0, size=36)
-           + st('\\Delta_m=1-\\frac{256^{127/128}-1}{255}=1-\\frac{245.15-1}{255}=\\R{0.0426}', 'exact: the last cell runs from $v=127/128$ to 1', size=36)
-           + st('\\frac{0.0426}{1.736\\times10^{-4}}=\\R{245}', 'largest over smallest step', size=36)
-           + '<p class="ann f" style="margin-top:12px">A uniform 8-bit quantizer uses 0.00781 everywhere: the limit $\\mu\\to0$, where the slope is 1. μ-law trades a step 5.4 times longer at full scale for one 45 times shorter near zero.</p>')
-    out.append(example(EB5, 'Smallest and largest step of an 8-bit μ-law quantizer', 'Extra example · parts (b) and (c)', 'EXTRA EXAMPLE', stmt, [('a', qs[0][1], False), ('b', qs[1][1], True), ('c', qs[2][1], True)], sol))
 
     out.append(summary_slide(EB5, 'Companding', [
         ('μ-law', M('|v|=\\frac{\\ln(1+\\mu|m|)}{\\ln(1+\\mu)}', 40)),
@@ -290,33 +263,8 @@ def build():
             + '</div>')
     out.append(slide(EB6, 'From natural binary to Gray code', body, aside='Rule added (the sources give only the table). Learns: how to build the Gray word.'))
 
-    st.reset()
-    sol = (solhead() + st('\\text{noise moves level }7\\text{ to level }8', 'analog noise before the quantizer pushes the sample across one boundary', gap=0, size=40)
-           + st('\\text{natural: }0111\\to1000:\\ \\R{4\\ \\text{bits differ}}', 'compare the words bit by bit', size=40)
-           + st('\\text{Gray: }0100\\to1100:\\ \\R{1\\ \\text{bit differs}}', 'neighbours differ in one bit', size=40)
-           + st('\\text{one bit error in }b_1:\\ 0011\\,(3)\\to1011\\,(11)', 'the reverse view: one wrong bit of natural binary', size=40)
-           + '<p class="ann f" style="margin-top:12px">A wrong first bit moves the natural-binary level by $L/2=8$. Gray code keeps a neighbouring-level change to one bit, but a single bit error can still move far: Gray 0000 → 1000 is level 0 → 15.</p>')
-    out.append(example(EB6, 'Bit errors and level errors', 'Extra example', 'EXTRA EXAMPLE',
-                       'A 16-level PCM system uses 4-bit words.',
-                       [('a', 'Noise moves a sample from level 7 to level 8. How many bits differ in each code?', True), ('b', 'A single bit error hits the first bit of natural binary. How far does level 3 move?', True)], sol, k=0.94))
 
-    st.reset()
-    sol = (solhead() + st('R_b=8\\ \\tfrac{\\text{bits}}{\\text{sample}}\\times8000\\ \\tfrac{\\text{samples}}{\\text{s}}=\\R{64\\ \\text{kb/s}}', 'telephone: $R_b=Rf_s$', gap=0, size=40)
-           + st('R_b=2\\times16\\times44\\,100=\\R{1.411\\ \\text{Mb/s}}', 'CD: two channels, each $Rf_s$', size=40)
-           + st('\\frac{1.411\\times10^6\\times3600}{8\\times10^6}=635\\ \\text{MB per hour}', 'bits per hour, then $8\\times10^6$ bits per MB', size=40)
-           + st('R=1:\\ R_b=1\\times8000=\\R{8\\ \\text{kb/s}}=f_s', 'limit case: two levels, one bit per sample', size=40))
-    out.append(example(EB6, 'Bit rates of telephone and CD audio', 'Extra example · limit case', 'EXTRA EXAMPLE',
-                       'Telephone speech: 8000 samples/s, 8 bits per sample. CD audio: two channels, 44 100 samples/s each, 16 bits per sample.',
-                       [('a', 'Find the telephone bit rate.', True), ('b', 'Find the CD bit rate and the storage for one hour.', True), ('c', 'Find the telephone bit rate with 1 bit per sample.', True)], sol))
 
-    st.reset()
-    sol = (solhead() + st('f_s=1.25\\times2W=1.25\\times8\\ \\text{kHz}=10\\ \\text{kHz}', 'Nyquist rate $2W=8$ kHz, plus 25%', gap=0, size=40)
-           + st('1.76+6.02R\\ge40\\ \\Rightarrow\\ R=7', 'full-load sine, uniform-noise model (earlier example)', size=40)
-           + st('R_b=7\\times10\\,000=\\R{70\\ \\text{kb/s}}', '$R_b=Rf_s$', size=40)
-           + st('\\text{SQNR}=1.76+6.02(7)=43.9\\ \\text{dB}\\ \\checkmark', 'check: 6 bits would give 37.9 dB, too low', size=40))
-    out.append(example(EB6, 'Designing a PCM link', 'Extra example', 'EXTRA EXAMPLE',
-                       'A signal of bandwidth 4 kHz is sampled 25% above its Nyquist rate. A uniform quantizer must give $\\text{SQNR}\\ge40$ dB for a full-load sinusoid.',
-                       [('a', 'Find the sampling rate.', True), ('b', 'Find the bits per sample and the bit rate.', True)], sol))
 
     out.append(summary_slide(EB6, 'PCM', [
         ('Levels and bits', M('2^R\\ge L', 44)),

@@ -21,24 +21,6 @@
  <aside>M-ary data transmission: symbols, symbol duration and baud rate.</aside>
 </section>
 
-<section class="slide tint" data-p="">
- <div class="hd" data-s="M-ary Transmission" data-t="Symbol rate and bit rate" data-st="Extra example"></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx">A modem sends 12 Mb/s with a 16-ary signal set.</p>
-   <p class="q on"><b>(a)</b> Find the bits per symbol and the symbol rate.</p>
-   <p class="q on"><b>(b)</b> Find the symbol duration and the bit duration.</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><p>SOLUTION</p></div>
-   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:40px;margin:0">n=\log_2 16=4\ \text{bits per symbol}</div><p class="ann" style="margin-top:4px"><span class="m">M=2^n</span></p></div></div>
-   <div class="nstep f" style="margin-top:20px"><span class="n">2</span><div><div class="M" style="font-size:40px;margin:0">R_s=\frac{R_b}{n}=\frac{12\ \text{Mb/s}}{4}=\R{3\ \text{Mbaud}}</div><p class="ann" style="margin-top:4px"><span class="m">R_b=R_s\log_2M</span>, solved for <span class="m">R_s</span></p></div></div>
-   <div class="nstep f" style="margin-top:20px"><span class="n">3</span><div><div class="M" style="font-size:40px;margin:0">T_s=\frac{1}{3\times10^{6}}=333\ \text{ns},\ \ T_b=\frac{T_s}{4}=83.3\ \text{ns}</div><p class="ann" style="margin-top:4px">check: <span class="m">T_b=1/R_b=1/(12\times10^6)=83.3\ \mathrm{ns}</span></p></div></div>
-  </div>
- </div>
- <aside>Extra example, added.</aside>
-</section>
 
 <section class="slide dark" data-p="">
  <div class="op" data-n="3" data-t="M-ary Phase-Shift Keying" data-g="Signal set|Constellation|Minimum distance|Error probability"></div>
@@ -170,48 +152,7 @@
  <aside>QPSK bounds example, parts (b) and (c), with numbers.</aside>
 </section>
 
-<section class="slide tint" data-p="">
- <div class="hd" data-s="M-PSK" data-t="8-PSK on a 12 dB link" data-st="Extra example"></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx">An 8-PSK link runs at <span class="m">E_b/N_0=12</span> dB.</p>
-   <p class="q on"><b>(a)</b> Find <span class="m">E_s/N_0</span>.</p>
-   <p class="q on"><b>(b)</b> Find the symbol error probability.</p>
-   <p class="q on"><b>(c)</b> Compare with QPSK at the same <span class="m">E_b/N_0</span>.</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><p>SOLUTION</p></div>
-   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:36px;margin:0">\tfrac{E_b}{N_0}=10^{1.2}=15.85,\quad \tfrac{E_s}{N_0}=3\times15.85=47.5</div><p class="ann" style="margin-top:4px"><span class="m">\log_28=3</span> bits per symbol</p></div></div>
-   <div class="nstep f" style="margin-top:16px"><span class="n">2</span><div><div class="M" style="font-size:36px;margin:0">\sqrt{2\cdot47.5}\,\sin\tfrac{\pi}{8}=9.75\times0.383=3.73</div><p class="ann" style="margin-top:4px">the argument of <span class="m">Q</span></p></div></div>
-   <div class="nstep f" style="margin-top:16px"><span class="n">3</span><div><div class="M" style="font-size:36px;margin:0">P_e\approx2Q(3.73)=2\times9.5\times10^{-5}=\R{1.9\times10^{-4}}</div><p class="ann" style="margin-top:4px">M-PSK formula</p></div></div>
-   <div class="nstep f" style="margin-top:16px"><span class="n">4</span><div><div class="M" style="font-size:36px;margin:0">\text{QPSK: }2Q(\sqrt{2\times15.85})=2Q(5.63)\approx1.8\times10^{-8}</div><p class="ann" style="margin-top:4px">one more bit per symbol costs about four orders of magnitude here</p></div></div>
-  </div>
- </div>
- <aside>Extra example, added. Q(3.7318) = 9.507e-5; Q(5.630) = 9.0e-9.</aside>
-</section>
 
-<section class="slide tint" data-p="">
- <div class="hd" data-s="M-PSK" data-t="The M-PSK formula at M = 2 and M = 4" data-st="Extra example · limit cases"></div>
- <div class="stage">
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px">
-   <div class="card f"><h3><span class="m">M=4</span>: a square</h3>
-    <div class="M" style="font-size:34px;margin:0 0 8px">d_{\min}=2\sqrt{E_s}\sin\tfrac{\pi}{4}=\sqrt{2E_s}</div>
-    <p class="ann">the side of a square inscribed in a circle of radius <span class="m">\sqrt{E_s}</span>: correct</p>
-    <div class="M" style="font-size:34px;margin:14px 0 8px">P_e\approx2Q\Big(\sqrt{\tfrac{E_s}{N_0}}\Big)=2Q\Big(\sqrt{\tfrac{2E_b}{N_0}}\Big)</div>
-    <p class="ann">agrees with the QPSK example</p>
-   </div>
-   <div class="card f"><h3><span class="m">M=2</span>: BPSK</h3>
-    <div class="M" style="font-size:34px;margin:0 0 8px">d_{\min}=2\sqrt{E_s}\sin\tfrac{\pi}{2}=2\sqrt{E_b}</div>
-    <p class="ann">the BPSK distance: correct</p>
-    <div class="M" style="font-size:34px;margin:14px 0 8px">2Q\Big(\sqrt{\tfrac{2E_b}{N_0}}\Big)\ \text{vs exact}\ \ Q\Big(\sqrt{\tfrac{2E_b}{N_0}}\Big)</div>
-    <p class="ann">the "two neighbours" of a BPSK point are the same point: <span class="m">\bar N=1</span>, not 2</p>
-   </div>
-  </div>
-  <p class="ann f" style="margin-top:22px;font-size:32px;color:#C8102E">Common error: using <span class="m">\bar N=2</span> for BPSK. The count of 2 holds for <span class="m">M\ge3</span>; at <span class="m">M=2</span> use the exact <span class="m">Q\big(\sqrt{2E_b/N_0}\big)</span>.</p>
- </div>
- <aside>Extra example, added: special cases of the M-PSK approximation.</aside>
-</section>
 
 <section class="slide dark" data-p="">
  <div class="hd" data-s="M-PSK" data-t="Summary" data-st="M-ary phase-shift keying"></div>

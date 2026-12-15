@@ -17,18 +17,6 @@ def fig_distance():
     return svg(620, 430, 'Received point r and message point s_i; the green side D of the right triangle is their distance, with legs s_i1 − r1 and r2 − s_i2', s, top=-30)
 
 
-def fig_min_dist(r=(0.3, -0.8)):
-    a = Ax(60, 40, 260, 260, (-1.6, 1.6), (-1.6, 1.6))
-    s = a.axes('ψ_1', 'ψ_2', [(1, '1'), (-1, '−1')], [(1, '1'), (-1, '−1')])
-    pts = [(1, 1, 's̄_1'), (1, -1, 's̄_2'), (-1, 1, 's̄_3'), (-1, -1, 's̄_4')]
-    for u, v, nm in pts:
-        s += line(*a.P(*r), *a.P(u, v), GREEN if nm == 's̄_2' else PALE, 4 if nm == 's̄_2' else 2.5, dash=None if nm == 's̄_2' else '8 6')
-    for u, v, nm in pts:
-        s += dot(*a.P(u, v), 13) + T(a.X(u) + (16 if u > 0 else -16), a.Y(v) - 18, nm, 30, 'start' if u > 0 else 'end', BLUE)
-    s += dot(*a.P(*r), 11, RED) + T(a.X(r[0]) - 14, a.Y(r[1]) + 6, 'r̄', 32, 'end', RED)
-    return svg(400, 350, 'Received point r = (0.3, −0.8) and the four points of Example 1; the shortest distance (green) is to s2', s, top=-10, style='width:320px;height:280px')
-
-
 def fig_five():
     """Five minimum-distance decisions for four points on the axes."""
     pts = [(1, 0, 's̄_1'), (0, 1, 's̄_2'), (-1, 0, 's̄_3'), (0, -1, 's̄_4')]
@@ -172,19 +160,6 @@ def build():
   <div style="margin-top:20px">{fig_five()}</div>
   {ann('the four points lie at distance 1 from the origin, so at the origin all four distances equal 1: a tie. A tie has probability zero, so any of the four may be chosen.', 'margin-top:10px')}''',
             note='Minimum-distance decisions for five received points, including a tie.'))
-    A(example(S6, 'MAP and ML disagree', 'Extra example', 'EXTRA EXAMPLE',
-              'One dimension: $s_0=-1$, $s_1=+1$, $N_0=1$, $P(s_0)=0.7$, $P(s_1)=0.3$. The receiver observes $r=0.2$.',
-              [('a', 'Find the ML decision.'), ('b', 'Find the MAP decision.'), ('c', 'Find the MAP threshold.')], 'abc', 'SOLUTION',
-              step(1, r"|r-s_1|=0.8<|r-s_0|=1.2\ \Rightarrow\ \R{\text{ML: } s_1}", 'closest point', 40, 0)
-              + step(2, r"\begin{aligned}s_0&:\ 1.44-\ln0.7=1.797\\ s_1&:\ 0.64-\ln0.3=1.844\end{aligned}\ \Rightarrow\ \R{\text{MAP: } s_0}", 'metric $D^2-N_0\\ln P$; the smaller one wins', 40)
-              + step(3, r"(r+1)^2-(r-1)^2=4r=\ln\tfrac{0.7}{0.3}\Rightarrow r^*=0.212", 'equal metrics; $r=0.2<0.212$ lies on the $s_0$ side ✓', 38),
-              'Extra example, added. ln 0.7 = −0.357, ln 0.3 = −1.204, ln(7/3)/4 = 0.212.', panel_w=560))
-    A(example(S6, 'Minimum-distance decision in two dimensions', 'Extra example', 'EXTRA EXAMPLE',
-              'Equally likely signals of Example 1: $(1,1)$, $(1,-1)$, $(-1,1)$, $(-1,-1)$. The receiver observes $\\bar r=(0.3,-0.8)$.',
-              [('a', 'Find the four squared distances.'), ('b', 'Decide.')], 'ab', 'SOLUTION',
-              step(1, r"\begin{aligned}\lVert\bar r-\bar s_1\rVert^2&=0.7^2+1.8^2=3.73\\ \lVert\bar r-\bar s_2\rVert^2&=0.7^2+0.2^2=0.53\\ \lVert\bar r-\bar s_3\rVert^2&=1.3^2+1.8^2=4.93\\ \lVert\bar r-\bar s_4\rVert^2&=1.3^2+0.2^2=1.73\end{aligned}", '$D^2=(r_1-s_{i1})^2+(r_2-s_{i2})^2$', 34, 0)
-              + step(2, r"\R{\hat s=s_2}", 'smallest distance; the signs of $r_1$ and $r_2$ point to the same quadrant', 36),
-              'Extra example, added.', extra_panel=f'<div style="margin-top:14px">{fig_min_dist()}</div>', panel_w=600))
     A(summary(S6, 'Decision rules',
               [('MAP', r"\hat s=\arg\max P(s_i)f_{\bar r}(\bar r\mid s_i)"),
                ('MAP, distance form', r"\hat s=\arg\min\{\lVert\bar r-\bar s_i\rVert^2-N_0\ln P(s_i)\}"),
@@ -244,9 +219,8 @@ def build():
   <div style="display:grid;grid-template-columns:1fr;gap:0">
    <div class="f" style="margin-top:18px">{sub('Method II: four correlators')}{lead('Correlate with $s_1(t),\\dots,s_4(t)$ and add $\\tfrac{N_0}{2}\\ln P(s_i)$ to each output.', 'font-size:32px')}
     {ann('two correlators instead of four: Method I uses fewer correlators when $N<M$', 'margin-top:16px')}</div>
-  </div>
-  <div class="f" style="margin-top:24px">{tbox('Check with the extra example of section 6', lead('Equal priors, $\\bar r=(0.3,-0.8)$: the sums are $-0.5,\\ 1.1,\\ {-}1.1,\\ 0.5$. The largest is $\\bar r\\cdot\\bar s_2=1.1$, so $\\hat s=s_2$, as minimum distance gave.', 'font-size:32px'))}</div>''',
-            st='Solution', cls='tint', note='Example 4: receiver structures and a numeric check.'))
+  </div>''',
+            st='Solution', cls='tint', note='Example 4: receiver structures.'))
     A(slide(S7, 'Example 4 · receiver diagrams', f'''
   <div style="display:grid;grid-template-columns:910px 700px;gap:54px;align-items:start">
    <div>{sub('Method I')}{fig_method(1, ['ψ_1(t)', 'ψ_2(t)'], ['compute', 'r_1 + r_2', 'r_1 − r_2', '−r_1 + r_2', '−r_1 − r_2'], ['(N₀/2) ln P(s_1)', '(N₀/2) ln P(s_4)'], ['1', '4'])}</div>
@@ -294,20 +268,6 @@ def build():
   </div>
   <div class="f" style="margin-top:22px">{M(r"P_e=\tfrac12P(e\mid s_1)+\tfrac12P(e\mid s_2)=\R{Q\Big(\sqrt{\frac{A^2T}{6N_0}}\Big)}", 46, 'result', 'display:inline-block')}{ann('total probability with equal priors 1/2')}</div>''',
             st='Solution (4/4)', cls='tint', note='Example 5: conditional and average error probabilities. The case s2 is completed here.'))
-    A(example(S7, 'Example 5 with numbers', 'Extra example', 'EXTRA EXAMPLE',
-              'In Example 5 take $A=1$ V, $T=1$ ms and $N_0=10^{-4}$ W/Hz (energies per 1 Ω).',
-              [('a', 'Find $P_e$.'), ('b', 'Find $T$ for $P_e=10^{-3}$.'), ('c', 'Check with distance.')], 'abc', 'SOLUTION',
-              step(1, r"\frac{A^2T}{6N_0}=\frac{10^{-3}}{6\times10^{-4}}=1.667,\quad P_e=Q(1.291)=\R{0.098}", '$A^2T=10^{-3}\\,\\mathrm{J}$', 38, 0)
-              + step(2, r"Q(x)=10^{-3}\Rightarrow x=3.090,\quad T=\frac{6N_0x^2}{A^2}=\R{5.73\ \text{ms}}", 'invert $Q$, then solve $x^2=A^2T/(6N_0)$ for $T$', 38)
-              + step(3, r"\begin{aligned}d^2&=\int(s_1(t)-s_2(t))^2dt=\frac{A^2T}{3}\\&\Rightarrow Q\Big(\sqrt{\tfrac{d^2}{2N_0}}\Big)=Q\Big(\sqrt{\tfrac{A^2T}{6N_0}}\Big)\ \checkmark\end{aligned}", 'the same $Q$ argument, from the distance alone (section 9)', 36),
-              'Extra example, added. Q(1.291) = 0.0984.', panel_w=520))
-    A(example(S7, 'Unequal energies change the bias', 'Extra example', 'EXTRA EXAMPLE',
-              'Equally likely, one-dimensional: $\\bar s_1=(1)$, $\\bar s_2=(3)$. The receiver observes $r=1.8$.',
-              [('a', 'Decide with the correlation metric plus bias.'), ('b', 'Check with minimum distance.')], 'ab', 'SOLUTION',
-              step(1, r"a_1=-\tfrac12,\quad a_2=-\tfrac92", '$a_i=-E_i/2$; the prior term is common', 40, 0)
-              + step(2, r"\begin{aligned}r\,s_1+a_1&=1.8-0.5=1.3\\ r\,s_2+a_2&=5.4-4.5=0.9\end{aligned}\ \Rightarrow\ \R{\hat s=s_1}", 'largest metric plus bias', 40)
-              + step(3, r"|r-1|=0.8<|r-3|=1.2\ \checkmark", 'closest point agrees; without the bias the receiver would pick $s_2$ ($5.4>1.8$)', 40),
-              'Extra example, added.'))
     A(summary(S7, 'Receiver structures',
               [('MAP, correlation form', r"\hat s=\arg\max\{\bar r\cdot\bar s_i+a_i\}"),
                ('Bias', r"a_i=\tfrac{N_0}{2}\ln P(s_i)-\tfrac{E_i}{2}"),

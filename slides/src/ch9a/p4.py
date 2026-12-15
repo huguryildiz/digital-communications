@@ -68,22 +68,6 @@ def fig_regions4():
     return svg(920, 420, 'Decision regions of two four-point sets with equal priors: points on the axes give diagonal boundaries; points in the quadrants give the axes as boundaries', s)
 
 
-def fig_three_level():
-    a = Ax(40, 30, 820, 120, (-3.2, 3.2), (-1, 1))
-    y = a.Y(0)
-    s = ''
-    for u0, u1, c in [(-3.2, -1.173, PALE), (-1.173, 1.173, GOLD), (1.173, 3.2, SKY)]:
-        s += f'<rect x="{a.X(u0):.1f}" y="30" width="{a.X(u1) - a.X(u0):.1f}" height="120" fill="{c}"/>'
-    s += line(a.X(-3.2), y, a.X(3.2) + 16, y, arrow=True)
-    for u in (-1.173, 1.173):
-        s += line(a.X(u), 30, a.X(u), 150, GREEN, 3) + T(a.X(u), 186, f'{u:+.3f}'.replace('+', '').replace('-', '−'), 26, 'middle', GREEN)
-    for u in (-1, 1):
-        s += line(a.X(u), 30, a.X(u), 150, GREY, 2, '6 6')
-    for u, nm in [(-2, 's_1'), (0, 's_2'), (2, 's_3')]:
-        s += dot(a.X(u), y, 12) + T(a.X(u), y - 22, nm, 28, 'middle', BLUE) + T(a.X(u), 216, str(u).replace('-', '−'), 26)
-    return svg(900, 230, 'Three points at −2, 0, 2; MAP boundaries at ±1.173 (green) lie outside the midpoints ±1 (grey dashed): the likelier middle region grows', s)
-
-
 def fig_three_msg():
     a = Ax(70, 40, 340, 340, (-1.6, 1.6), (-1.6, 1.6))
     s = path([a.P(0, 0), a.P(1.6, 1.6), a.P(1.6, -1.6)], GOLD, 0, fill=GOLD, close=True)
@@ -222,13 +206,6 @@ def build():
               + step(2, r"\text{A: } -1.6>-2.03\ \Rightarrow\ \R{s_0}", '$r=0.4<\\lambda^*=0.51$', 40)
               + step(3, r"\text{B: } 2.4>-2.03\ \Rightarrow\ \R{s_0}", 'decide $s_1$ only if $d_1^2-d_0^2<c$', 40),
               'Numeric example with unequal priors: case A changes its decision.', panel_w=560))
-    A(example(S8, 'Three levels, unequal priors', 'Extra example', 'EXTRA EXAMPLE',
-              'Points $-2$, $0$, $2$ on one axis with priors $0.25$, $0.5$, $0.25$ and $N_0=1$.',
-              [('a', 'Find the MAP boundaries.'), ('b', 'Compare with equal priors.')], 'ab', 'SOLUTION',
-              step(1, r"(r+2)^2-\ln0.25=r^2-\ln0.5\ \Rightarrow\ 4r+4=\ln0.5", 'boundary between −2 and 0: equal MAP metrics', 38, 0)
-              + step(2, r"r=\frac{-0.693-4}{4}=\R{-1.173},\ \ \text{and } \R{+1.173}\text{ by symmetry}", 'solve for $r$', 34)
-              + step(3, r"\mu^*=\tfrac d2+\tfrac{N_0}{2d}\ln\tfrac{0.5}{0.25}=1+\tfrac14\ln2=1.173\ \checkmark", 'binary formula from 0, with $d=2$; equal priors give $\\pm1$', 38),
-              'Extra example, added.', extra_panel=f'<div style="margin-top:16px">{fig_three_level().replace('width="900" height="230"', 'width="560" height="143"')}</div>', panel_w=600))
     A(summary(S8, 'Decision regions',
               [('MAP region', r"R_i=\{\bar r:\ D^2_i-N_0\ln P(s_i)\le D^2_j-N_0\ln P(s_j)\ \forall j\neq i\}"),
                ('Binary threshold', r"\lambda^*=\tfrac d2-\mu^*,\ \ \mu^*=\tfrac d2+\tfrac{N_0}{2d}\ln\tfrac{P(s_1)}{P(s_0)}"),
@@ -312,20 +289,6 @@ def build():
     {step(13, r"\tfrac{T}{N_0}=4:\ \ 0.0450\ \text{vs}\ 0.0237\ (\le 0.0251)", 'check: $s_1$ exact; $s_2$ by numerical integration, with its bound', 32)}
    </div>
   </div>''', st='Solution (3/3)', cls='tint', note='Three messages: s2 and s3, and the comparison. Numbers: Q(2) = 0.02275. The exact P(e|s2) = 0.02366 is Q(b) + ∫₀^∞ φ(z − b) Q(z) dz with b = √(2T/N0) and φ the standard normal density, evaluated numerically.'))
-    A(example(S9, 'MAP threshold against the midpoint', 'Extra example', 'EXTRA EXAMPLE',
-              'Binary set $s_{0,1}=\\mp1$ ($d=2$), $N_0=1$, $P(s_0)=0.7$, $P(s_1)=0.3$.',
-              [('a', 'Find $\\mu^*$ and $P_e$ of the MAP receiver.'), ('b', 'Find $P_e$ with the midpoint threshold.'), ('c', 'Compare.')], 'abc', 'SOLUTION',
-              step(1, r"\mu^*=1+\tfrac14\ln\tfrac37=0.788,\qquad \sqrt{N_0/2}=0.707", 'binary threshold formula', 38, 0)
-              + step(2, r"P_e=0.7\,Q(1.714)+0.3\,Q(1.115)=\R{0.0700}", 'general binary result: $(d-\\mu^*)/\\sigma=1.212/0.707$, $\\mu^*/\\sigma=0.788/0.707$', 38)
-              + step(3, r"\mu=1:\ \ P_e=Q(\sqrt2)=\R{0.0786}>0.0700\ \checkmark", 'the midpoint ignores the priors and does worse, as MAP optimality says', 38),
-              'Extra example, added.'))
-    A(example(S9, 'Energy needed for a target error rate', 'Extra example', 'EXTRA EXAMPLE',
-              'Antipodal binary signalling, equal priors, optimum receiver.',
-              [('a', 'Find $E_b/N_0$ for $P_e=10^{-5}$.'), ('b', 'Express it in dB.')], 'ab', 'SOLUTION',
-              step(1, r"Q(x)=10^{-5}\ \Rightarrow\ x=4.2649", 'invert $Q$ (table or software)', 42, 0)
-              + step(2, r"\sqrt{2E_b/N_0}=4.2649\ \Rightarrow\ E_b/N_0=\tfrac{4.2649^2}{2}=\R{9.09}", '$P_e=Q(\\sqrt{2E_b/N_0})$', 40)
-              + step(3, r"10\log_{10}9.09=\R{9.6\ \text{dB}}", 'decibels', 42),
-              'Extra example, added.', panel_w=560))
     A(summary(S9, 'Error probability from decision regions',
               [('Average', r"P_e=1-\textstyle\sum_i P(\bar r\in R_i\mid s_i)P(s_i)"),
                ('Binary', r"P_e=P(s_0)Q\big(\tfrac{d-\mu}{\sqrt{N_0/2}}\big)+P(s_1)Q\big(\tfrac{\mu}{\sqrt{N_0/2}}\big)"),
@@ -396,20 +359,6 @@ def build():
   </div>
   {ann('as $d$ grows all three agree; for small $d$ the general union bound exceeds 1 and is of no use', 'margin-top:6px')}''',
             st='Solution (2/2)', cls='tint', note='Example 6: intelligent union bound, nearest-neighbour approximation, and the exact value for comparison.'))
-    A(example(S10, 'Union bound for 8-PSK', 'Extra example', 'EXTRA EXAMPLE',
-              '8-PSK with symbol energy $E_s$ (radius $\\sqrt{E_s}$), equally likely symbols, $E_s/N_0=10$.',
-              [('a', 'Find the distances from $\\bar s_0$.'), ('b', 'Evaluate the union bound.'), ('c', 'Evaluate the nearest-neighbour approximation.')], 'abc', 'SOLUTION',
-              step(1, r"d_{0k}=2\sqrt{E_s}\sin\tfrac{k\pi}{8},\quad \frac{d_{0k}^2}{2N_0}=20\sin^2\tfrac{k\pi}{8}", 'chord of a circle; $k=1,\\dots,7$', 38, 0)
-              + step(2, r"\begin{aligned}P_e&\le 2\big[Q(1.7114)+Q(3.1623)+Q(4.1317)\big]\\&\quad+Q(4.4721)=\R{0.0886}\end{aligned}", 'pairs $k$ and $8-k$ are equal; symmetry: every point gives the same sum', 34)
-              + step(3, r"P_e\approx 2Q(1.7114)=\R{0.0870}", '$d_{\\min}$ at $k=1$ and $k=7$: two neighbours; the other terms add only 0.0016', 38),
-              'Extra example, added. Q(1.7114) = 0.0435, Q(3.1623) = 7.8e-4, Q(4.1317) = 1.8e-5, Q(4.4721) = 3.9e-6.'))
-    A(example(S10, 'Union bound against the exact value', 'Extra example', 'EXTRA EXAMPLE',
-              'Three-message set of section 9, message $s_1$, with $a=\\sqrt{T/N_0}$.',
-              [('a', 'Compare the union bound $2Q(a)$ with the exact $2Q(a)-Q^2(a)$.'), ('b', 'Check two SNRs.')], 'ab', 'SOLUTION',
-              step(1, r"2Q(a)-\big[2Q(a)-Q^2(a)\big]=Q^2(a)", 'the overlap $P(A_{12}\\cap A_{13})$ counted twice', 40, 0)
-              + step(2, r"a=2:\ \ 0.0455\ \text{vs}\ 0.0450", 'high SNR: the overlap is negligible', 40)
-              + step(3, r"a=0.5:\ \ 0.617\ \text{vs}\ 0.522", 'low SNR: the bound is loose', 40),
-              'Extra example, added. Q(2) = 0.02275, Q(0.5) = 0.3085.'))
     A(summary(S10, 'Union bound',
               [('Pairwise', r"P(s_k\to s_j)=Q\big(\sqrt{d_{kj}^2/2N_0}\big)"),
                ('Union bound', r"P_e\le\tfrac1M\textstyle\sum_k\sum_{j\ne k}Q\big(\sqrt{d_{kj}^2/2N_0}\big)\le(M-1)Q\big(\sqrt{d_{\min}^2/2N_0}\big)"),

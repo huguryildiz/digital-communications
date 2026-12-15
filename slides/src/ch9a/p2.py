@@ -208,33 +208,8 @@ def build():
   {ul(['A signal set can have <b>different sets of basis functions</b>.',
        'A change of basis is a <b>rotation</b> (or reflection) of the signal points about the origin.',
        'The <b>order</b> in which the signals enter the procedure can change the basis functions it returns.',
-       'Lengths and distances do not change, so the <b>performance</b> of the modulation scheme does not depend on the choice.'], 40, gap=22)}
-  <div class="f" style="margin-top:20px">{tbox('Check', lead('The next example runs Example 3 again with the signals in reverse order.', 'font-size:36px'))}</div>''',
+       'Lengths and distances do not change, so the <b>performance</b> of the modulation scheme does not depend on the choice.'], 40, gap=22)}''',
             note='Remarks on uniqueness and signal order.'))
-    A(example(S4, 'Example 3 in reverse order', 'Extra example · part (a)', 'EXTRA EXAMPLE',
-              'Apply the Gram–Schmidt procedure to the signals of Example 3 in the order $s_3$, $s_2$, $s_1$.',
-              [('a', 'Find the basis.'), ('b', 'Find the vectors and compare the distances with Example 3.')], 'a', 'SOLUTION (a)',
-              step(1, r"E_3=3,\quad \psi_1(t)=\tfrac{1}{\sqrt3}s_3(t),\quad s_{21}=\int_2^3\tfrac{1}{\sqrt3}dt=\tfrac{1}{\sqrt3}", 'start from $s_3$ (height 1 on $[0,3)$)', 34, 0)
-              + step(2, r"g_2(t)=s_2(t)-\tfrac13 s_3(t)=\begin{cases}-\tfrac13,&0\le t<2\\ \tfrac23,&2\le t<3\end{cases}", 'remove the part of $s_2$ along $\\psi_1$', 34)
-              + step(3, r"E_{g_2}=2\cdot\tfrac19+1\cdot\tfrac49=\tfrac23,\qquad \psi_2(t)=\frac{g_2(t)}{\sqrt{2/3}}", '$\\text{height}^2\\times\\text{width}$ on each interval', 34)
-              + step(4, r"g_3(t)=s_1(t)-\tfrac23 s_3(t)+g_2(t)=s_1(t)+s_2(t)-s_3(t)=\R{0}", 'projections of $s_1$: $2/\\sqrt3$ and $-\\sqrt{2/3}$; $N=2$ again', 32),
-              'Extra example, added.'))
-    A(example(S4, 'Example 3 in reverse order', 'Extra example · part (b)', 'EXTRA EXAMPLE',
-              'Apply the Gram–Schmidt procedure to the signals of Example 3 in the order $s_3$, $s_2$, $s_1$.',
-              [('a', 'Find the basis.'), ('b', 'Find the vectors and compare the distances with Example 3.')], 'b', 'SOLUTION (b)',
-              step(5, r"\bar s_3=(\sqrt3,0),\ \ \bar s_2=\big(\tfrac{1}{\sqrt3},\sqrt{\tfrac23}\big),\ \ \bar s_1=\big(\tfrac{2}{\sqrt3},-\sqrt{\tfrac23}\big)", 'new coordinates: a different basis', 36, 0)
-              + step(6, r"d_{12}^2=\tfrac13+\tfrac83=3,\ \ d_{13}^2=\tfrac13+\tfrac23=1,\ \ d_{23}^2=\tfrac43+\tfrac23=2", 'new basis: squared coordinate differences', 36)
-              + step(7, r"\bar s_1=(\sqrt2,0),\ \bar s_2=(0,1),\ \bar s_3=(\sqrt2,1):\ \ 3,\ 1,\ 2\ \checkmark", 'Example 3 basis: the same three squared distances', 36)
-              + step(8, r"E_1=\tfrac43+\tfrac23=2=(\sqrt2)^2\ \checkmark", 'energies agree as well: only a rotation', 38),
-              'Extra example, added.', panel_w=560))
-    A(example(S4, 'A pulse and a ramp', 'Extra example', 'EXTRA EXAMPLE',
-              'On $0\\le t<1$, let $s_1(t)=1$ and $s_2(t)=t$.',
-              [('a', 'Find the basis by Gram–Schmidt.'), ('b', 'Find $\\bar s_2$ and check its energy.')], 'ab', 'SOLUTION',
-              step(1, r"E_1=1,\quad \psi_1(t)=1,\quad s_{21}=\int_0^1 t\,dt=\tfrac12", 'step 1, then the projection of $s_2$', 35, 0)
-              + step(2, r"g_2(t)=t-\tfrac12,\quad E_{g_2}=\int_0^1\big(t-\tfrac12\big)^2dt=\tfrac1{12}", 'remove the mean value of the ramp', 35)
-              + step(3, r"\psi_2(t)=\sqrt{12}\,\big(t-\tfrac12\big),\qquad \bar s_2=\big(\tfrac12,\tfrac{1}{\sqrt{12}}\big)", 'normalize; $s_{22}=\\sqrt{E_{g_2}}$', 35)
-              + step(4, r"\lVert\bar s_2\rVert^2=\tfrac14+\tfrac1{12}=\tfrac13=\int_0^1t^2dt\ \checkmark", 'energy check', 35),
-              'Extra example, added.'))
     A(summary(S4, 'Gram–Schmidt procedure',
               [('First function', r"\psi_1(t)=s_1(t)/\sqrt{E_1}"),
                ('Residual', r"g_k(t)=s_k(t)-\textstyle\sum_{i\le L}s_{ki}\psi_i(t)"),
@@ -305,22 +280,6 @@ def build():
    <div class="f">{fig_contours()}
     {ann('both pairs have the same $\\mathcal N(0,1)$ marginals (left); only the joint shape differs', 'text-align:center')}</div>
   </div>''', note='Multivariate normal density of the noise vector. Contours of an uncorrelated and a correlated pair, for comparison.'))
-    A(example(S5, 'Noise vector probabilities', 'Extra example', 'EXTRA EXAMPLE',
-              'Two-dimensional noise vector with $N_0=2$.',
-              [('a', 'Find the variance of $n_1$.'), ('b', 'Find $P(n_1>1)$.'), ('c', 'Find $P(n_1>1,\\ n_2>1)$.')], 'abc', 'SOLUTION',
-              step(1, r"\sigma^2=\frac{N_0}{2}=1", 'each coordinate is $\\mathcal N(0,N_0/2)$', 42, 0)
-              + step(2, r"P(n_1>1)=Q\Big(\frac{1-0}{1}\Big)=Q(1)=\R{0.1587}", '$P(X>x)=Q((x-\\text{mean})/\\sigma)$', 42)
-              + step(3, r"P(n_1>1,\,n_2>1)=Q(1)\,Q(1)=\R{0.0252}", '$n_1$ and $n_2$ are independent: multiply', 42)
-              + step(4, r"0.0252<0.1587", 'check: both events together are rarer than one of them', 42),
-              'Extra example, added. Q(1) = 0.158655.'))
-    A(example(S5, 'Correlating with an unnormalized waveform', 'Extra example', 'EXTRA EXAMPLE',
-              'Let $z=\\int_0^T n(t)\\,s(t)\\,dt$, where $s(t)$ has energy $E$ and $n(t)$ is white with PSD $N_0/2$.',
-              [('a', 'Find $\\mathrm{Var}(z)$.'), ('b', 'Check the case $E=1$.')], 'ab', 'SOLUTION',
-              step(1, r"E[z^2]=\int\!\!\int E[n(\tau)n(u)]\,s(\tau)s(u)\,d\tau\,du", '$z$ has zero mean, so the variance is $E[z^2]$', 40, 0)
-              + step(2, r"=\frac{N_0}{2}\int_0^T s^2(u)\,du=\R{\frac{N_0E}{2}}", 'sifting, as for $E[n_jn_k]$', 40)
-              + step(3, r"E=1:\ \ \mathrm{Var}(z)=\frac{N_0}{2}\ \checkmark", '$s(t)=\\psi_k(t)$ gives back $\\mathrm{Var}(n_k)$', 40)
-              + step(4, r"s\to c\,s:\ \ \mathrm{Var}\to c^2\,\mathrm{Var}", '$\\mathrm{Var}(aX)=a^2\\,\\mathrm{Var}(X)$: scaling the reference scales the noise', 40),
-              'Extra example, added. Used again in Example 5.'))
     A(summary(S5, 'Optimum receiver in AWGN',
               [('Correlator output', r"r_k=s_{ik}+n_k,\ \ \bar r=\bar s_i+\bar n"),
                ('Noise coordinates', r"n_k\sim\mathcal N(0,N_0/2)\ \text{independent}"),

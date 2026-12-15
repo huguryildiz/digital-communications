@@ -1,6 +1,6 @@
 # Chapter 8 deck plan · Baseband Transmission of Digital Signals
 
-One line per slide: kind · title · what the student learns. Kinds: cover, contents, opener (section title), teach, derive (a derivation step), figure, example (source example), extra (added worked example), summary.
+One line per slide: kind · title · what the student learns. Kinds: cover, contents, opener (section title), teach, derive (a derivation step), figure, example (source example), summary.
 
 ## Front
 
@@ -12,8 +12,6 @@ One line per slide: kind · title · what the student learns. Kinds: cover, cont
 - opener · Additive Gaussian noise
 - figure · Pulses buried in noise · a polar NRZ waveform with three noise levels; noise hides the bits
 - teach · The additive white Gaussian noise model · x(t) = g(t) + w(t); what additive, white and Gaussian mean; PSD N0/2
-- extra · Sample SNR of the noisy waveforms · A²/σ² for σ = 0.1, 0.5, 1 in dB
-- extra · Noise power in a band · power = ∫PSD df = N0 B for white noise through an ideal low-pass filter
 - summary · Additive Gaussian noise
 
 ## 2 The matched filter (S3–S13, N13–N16)
@@ -38,9 +36,6 @@ One line per slide: kind · title · what the student learns. Kinds: cover, cont
 - example · Filter matched to a ramp (3/3) · peak A²T/3 equals the pulse energy, shape for T ≤ t ≤ 2T
 - derive · Properties (1/2) · g0(T) = kE, E[n²] = k²N0E/2
 - derive · Properties (2/2) · (SNR)o = 2E/N0, gain k cancels, E/N0 has no unit
-- extra · Rectangular pulse · triangular output, numeric SNR in dB
-- extra · A filter that is not matched · ramp into an integrator, 1.25 dB loss, below the bound
-- extra · Same energy, same SNR · rectangle and ramp of equal energy
 - summary · The matched filter
 
 ## 3 Matched-filter demodulator (S14–S18, N16–N17)
@@ -52,8 +47,6 @@ One line per slide: kind · title · what the student learns. Kinds: cover, cont
 - figure · Matched-filter outputs for single bits · polar NRZ and Manchester
 - example · A ten-bit sequence (1/2) · waveforms, noisy input and filter output
 - example · A ten-bit sequence (2/2) · reading the bits from the samples
-- extra · Numbers for polar NRZ · s_m, Eb and their units
-- extra · Manchester basis · unit energy and the value at Tb/2
 - summary · Matched-filter demodulator
 
 ## 4 Correlator demodulator (S19–S20, N17)
@@ -61,8 +54,6 @@ One line per slide: kind · title · what the student learns. Kinds: cover, cont
 - opener · Correlator demodulator
 - teach · Two receivers, one number · block diagrams
 - derive · Correlator output · y(Tb) = s_m + n, same as the matched filter
-- extra · Rectangular basis · the two outputs agree at every t (special case)
-- extra · Ramp basis · the outputs differ before Tb and agree at Tb
 - summary · Correlator demodulator
 
 ## 5 Probability of error (S21–S34, N18–N22)
@@ -89,9 +80,6 @@ One line per slide: kind · title · what the student learns. Kinds: cover, cont
 - example · Unequal priors (1/3) · optimum threshold
 - example · Unequal priors (2/3) · error given s0
 - example · Unequal priors (3/3) · error given s1, average, comparison with λ = 0
-- extra · Reading the curve · Pe at 0 dB and 10 dB
-- extra · Required Eb/N0 · 9.59 dB for 10⁻⁵, received power
-- extra · Limit cases · Eb/N0 → 0, Chernoff bound, extreme priors
 - summary · Probability of error
 
 ## 6 Intersymbol interference (S35–S37, N23–N24)
@@ -101,8 +89,6 @@ One line per slide: kind · title · what the student learns. Kinds: cover, cont
 - teach · Overall pulse shape · s(t), y(t), μp = g∗h∗c
 - derive · Samples of the received signal · desired term, ISI, noise
 - figure · How ISI forms · dispersion and overlap
-- extra · A pulse with two side samples · best and worst sample values
-- extra · ISI and noise together · Q(0.6/σ) against Q(1/σ)
 - summary · Intersymbol interference
 
 ## 7 Eye diagram (S38–S41, N24, N27)
@@ -111,8 +97,6 @@ One line per slide: kind · title · what the student learns. Kinds: cover, cont
 - teach · Forming the eye · eight 3-bit patterns overlaid
 - teach · Reading the eye · width, height, slope, zero-crossing spread
 - figure · Roll-off and noise · eyes for α = 0, 0.5, 1, noise-free and noisy
-- extra · Eye of the two-side-sample pulse · opening 0.6
-- extra · Timing offset · worst-case ISI at 0.1 Tb for α = 0, 0.5, 1
 - summary · Eye diagram
 
 ## 8 Nyquist criterion (S42–S43, N25)
@@ -121,9 +105,6 @@ One line per slide: kind · title · what the student learns. Kinds: cover, cont
 - teach · Time-domain condition · p(kTb) = δ_k gives zero ISI
 - derive · Sampled pulse · impulse-train sampling recalled
 - derive · Frequency-domain condition · Σ P(f − nRb) = Tb
-- extra · Rectangular pulse · both forms checked at f = 0 and f = Rb/2
-- extra · Triangular pulse · sum of shifted sinc² at f = Rb/2
-- extra · A pulse that fails · P_δ(f) = 1 + 0.4cos(2πfTb)
 - summary · Nyquist criterion
 
 ## 9 Ideal Nyquist channel (S44–S45, N25–N26)
@@ -132,8 +113,6 @@ One line per slide: kind · title · what the student learns. Kinds: cover, cont
 - teach · Rectangular spectrum · P(f), Nyquist bandwidth, shifted copies tile
 - derive · Sinc pulse · inverse transform, zeros at kTb
 - teach · Why it is impractical · sharp edges, slow decay, timing
-- extra · Bandwidth and bit rate · Rb = 2W
-- extra · A small timing error · ISI sum grows without bound
 - summary · Ideal Nyquist channel
 
 ## 10 Raised-cosine spectrum (S46–S48, N26–N27)
@@ -148,7 +127,4 @@ One line per slide: kind · title · what the student learns. Kinds: cover, cont
 - derive · Pulse derivation (4/4) · result
 - derive · Nyquist check · copies add to Tb
 - teach · Practical filters · FIR, square-root raised cosine at both ends
-- extra · Bandwidth for a given rate · α = 0.25
-- extra · Rate for a given bandwidth · α = 0, 0.6, 1
-- extra · Special values · α = 1 at Tb/2, α = 0 reduces to sinc, SRRC at W
 - summary · Raised-cosine spectrum

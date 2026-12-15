@@ -91,25 +91,6 @@
  <aside>Bit error rate with Gray labels, and the orthogonal case.</aside>
 </section>
 
-<section class="slide tint" data-p="">
- <div class="hd" data-s="Comparison" data-t="Bit error rates" data-st="Extra example"></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx">Use the results of this chapter.</p>
-   <p class="q on"><b>(a)</b> Find the BER of Gray-coded QPSK and compare with BPSK.</p>
-   <p class="q on"><b>(b)</b> Gray-coded 16-QAM at <span class="m">E_{b,\mathrm{av}}/N_0=10</span> dB has <span class="m">P_e=7.0\times10^{-3}</span>. Find the BER.</p>
-   <p class="q on"><b>(c)</b> 4-FSK at <span class="m">E_b/N_0=8</span> dB has <span class="m">P_e\approx5.7\times10^{-4}</span> (union bound). Find the BER.</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><p>SOLUTION</p></div>
-   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:36px;margin:0">P_b=Q\Big(\sqrt{\tfrac{2E_b}{N_0}}\Big)\ \text{exactly}</div><p class="ann" style="margin-top:4px">Gray QPSK is two independent BPSK decisions, one per bit, each with energy <span class="m">E_b</span>: the BPSK bit error rate at twice the bits per symbol</p></div></div>
-   <div class="nstep f" style="margin-top:16px"><span class="n">2</span><div><div class="M" style="font-size:36px;margin:0">P_b\approx\frac{7.0\times10^{-3}}{4}=\R{1.75\times10^{-3}}</div><p class="ann" style="margin-top:4px">Gray labels, <span class="m">\log_216=4</span></p></div></div>
-   <div class="nstep f" style="margin-top:16px"><span class="n">3</span><div><div class="M" style="font-size:36px;margin:0">P_b\approx\frac{2}{3}\times5.7\times10^{-4}=\R{3.8\times10^{-4}}</div><p class="ann" style="margin-top:4px">orthogonal rule <span class="m">(M/2)/(M-1)=2/3</span>, not 1/2</p></div></div>
-  </div>
- </div>
- <aside>Extra example, added.</aside>
-</section>
 
 <section class="slide" data-p="">
  <div class="hd" data-s="Comparison" data-t="Simulated M-PSK"></div>

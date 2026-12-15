@@ -55,15 +55,6 @@ def build():
           card('High probability → little information', lead('“The sun rises tomorrow.” We knew it already, so the message tells us almost nothing.', 36), 'card f') +
           '</div>' +
           tbox('Key idea', 'The smaller the probability of an event, the more information its occurrence carries.', style='margin-top:36px'))
-    example('A weather source', 'Extra example', 'EXTRA EXAMPLE',
-            ['A station reports the weather once a day: sunny with probability 0.6, cloudy 0.3, rain 0.1. Days are independent.'],
-            [('a', 'Write the alphabet and check the probabilities.'), ('b', 'Find the probability of the report “sunny, sunny, rain”.'),
-             ('c', 'Which report carries the most information?')], {'a', 'b', 'c'}, 'SOLUTION',
-            steps([(r'S=\{\text{sun},\text{cloud},\text{rain}\},\ K=3', 'three symbols'),
-                   (r'0.6+0.3+0.1=1\ \checkmark', 'the probabilities add to one, as a DMS needs'),
-                   (r'P(\text{sun},\text{sun},\text{rain})=0.6\cdot0.6\cdot0.1=\R{0.036}', 'memoryless: independent symbols multiply'),
-                   (r'\text{rain},\ p=0.1\ \text{(smallest)}', 'least probable report removes the most uncertainty')], size=40, top=22),
-            note='Prepares the measure of information in the next section.')
     summary('The source model',
             [('Discrete memoryless source', r'\text{independent, same distribution}'), ('Alphabet', r'S=\{s_1,\dots,s_K\}'),
              ('Probabilities', r'\textstyle\sum_k p_k=1'), ('Information', r'\text{smaller } p_k\Rightarrow\text{more information}')],
@@ -102,22 +93,6 @@ def build():
                  (r'P(s_ks_j)=p_kp_j', 'Property 3: independence makes the joint probability a product'),
                  (r'I(s_ks_j)=-\log_2(p_kp_j)=-\log_2p_k-\log_2p_j=\R{I(s_k)+I(s_j)}', 'Property 3, continued: the log of a product is the sum of logs')], size=42, top=24),
           st='Derivation', note='Each property follows from one fact about the logarithm.')
-    example('A deck of cards and a coin', 'Extra example', 'EXTRA EXAMPLE',
-            ['One card is drawn from a well-shuffled deck of 52 cards. Separately, a fair coin is tossed.'],
-            [('a', 'How much information is in “the card is the ace of spades”?'), ('b', 'How much is in “the card is a spade”?'),
-             ('c', 'How much is in “ace of spades and heads”?')], {'a', 'b', 'c'}, 'SOLUTION',
-            steps([(r'I=\log_2 52\approx\R{5.70\ \text{bits}}', 'one card in 52: $p=1/52$'),
-                   (r'I=\log_2\tfrac{52}{13}=\log_2 4=\R{2\ \text{bits}}', '13 spades: $p=1/4$'),
-                   (r'I\approx5.70+1=\R{6.70\ \text{bits}}', 'card and coin are independent: information adds'),
-                   (r'\log_2(52\cdot2)=\log_2104\approx6.70\ \checkmark', 'check: one outcome in 104 equally likely pairs')], size=40, top=22))
-    example('The same event in four units', 'Extra example', 'EXTRA EXAMPLE',
-            ['An event has probability $p=1/8$.'],
-            [('a', 'Find its self-information in bits, nats, Hartleys and trits.'), ('b', 'What happens as $p\\to0$ and at $p=1$?')],
-            {'a', 'b'}, 'SOLUTION',
-            steps([(r'I=\log_2 8=\R{3\ \text{bits}}', 'base 2'),
-                   (r'I=\ln 8\approx\R{2.079\ \text{nats}}', 'base $e$'), (r'I=\log_{10}8\approx\R{0.903\ \text{Hartleys}}', 'base 10'),
-                   (r'I=\log_3 8=\tfrac{3}{\log_2 3}\approx\R{1.893\ \text{trits}}', 'change of base: divide by $\\log_2 3=1.585$'),
-                   (r'p\to0:\ I\to\infty;\qquad p=1:\ I=0', 'limits: a very rare event is very surprising; a sure one not at all')], size=36, top=14))
     summary('Measuring information',
             [('Self-information', r'I(s_k)=-\log_2 p_k'), ('Range', r'I(s_k)\ge0,\ I=0\iff p_k=1'),
              ('Order', r'p_k<p_j\Rightarrow I(s_k)>I(s_j)'), ('Independent symbols', r'I(s_ks_j)=I(s_k)+I(s_j)')],
@@ -169,7 +144,7 @@ def build():
           li('$p=0$ or $p=1$: no uncertainty, $H=0$.', 34, True) +
           li('$p=0.5$: maximum uncertainty, $H=\\log_22=1$ bit.', 34, True) +
           li('The curve is symmetric about $p=0.5$.', 34, True) +
-          li('Marked point: $H(0.1)=0.469$ bit (example at the end of this section).', 34, True) + '</div></div>',
+          li('Marked point: $H(0.1)=0.469$ bit.', 34, True) + '</div></div>',
           note='H(p) reappears in the capacity of the binary symmetric channel.')
     example('Entropy of a three-symbol source', 'Example', 'EXAMPLE',
             ['A memoryless source has alphabet $S=\\{s_1,s_2,s_3\\}$ with probabilities $\\{0.7,\\,0.2,\\,0.1\\}$.'],
@@ -198,20 +173,6 @@ def build():
                    ['$s_1s_3$', '0.07', '$s_2s_3$', '0.02', '$s_3s_3$', '0.01']], 30, 'margin-bottom:14px') +
             steps([(r'H(S^2)=-\sum_{i=1}^{9}p_i\log_2p_i', 'sum over the 9 blocks of the table'),
                    (r'=\R{2.3136\ \text{bits/block}}=2\times1.1568\ \checkmark', 'equals $2H(S)$, as derived: still 1.1568 bits per source symbol')], size=38, top=16))
-    example('Two sources and the entropy bounds', 'Extra example', 'EXTRA EXAMPLE',
-            ['Source A is a fair eight-sided die. Source B has four symbols with probabilities $\\{\\tfrac12,\\tfrac14,\\tfrac18,\\tfrac18\\}$.'],
-            [('a', 'Find $H$ of source A and compare with $\\log_2K$.'), ('b', 'Find $H$ of source B and compare with $\\log_2K$.')], {'a', 'b'}, 'SOLUTION',
-            steps([(r'H_A=-\sum_{k=1}^{8}\tfrac18\log_2\tfrac18=\log_28=\R{3\ \text{bits/symbol}}', 'equal probabilities: the upper bound is reached'),
-                   (r'H_B=\tfrac12(1)+\tfrac14(2)+\tfrac18(3)+\tfrac18(3)', '$p_k\\log_2(1/p_k)$ term by term'),
-                   (r'=0.5+0.5+0.375+0.375=\R{1.75}', 'add; bits/symbol'),
-                   (r'0<1.75<\log_24=2', 'unequal probabilities: strictly between the two bounds')], size=40, top=22))
-    example('A biased coin', 'Extra example', 'EXTRA EXAMPLE',
-            ['A binary source emits 0 with probability 0.9 and 1 with probability 0.1.'],
-            [('a', 'Find its entropy.'), ('b', 'Check the formula at $p=0.5$.'), ('c', 'What does the number mean?')], {'a', 'b', 'c'}, 'SOLUTION',
-            steps([(r'H(0.9)=H(0.1)=-0.1\log_20.1-0.9\log_20.9', 'binary entropy with $p=P(0)=0.9$; the curve is symmetric'),
-                   (r'=0.3322+0.1368=\R{0.469\ \text{bits/symbol}}', 'evaluate each term'),
-                   (r'H(0.5)=-2\cdot0.5\log_20.5=1\ \text{bit}\ \checkmark', 'special case: a fair coin, the maximum'),
-                   (r'0.469<0.5', 'under half a bit per symbol; only codes for long blocks get near it, since one symbol alone needs a whole bit')], size=36, top=22))
     summary('Entropy',
             [('Definition', r'H(S)=-\sum_kp_k\log_2p_k'), ('Bounds', r'0\le H(S)\le\log_2K'),
              ('Binary source', r'H(p)=-p\log_2p-(1-p)\log_2(1-p)'), ('Extension', r'H(S^n)=nH(S)')],
@@ -276,41 +237,6 @@ def build():
           li('Codes for long blocks reach $\\bar L_n/n<H(S)+1/n$ bits per symbol (section 7), so they come as close to $H(S)$ as we like: $L_{\\min}=H(S)$ and', 36, True) +
           M(r'\eta=\frac{H(S)}{\bar L}', 50, 'margin:10px 0 0 60px', cls='f') +
           ann('The proof needs the Kraft inequality and is given in section 6. A code for single symbols reaches $\\bar L=H(S)$ only when every $p_k$ is a power of 1/2.', 30, 'margin-top:18px'))
-    example('Codes for English letters', 'Extra example', 'EXTRA EXAMPLE',
-            ['Treat English text as a source of 26 letters with the frequencies in the bar chart.'],
-            [('a', 'How many bits does a fixed-length code need?'), ('b', 'What do the entropy and a good letter-by-letter code give?'),
-             ('c', 'How can text be coded with about 1.3 bits per letter?')], {'a', 'b', 'c'}, 'SOLUTION',
-            steps([(r'2^4=16<26\le32=2^5\Rightarrow\bar L=\R{5\ \text{bits}}', 'smallest power of 2 that covers 26 letters'),
-                   (r'H\approx4.17,\quad \bar L_{\text{Huffman}}\approx\R{4.20}\ \text{bits/letter}', 'entropy of the letter frequencies; a Huffman code (section 8) comes close'),
-                   (r'\bar L\ge4.17\ \text{for any letter-by-letter code}', 'source-coding theorem, letters treated as independent'),
-                   (r'\approx1.3\ \text{bits/letter needs context}', 'letters are not independent (q is followed by u); codes that exploit the dependence between letters can get below 4.17')], size=36, top=18),
-            note='The 1.3 bits/letter figure is an estimate of the entropy of English when the dependence between letters is used.')
-    slide('A Huffman code for English letters',
-          '<div style="display:grid;grid-template-columns:860px 1fr;gap:50px;align-items:start">' +
-          table(['Length $l$', 'Letters', 'Total probability'],
-                [['3', 'E T', '0.2180'], ['4', 'A O I N S H R', '0.4790'], ['5', 'D L C U M W F', '0.2086'],
-                 ['6', 'G Y P B V', '0.0820'], ['7', 'K', '0.0077'], ['9', 'J X Q Z', '0.0047']], 32) +
-          '<div>' + steps([(r'\bar L=\sum_l l\cdot P(\text{length }l)', 'group the letters by codeword length'),
-                 (r'=3(0.218)+4(0.479)+5(0.2086)+\dots', 'lengths 6, 7, 9 add $0.492+0.054+0.042$'),
-                 (r'\bar L\approx\R{4.20\ \text{bits/letter}}', 'sum'),
-                 (r'\eta=\tfrac{4.17}{4.20}\approx0.993', '$H\\approx4.17$ bits/letter from the individual letter probabilities')], size=34, top=12) + '</div></div>' +
-          ann('Huffman code built from the bar-chart frequencies, scaled to add to 1. Its Kraft sum is exactly 1.', 30, 'margin-top:18px'),
-          st='Extra example', note='The letter probabilities are those of the bar chart in this section, divided by their total so that they add to 1.')
-    example('Efficiency of two codes', 'Extra example', 'EXTRA EXAMPLE',
-            ['The source $\\{0.7,\\,0.2,\\,0.1\\}$ has $H(S)=1.1568$ bits. Two codes are proposed:',
-             'Code A: 00, 01, 10.&nbsp;&nbsp; Code B: 0, 10, 11.'],
-            [('a', 'Find $\\bar L$ and $\\eta$ of code A.'), ('b', 'Find $\\bar L$ and $\\eta$ of code B.')], {'a', 'b'}, 'SOLUTION',
-            steps([(r'\bar L_A=2(0.7+0.2+0.1)=2\ \text{bits/symbol}', 'every codeword has 2 bits'),
-                   (r'\eta_A=\tfrac{1.1568}{2}\approx\R{0.578}', 'efficiency'),
-                   (r'\bar L_B=0.7(1)+0.2(2)+0.1(2)=1.3\ \text{bits/symbol}', 'short codeword for the frequent symbol'),
-                   (r'\eta_B=\tfrac{1.1568}{1.3}\approx\R{0.890}', 'much closer to 1')], size=36, top=22))
-    example('A code that reaches the entropy', 'Extra example · limit case', 'EXTRA EXAMPLE',
-            ['The source $\\{\\tfrac12,\\tfrac14,\\tfrac18,\\tfrac18\\}$ is coded with 0, 10, 110, 111.'],
-            [('a', 'Find $\\bar L$.'), ('b', 'Find $\\eta$ and explain the result.')], {'a', 'b'}, 'SOLUTION',
-            steps([(r'\bar L=\tfrac12(1)+\tfrac14(2)+\tfrac18(3)+\tfrac18(3)=1.75', 'average length'),
-                   (r'H(S)=1.75\ \text{bits}', 'computed in section 3'),
-                   (r'\eta=\tfrac{1.75}{1.75}=\R{1}', 'the bound of the theorem is met with equality'),
-                   (r'l_k=\log_2\tfrac1{p_k}', 'each length equals the self-information; possible because every $p_k$ is a power of 1/2')], size=40, top=22))
     summary('Source coding',
             [('Average length', r'\bar L=\sum_kp_kl_k'), ('Efficiency', r'\eta=H(S)/\bar L\le1'),
              ('Source-coding theorem', r'\bar L\ge H(S)'), ('Design rule', r'\text{frequent symbol}\Rightarrow\text{short codeword}')],

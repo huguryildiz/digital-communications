@@ -70,41 +70,4 @@
  <aside>BFSK transmitter and coherent receiver.</aside>
 </section>
 
-<section class="slide tint" data-p="">
- <div class="hd" data-s="Binary Modulation" data-t="How close can the two tones be?" data-st="Extra example"></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx">A BFSK link uses <span class="m">T_b=1</span> ms and <span class="m">f_0=10</span> kHz, a whole number of cycles per bit. Tone <span class="m">f_1=f_0+\Delta</span>.</p>
-   <p class="q on"><b>(a)</b> Are the tones orthogonal for <span class="m">\Delta=1/(2T_b)=500</span> Hz?</p>
-   <p class="q on"><b>(b)</b> Are they orthogonal for <span class="m">\Delta=1/(4T_b)=250</span> Hz?</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><p>SOLUTION</p></div>
-   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:34px;margin:0">\begin{aligned}&\int_0^{T_b}\!\cos(2\pi f_0t)\cos(2\pi f_1t)\,dt\\&=\frac{\sin(2\pi\Delta T_b)}{4\pi\Delta}+\frac{\sin(2\pi(2f_0+\Delta)T_b)}{4\pi(2f_0+\Delta)}\end{aligned}</div><p class="ann" style="margin-top:4px">same steps as the orthogonality derivation; <span class="m">f_0T_b=10</span></p></div></div>
-   <div class="nstep f" style="margin-top:10px"><span class="n">2</span><div><div class="M" style="font-size:34px;margin:0">\Delta T_b=\tfrac12:\ \sin\pi=0,\ \sin(41\pi)=0\Rightarrow\R{\text{orthogonal}}</div><p class="ann" style="margin-top:4px">(a): half the spacing of the slides still works</p></div></div>
-   <div class="nstep f" style="margin-top:10px"><span class="n">3</span><div><div class="M" style="font-size:34px;margin:0">\Delta T_b=\tfrac14:\ \ \frac{\sin(\pi/2)}{4\pi\Delta}=\frac{T_b}{\pi}\approx0.32\ \text{ms}\neq0</div><p class="ann" style="margin-top:4px">(b): the first term alone is far from zero; the second is below 0.01 ms</p></div></div>
-   <p class="ann f" style="margin-top:12px;color:#C8102E"><span class="m">2f_0T_b</span> is whole, so both terms vanish exactly when <span class="m">\Delta T_b=\tfrac12,1,3/2,\dots</span>: the smallest spacing is <span class="m">1/(2T_b)</span>, the one M-FSK uses.</p>
-  </div>
- </div>
- <aside>Extra example, added. Second term at 250 Hz: sin(40.5 pi)/(4 pi 20250) = 3.9e-6 s.</aside>
-</section>
 
-<section class="slide tint" data-p="">
- <div class="hd" data-s="Binary Modulation" data-t="BFSK against BPSK" data-st="Extra example"></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx">Two links run at <span class="m">E_b/N_0=10</span> dB, one with BPSK and one with coherent BFSK.</p>
-   <p class="q on"><b>(a)</b> Find the error probability of each.</p>
-   <p class="q on"><b>(b)</b> What <span class="m">E_b/N_0</span> does BFSK need for the <span class="m">10^{-6}</span> that BPSK reaches at 10.5 dB?</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><p>SOLUTION</p></div>
-   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:38px;margin:0">\text{BPSK: } Q(\sqrt{2\cdot10})=Q(4.47)\approx3.9\times10^{-6}</div><p class="ann" style="margin-top:4px">10 dB is a ratio of 10</p></div></div>
-   <div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><div class="M" style="font-size:38px;margin:0">\text{BFSK: } Q(\sqrt{10})=Q(3.16)\approx\R{7.8\times10^{-4}}</div><p class="ann" style="margin-top:4px">about 200 times more errors at the same bit energy</p></div></div>
-   <div class="nstep f" style="margin-top:18px"><span class="n">3</span><div><div class="M" style="font-size:38px;margin:0">\begin{aligned}&\tfrac{E_b}{N_0}\Big|_{\text{BFSK}}=2\,\tfrac{E_b}{N_0}\Big|_{\text{BPSK}}\\&\to\ 10.5+3=\R{13.5\ \text{dB}}\end{aligned}</div><p class="ann" style="margin-top:4px">equal <span class="m">Q</span> arguments; a factor 2 is <span class="m">10\log_{10}2\approx3</span> dB</p></div></div>
-  </div>
- </div>
- <aside>Extra example, added. Q(3.162) = 7.83e-4.</aside>
-</section>

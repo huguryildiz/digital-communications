@@ -56,46 +56,6 @@
  <aside>Simulated with a pointer just wide enough for the current codebook plus one innovation bit; random seed 1.</aside>
 </section>
 
-<section class="slide tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 10 &nbsp;|&nbsp; An Introduction to Information Theory</p><p class="eb">The Lempel–Ziv Algorithm</p></div><h2>Encoding a new sequence</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx" style="margin-top:8px">Encode <b>0011001010011</b> with the same rules: codebook starts with 0 (position 1) and 1 (position 2); 3-bit pointers.</p>
-   <p class="q on"><b>(a)</b> Parse the input into phrases.</p><p class="q on"><b>(b)</b> Write the coded blocks.</p><p class="q on"><b>(c)</b> Count the bits.</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><p class="Mt" style="font-size:38px;margin:0;text-align:left;line-height:1.5;white-space:nowrap;"><span class="m">00\,|\,11\,|\,001\,|\,01\,|\,0011</span></p><p class="ann" style="margin-top:4px">new phrases at positions 3, 4, 5, 6, 7</p></div></div>
-<div class="nstep f" style="margin-top:16px"><span class="n">2</span><div><p class="Mt" style="font-size:38px;margin:0;text-align:left;line-height:1.5;white-space:nowrap;"><span class="m">00=(1,0),\ 11=(2,1),\ 001=(3,1)</span></p><p class="ann" style="margin-top:4px">pairs (root position, new bit itself), as in the coded block</p></div></div>
-<div class="nstep f" style="margin-top:16px"><span class="n">3</span><div><p class="Mt" style="font-size:38px;margin:0;text-align:left;line-height:1.5;white-space:nowrap;"><span class="m">01=(1,1),\ 0011=(5,1)</span></p><p class="ann" style="margin-top:4px">root of 0011 is 001 at position 5</p></div></div>
-<div class="nstep f" style="margin-top:16px"><span class="n">4</span><div><p class="Mt" style="font-size:38px;margin:0;text-align:left;line-height:1.5;white-space:nowrap;"><span class="m">0010\ 0101\ 0111\ 0011\ 1011</span></p><p class="ann" style="margin-top:4px">pointer in 3 bits, then the bit</p></div></div>
-<div class="nstep f" style="margin-top:16px"><span class="n">5</span><div><p class="Mt" style="font-size:38px;margin:0;text-align:left;line-height:1.5;white-space:nowrap;"><span class="m">13\to20\ \text{bits}</span></p><p class="ann" style="margin-top:4px">again longer: the input is short</p></div></div>
-  </div>
- </div>
- <aside></aside>
-</section>
-
-<section class="slide tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 10 &nbsp;|&nbsp; An Introduction to Information Theory</p><p class="eb">The Lempel–Ziv Algorithm</p></div><h2>Decoding Lempel–Ziv blocks</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx" style="margin-top:8px">Blocks <b>0011 0100 1001</b> arrive (3-bit pointer, then the new bit). The codebook starts with 0 and 1.</p>
-   <p class="q on"><b>(a)</b> Decode the blocks.</p><p class="q on"><b>(b)</b> Check by encoding the result again.</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><p class="Mt" style="font-size:36px;margin:0;text-align:left;line-height:1.5;white-space:nowrap;"><span class="m">0011:\ 001\to\text{“0”},\ +1\Rightarrow01\ (\text{pos. }3)</span></p><p class="ann" style="margin-top:4px">pointer 1, new bit 1</p></div></div>
-<div class="nstep f" style="margin-top:16px"><span class="n">2</span><div><p class="Mt" style="font-size:36px;margin:0;text-align:left;line-height:1.5;white-space:nowrap;"><span class="m">0100:\ 010\to\text{“1”},\ +0\Rightarrow10\ (\text{pos. }4)</span></p><p class="ann" style="margin-top:4px">pointer 2, new bit 0</p></div></div>
-<div class="nstep f" style="margin-top:16px"><span class="n">3</span><div><p class="Mt" style="font-size:36px;margin:0;text-align:left;line-height:1.5;white-space:nowrap;"><span class="m">1001:\ 100\to\text{“10”},\ +1\Rightarrow101\ (\text{pos. }5)</span></p><p class="ann" style="margin-top:4px">pointer 4 refers to the phrase just decoded</p></div></div>
-<div class="nstep f" style="margin-top:16px"><span class="n">4</span><div><p class="Mt" style="font-size:36px;margin:0;text-align:left;line-height:1.5;white-space:nowrap;"><span class="m">\text{output: }\R{0110101}</span></p><p class="ann" style="margin-top:4px">join the phrases</p></div></div>
-<div class="nstep f" style="margin-top:16px"><span class="n">5</span><div><div class="M" style="font-size:36px;margin:0;">01\,|\,10\,|\,101\ \checkmark</div><p class="ann" style="margin-top:4px">parsing 0110101 again gives the same phrases and blocks</p></div></div>
-  </div>
- </div>
- <aside></aside>
-</section>
-
 <section class="slide dark" data-p="">
  <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 10 &nbsp;|&nbsp; An Introduction to Information Theory</p><p class="eb">The Lempel–Ziv Algorithm</p></div><h2>Summary</h2><p class="st">The Lempel–Ziv algorithm</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
@@ -159,44 +119,6 @@
    <div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:40px;margin:0;">\mathbf P=\begin{bmatrix}1-p&amp;p\\p&amp;1-p\end{bmatrix}</div><p class="ann" style="margin-top:4px">rows: inputs 0 and 1; columns: outputs 0 and 1</p></div></div>
 <div class="nstep f" style="margin-top:26px"><span class="n">2</span><div><div class="M" style="font-size:40px;margin:0;">p(y_0)=(1-p)\tfrac12+p\tfrac12=\R{\tfrac12}</div><p class="ann" style="margin-top:4px">total probability</p></div></div>
 <div class="nstep f" style="margin-top:26px"><span class="n">3</span><div><div class="M" style="font-size:40px;margin:0;">p(y_1)=p\tfrac12+(1-p)\tfrac12=\R{\tfrac12}</div><p class="ann" style="margin-top:4px">total probability; check: the two add to 1</p></div></div>
-  </div>
- </div>
- <aside></aside>
-</section>
-
-<section class="slide tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 10 &nbsp;|&nbsp; An Introduction to Information Theory</p><p class="eb">Discrete Memoryless Channels</p></div><h2>A binary symmetric channel with unequal inputs</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx" style="margin-top:8px">A BSC has <span class="m">p=0.1</span>. The transmitter sends 0 with probability <span class="m">q=0.8</span>.</p>
-   <p class="q on"><b>(a)</b> Find <span class="m">p(y_0)</span> and <span class="m">p(y_1)</span>.</p><p class="q on"><b>(b)</b> Given <span class="m">Y=0</span>, how likely was <span class="m">X=0</span>?</p><p class="q on"><b>(c)</b> Given <span class="m">Y=1</span>, how likely was <span class="m">X=0</span>?</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><p class="Mt" style="font-size:40px;margin:0;text-align:left;line-height:1.5;white-space:nowrap;"><span class="m">p(y_0)=0.9(0.8)+0.1(0.2)=0.74</span></p><p class="ann" style="margin-top:4px">total probability</p></div></div>
-<div class="nstep f" style="margin-top:22px"><span class="n">2</span><div><p class="Mt" style="font-size:40px;margin:0;text-align:left;line-height:1.5;white-space:nowrap;"><span class="m">p(y_1)=1-0.74=0.26</span></p><p class="ann" style="margin-top:4px">complement</p></div></div>
-<div class="nstep f" style="margin-top:22px"><span class="n">3</span><div><div class="M" style="font-size:40px;margin:0;">P(x_0|y_0)=\tfrac{0.9(0.8)}{0.74}=\R{0.973}</div><p class="ann" style="margin-top:4px">Bayes’ rule</p></div></div>
-<div class="nstep f" style="margin-top:22px"><span class="n">4</span><div><div class="M" style="font-size:40px;margin:0;">P(x_0|y_1)=\tfrac{0.1(0.8)}{0.26}=\R{0.308}</div><p class="ann" style="margin-top:4px">a received 1 still leaves a 31 % chance that 0 was sent</p></div></div>
-  </div>
- </div>
- <aside></aside>
-</section>
-
-<section class="slide tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 10 &nbsp;|&nbsp; An Introduction to Information Theory</p><p class="eb">Discrete Memoryless Channels</p></div><h2>The binary erasure channel</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx" style="margin-top:8px">A bit either arrives correctly or is lost and marked as an erasure <span class="m">e</span>, with probability <span class="m">\varepsilon=0.2</span>. Inputs are equally likely.</p><p class="gx" style="margin-top:8px"><svg width="480" height="270" viewBox="0 0 480 270" style="flex:none;display:block;" aria-label="Binary erasure channel: a bit arrives intact with probability 1-epsilon or as an erasure e with probability epsilon"><line x1="120.0" y1="50.0" x2="332.0" y2="50.0" stroke="#23264A" stroke-width="2.5"/><polygon points="348.0,50.0 332.0,58.0 332.0,42.0" fill="#23264A"/><text x="240.0" y="36.0" font-size="28" fill="#1F5FBF" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-weight="400" >1 − <tspan font-style="italic">ε</tspan></text><line x1="120.0" y1="220.0" x2="332.0" y2="220.0" stroke="#23264A" stroke-width="2.5"/><polygon points="348.0,220.0 332.0,228.0 332.0,212.0" fill="#23264A"/><text x="240.0" y="254.0" font-size="28" fill="#1F5FBF" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-weight="400" >1 − <tspan font-style="italic">ε</tspan></text><line x1="120.0" y1="50.0" x2="333.0" y2="129.4" stroke="#23264A" stroke-width="2.5"/><polygon points="348.0,135.0 330.2,136.9 335.8,121.9" fill="#23264A"/><text x="240.0" y="84.5" font-size="28" fill="#1F5FBF" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-weight="400" ><tspan font-style="italic">ε</tspan></text><line x1="120.0" y1="220.0" x2="333.0" y2="140.6" stroke="#23264A" stroke-width="2.5"/><polygon points="348.0,135.0 335.8,148.1 330.2,133.1" fill="#23264A"/><text x="240.0" y="211.5" font-size="28" fill="#1F5FBF" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-weight="400" ><tspan font-style="italic">ε</tspan></text><circle cx="120" cy="50.0" r="8" fill="#23264A"/><text x="100.0" y="60.0" font-size="30" fill="#23264A" text-anchor="end" font-family="Source Sans 3, sans-serif" font-weight="400" ><tspan font-style="italic">x</tspan><tspan dy="7" font-size="20">0</tspan><tspan dy="-7"> </tspan> = 0</text><circle cx="120" cy="220.0" r="8" fill="#23264A"/><text x="100.0" y="230.0" font-size="30" fill="#23264A" text-anchor="end" font-family="Source Sans 3, sans-serif" font-weight="400" ><tspan font-style="italic">x</tspan><tspan dy="7" font-size="20">1</tspan><tspan dy="-7"> </tspan> = 1</text><circle cx="360" cy="50.0" r="8" fill="#23264A"/><text x="380.0" y="60.0" font-size="30" fill="#23264A" text-anchor="start" font-family="Source Sans 3, sans-serif" font-weight="400" ><tspan font-style="italic">y</tspan> = 0</text><circle cx="360" cy="135.0" r="8" fill="#23264A"/><text x="380.0" y="145.0" font-size="30" fill="#23264A" text-anchor="start" font-family="Source Sans 3, sans-serif" font-weight="400" ><tspan font-style="italic">y</tspan> = <tspan font-style="italic">e</tspan></text><circle cx="360" cy="220.0" r="8" fill="#23264A"/><text x="380.0" y="230.0" font-size="30" fill="#23264A" text-anchor="start" font-family="Source Sans 3, sans-serif" font-weight="400" ><tspan font-style="italic">y</tspan> = 1</text></svg></p>
-   <p class="q on"><b>(a)</b> Write the channel matrix.</p><p class="q on"><b>(b)</b> Find the output distribution.</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:40px;margin:0;">\mathbf P=\begin{bmatrix}0.8&amp;0.2&amp;0\\0&amp;0.2&amp;0.8\end{bmatrix}</div><p class="ann" style="margin-top:4px">columns: outputs 0, <span class="m">e</span>, 1; each row adds to 1</p></div></div>
-<div class="nstep f" style="margin-top:22px"><span class="n">2</span><div><p class="Mt" style="font-size:40px;margin:0;text-align:left;line-height:1.5;white-space:nowrap;"><span class="m">P(Y=0)=0.8(0.5)=0.4</span></p><p class="ann" style="margin-top:4px">only input 0 can give output 0</p></div></div>
-<div class="nstep f" style="margin-top:22px"><span class="n">3</span><div><p class="Mt" style="font-size:40px;margin:0;text-align:left;line-height:1.5;white-space:nowrap;"><span class="m">P(Y=e)=0.2(0.5)+0.2(0.5)=0.2</span></p><p class="ann" style="margin-top:4px">either input can be erased</p></div></div>
-<div class="nstep f" style="margin-top:22px"><span class="n">4</span><div><div class="M" style="font-size:40px;margin:0;">P(Y=1)=0.4;\quad 0.4+0.2+0.4=1\ \checkmark</div><p class="ann" style="margin-top:4px">check</p></div></div>
   </div>
  </div>
  <aside></aside>
@@ -286,66 +208,6 @@
  <aside>The circles are areas that add: each identity of this section can be read off the picture.</aside>
 </section>
 
-<section class="slide tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 10 &nbsp;|&nbsp; An Introduction to Information Theory</p><p class="eb">Mutual Information</p></div><h2>Mutual information of a binary symmetric channel</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx" style="margin-top:8px">A BSC with <span class="m">p=0.1</span> has equally likely inputs.</p>
-   <p class="q on"><b>(a)</b> Find <span class="m">H(X)</span> and <span class="m">H(X|Y)</span>.</p><p class="q on"><b>(b)</b> Find <span class="m">I(X;Y)</span>.</p><p class="q on"><b>(c)</b> Check with <span class="m">H(Y)-H(Y|X)</span>.</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><p class="Mt" style="font-size:36px;margin:0;text-align:left;line-height:1.5;white-space:nowrap;"><span class="m">H(X)=1\ \text{bit}</span></p><p class="ann" style="margin-top:4px">equally likely inputs</p></div></div>
-<div class="nstep f" style="margin-top:12px"><span class="n">2</span><div><div class="M" style="font-size:36px;margin:0;">p(x_0|y_0)=\tfrac{0.9(0.5)}{0.5}=0.9</div><p class="ann" style="margin-top:4px">Bayes’ rule; likewise <span class="m">p(x_1|y_1)=0.9</span> by symmetry</p></div></div>
-<div class="nstep f" style="margin-top:12px"><span class="n">3</span><div><p class="Mt" style="font-size:36px;margin:0;text-align:left;line-height:1.5;white-space:nowrap;"><span class="m">H(X|Y)=H(0.1)=0.469</span></p><p class="ann" style="margin-top:4px">each output leaves posteriors 0.9 and 0.1</p></div></div>
-<div class="nstep f" style="margin-top:12px"><span class="n">4</span><div><p class="Mt" style="font-size:36px;margin:0;text-align:left;line-height:1.5;white-space:nowrap;"><span class="m">I(X;Y)=1-0.469=\R{0.531\ \text{bits}}</span></p><p class="ann" style="margin-top:4px">definition</p></div></div>
-<div class="nstep f" style="margin-top:12px"><span class="n">5</span><div><div class="M" style="font-size:36px;margin:0;">H(Y)-H(Y|X)=1-H(0.1)=0.531\ \checkmark</div><p class="ann" style="margin-top:4px"><span class="m">p(y_0)=1/2</span>; each row of <span class="m">\mathbf P</span> has entropy <span class="m">H(0.1)</span></p></div></div>
-  </div>
- </div>
- <aside></aside>
-</section>
-
-<section class="slide tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 10 &nbsp;|&nbsp; An Introduction to Information Theory</p><p class="eb">Mutual Information</p></div><h2>All the entropies of one channel</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx" style="margin-top:8px">A BSC with <span class="m">p=0.1</span> is driven with <span class="m">q=P(X=0)=0.8</span>. Give every answer in bits.</p>
-   <p class="q on"><b>(a)</b> Find <span class="m">H(X)</span>, <span class="m">H(Y)</span> and <span class="m">H(Y|X)</span>.</p><p class="q on"><b>(b)</b> Find <span class="m">I(X;Y)</span>, <span class="m">H(X|Y)</span>, <span class="m">H(X,Y)</span>.</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><p class="Mt" style="font-size:34px;margin:0;text-align:left;line-height:1.5;white-space:nowrap;"><span class="m">H(X)=H(0.8)=0.722</span></p><p class="ann" style="margin-top:4px">binary entropy of the input</p></div></div>
-<div class="nstep f" style="margin-top:6px"><span class="n">2</span><div><p class="Mt" style="font-size:34px;margin:0;text-align:left;line-height:1.5;white-space:nowrap;"><span class="m">H(Y)=H(0.74)=0.827</span></p><p class="ann" style="margin-top:4px"><span class="m">p(y_0)=0.74</span> from section 10</p></div></div>
-<div class="nstep f" style="margin-top:6px"><span class="n">3</span><div><p class="Mt" style="font-size:34px;margin:0;text-align:left;line-height:1.5;white-space:nowrap;"><span class="m">H(Y|X)=0.8H(0.1)+0.2H(0.1)=0.469</span></p><p class="ann" style="margin-top:4px">each input sees the same flip probability</p></div></div>
-<div class="nstep f" style="margin-top:6px"><span class="n">4</span><div><p class="Mt" style="font-size:34px;margin:0;text-align:left;line-height:1.5;white-space:nowrap;"><span class="m">I(X;Y)=0.827-0.469=\R{0.358}</span></p><p class="ann" style="margin-top:4px"><span class="m">H(Y)-H(Y|X)</span></p></div></div>
-<div class="nstep f" style="margin-top:6px"><span class="n">5</span><div><p class="Mt" style="font-size:34px;margin:0;text-align:left;line-height:1.5;white-space:nowrap;"><span class="m">H(X|Y)=0.722-0.358=\R{0.364}</span></p><p class="ann" style="margin-top:4px"><span class="m">H(X)-I(X;Y)</span></p></div></div>
-<div class="nstep f" style="margin-top:6px"><span class="n">6</span><div><p class="Mt" style="font-size:34px;margin:0;text-align:left;line-height:1.5;white-space:nowrap;"><span class="m">H(X,Y)=0.722+0.469=\R{1.191}</span></p><p class="ann" style="margin-top:4px">chain rule <span class="m">H(X)+H(Y|X)</span></p></div></div>
-  </div>
- </div>
- <aside></aside>
-</section>
-
-<section class="slide tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 10 &nbsp;|&nbsp; An Introduction to Information Theory</p><p class="eb">Mutual Information</p></div><h2>Two limit cases</h2><p class="st">Extra example · limit cases</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx" style="margin-top:8px">Check the definitions on two extreme channels with input entropy <span class="m">H(X)</span>.</p>
-   <p class="q on"><b>(a)</b> A noiseless channel: <span class="m">Y=X</span>.</p><p class="q on"><b>(b)</b> A useless channel: <span class="m">Y</span> independent of <span class="m">X</span> (a BSC with <span class="m">p=0.5</span>).</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><p class="Mt" style="font-size:40px;margin:0;text-align:left;line-height:1.5;white-space:nowrap;"><span class="m">Y=X\Rightarrow H(X|Y)=0</span></p><p class="ann" style="margin-top:4px">seeing <span class="m">Y</span> fixes <span class="m">X</span>: no uncertainty remains</p></div></div>
-<div class="nstep f" style="margin-top:22px"><span class="n">2</span><div><p class="Mt" style="font-size:40px;margin:0;text-align:left;line-height:1.5;white-space:nowrap;"><span class="m">I(X;Y)=H(X)-0=\R{H(X)}</span></p><p class="ann" style="margin-top:4px">all the input information gets through</p></div></div>
-<div class="nstep f" style="margin-top:22px"><span class="n">3</span><div><p class="Mt" style="font-size:40px;margin:0;text-align:left;line-height:1.5;white-space:nowrap;"><span class="m">p(x_j|y_k)=p(x_j)\Rightarrow H(X|Y)=H(X)</span></p><p class="ann" style="margin-top:4px">independence: the output says nothing about the input</p></div></div>
-<div class="nstep f" style="margin-top:22px"><span class="n">4</span><div><p class="Mt" style="font-size:40px;margin:0;text-align:left;line-height:1.5;white-space:nowrap;"><span class="m">I(X;Y)=\R{0}</span></p><p class="ann" style="margin-top:4px">the equality case of non-negativity</p></div></div>
-  </div>
- </div>
- <aside></aside>
-</section>
-
 <section class="slide dark" data-p="">
  <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 10 &nbsp;|&nbsp; An Introduction to Information Theory</p><p class="eb">Mutual Information</p></div><h2>Summary</h2><p class="st">Mutual information</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
@@ -363,7 +225,7 @@
    <svg width="180" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 48px"><rect width="180" height="8" fill="#C8102E"/></svg>
    <p class="op-n">Section 12</p>
    <p class="op-t" style="margin-top:20px">Channel Capacity</p>
-   <div class="gvs" style="margin-top:44px"><span class="gv">Maximum mutual information</span><span class="gv">Binary symmetric channel</span><span class="gv">Z-channel</span><span class="gv">Erasure channel</span></div>
+   <div class="gvs" style="margin-top:44px"><span class="gv">Maximum mutual information</span><span class="gv">Binary symmetric channel</span><span class="gv">Z-channel</span></div>
   </div>
   <p class="bignum">12</p>
  </div>
@@ -501,48 +363,10 @@
  <aside></aside>
 </section>
 
-<section class="slide tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 10 &nbsp;|&nbsp; An Introduction to Information Theory</p><p class="eb">Channel Capacity</p></div><h2>Capacity of the binary erasure channel</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx" style="margin-top:8px">A bit is erased with probability <span class="m">\varepsilon</span> and otherwise arrives correctly. Let <span class="m">q=P(X=0)</span>.</p>
-   <p class="q on"><b>(a)</b> Find <span class="m">H(X|Y)</span>.</p><p class="q on"><b>(b)</b> Find the capacity.</p><p class="q on"><b>(c)</b> Evaluate for <span class="m">\varepsilon=0.2</span>.</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><p class="Mt" style="font-size:36px;margin:0;text-align:left;line-height:1.5;white-space:nowrap;"><span class="m">y\in\{0,1\}\Rightarrow H(X|Y=y)=0</span></p><p class="ann" style="margin-top:4px">an unerased output (probability <span class="m">1-\varepsilon&gt;0</span>) gives the input exactly</p></div></div>
-<div class="nstep f" style="margin-top:20px"><span class="n">2</span><div><div class="M" style="font-size:36px;margin:0;">y=e\Rightarrow p(x_0|e)=\tfrac{\varepsilon q}{\varepsilon}=q,\ \ H(X|Y=e)=H(X)</div><p class="ann" style="margin-top:4px">for <span class="m">\varepsilon&gt;0</span>, Bayes’ rule: an erasure tells nothing new</p></div></div>
-<div class="nstep f" style="margin-top:20px"><span class="n">3</span><div><p class="Mt" style="font-size:36px;margin:0;text-align:left;line-height:1.5;white-space:nowrap;"><span class="m">H(X|Y)=\varepsilon H(X)\Rightarrow I=(1-\varepsilon)H(X)</span></p><p class="ann" style="margin-top:4px">weight by <span class="m">P(Y=e)=\varepsilon</span></p></div></div>
-<div class="nstep f" style="margin-top:20px"><span class="n">4</span><div><div class="M" style="font-size:36px;margin:0;">C=1-\varepsilon\ \text{at}\ q=\tfrac12;\quad \varepsilon=0.2:\ \R{C=0.8}\ \text{bits/use}</div><p class="ann" style="margin-top:4px"><span class="m">H(X)\le1</span> with equality at <span class="m">q=1/2</span>; at <span class="m">\varepsilon=0</span>, <span class="m">C=1</span>, and at <span class="m">\varepsilon=1</span>, <span class="m">C=0</span> for every <span class="m">q</span></p></div></div>
-  </div>
- </div>
- <aside></aside>
-</section>
-
-<section class="slide tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 10 &nbsp;|&nbsp; An Introduction to Information Theory</p><p class="eb">Channel Capacity</p></div><h2>Capacity numbers for the BSC</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx" style="margin-top:8px">Use <span class="m">C=1-H(p)</span>.</p>
-   <p class="q on"><b>(a)</b> Find <span class="m">C</span> for <span class="m">p=0.1</span> and <span class="m">p=0.9</span>.</p><p class="q on"><b>(b)</b> Find <span class="m">C</span> for <span class="m">p=0.01</span>.</p><p class="q on"><b>(c)</b> Check the limit <span class="m">p\to0</span>.</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><p class="Mt" style="font-size:38px;margin:0;text-align:left;line-height:1.5;white-space:nowrap;"><span class="m">H(0.1)=H(0.9)=0.469\Rightarrow C=\R{0.531}</span></p><p class="ann" style="margin-top:4px"><span class="m">H(p)=H(1-p)</span>: both channels have the same capacity</p></div></div>
-<div class="nstep f" style="margin-top:22px"><span class="n">2</span><div><p class="Mt" style="font-size:38px;margin:0;text-align:left;line-height:1.5;white-space:nowrap;"><span class="m">H(0.01)=0.0664+0.0144=0.0808</span></p><p class="ann" style="margin-top:4px"><span class="m">-0.01\log_2 0.01-0.99\log_2 0.99</span></p></div></div>
-<div class="nstep f" style="margin-top:22px"><span class="n">3</span><div><p class="Mt" style="font-size:38px;margin:0;text-align:left;line-height:1.5;white-space:nowrap;"><span class="m">C=1-0.0808=\R{0.919}</span></p><p class="ann" style="margin-top:4px">a 1 % error rate costs about 8 % of the capacity</p></div></div>
-<div class="nstep f" style="margin-top:22px"><span class="n">4</span><div><p class="Mt" style="font-size:38px;margin:0;text-align:left;line-height:1.5;white-space:nowrap;"><span class="m">p\to0:\ H(p)\to0,\ C\to1</span></p><p class="ann" style="margin-top:4px">a noiseless binary channel carries one bit per use</p></div></div>
-  </div>
- </div>
- <aside></aside>
-</section>
-
 <section class="slide dark" data-p="">
  <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 10 &nbsp;|&nbsp; An Introduction to Information Theory</p><p class="eb">Channel Capacity</p></div><h2>Summary</h2><p class="st">Channel capacity</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px"><div class="card" style=""><h3>Definition</h3><p class="Mt" style="font-size:38px;margin:0;text-align:left;line-height:1.5;white-space:nowrap;"><span class="m">C=\max_{p(x)}I(X;Y)</span></p></div><div class="card" style=""><h3>BSC</h3><div class="M" style="font-size:38px;margin:0;">C=1-H(p),\ q=\tfrac12</div></div><div class="card" style=""><h3>Z-channel, <span class="m">1\to0</span> w.p. 0.5</h3><p class="Mt" style="font-size:38px;margin:0;text-align:left;line-height:1.5;white-space:nowrap;"><span class="m">C=0.3219\ \text{at}\ P(X=0)=0.6</span></p></div><div class="card" style=""><h3>Erasure channel</h3><p class="Mt" style="font-size:38px;margin:0;text-align:left;line-height:1.5;white-space:nowrap;"><span class="m">C=1-\varepsilon</span></p></div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px"><div class="card" style=""><h3>Definition</h3><p class="Mt" style="font-size:38px;margin:0;text-align:left;line-height:1.5;white-space:nowrap;"><span class="m">C=\max_{p(x)}I(X;Y)</span></p></div><div class="card" style=""><h3>BSC</h3><div class="M" style="font-size:38px;margin:0;">C=1-H(p),\ q=\tfrac12</div></div><div class="card" style=""><h3>Z-channel, <span class="m">1\to0</span> w.p. 0.5</h3><p class="Mt" style="font-size:38px;margin:0;text-align:left;line-height:1.5;white-space:nowrap;"><span class="m">C=0.3219\ \text{at}\ P(X=0)=0.6</span></p></div></div>
   <div style="margin-top:30px"><div class="tbox"><div class="tab"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Warning icon"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><p>Common error</p></div><div class="tbody"><p style="font-size:32px">capacity is a maximum over the <b>input distribution</b> for a fixed channel; do not maximise over the channel parameter <span class="m">p</span>.</p></div></div></div>
  </div>
  <aside></aside>
@@ -627,63 +451,6 @@
  <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 10 &nbsp;|&nbsp; An Introduction to Information Theory</p><p class="eb">Shannon’s Capacity Law</p></div><h2>Two ways to approach capacity</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:36px"><div class="card f" style=""><h3>Bandwidth-limited (<span class="m">\rho&gt;1</span>)</h3><p class="lead" style="font-size:34px;">Bandwidth is scarce. Raise <span class="m">E_b/N_0</span> and use large <span class="m">M</span>-QAM or <span class="m">M</span>-PSK: more bits per hertz.</p></div><div class="card f" style=""><h3>Power-limited (<span class="m">\rho&lt;1</span>)</h3><p class="lead" style="font-size:34px;">Power is scarce. Spend bandwidth: <span class="m">M</span>-FSK or strong coding, at low <span class="m">E_b/N_0</span>.</p></div></div><p class="lead f" style="font-size:36px;margin-top:30px">Moving along the capacity curve trades one resource for the other: more SNR and less bandwidth, or more bandwidth and less SNR.</p><div style="margin-top:28px"><div class="tbox green f"><div class="tab"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Light bulb icon"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><p>Distance to the bound</p></div><div class="tbody"><p style="font-size:34px">The horizontal gap between a marker and the curve, at the same <span class="m">\rho</span>, is the gap to the Shannon bound. A given code saves its <b>coding gain</b>: uncoded minus coded <span class="m">E_b/N_0</span> at the same error probability and the same net <span class="m">\rho</span>.</p></div></div></div>
- </div>
- <aside></aside>
-</section>
-
-<section class="slide tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 10 &nbsp;|&nbsp; An Introduction to Information Theory</p><p class="eb">Shannon’s Capacity Law</p></div><h2>Capacity of a telephone channel</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx" style="margin-top:8px">A telephone line passes <span class="m">B=3.1</span> kHz and has a signal-to-noise ratio of 30 dB.</p>
-   <p class="q on"><b>(a)</b> Convert the SNR.</p><p class="q on"><b>(b)</b> Find the capacity.</p><p class="q on"><b>(c)</b> Find the bandwidth efficiency.</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:40px;margin:0;">10^{30/10}=1000</div><p class="ann" style="margin-top:4px">dB to a ratio</p></div></div>
-<div class="nstep f" style="margin-top:22px"><span class="n">2</span><div><p class="Mt" style="font-size:40px;margin:0;text-align:left;line-height:1.5;white-space:nowrap;"><span class="m">C=3100\log_2(1+1000)</span></p><p class="ann" style="margin-top:4px">capacity law</p></div></div>
-<div class="nstep f" style="margin-top:22px"><span class="n">3</span><div><p class="Mt" style="font-size:40px;margin:0;text-align:left;line-height:1.5;white-space:nowrap;"><span class="m">=3100\times9.967=\R{30.9\ \text{kb/s}}</span></p><p class="ann" style="margin-top:4px"><span class="m">\log_2 1001=9.967</span></p></div></div>
-<div class="nstep f" style="margin-top:22px"><span class="n">4</span><div><p class="Mt" style="font-size:40px;margin:0;text-align:left;line-height:1.5;white-space:nowrap;"><span class="m">\rho=C/B=9.97\ \text{bits/s/Hz}</span></p><p class="ann" style="margin-top:4px">deep in the bandwidth-limited region</p></div></div>
-  </div>
- </div>
- <aside></aside>
-</section>
-
-<section class="slide tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 10 &nbsp;|&nbsp; An Introduction to Information Theory</p><p class="eb">Shannon’s Capacity Law</p></div><h2>How far is 16-QAM from capacity?</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx" style="margin-top:8px">Use <span class="m">E_b/N_0=(2^\rho-1)/\rho</span>.</p>
-   <p class="q on"><b>(a)</b> Find the minimum <span class="m">E_b/N_0</span> for <span class="m">\rho=1,2,4</span>.</p><p class="q on"><b>(b)</b> Uncoded 16-QAM needs 14.0 dB for symbol error probability <span class="m">10^{-5}</span>. Find the gap.</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:40px;margin:0;">\rho=1:\ \tfrac{1}{1}=1\to\R{0\ \text{dB}}</div><p class="ann" style="margin-top:4px">one bit per second per hertz</p></div></div>
-<div class="nstep f" style="margin-top:22px"><span class="n">2</span><div><div class="M" style="font-size:40px;margin:0;">\rho=2:\ \tfrac32=1.5\to\R{1.76\ \text{dB}}</div><p class="ann" style="margin-top:4px"><span class="m">10\log_{10}1.5=1.76\ \mathrm{dB}</span></p></div></div>
-<div class="nstep f" style="margin-top:22px"><span class="n">3</span><div><div class="M" style="font-size:40px;margin:0;">\rho=4:\ \tfrac{15}4=3.75\to\R{5.74\ \text{dB}}</div><p class="ann" style="margin-top:4px">16-QAM carries 4 bits per symbol; with bandwidth <span class="m">B=R_s</span>, <span class="m">\rho=4</span></p></div></div>
-<div class="nstep f" style="margin-top:22px"><span class="n">4</span><div><p class="Mt" style="font-size:40px;margin:0;text-align:left;line-height:1.5;white-space:nowrap;"><span class="m">14.0-5.74\approx\R{8.3\ \text{dB}}</span></p><p class="ann" style="margin-top:4px">distance to the Shannon bound: room for channel coding at the same <span class="m">\rho</span></p></div></div>
-  </div>
- </div>
- <aside></aside>
-</section>
-
-<section class="slide tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 10 &nbsp;|&nbsp; An Introduction to Information Theory</p><p class="eb">Shannon’s Capacity Law</p></div><h2>More bandwidth, limited gain</h2><p class="st">Extra example · limit case</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx" style="margin-top:8px">A link has <span class="m">P/N_0=10^4</span> Hz.</p>
-   <p class="q on"><b>(a)</b> Find <span class="m">C</span> for <span class="m">B=10</span> kHz.</p><p class="q on"><b>(b)</b> Find <span class="m">C_\infty</span>.</p><p class="q on"><b>(c)</b> Check the Shannon limit at <span class="m">C_\infty</span>.</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="M" style="font-size:40px;margin:0;">C=10^4\log_2\big(1+\tfrac{10^4}{10^4}\big)=\R{10\ \text{kb/s}}</div><p class="ann" style="margin-top:4px"><span class="m">\mathrm{SNR}=1</span> in this band</p></div></div>
-<div class="nstep f" style="margin-top:22px"><span class="n">2</span><div><div class="M" style="font-size:40px;margin:0;">C_\infty=10^4\log_2e=\R{14.4\ \text{kb/s}}</div><p class="ann" style="margin-top:4px">infinite bandwidth adds only 44 %</p></div></div>
-<div class="nstep f" style="margin-top:22px"><span class="n">3</span><div><div class="M" style="font-size:40px;margin:0;">\tfrac{E_b}{N_0}=\tfrac{P/N_0}{C_\infty}=\tfrac{10^4}{14427}=0.693</div><p class="ann" style="margin-top:4px"><span class="m">P=E_bC</span></p></div></div>
-<div class="nstep f" style="margin-top:22px"><span class="n">4</span><div><div class="M" style="font-size:40px;margin:0;">\approx\ln2,\ \text{i.e.}\ -1.59\ \text{dB}\ \checkmark</div><p class="ann" style="margin-top:4px">the Shannon limit</p></div></div>
-  </div>
  </div>
  <aside></aside>
 </section>

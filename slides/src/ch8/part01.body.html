@@ -62,43 +62,7 @@
  <aside>Slide 3, notes p.13. g(t) is the waveform of symbol 0 or 1; T is the bit duration. PSD: power spectral density, two-sided throughout the chapter.</aside>
 </section>
 
-<section class="slide tint" data-p="S2">
- <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Additive Gaussian Noise</p></div><h2>Sample SNR of the noisy waveforms</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx">A sample of polar NRZ is <span class="m">\pm A</span> with <span class="m">A=1\ \text{V}</span>. Gaussian noise of standard deviation <span class="m">\sigma</span> is added. The sample SNR is <span class="m">A^2/\sigma^2</span>.</p>
-   <p class="q on"><b>(a)</b> Find the sample SNR in dB for <span class="m">\sigma=0.1,\ 0.5,\ 1\ \text{V}</span>.</p>
-   <p class="q on"><b>(b)</b> Which waveform of the previous figure is hardest to read?</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:42px;margin:0">\text{SNR}_{\text{dB}}=10\log_{10}\frac{A^2}{\sigma^2}</div><p class="ann">volts squared over volts squared: no unit</p></div></div>
-   <div class="nstep f" style="margin-top:28px"><span class="n">2</span><div><div class="M" style="font-size:42px;margin:0">\begin{aligned}\sigma=0.1:&amp;\ \ 10\log_{10}100=\R{20\ \text{dB}}\\ \sigma=0.5:&amp;\ \ 10\log_{10}4=\R{6.0\ \text{dB}}\\ \sigma=1:&amp;\ \ 10\log_{10}1=\R{0\ \text{dB}}\end{aligned}</div></div></div>
-   <div class="nstep f" style="margin-top:28px"><span class="n">3</span><div><p class="lead" style="font-size:36px">(b) <span class="m">\sigma=1</span>: noise and pulse are equally strong.</p></div></div>
-  </div>
- </div>
- <aside>Extra example, added. Common error: dividing amplitudes instead of powers; SNR uses A squared over sigma squared.</aside>
-</section>
 
-<section class="slide tint" data-p="S3">
- <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Additive Gaussian Noise</p></div><h2>Noise power in a band</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx">White noise with two-sided PSD <span class="m">N_0/2=10^{-9}\ \text{W/Hz}</span> passes an ideal low-pass filter that keeps <span class="m">|f|\le B</span>, with <span class="m">B=1\ \text{MHz}</span>.</p>
-   <p class="q on"><b>(a)</b> Find the noise power at the filter output.</p>
-   <p class="q on"><b>(b)</b> What happens to it when <span class="m">B</span> doubles?</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:42px;margin:0">P=\int_{-\infty}^{\infty}S(f)\,df=\int_{-B}^{B}\frac{N_0}{2}\,df</div><p class="ann">power is the area under the PSD (earlier course)</p></div></div>
-   <div class="nstep f" style="margin-top:28px"><span class="n">2</span><div><div class="M" style="font-size:42px;margin:0">\begin{aligned}P&amp;=\frac{N_0}{2}\cdot 2B=N_0B\\&amp;=(2\times10^{-9})(10^{6})=\R{2\ \text{mW}}\end{aligned}</div><p class="ann">both the negative and the positive frequencies count</p></div></div>
-   <div class="nstep f" style="margin-top:28px"><span class="n">3</span><div><p class="lead" style="font-size:36px">(b) <span class="m">P=N_0B</span> grows with <span class="m">B</span>: it doubles to <span class="m">4\ \text{mW}</span>.</p></div></div>
-  </div>
- </div>
- <aside>Extra example, added. Common error: P = (N0/2)B, which forgets the negative frequencies of a two-sided PSD (a 3 dB error).</aside>
-</section>
 
 <section class="slide dark" data-p="S2–S3">
  <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Additive Gaussian Noise</p></div><h2>Summary</h2><p class="st">Additive white Gaussian noise</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
@@ -106,10 +70,7 @@
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px">
    <div class="card"><h3>Received signal</h3><p class="Mt" style="font-size:46px;margin:0;text-align:left;line-height:1.5;white-space:nowrap"><span class="m">x(t)=g(t)+w(t),\ \ 0\le t\le T</span></p></div>
    <div class="card"><h3>White noise</h3><p class="lead" style="font-size:36px">zero mean, Gaussian, two-sided PSD <span class="m">N_0/2</span></p></div>
-   <div class="card"><h3>Noise power in a band</h3><div class="M" style="font-size:46px;margin:0">P=\int_{-B}^{B}\tfrac{N_0}{2}\,df=N_0B</div></div>
-   <div class="card"><h3>Sample SNR</h3><p class="Mt" style="font-size:46px;margin:0;text-align:left;line-height:1.5;white-space:nowrap"><span class="m">A^2/\sigma^2,\ \text{in dB: }10\log_{10}(\cdot)</span></p></div>
   </div>
-  <p class="note" style="margin-top:34px;font-size:32px"><b>Common error:</b> mixing the two-sided PSD <span class="m">N_0/2</span> with the one-sided <span class="m">N_0</span>. Both give <span class="m">N_0B</span> in a band <span class="m">B</span>; pick one and integrate over its frequencies.</p>
  </div>
  <aside>Summary of the noise model.</aside>
 </section>
@@ -223,7 +184,7 @@
  <aside>Slide 7, notes p.14. The inequality always holds; the condition is the condition for equality. Proof on the next two slides.</aside>
 </section>
 
-<section class="slide" data-p="S7">
+<section class="slide" data-p="added; result on S7">
  <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">The Matched Filter</p></div><h2>Proof of the Schwarz inequality (1/2)</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
   <p class="lead" style="font-size:38px">Short names: <span class="m">a=\int|\phi_1|^2dx</span>, <span class="m">b=\int|\phi_2|^2dx&gt;0</span>, <span class="m">c=\int\phi_1\phi_2\,dx</span>. Take any complex number <span class="m">\lambda</span>.</p>
@@ -234,7 +195,7 @@
  <aside>Added derivation: both sources state the inequality without proof.</aside>
 </section>
 
-<section class="slide" data-p="S7">
+<section class="slide" data-p="added; result on S7">
  <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">The Matched Filter</p></div><h2>Proof of the Schwarz inequality (2/2)</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
   <p class="lead" style="font-size:38px">Step 3 holds for every <span class="m">\lambda</span>. Choose the one that makes it tightest: <span class="m">\lambda=c/b</span>.</p>

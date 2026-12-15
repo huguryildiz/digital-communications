@@ -31,7 +31,7 @@ The 8-PSK exercise and the binary examples keep the index $0$ where the slides s
 
 ## Slides
 
-Kinds: C cover, T contents, O section opener, D teaching or derivation, E source example, X extra example, S summary. The list matches the built deck.
+Kinds: C cover, T contents, O section opener, D teaching or derivation, E source example, S summary. The list matches the built deck.
 
 1. C · cover
 2. T · What this chapter covers
@@ -40,119 +40,99 @@ Kinds: C cover, T contents, O section opener, D teaching or derivation, E source
 5. D · Two matched filters
 6. D · Baseband and bandpass signals
 7. D · Quadrature and complex-envelope forms
-8. X · One bandpass signal in three forms
-9. X · The quadrant of the phase
-10. S · Summary
-11. O · 2 Vectors and Orthonormal Bases
-12. D · Vectors in an N-dimensional space
-13. D · Orthonormal basis vectors
-14. D · Orthonormal functions
-15. D · Projection of a signal onto the basis
-16. D · Key property: inner products carry over
-17. D · Energy is the squared length
-18. D · Basis functions for a signal set
-19. D · Synthesizer and analyzer
-20. E · Example 1 · four rectangular waveforms
-21. E · Example 1 · basis by inspection
-22. X · Inner product and energy two ways
-23. X · A signal outside the span
-24. S · Summary
-25. O · 3 Constellation, Energy and Distance
-26. D · Constellation diagram
-27. D · Energy and squared Euclidean distance
-28. E · Example 2 · four carrier waveforms
-29. E · Example 2 · the basis is orthogonal
-30. E · Example 2 · unit energy and constellation
-31. D · Same geometry, different waveforms
-32. X · Distances in QPSK
-33. X · Average energy of an unequal-energy set
-34. S · Summary
-35. O · 4 Gram–Schmidt Procedure
-36. D · Aim and idea
-37. D · Steps 1 and 2
-38. D · Why the residual is orthogonal
-39. D · Step k and the stopping rule
-40. E · Example 3 · three rectangular pulses
-41. E · Example 3 · steps 1 and 2
-42. E · Example 3 · step 3 and constellation
-43. E · Home exercise · eight carrier phases
-44. E · 8-PSK · step 1
-45. E · 8-PSK · step 2
-46. E · 8-PSK · step 3 and constellation
-47. D · The basis is not unique
-48. X · Example 3 in reverse order
-49. X · Example 3 in reverse order
-50. X · A pulse and a ramp
+8. S · Summary
+9. O · 2 Vectors and Orthonormal Bases
+10. D · Vectors in an N-dimensional space
+11. D · Orthonormal basis vectors
+12. D · Orthonormal functions
+13. D · Projection of a signal onto the basis
+14. D · Key property: inner products carry over
+15. D · Energy is the squared length
+16. D · Basis functions for a signal set
+17. D · Synthesizer and analyzer
+18. E · Example 1 · four rectangular waveforms
+19. E · Example 1 · basis by inspection
+20. S · Summary
+21. O · 3 Constellation, Energy and Distance
+22. D · Constellation diagram
+23. D · Energy and squared Euclidean distance
+24. E · Example 2 · four carrier waveforms
+25. E · Example 2 · the basis is orthogonal
+26. E · Example 2 · unit energy and constellation
+27. D · Same geometry, different waveforms
+28. S · Summary
+29. O · 4 Gram–Schmidt Procedure
+30. D · Aim and idea
+31. D · Steps 1 and 2
+32. D · Why the residual is orthogonal
+33. D · Step k and the stopping rule
+34. E · Example 3 · three rectangular pulses
+35. E · Example 3 · steps 1 and 2
+36. E · Example 3 · step 3 and constellation
+37. E · Home exercise · eight carrier phases
+38. E · 8-PSK · step 1
+39. E · 8-PSK · step 2
+40. E · 8-PSK · step 3 and constellation
+41. D · The basis is not unique
+42. S · Summary
+43. O · 5 Optimum Receiver in AWGN
+44. D · System model
+45. D · Correlator outputs
+46. D · Mean and correlation of the noise coordinates
+47. D · The noise outside the signal space
+48. D · The vector channel
+49. D · Uncorrelated jointly Gaussian coordinates are independent
+50. D · Joint PDF of the noise vector
 51. S · Summary
-52. O · 5 Optimum Receiver in AWGN
-53. D · System model
-54. D · Correlator outputs
-55. D · Mean and correlation of the noise coordinates
-56. D · The noise outside the signal space
-57. D · The vector channel
-58. D · Uncorrelated jointly Gaussian coordinates are independent
-59. D · Joint PDF of the noise vector
-60. X · Noise vector probabilities
-61. X · Correlating with an unnormalized waveform
-62. S · Summary
-63. O · 6 MAP, ML and Minimum-Distance Rules
-64. D · Aim and the posterior probability
-65. D · MAP rule
-66. D · ML rule and the likelihood function
-67. D · Log-likelihood and distance
-68. D · MAP rule in distance form
-69. D · Minimum distance in pictures
-70. X · MAP and ML disagree
-71. X · Minimum-distance decision in two dimensions
-72. S · Summary
-73. O · 7 Receiver Structures
-74. D · Expanding the distance
-75. D · Correlation metric and bias
-76. D · Method I · demodulator, then detector
-77. D · Method II · integrated demodulator and detector
-78. D · Matched-filter form of the receivers
-79. E · Example 4 · MAP receiver for Example 1
-80. E · Example 4 · the two receivers
-81. E · Example 4 · receiver diagrams
-82. E · Example 5 · two ramp pulses
-83. E · Example 5 · energies and the ML receiver
-84. E · Example 5 · the test statistic
-85. E · Example 5 · noise variance
-86. E · Example 5 · error probability
-87. X · Example 5 with numbers
-88. X · Unequal energies change the bias
-89. S · Summary
-90. O · 8 Decision Regions
-91. D · Decision regions
-92. D · Binary transmission: the threshold
-93. D · Equal priors: perpendicular bisectors
-94. D · Regions of four-point sets
-95. E · Binary decisions with numbers
-96. E · Binary decisions with unequal priors
-97. X · Three levels, unequal priors
-98. S · Summary
-99. O · 9 Error Probability from Decision Regions
-100. D · Correct decisions and errors
-101. D · Binary case: correct decisions
-102. D · Binary case: error probability
-103. D · What the error probability depends on
-104. D · General expression for the error probability
-105. E · Three messages
-106. E · Three messages · basis and regions
-107. E · Three messages · error probability of s₁
-108. E · Three messages · the most vulnerable message
-109. X · MAP threshold against the midpoint
-110. X · Energy needed for a target error rate
-111. S · Summary
-112. O · 10 Union Bound
-113. D · Error events and the union inequality
-114. D · Pairwise error probability
-115. D · Union bound
-116. D · Intelligent union bound and nearest neighbours
-117. E · Example 6 · four points on a square
-118. E · Example 6 · general union bound
-119. E · Example 6 · tighter bounds
-120. X · Union bound for 8-PSK
-121. X · Union bound against the exact value
-122. S · Summary
-123. S · Summary (chapter)
+52. O · 6 MAP, ML and Minimum-Distance Rules
+53. D · Aim and the posterior probability
+54. D · MAP rule
+55. D · ML rule and the likelihood function
+56. D · Log-likelihood and distance
+57. D · MAP rule in distance form
+58. D · Minimum distance in pictures
+59. S · Summary
+60. O · 7 Receiver Structures
+61. D · Expanding the distance
+62. D · Correlation metric and bias
+63. D · Method I · demodulator, then detector
+64. D · Method II · integrated demodulator and detector
+65. D · Matched-filter form of the receivers
+66. E · Example 4 · MAP receiver for Example 1
+67. E · Example 4 · the two receivers
+68. E · Example 4 · receiver diagrams
+69. E · Example 5 · two ramp pulses
+70. E · Example 5 · energies and the ML receiver
+71. E · Example 5 · the test statistic
+72. E · Example 5 · noise variance
+73. E · Example 5 · error probability
+74. S · Summary
+75. O · 8 Decision Regions
+76. D · Decision regions
+77. D · Binary transmission: the threshold
+78. D · Equal priors: perpendicular bisectors
+79. D · Regions of four-point sets
+80. E · Binary decisions with numbers
+81. E · Binary decisions with unequal priors
+82. S · Summary
+83. O · 9 Error Probability from Decision Regions
+84. D · Correct decisions and errors
+85. D · Binary case: correct decisions
+86. D · Binary case: error probability
+87. D · What the error probability depends on
+88. D · General expression for the error probability
+89. E · Three messages
+90. E · Three messages · basis and regions
+91. E · Three messages · error probability of s₁
+92. E · Three messages · the most vulnerable message
+93. S · Summary
+94. O · 10 Union Bound
+95. D · Error events and the union inequality
+96. D · Pairwise error probability
+97. D · Union bound
+98. D · Intelligent union bound and nearest neighbours
+99. E · Example 6 · four points on a square
+100. E · Example 6 · general union bound
+101. E · Example 6 · tighter bounds
+102. S · Summary
+103. S · Summary (chapter)

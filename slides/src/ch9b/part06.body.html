@@ -74,26 +74,6 @@
  <aside>Error curves of M-FSK. Required Eb/N0 for Pe = 1e-5: 12.6, 10.1, 8.6, 7.7 dB for M = 2, 4, 8, 16.</aside>
 </section>
 
-<section class="slide tint" data-p="">
- <div class="hd" data-s="M-FSK" data-t="4-FSK against BFSK" data-st="Extra example · includes the M = 2 check"></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx">A link runs at <span class="m">E_b/N_0=8</span> dB and <span class="m">R_b=2</span> kb/s.</p>
-   <p class="q on"><b>(a)</b> Find <span class="m">P_e</span> for 4-FSK.</p>
-   <p class="q on"><b>(b)</b> Find <span class="m">P_e</span> for BFSK and check the formula at <span class="m">M=2</span>.</p>
-   <p class="q on"><b>(c)</b> Find the bandwidth of each with spacing <span class="m">1/(2T)</span>.</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><p>SOLUTION</p></div>
-   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:34px;margin:0">\begin{aligned}&\tfrac{E_s}{N_0}=2\times6.310=12.62\\&P_e\approx3\,Q(\sqrt{12.62})\approx3\,Q(3.552)\approx\R{5.7\times10^{-4}}\end{aligned}</div><p class="ann" style="margin-top:4px"><span class="m">8\ \mathrm{dB}=6.31</span>; <span class="m">\log_24=2</span>; <span class="m">M-1=3</span></p></div></div>
-   <div class="nstep f" style="margin-top:8px"><span class="n">2</span><div><div class="M" style="font-size:34px;margin:0">M=2:\ (2-1)\,Q\Big(\sqrt{\tfrac{E_b}{N_0}}\Big)=Q(2.51)=6.0\times10^{-3}</div><p class="ann" style="margin-top:4px">exactly the BFSK result: with one neighbour the approximation is exact</p></div></div>
-   <div class="nstep f" style="margin-top:8px"><span class="n">3</span><div><div class="M" style="font-size:34px;margin:0">\begin{aligned}\text{4-FSK: }&B\approx\tfrac{4}{2\times1\,\text{ms}}=2\ \text{kHz}\\ \text{BFSK: }&B\approx\tfrac{2}{2\times0.5\,\text{ms}}=2\ \text{kHz}\end{aligned}</div><p class="ann" style="margin-top:4px"><span class="m">T_b=0.5</span> ms and <span class="m">T_s=2T_b=1</span> ms for 4-FSK; about the same bandwidth, one-tenth the symbol error probability</p></div></div>
-   <p class="ann f" style="margin-top:12px">From <span class="m">M=4</span> on, each doubling of <span class="m">M</span> adds bandwidth: 8-FSK needs <span class="m">8/(2\times1.5\ \mathrm{ms})=2.67\ \mathrm{kHz}</span>.</p>
-  </div>
- </div>
- <aside>Extra example, added. Q(3.552) = 1.909e-4; Q(2.512) = 6.00e-3.</aside>
-</section>
 
 <section class="slide dark" data-p="">
  <div class="hd" data-s="M-FSK" data-t="Summary" data-st="M-ary frequency-shift keying"></div>

@@ -167,27 +167,6 @@ def fig_ex1c_sampled():
     return svg(1720, 340, p.svg(), 'Sampled spectrum of y(t) at 160 kHz: the two-lobe spectrum from −80 to 80 kHz repeats every 160 kHz, and neighbouring copies touch at ±80 kHz', scale=0.95)
 
 
-def fig_alias():
-    p = Plot(70, 60, 1100, 300, (0, 1.0), (-1.2, 1.2), xname='*t* (ms)', xt=[(k * 0.1, f'{k*0.1:.1f}') for k in range(11)], yt=[(-1, '−1'), (1, '1')], xaxis_at=-1.2)
-    p.hline(0, color='#9AA3BD', dash='', width=1.5)
-    p.curve(lambda t: math.cos(2 * math.pi * 7 * t), 0, 1, n=700, color=BLUE, width=2.5)
-    p.curve(lambda t: math.cos(2 * math.pi * 3 * t), 0, 1, n=400, color=RED, width=3.5, dash='12 7')
-    for n in range(11): p.dot(n * 0.1, math.cos(2 * math.pi * 0.7 * n), NAVY, 9)
-    s = p.svg() + lab(80, 440, '7 kHz tone', 28, 'start', BLUE, 600) + lab(330, 440, '3 kHz tone (dashed)', 28, 'start', RED, 600) + lab(680, 440, 'samples at 10 kHz', 28, 'start', NAVY, 600)
-    return svg(1320, 460, s, 'A 7 kHz cosine and a 3 kHz cosine pass through the same samples taken every 0.1 ms', scale=0.62)
-
-
-def fig_edge():
-    parts = []
-    for i, (f, name) in enumerate([(lambda t: math.cos(math.pi * t), 'cos(2π*Wt*)'), (lambda t: math.sin(math.pi * t), 'sin(2π*Wt*)')]):
-        p = Plot(60 + 700 * i, 70, 560, 220, (0, 6), (-1.25, 1.25), xname='*t*', xt=[(k, '') for k in range(7)], yt=[(-1, '−1'), (1, '1')])
-        p.curve(f, 0, 6, n=400, color=BLUE)
-        for k in range(7): p.stem(k, f(k) if abs(f(k)) > 1e-9 else 0.0001, r=8)
-        p.text(0, 1.35, name, 28, 'start', BLUE, weight=600)
-        parts.append(p.svg())
-    return svg(1400, 330, ''.join(parts), 'Tones at exactly f0 = W sampled at fs = 2W: the cosine gives samples +1, −1, +1, …; the sine gives all-zero samples', scale=0.66)
-
-
 # ---------------------------------------------------------------- slides
 def build():
     out = []
@@ -233,22 +212,7 @@ def build():
             '<p class="ann">Encoding: write each level as a word of <span class="m">R</span> bits, with <span class="m">2^R\\ge L</span> (Section 6).</p></div></div>')
     out.append(slide(EB1, 'Analog-to-digital conversion in three steps', body, aside='Slide 3, notes p. 2. Learns: the sampler–quantizer–encoder chain and what each block removes.', k=0.95))
 
-    st.reset()
-    sol = (solhead() + st('2^R\\ge L\\ \\Rightarrow\\ R_{\\min}=\\lceil\\log_2 L\\rceil', '$R$ bits give $2\\times2\\times\\cdots\\times2=2^R$ different words; each level needs its own word', frag=True, gap=0)
-           + st('2^9=512<1000\\le 1024=2^{10}\\ \\Rightarrow\\ \\R{R=10}', '$R$ must be a whole number, so round $\\log_2 1000\\approx9.97$ up')
-           + st('8000\\ \\tfrac{\\text{samples}}{\\text{s}}\\times 10\\ \\tfrac{\\text{bits}}{\\text{sample}}=\\R{80\\,000\\ \\text{bits/s}}', 'multiply the two rates; the units sample cancel', size=36))
-    out.append(example(EB1, 'Bits per sample and bits per second', 'Extra example', 'EXTRA EXAMPLE',
-                       'A sensor signal is sampled 8000 times per second. The quantizer must provide at least 1000 distinct levels.',
-                       [('a', 'How many bits per sample are needed?', True), ('b', 'What bit rate does the encoder produce?', True)], sol))
 
-    st.reset()
-    sol = (solhead() + st('L=2^8=\\R{256},\\qquad L=2^{16}=\\R{65\\,536}', 'every one of the $2^R$ words names a level', gap=0)
-           + st('\\frac{65\\,536}{256}=2^{8}=256', 'eight more bits: 256 times as many levels')
-           + st('R=1:\\ L=2^1=\\R{2},\\quad R_b=1\\cdot f_s=\\R{f_s}', 'limit case: one bit tells only above or below a threshold')
-           + '<p class="ann f" style="margin-top:16px">Each added bit doubles the number of levels and adds <span class="m">f_s</span> bits/s to the bit rate.</p>')
-    out.append(example(EB1, 'Word length and number of levels', 'Extra example · limit case', 'EXTRA EXAMPLE',
-                       'An encoder writes every sample as a word of $R$ bits and uses all $2^R$ words.',
-                       [('a', 'How many levels do 8-bit and 16-bit words give?', True), ('b', 'By what factor does the second exceed the first?', True), ('c', 'What happens for $R=1$?', True)], sol))
 
     out.append(summary_slide(EB1, 'Why digital, and the A/D chain', [
         ('Digital advantage', '<p class="lead" style="font-size:34px">A repeater regenerates bits, so noise does not add up from hop to hop.</p>'),
@@ -378,41 +342,8 @@ def build():
             '<p class="lead f" style="margin-top:20px">Neighbouring copies just touch at <span class="m">\\pm80</span> kHz: this is Case II, Nyquist-rate sampling.</p></div>')
     out.append(slide(EB2, 'Sampling rates and a guard band', body, st='Example 1 · part (c), the sampled spectrum', aside='Slide 14, notes p. 4. Learns: the sampled spectrum of y(t) at 160 kHz.'))
 
-    # extra examples
-    st.reset()
-    sol = (solhead() + st('\\cos\\!\\left(2\\pi\\,7000\\,\\tfrac{n}{10\\,000}\\right)=\\cos(2\\pi\\,0.7\\,n)', 'sample at $t=n/f_s$', gap=0, size=38)
-           + st('=\\cos(2\\pi n-2\\pi\\,0.3\\,n)=\\cos(2\\pi\\,0.3\\,n)', '$\\cos(2\\pi n-x)=\\cos x$ for every integer $n$', size=38, gap=16)
-           + st('=\\cos\\!\\left(2\\pi\\,3000\\,\\tfrac{n}{10\\,000}\\right)\\ \\Rightarrow\\ \\R{3\\ \\text{kHz}}', 'the same samples as a 3 kHz tone', size=38, gap=16)
-           + f'<div class="f" style="margin-top:8px">{fig_alias()}</div>')
-    stmt = ('A tone $\\cos(2\\pi\\cdot7000t)$ is sampled at $f_s=10$ kHz, below its Nyquist rate of 14 kHz. '
-            'The samples go to an ideal low-pass filter with gain $T_s$ and cutoff 5 kHz.')
-    qs = [('a', 'Which lower frequency gives the same samples?', True), ('b', 'What does the filter output?', False)]
-    out.append(example(EB2, 'Aliasing of a tone', 'Extra example · part (a)', 'EXTRA EXAMPLE', stmt, qs, sol))
-    st.reset()
-    sol = (solhead('SOLUTION (b)') + st('\\cos(2\\pi f_0t)\\ \\longleftrightarrow\\ \\tfrac12\\delta(f-f_0)+\\tfrac12\\delta(f+f_0),\\quad f_0=7\\ \\text{kHz}', 'spectrum of the tone: two lines', gap=0, size=36)
-           + st('G_\\delta(f)=f_s\\sum_n \\tfrac12\\big[\\delta(f-7-10n)+\\delta(f+7-10n)\\big]', 'sampling copies the lines every $f_s=10$ kHz ($f$ in kHz)', size=34)
-           + st('|f|&lt;5:\\quad f=7-10=-3,\\quad f=-7+10=3', 'only $n=\\pm1$ puts a line inside the passband', size=36)
-           + st('T_s\\cdot f_s\\cdot\\tfrac12\\big[\\delta(f-3)+\\delta(f+3)\\big]\\ \\Rightarrow\\ \\R{\\cos(2\\pi\\,3000\\,t)}', 'gain $T_s$ cancels $f_s$; two half-lines at $\\pm3$ kHz are a cosine', size=36)
-           + '<p class="ann f" style="margin-top:16px">The output is the 3 kHz alias, not the 7 kHz tone that was sent.</p>')
-    out.append(example(EB2, 'Aliasing of a tone', 'Extra example · part (b)', 'EXTRA EXAMPLE', stmt, [(a, b, not c) for a, b, c in qs], sol, k=0.95))
 
-    st.reset()
-    sol = (solhead() + st('\\operatorname{sinc}(at)\\ \\longleftrightarrow\\ \\frac{1}{a}\\operatorname{rect}\\!\\left(\\frac{f}{a}\\right),\\quad a=200', 'transform pair; $\\operatorname{rect}(u)=1$ for $|u|<\\tfrac12$', gap=0, size=40)
-           + st('|f|<100\\ \\Rightarrow\\ W=100\\ \\text{Hz},\\ f_s=\\R{200\\ \\text{Hz}}', 'the rect has width $a=200$ Hz, half on each side', size=40)
-           + st('g^2(t)\\ \\longleftrightarrow\\ G(f)*G(f)', 'product in time is convolution in frequency', size=40)
-           + st('W=100+100=200\\ \\text{Hz}\\ \\Rightarrow\\ f_s=\\R{400\\ \\text{Hz}}', '$G*G$ is nonzero for $|f|<100+100$: the half-widths add', size=40))
-    out.append(example(EB2, 'Nyquist rate of a squared signal', 'Extra example', 'EXTRA EXAMPLE',
-                       'Let $g(t)=\\operatorname{sinc}(200t)$, with $\\operatorname{sinc}(x)=\\sin(\\pi x)/(\\pi x)$.',
-                       [('a', 'Find the Nyquist rate of $g(t)$.', True), ('b', 'Find the Nyquist rate of $g^2(t)$.', True)], sol))
 
-    st.reset()
-    sol = (solhead() + st('\\cos\\!\\left(2\\pi W\\tfrac{n}{2W}\\right)=\\cos(\\pi n)=(-1)^n', 'sample times $t=n/(2W)$', gap=0, size=40)
-           + st('\\sin\\!\\left(2\\pi W\\tfrac{n}{2W}\\right)=\\sin(\\pi n)=0', 'every sample of the sine is zero', size=40)
-           + f'<div class="f" style="margin-top:8px">{fig_edge()}</div>'
-           + '<p class="ann f" style="margin-top:4px">The sine is lost. A tone at $f_0$ needs <span class="m">f_s&gt;2f_0</span>; the theorem asks for no content at <span class="m">|f|=W</span>.</p>')
-    out.append(example(EB2, 'A tone at the band edge', 'Extra example · limit case', 'EXTRA EXAMPLE',
-                       'Sample $\\cos(2\\pi Wt)$ and $\\sin(2\\pi Wt)$ at exactly $f_s=2W$.',
-                       [('a', 'Find the samples of each tone.', True), ('b', 'Can both tones be recovered?', True)], sol))
 
     out.append(summary_slide(EB2, 'Sampling and reconstruction', [
         ('Sampled spectrum', M('G_\\delta(f)=f_s\\sum_n G(f-nf_s)', 42)),

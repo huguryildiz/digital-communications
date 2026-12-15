@@ -295,65 +295,8 @@
  <aside>Slide 34, notes p.22. Rounding the threshold to 0.02 gives arguments 4.5616 and 4.3827; rounding these further to 4.56 and 4.38 gives about 3.57e-6. Keep full precision until the end.</aside>
 </section>
 
-<section class="slide tint" data-p="S31">
- <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Probability of Error</p></div><h2>Reading the error curve</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx">Polar NRZ with equal priors and a matched filter.</p>
-   <p class="q on"><b>(a)</b> Find <span class="m">P_e</span> at <span class="m">E_b/N_0=0\ \text{dB}</span>.</p>
-   <p class="q on"><b>(b)</b> Find <span class="m">P_e</span> at <span class="m">E_b/N_0=10\ \text{dB}</span>, and check it on the curve.</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:42px;margin:0">0\ \text{dB}\Rightarrow\frac{E_b}{N_0}=10^{0}=1</div><p class="ann">undo the decibels: <span class="m">10^{\text{dB}/10}</span></p></div></div>
-   <div class="nstep f" style="margin-top:22px"><span class="n">2</span><div><div class="M" style="font-size:42px;margin:0">P_e=Q(\sqrt2)=Q(1.414)=\R{0.0786}</div><p class="ann">the left end of the curve</p></div></div>
-   <div class="nstep f" style="margin-top:22px"><span class="n">3</span><div><div class="M" style="font-size:42px;margin:0">\begin{aligned}10\ \text{dB}&amp;\Rightarrow\tfrac{E_b}{N_0}=10\\ P_e&amp;=Q(\sqrt{20})=\R{3.87\times10^{-6}}\end{aligned}</div><p class="ann">the right end of the curve, just under <span class="m">10^{-5}</span></p></div></div>
-  </div>
- </div>
- <aside>Extra example, added. Common error: putting the dB value itself into the formula: Q(root(2 x 10)) is right, Q(root(2 x 10 dB)) has no meaning.</aside>
-</section>
 
-<section class="slide tint" data-p="S31">
- <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Probability of Error</p></div><h2>Energy needed for a target error rate</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx">A link must reach <span class="m">P_e=10^{-5}</span> with polar NRZ. <span class="m">N_0=10^{-10}\ \text{W/Hz}</span>, <span class="m">R_b=1\ \text{Mb/s}</span>.</p>
-   <p class="q on"><b>(a)</b> Find the required <span class="m">E_b/N_0</span> in dB.</p>
-   <p class="q on"><b>(b)</b> Find the received signal power.</p>
-   <svg id="c8-ber2" style="margin-top:10px" class="f" width="460" height="280" aria-label="Error curve with the point Pe = 1e-5 at Eb/N0 = 9.59 dB marked"></svg>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-     <div class="nstep f"><span class="n">1</span><div><p class="Mt" style="font-size:38px;margin:0;text-align:left;line-height:1.5;white-space:nowrap"><span class="m">Q(x)=10^{-5}\Rightarrow x=4.265</span></p><p class="ann">inverse Q from a table</p></div></div>
-     <div class="nstep f" style="margin-top:16px"><span class="n">2</span><div><div class="M" style="font-size:38px;margin:0">\frac{E_b}{N_0}=\frac{x^2}{2}=9.09\to\R{9.59\ \text{dB}}</div><p class="ann">from <span class="m">x=\sqrt{2E_b/N_0}</span></p></div></div>
-     <div class="nstep f" style="margin-top:16px"><span class="n">3</span><div><div class="M" style="font-size:38px;margin:0">E_b=9.09\times10^{-10}\ \text{J}</div></div></div>
-     <div class="nstep f" style="margin-top:16px"><span class="n">4</span><div><div class="M" style="font-size:38px;margin:0">P=E_bR_b=\R{0.91\ \text{mW}}</div><p class="ann">energy per bit times bits per second</p></div></div>
-  </div>
- </div>
- <aside>Extra example, added. J times 1/s = W.</aside>
-</section>
 
-<section class="slide tint" data-p="S26–S30">
- <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Probability of Error</p></div><h2>Limit cases</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="ex">
-  <div class="panel">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
-   <p class="gx">Check the results of this section at their extremes.</p>
-   <p class="q on"><b>(a)</b> <span class="m">E_b/N_0\to0</span>, equal priors.</p>
-   <p class="q on"><b>(b)</b> Chernoff bound against the exact value at <span class="m">x=3</span>.</p>
-   <p class="q on"><b>(c)</b> <span class="m">P(s_0)\to1</span>.</p>
-  </div>
-  <div class="solv">
-   <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div>
-   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:40px;margin:0">P_e\to Q(0)=\R{\tfrac12}</div><p class="ann">equal priors, no signal: the receiver can only guess</p></div></div>
-   <div class="nstep f" style="margin-top:22px"><span class="n">2</span><div><div class="M" style="font-size:40px;margin:0">Q(3)=1.35\times10^{-3}\le\tfrac12e^{-4.5}=5.55\times10^{-3}</div><p class="ann">the bound holds and is about four times too large</p></div></div>
-   <div class="nstep f" style="margin-top:22px"><span class="n">3</span><div><div class="M" style="font-size:40px;margin:0">\ln\frac{P(s_0)}{P(s_1)}\to+\infty\Rightarrow\lambda_{\text{opt}}\to+\infty</div><p class="ann">the receiver always says 0; its error <span class="m">P(s_1)\to0</span></p></div></div>
-  </div>
- </div>
- <aside>Extra example, added: three limit checks of Pe, the Chernoff bound and lambda opt.</aside>
-</section>
 
 <section class="slide dark" data-p="S21–S34">
  <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Probability of Error</p></div><h2>Summary</h2><p class="st">Probability of error</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>

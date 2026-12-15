@@ -57,22 +57,6 @@ def build():
           lead(f'Simulation: a source with $P(1)=0.1$ has $H=0.469$ bit. Output bits per input bit: {data[1][1]:.2f} for $10^3$ bits, {data[3][1]:.2f} for $10^5$, {data[4][1]:.2f} for $10^6$.', 32, 'margin-top:20px', True) +
           '</div>' + fig_lz_rate(760, 450, data) + '</div>',
           note='Simulated with a pointer just wide enough for the current codebook plus one innovation bit; random seed 1.')
-    example('Encoding a new sequence', 'Extra example', 'EXTRA EXAMPLE',
-            ['Encode <b>0011001010011</b> with the same rules: codebook starts with 0 (position 1) and 1 (position 2); 3-bit pointers.'],
-            [('a', 'Parse the input into phrases.'), ('b', 'Write the coded blocks.'), ('c', 'Count the bits.')], {'a', 'b', 'c'}, 'SOLUTION',
-            steps([(r'00\,|\,11\,|\,001\,|\,01\,|\,0011', 'new phrases at positions 3, 4, 5, 6, 7'),
-                   (r'00=(1,0),\ 11=(2,1),\ 001=(3,1)', 'pairs (root position, new bit itself), as in the coded block'),
-                   (r'01=(1,1),\ 0011=(5,1)', 'root of 0011 is 001 at position 5'),
-                   (r'0010\ 0101\ 0111\ 0011\ 1011', 'pointer in 3 bits, then the bit'),
-                   (r'13\to20\ \text{bits}', 'again longer: the input is short')], size=38, top=16))
-    example('Decoding Lempel–Ziv blocks', 'Extra example', 'EXTRA EXAMPLE',
-            ['Blocks <b>0011 0100 1001</b> arrive (3-bit pointer, then the new bit). The codebook starts with 0 and 1.'],
-            [('a', 'Decode the blocks.'), ('b', 'Check by encoding the result again.')], {'a', 'b'}, 'SOLUTION',
-            steps([(r'0011:\ 001\to\text{“0”},\ +1\Rightarrow01\ (\text{pos. }3)', 'pointer 1, new bit 1'),
-                   (r'0100:\ 010\to\text{“1”},\ +0\Rightarrow10\ (\text{pos. }4)', 'pointer 2, new bit 0'),
-                   (r'1001:\ 100\to\text{“10”},\ +1\Rightarrow101\ (\text{pos. }5)', 'pointer 4 refers to the phrase just decoded'),
-                   (r'\text{output: }\R{0110101}', 'join the phrases'),
-                   (r'01\,|\,10\,|\,101\ \checkmark', 'parsing 0110101 again gives the same phrases and blocks')], size=36, top=16))
     summary('The Lempel–Ziv algorithm',
             [('Idea', r'\text{new phrase}=\text{old phrase}+1\ \text{bit}'), ('Codeword', r'(\text{pointer},\ \text{innovation bit})'),
              ('Statistics', r'\text{not needed in advance}'), ('Output bits per input bit', r'\to H\text{: long input, stationary source}')],
@@ -103,21 +87,6 @@ def build():
             steps([(r'\mathbf P=\begin{bmatrix}1-p&p\\p&1-p\end{bmatrix}', 'rows: inputs 0 and 1; columns: outputs 0 and 1'),
                    (r'p(y_0)=(1-p)\tfrac12+p\tfrac12=\R{\tfrac12}', 'total probability'),
                    (r'p(y_1)=p\tfrac12+(1-p)\tfrac12=\R{\tfrac12}', 'total probability; check: the two add to 1')], size=40, top=26))
-    example('A binary symmetric channel with unequal inputs', 'Extra example', 'EXTRA EXAMPLE',
-            ['A BSC has $p=0.1$. The transmitter sends 0 with probability $q=0.8$.'],
-            [('a', 'Find $p(y_0)$ and $p(y_1)$.'), ('b', 'Given $Y=0$, how likely was $X=0$?'), ('c', 'Given $Y=1$, how likely was $X=0$?')], {'a', 'b', 'c'}, 'SOLUTION',
-            steps([(r'p(y_0)=0.9(0.8)+0.1(0.2)=0.74', 'total probability'),
-                   (r'p(y_1)=1-0.74=0.26', 'complement'),
-                   (r'P(x_0|y_0)=\tfrac{0.9(0.8)}{0.74}=\R{0.973}', 'Bayes’ rule'),
-                   (r'P(x_0|y_1)=\tfrac{0.1(0.8)}{0.26}=\R{0.308}', 'a received 1 still leaves a 31 % chance that 0 was sent')], size=40, top=22))
-    example('The binary erasure channel', 'Extra example', 'EXTRA EXAMPLE',
-            ['A bit either arrives correctly or is lost and marked as an erasure $e$, with probability $\\varepsilon=0.2$. Inputs are equally likely.',
-             fig_bec(480, 270)],
-            [('a', 'Write the channel matrix.'), ('b', 'Find the output distribution.')], {'a', 'b'}, 'SOLUTION',
-            steps([(r'\mathbf P=\begin{bmatrix}0.8&0.2&0\\0&0.2&0.8\end{bmatrix}', 'columns: outputs 0, $e$, 1; each row adds to 1'),
-                   (r'P(Y=0)=0.8(0.5)=0.4', 'only input 0 can give output 0'),
-                   (r'P(Y=e)=0.2(0.5)+0.2(0.5)=0.2', 'either input can be erased'),
-                   (r'P(Y=1)=0.4;\quad 0.4+0.2+0.4=1\ \checkmark', 'check')], size=40, top=22))
     summary('Discrete memoryless channels',
             [('Transition probability', r'p(y_k|x_j)=P(Y=y_k|X=x_j)'), ('Rows of $\\mathbf P$', r'\textstyle\sum_kp(y_k|x_j)=1'),
              ('Joint', r'p(x_j,y_k)=p(y_k|x_j)p(x_j)'), ('Output', r'\textstyle p(y_k)=\sum_jp(y_k|x_j)p(x_j)')],
@@ -167,35 +136,13 @@ def build():
                  (r'\R{H(X,Y)=H(X)+H(Y)-I(X;Y)}', '$H(Y|X)=H(Y)-I(Y;X)$ and symmetry')], size=34, top=14, first=0) + '</div>' +
           fig_venn() + '</div>',
           st='Derivation', note='The circles are areas that add: each identity of this section can be read off the picture.')
-    example('Mutual information of a binary symmetric channel', 'Extra example', 'EXTRA EXAMPLE',
-            ['A BSC with $p=0.1$ has equally likely inputs.'],
-            [('a', 'Find $H(X)$ and $H(X|Y)$.'), ('b', 'Find $I(X;Y)$.'), ('c', 'Check with $H(Y)-H(Y|X)$.')], {'a', 'b', 'c'}, 'SOLUTION',
-            steps([(r'H(X)=1\ \text{bit}', 'equally likely inputs'),
-                   (r'p(x_0|y_0)=\tfrac{0.9(0.5)}{0.5}=0.9', 'Bayes’ rule; likewise $p(x_1|y_1)=0.9$ by symmetry'), (r'H(X|Y)=H(0.1)=0.469', 'each output leaves posteriors 0.9 and 0.1'),
-                   (r'I(X;Y)=1-0.469=\R{0.531\ \text{bits}}', 'definition'),
-                   (r'H(Y)-H(Y|X)=1-H(0.1)=0.531\ \checkmark', '$p(y_0)=1/2$; each row of $\\mathbf P$ has entropy $H(0.1)$')], size=36, top=12))
-    example('All the entropies of one channel', 'Extra example', 'EXTRA EXAMPLE',
-            ['A BSC with $p=0.1$ is driven with $q=P(X=0)=0.8$. Give every answer in bits.'],
-            [('a', 'Find $H(X)$, $H(Y)$ and $H(Y|X)$.'), ('b', 'Find $I(X;Y)$, $H(X|Y)$, $H(X,Y)$.')], {'a', 'b'}, 'SOLUTION',
-            steps([(r'H(X)=H(0.8)=0.722', 'binary entropy of the input'),
-                   (r'H(Y)=H(0.74)=0.827', '$p(y_0)=0.74$ from section 10'),
-                   (r'H(Y|X)=0.8H(0.1)+0.2H(0.1)=0.469', 'each input sees the same flip probability'),
-                   (r'I(X;Y)=0.827-0.469=\R{0.358}', '$H(Y)-H(Y|X)$'), (r'H(X|Y)=0.722-0.358=\R{0.364}', '$H(X)-I(X;Y)$'),
-                   (r'H(X,Y)=0.722+0.469=\R{1.191}', 'chain rule $H(X)+H(Y|X)$')], size=34, top=6))
-    example('Two limit cases', 'Extra example · limit cases', 'EXTRA EXAMPLE',
-            ['Check the definitions on two extreme channels with input entropy $H(X)$.'],
-            [('a', 'A noiseless channel: $Y=X$.'), ('b', 'A useless channel: $Y$ independent of $X$ (a BSC with $p=0.5$).')], {'a', 'b'}, 'SOLUTION',
-            steps([(r'Y=X\Rightarrow H(X|Y)=0', 'seeing $Y$ fixes $X$: no uncertainty remains'),
-                   (r'I(X;Y)=H(X)-0=\R{H(X)}', 'all the input information gets through'),
-                   (r'p(x_j|y_k)=p(x_j)\Rightarrow H(X|Y)=H(X)', 'independence: the output says nothing about the input'),
-                   (r'I(X;Y)=\R{0}', 'the equality case of non-negativity')], size=40, top=22))
     summary('Mutual information',
             [('Conditional entropy', r'H(X|Y)=\textstyle\sum\sum p(x,y)\log_2\frac1{p(x|y)}'), ('Mutual information', r'I(X;Y)=H(X)-H(X|Y)'),
              ('Properties', r'I(X;Y)=I(Y;X)\ge0'), ('Joint entropy', r'H(X,Y)=H(X)+H(Y)-I(X;Y)')],
             '$I(X;Y)$ is the uncertainty about the input removed by observing the <b>output</b>, not by observing the input.')
 
     # ---------------- Section 12 ----------------
-    opener(12, 'Channel Capacity', ['Maximum mutual information', 'Binary symmetric channel', 'Z-channel', 'Erasure channel'])
+    opener(12, 'Channel Capacity', ['Maximum mutual information', 'Binary symmetric channel', 'Z-channel'])
     slide('Channel capacity',
           lead('The channel fixes $p(y_k|x_j)$; the transmitter is free to choose $p(x_j)$. <span class="term">Channel capacity</span> is the largest mutual information it can obtain in one use of the channel:', 36) +
           result(r'C=\max_{\{p(x_j)\}}I(X;Y)\quad\text{bits/channel use}', 48, 'margin:24px 0;align-self:flex-start') +
@@ -269,23 +216,9 @@ def build():
           li('Input 0 is never corrupted, so it is sent more often than input 1.', 34, True) +
           li("$I'(q)=1+\\tfrac12\\log_2\\tfrac{1-q}{1+q}$ falls steadily from 1 at $q=0$, so its single zero is the maximum.", 34, True) +
           li('Equally likely inputs give $I(0.5)=0.3113$: close to capacity, but below it.', 34, True) + '</div></div>')
-    example('Capacity of the binary erasure channel', 'Extra example', 'EXTRA EXAMPLE',
-            ['A bit is erased with probability $\\varepsilon$ and otherwise arrives correctly. Let $q=P(X=0)$.'],
-            [('a', 'Find $H(X|Y)$.'), ('b', 'Find the capacity.'), ('c', 'Evaluate for $\\varepsilon=0.2$.')], {'a', 'b', 'c'}, 'SOLUTION',
-            steps([(r'y\in\{0,1\}\Rightarrow H(X|Y=y)=0', 'an unerased output (probability $1-\\varepsilon>0$) gives the input exactly'),
-                   (r'y=e\Rightarrow p(x_0|e)=\tfrac{\varepsilon q}{\varepsilon}=q,\ \ H(X|Y=e)=H(X)', 'for $\\varepsilon>0$, Bayes’ rule: an erasure tells nothing new'),
-                   (r'H(X|Y)=\varepsilon H(X)\Rightarrow I=(1-\varepsilon)H(X)', 'weight by $P(Y=e)=\\varepsilon$'),
-                   (r'C=1-\varepsilon\ \text{at}\ q=\tfrac12;\quad \varepsilon=0.2:\ \R{C=0.8}\ \text{bits/use}', '$H(X)\\le1$ with equality at $q=1/2$; at $\\varepsilon=0$, $C=1$, and at $\\varepsilon=1$, $C=0$ for every $q$')], size=36, top=20))
-    example('Capacity numbers for the BSC', 'Extra example', 'EXTRA EXAMPLE',
-            ['Use $C=1-H(p)$.'],
-            [('a', 'Find $C$ for $p=0.1$ and $p=0.9$.'), ('b', 'Find $C$ for $p=0.01$.'), ('c', 'Check the limit $p\\to0$.')], {'a', 'b', 'c'}, 'SOLUTION',
-            steps([(r'H(0.1)=H(0.9)=0.469\Rightarrow C=\R{0.531}', '$H(p)=H(1-p)$: both channels have the same capacity'),
-                   (r'H(0.01)=0.0664+0.0144=0.0808', '$-0.01\\log_2 0.01-0.99\\log_2 0.99$'),
-                   (r'C=1-0.0808=\R{0.919}', 'a 1 % error rate costs about 8 % of the capacity'),
-                   (r'p\to0:\ H(p)\to0,\ C\to1', 'a noiseless binary channel carries one bit per use')], size=38, top=22))
     summary('Channel capacity',
             [('Definition', r'C=\max_{p(x)}I(X;Y)'), ('BSC', r'C=1-H(p),\ q=\tfrac12'),
-             ('Z-channel, $1\\to0$ w.p. 0.5', r'C=0.3219\ \text{at}\ P(X=0)=0.6'), ('Erasure channel', r'C=1-\varepsilon')],
+             ('Z-channel, $1\\to0$ w.p. 0.5', r'C=0.3219\ \text{at}\ P(X=0)=0.6')],
             'capacity is a maximum over the <b>input distribution</b> for a fixed channel; do not maximise over the channel parameter $p$.')
 
     # ---------------- Section 13 ----------------
@@ -345,27 +278,6 @@ def build():
           card('Power-limited ($\\rho<1$)', lead('Power is scarce. Spend bandwidth: $M$-FSK or strong coding, at low $E_b/N_0$.', 34), 'card f') + '</div>' +
           lead('Moving along the capacity curve trades one resource for the other: more SNR and less bandwidth, or more bandwidth and less SNR.', 36, 'margin-top:30px', True) +
           tbox('Distance to the bound', 'The horizontal gap between a marker and the curve, at the same $\\rho$, is the gap to the Shannon bound. A given code saves its <b>coding gain</b>: uncoded minus coded $E_b/N_0$ at the same error probability and the same net $\\rho$.', style='margin-top:28px'))
-    example('Capacity of a telephone channel', 'Extra example', 'EXTRA EXAMPLE',
-            ['A telephone line passes $B=3.1$ kHz and has a signal-to-noise ratio of 30 dB.'],
-            [('a', 'Convert the SNR.'), ('b', 'Find the capacity.'), ('c', 'Find the bandwidth efficiency.')], {'a', 'b', 'c'}, 'SOLUTION',
-            steps([(r'10^{30/10}=1000', 'dB to a ratio'),
-                   (r'C=3100\log_2(1+1000)', 'capacity law'),
-                   (r'=3100\times9.967=\R{30.9\ \text{kb/s}}', '$\\log_2 1001=9.967$'),
-                   (r'\rho=C/B=9.97\ \text{bits/s/Hz}', 'deep in the bandwidth-limited region')], size=40, top=22))
-    example('How far is 16-QAM from capacity?', 'Extra example', 'EXTRA EXAMPLE',
-            ['Use $E_b/N_0=(2^\\rho-1)/\\rho$.'],
-            [('a', 'Find the minimum $E_b/N_0$ for $\\rho=1,2,4$.'), ('b', 'Uncoded 16-QAM needs 14.0 dB for symbol error probability $10^{-5}$. Find the gap.')], {'a', 'b'}, 'SOLUTION',
-            steps([(r'\rho=1:\ \tfrac{1}{1}=1\to\R{0\ \text{dB}}', 'one bit per second per hertz'),
-                   (r'\rho=2:\ \tfrac32=1.5\to\R{1.76\ \text{dB}}', '$10\\log_{10}1.5=1.76\\ \\mathrm{dB}$'),
-                   (r'\rho=4:\ \tfrac{15}4=3.75\to\R{5.74\ \text{dB}}', '16-QAM carries 4 bits per symbol; with bandwidth $B=R_s$, $\\rho=4$'),
-                   (r'14.0-5.74\approx\R{8.3\ \text{dB}}', 'distance to the Shannon bound: room for channel coding at the same $\\rho$')], size=40, top=22))
-    example('More bandwidth, limited gain', 'Extra example · limit case', 'EXTRA EXAMPLE',
-            ['A link has $P/N_0=10^4$ Hz.'],
-            [('a', 'Find $C$ for $B=10$ kHz.'), ('b', 'Find $C_\\infty$.'), ('c', 'Check the Shannon limit at $C_\\infty$.')], {'a', 'b', 'c'}, 'SOLUTION',
-            steps([(r'C=10^4\log_2\big(1+\tfrac{10^4}{10^4}\big)=\R{10\ \text{kb/s}}', '$\\mathrm{SNR}=1$ in this band'),
-                   (r'C_\infty=10^4\log_2e=\R{14.4\ \text{kb/s}}', 'infinite bandwidth adds only 44 %'),
-                   (r'\tfrac{E_b}{N_0}=\tfrac{P/N_0}{C_\infty}=\tfrac{10^4}{14427}=0.693', '$P=E_bC$'),
-                   (r'\approx\ln2,\ \text{i.e.}\ -1.59\ \text{dB}\ \checkmark', 'the Shannon limit')], size=40, top=22))
     summary('Shannon’s capacity law',
             [('Capacity law', r'C=B\log_2\big(1+\tfrac{P}{N_0B}\big)'), ('Coding theorem', r'R_b<C\Rightarrow P_e\to0\ \text{possible}'),
              ('Boundary', r'\tfrac{E_b}{N_0}=\tfrac{2^\rho-1}{\rho}'), ('Shannon limit', r'\tfrac{E_b}{N_0}\ge\ln2\approx0.693\ (-1.59\ \text{dB})')],
