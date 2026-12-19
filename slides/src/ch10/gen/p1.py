@@ -151,7 +151,7 @@ def build():
             [('a', 'Find the entropy of the source.'), ('b', 'Compare it with a fixed-length binary code.')], {'a', 'b'}, 'SOLUTION',
             steps([(r'-0.7\log_20.7=0.3602', 'term of $s_1$'), (r'-0.2\log_20.2=0.4644', 'term of $s_2$'), (r'-0.1\log_20.1=0.3322', 'term of $s_3$'),
                    (r'H(S)=0.3602+0.4644+0.3322=\R{1.1568}', 'add the three terms; unit: bits/symbol'),
-                   (r'\text{fixed length: }2\ \text{bits}>1.1568', 'three symbols need 2 bits each (e.g. 01, 10, 11): bits are wasted')], size=38, top=18))
+                   (r'\text{fixed length: }2\ \text{bits}>1.1568', '2 bits each (e.g. 01, 10, 11) waste bits; the variable-length code 0, 10, 11 needs 1.3 bits on average')], size=38, top=18))
     slide('Extension of a discrete memoryless source',
           lead('We can also code <b>blocks</b> of $n$ source symbols at a time. A block is one symbol of the <span class="term">extended source</span> $S^n$.', 40) +
           li('$S^n$ has $K^n$ distinct symbols.', 38, True, 'margin-top:20px') +
@@ -236,7 +236,8 @@ def build():
           li('Entropy is the fundamental limit on the average number of bits per source symbol.', 36, True) +
           li('Codes for long blocks reach $\\bar L_n/n<H(S)+1/n$ bits per symbol (section 7), so they come as close to $H(S)$ as we like: $L_{\\min}=H(S)$ and', 36, True) +
           M(r'\eta=\frac{H(S)}{\bar L}', 50, 'margin:10px 0 0 60px', cls='f') +
-          ann('The proof needs the Kraft inequality and is given in section 6. A code for single symbols reaches $\\bar L=H(S)$ only when every $p_k$ is a power of 1/2.', 30, 'margin-top:18px'))
+          ann('Proof in section 6. A code for single symbols reaches $\\bar L=H(S)$ only when every $p_k$ is a power of 1/2.', 30, 'margin-top:12px') +
+          ann('English: a letter-by-letter code needs at least $\\approx4.17$ bits/letter (Huffman $\\approx4.20$); using letter dependence, $\\approx1.3$.', 30, 'margin-top:8px'))
     summary('Source coding',
             [('Average length', r'\bar L=\sum_kp_kl_k'), ('Efficiency', r'\eta=H(S)/\bar L\le1'),
              ('Source-coding theorem', r'\bar L\ge H(S)'), ('Design rule', r'\text{frequent symbol}\Rightarrow\text{short codeword}')],
