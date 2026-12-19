@@ -1110,7 +1110,7 @@ window.C6 = [
 {t:'p', text:'In this code each length equals the information of its symbol. The figure sets the two side by side.'},
 {t:'fig', svg:fig(figCodeLength, null), cap:'The source encoder maps each symbol to a codeword. For $\\tfrac12,\\tfrac14,\\tfrac18,\\tfrac18$ each code length (right bar) equals the information of its symbol (left bar).'},
 {t:'box', kind:'note', hd:'Source coding theorem', html:'Every uniquely decodable code has $\\bar{L}\\ge H(S)$. The entropy is the fewest bits a symbol that a lossless code can reach.'},
-{t:'p', text:'English shows how far a simple code can sit from this limit. With its memory, English carries about $1.3$ bits a letter. A letter-by-letter code needs $4.22$ bits, so $\\eta=1.3/4.22=0.31$.'},
+{t:'p', text:'English shows how far a simple code can sit from this limit. A letter-by-letter code cannot go below the entropy of the letter frequencies, about $4.17$ bits. A Huffman letter code needs about $4.20$. With its memory, English carries only about $1.3$ bits a letter, which a code can approach only by using the dependence between letters.'},
 
 {t:'h3', text:'Typical sequences'},
 {t:'p', text:'Long sequences show where the limit comes from. Take $n$ bits from a binary source with $P(1)=p$. A long sequence has about $np$ ones and $n(1-p)$ zeros.'},

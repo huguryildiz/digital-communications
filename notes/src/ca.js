@@ -62,7 +62,7 @@ window.CA = [
  ['Antipodal or orthogonal: which is further apart?','Antipodal, $d=2\\sqrt{E_b}$ against $\\sqrt{2E_b}$. Orthogonal needs twice the energy, $3$ dB, for the same distance.','Ch. 3 &middot; PS CH8.2'],
  ['When are a cosine and a sine orthogonal?','Over $[0,T]$ when $f_cT$ is a whole number. Scaled by $\\sqrt{2/T}$ they are an orthonormal pair.','Ch. 3 &middot; PS CH8.6.1'],
  ['How far apart are the points of M-PSK?','$d_{\\min}=2\\sqrt{E}\\sin(\\pi/M)$. All $M$ points lie on the circle of radius $\\sqrt{E}$.','Ch. 3 &middot; PS CH8.6.1'],
- ['What is one Gram–Schmidt step?','$g_k=s_k-\\sum_{i<k}s_{ki}\\psi_i$, then $\\psi_k=g_k/\\sqrt{E_{g_k}}$. A zero $g_k$ adds no axis.','Ch. 3 &middot; PS CH8.1'],
+ ['What is one Gram–Schmidt step?','$g_k=s_k-\\sum_{i\\le L}s_{ki}\\psi_i$ over the $L$ axes found so far, then $\\psi_{L+1}=g_k/\\sqrt{E_{g_k}}$. A zero $g_k$ adds no axis.','Ch. 3 &middot; PS CH8.1'],
  ['How many axes does a set of $M$ signals need?','$N\\le M$, with $N=M$ only when no signal is a combination of the others.','Ch. 3 &middot; PS CH8.1'],
  ['What does another basis change?','Only the coordinates. $N$, the energies and the distances stay, and so do the receiver and its error probability.','Ch. 3 &middot; PS CH8.1']
 ]},

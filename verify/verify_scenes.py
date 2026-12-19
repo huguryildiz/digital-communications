@@ -1787,8 +1787,6 @@ CHECKS: list[dict] = [
     {"name": "6.3 entropy of the second extension", "stated": 2.3136,
      "derive": lambda: _m6_H([a * b for a in _M6_S3 for b in _M6_S3]),
      "tol": 1e-4},
-    {"name": "6.4 efficiency of English at L=4.22, H=1.3", "stated": 0.31,
-     "derive": lambda: 1.3 / 4.22, "tol": 8e-3},
     {"name": "6.6 Kraft sum for Code I", "stated": 1.5,
      "derive": lambda: sum(2.0 ** -l for l in [1, 1, 2, 2]), "tol": 1e-9},
     {"name": "6.6 Kraft sum for Code II", "stated": 1.0,

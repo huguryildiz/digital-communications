@@ -1653,7 +1653,7 @@ codeScene('m6-code-entropy', 'Entropy', 'Entropy in code',
 /* ---------------------------------------------------------------- 6.2 ---- */
 { id:'m6-coding', module:'M6', nav:'Code length', title:'Code length',
   objective:'Define the average codeword length and the efficiency of a code.',
-  keywords:'source coding encoder codeword average length efficiency variable length dyadic morse english 4.22 1.3',
+  keywords:'source coding encoder codeword average length efficiency variable length dyadic morse english 4.17 4.20 1.3',
   src:'CH10 s.8–11', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 6 · The limits of compression'},
   {t:'title', text:'Code length'},
@@ -1666,7 +1666,7 @@ codeScene('m6-code-entropy', 'Entropy', 'Entropy in code',
     {t:'reveal', at:1, items:[
       {t:'note', kind:'def', head:'Source coding theorem', html:'Every uniquely decodable code has $\\bar{L}\\ge H(S)$. The entropy is the fewest bits a symbol that a lossless code reaches.'}]},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'warn', head:'English', html:'With its memory, English carries about $1.3$ bits a letter. A letter-by-letter code needs $4.22$, so $\\eta=1.3/4.22=0.31$.'}]},
+      {t:'note', kind:'warn', head:'English', html:'A letter-by-letter code cannot go below the entropy of the letter frequencies, about $4.17$ bits. A Huffman letter code needs about $4.20$. With its memory, English carries only about $1.3$ bits a letter, which a code can approach only by using the dependence between letters.'}]},
     {t:'reveal', at:3, items:[
       given('m6-coding', 'Codeword lengths $1,2,3,3$ for $\\tfrac12,\\tfrac14,\\tfrac18,\\tfrac18$.<div class="nsep"></div>What is $\\bar{L}$?',
         ['$1.75$','$2$','$2.25$'], 0, '$\\tfrac12(1)+\\tfrac14(2)+\\tfrac18(3)+\\tfrac18(3)=1.75=H$, so $\\eta=1$.')]}

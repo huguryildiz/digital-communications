@@ -3124,7 +3124,7 @@ REAL_DEMOD,
     {t:'eq', label:'The statistic', tex:'y=s_m+n,\\qquad s_m=\\pm\\sqrt{E_b},\\qquad n\\sim\\mathcal{N}\\!\\left(0,\\tfrac{N_0}{2}\\right)',
       note:'$y$ is the demodulator output at $t=T_b$. It is all the receiver keeps of the bit.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Mean and variance', tex:'\\begin{aligned}E[y]&=E[s_m+n]=E[s_m]+E[n]\\\\&=s_m\\\\\\sigma_Y^{2}&=\\operatorname{Var}(y)=\\operatorname{Var}(s_m+n)\\\\&=\\operatorname{Var}(n)=\\frac{N_0}{2}\\end{aligned}',
+      {t:'eq', label:'Mean and variance', tex:'\\begin{aligned}E[y\\mid s_m]&=E[s_m+n]=s_m+E[n]\\\\&=s_m\\\\\\sigma_n^{2}&=\\operatorname{Var}(y\\mid s_m)=\\operatorname{Var}(s_m+n)\\\\&=\\operatorname{Var}(n)=\\frac{N_0}{2}\\end{aligned}',
         note:'$s_m$ is a constant and $E[n]=0$, so the mean is the symbol. Adding a constant moves $y$ but does not change its spread, since $\\operatorname{Var}(aX+b)=a^{2}\\operatorname{Var}(X)$ with $a=1$.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Conditional density', tex:'f_Y(y\\mid s_1)=\\frac{1}{\\sqrt{\\pi N_0}}\\exp\\!\\left(-\\frac{(y-\\sqrt{E_b})^{2}}{N_0}\\right)',
@@ -3646,14 +3646,14 @@ REAL_ISI,
       svg:figNyqChannel,
       caption:'Step through the frames. The rectangle of width $2W$ is the narrowest spectrum that meets the criterion. Its pulse is zero at $t=kT_b$, $k\\ne0$, and its copies at $\\pm2W$ meet it edge to edge.'},
   ], right:[
-    {t:'eq', label:'Ideal Nyquist channel', tex:'P(f)=\\begin{cases}\\dfrac{1}{2W}, & -W\\le f\\le W\\\\[4pt]0, & \\text{otherwise}\\end{cases}\\qquad W=\\frac{R_b}{2}=\\frac{1}{2T_b}',
-      note:'$W$ is the <b>Nyquist bandwidth</b>. The height $1/(2W)$ equals $T_b$.'},
+    {t:'eq', label:'Ideal Nyquist channel', tex:'P(f)=\\begin{cases}\\dfrac{1}{2W}, & |f|<W\\\\[4pt]0, & |f|>W\\end{cases}\\qquad W=\\frac{R_b}{2}=\\frac{1}{2T_b}',
+      note:'$W$ is the <b>Nyquist bandwidth</b>. The height $1/(2W)$ equals $T_b$, and $P(\\pm W)=1/(4W)$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Its pulse', tex:'p(t)=\\int_{-W}^{W}\\frac{1}{2W}\\,e^{j2\\pi ft}\\,df=\\frac{\\sin(2\\pi Wt)}{2\\pi Wt}=\\operatorname{sinc}(2Wt)',
         note:'Here $\\operatorname{sinc}(x)=\\sin(\\pi x)/(\\pi x)$. Since $2W=1/T_b$, $p(kT_b)=\\operatorname{sinc}(k)=0$ for $k\\ne0$.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Highest bit rate', key:true, result:true, tex:'R_b\\le2W\\quad\\Longleftrightarrow\\quad W\\ge\\frac{R_b}{2}',
-        note:'A channel of bandwidth $W$ carries at most $2W$ bits per second without interference.'}]},
+        note:'Binary pulses with zero interference: at most $2W$ bits per second in bandwidth $W$.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'A link sends $R_b=64$ kb/s.<div class="nsep"></div>What is the smallest bandwidth with zero interference?',
         ask:{key:'m2-nyq-channel', choices:['$32$ kHz','$64$ kHz','$128$ kHz'], answer:0,

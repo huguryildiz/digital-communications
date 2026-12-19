@@ -1070,7 +1070,7 @@ window.C5 = [
 {t:'p', text:'Count the neighbours. The average count is $\\bar N_{\\min}=\\bigl(2(M-2)+2\\bigr)/M=2(M-1)/M$. Then write $d$ in terms of $E_s$.'},
 {t:'eq', tex:'d^{2}=\\frac{12E_s}{M^{2}-1}\\quad\\Longrightarrow\\quad\\frac{d^{2}}{2N_0}=\\frac{6E_s}{(M^{2}-1)N_0}'},
 {t:'eqbox', cap:'Key result · M-ASK', tex:'P_e=\\frac{2(M-1)}{M}\\,Q\\!\\left(\\sqrt{\\frac{6E_s}{(M^{2}-1)N_0}}\\right)',
- after:'Inner points have two neighbours and the end points one. Each doubling of $M$ costs about $6$ dB.'},
+ after:'Inner points have two neighbours and the end points one. For large $M$, each doubling of $M$ costs about $6$ dB.'},
 {t:'fig', svg:()=>nar(figMask(4),0.6), cap:'4-ASK on one axis at unit average energy, with its thresholds halfway between levels. The spacing shrinks as $\\sqrt{12/(M^{2}-1)}$.'},
 
 {t:'ex', hd:'Example 5.3 — four-level ASK', rows:[

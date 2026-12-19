@@ -78,7 +78,7 @@ const row=(h,parts)=>{ let x=0, s='';
 const narrow=(svg,pct)=>svg.replace(/^<svg /,`<svg style="max-width:${pct}%;margin:0 auto" `);
 
 /* ---- the signal sets of the chapter, as on the slides ----------------------- */
-const S0=[[0,0.5,1],[0.5,1,-1]], S1=[[0,0.25,1],[0.25,0.75,-1],[0.75,1,1]];
+const S0=[[0,0.5,1],[0.5,1,-1]], S1=[[0,0.25,-1],[0.25,0.75,1],[0.75,1,-1]];
 const HALF1=[[0,1,1]], HALF2=[[1,2,1]];
 const halves=([a,b])=>[[0,1,a],[1,2,b]];
 const SQ=[[1,1,'\\mathbf{s}_1'],[1,-1,'\\mathbf{s}_2'],[-1,1,'\\mathbf{s}_3'],[-1,-1,'\\mathbf{s}_4']];
@@ -696,8 +696,8 @@ window.C3 = [
 {t:'eqbox', cap:'Step 1', tex:'E_1=\\int s_1^{2}(t)\\,dt,\\qquad \\psi_1(t)=\\frac{s_1(t)}{\\sqrt{E_1}}'},
 {t:'p', text:'For each later signal, remove what the earlier axes already hold. Then scale the remainder to unit energy.'},
 {t:'eqbox', cap:'Step $k$', tex:[
-  's_{ki}=\\int s_k(t)\\,\\psi_i(t)\\,dt,\\qquad g_k(t)=s_k(t)-\\sum_{i=1}^{k-1}s_{ki}\\,\\psi_i(t)',
-  '\\psi_k(t)=\\frac{g_k(t)}{\\sqrt{E_{g_k}}},\\qquad E_{g_k}=\\int g_k^{2}(t)\\,dt']},
+  's_{ki}=\\int s_k(t)\\,\\psi_i(t)\\,dt,\\qquad g_k(t)=s_k(t)-\\sum_{i=1}^{L}s_{ki}\\,\\psi_i(t)',
+  '\\psi_{L+1}(t)=\\frac{g_k(t)}{\\sqrt{E_{g_k}}}\\ \\text{if}\\ E_{g_k}>0,\\qquad E_{g_k}=\\int g_k^{2}(t)\\,dt']},
 {t:'p', text:'The figure runs the procedure on two signals.'},
 {t:'fig', svg:figGs, cap:'The procedure on two signals. The part of $s_2$ along $\\psi_1$ is removed. The remainder $g_2$, scaled to unit length, is $\\psi_2$.'},
 {t:'box', kind:'warn', hd:'Stop rule', html:'If $g_k(t)=0$, then $s_k$ is a combination of earlier signals and adds no axis. So $N\\le M$, with $N=M$ only when no signal is a combination of the others.'},
@@ -847,7 +847,7 @@ window.C3 = [
  ['Binary sets','antipodal is further apart, $d=2\\sqrt{E_b}$ against $\\sqrt{2E_b}$. Orthogonal needs twice the energy, $3$ dB, for the same distance','PS CH8.2'],
  ['Carrier axes','a cosine and a sine are orthogonal over $[0,T]$ when $f_cT$ is a whole number. Scaled by $\\sqrt{2/T}$ they are an orthonormal pair','PS CH8.6.1'],
  ['M-PSK','$d_{\\min}=2\\sqrt{E}\\sin(\\pi/M)$. All $M$ points lie on the circle of radius $\\sqrt{E}$','PS CH8.6.1'],
- ['Gram–Schmidt step','$g_k=s_k-\\sum_{i<k}s_{ki}\\psi_i$, then $\\psi_k=g_k/\\sqrt{E_{g_k}}$. A zero $g_k$ adds no axis','PS CH8.1'],
+ ['Gram–Schmidt step','$g_k=s_k-\\sum_{i\\le L}s_{ki}\\psi_i$ over the $L$ axes found so far, then $\\psi_{L+1}=g_k/\\sqrt{E_{g_k}}$. A zero $g_k$ adds no axis','PS CH8.1'],
  ['Dimension','$N\\le M$, with $N=M$ only when no signal is a combination of the others','PS CH8.1'],
  ['Change of basis','only the coordinates change. $N$, the energies and the distances stay, and so do the receiver and its error probability','PS CH8.1']
 ]},

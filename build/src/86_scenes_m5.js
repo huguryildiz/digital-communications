@@ -1925,7 +1925,7 @@ codeScene('m5-code-psk', 'Phase-shift keying', 'Phase-shift keying in code',
         note:'The odd squares sum to $M(M^{2}-1)/3$.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', result:true, label:'Key result · M-ASK', tex:'P_e=\\frac{2(M-1)}{M}\\,Q\\!\\left(\\sqrt{\\frac{6E_s}{(M^{2}-1)N_0}}\\right)',
-        note:'Inner points have two neighbours and the end points one. Each doubling of $M$ costs about $6$ dB.'}]},
+        note:'Inner points have two neighbours and the end points one. For large $M$, each doubling of $M$ costs about $6$ dB.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'4-ASK with levels $\\pm1$, $\\pm3$, so $d=2$.<div class="nsep"></div>What is the average energy $E_s$?',
         ask:{key:'m5-mask', choices:['$2.5$','$5$','$10$'], answer:1,

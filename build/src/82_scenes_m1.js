@@ -2783,7 +2783,7 @@ REAL_COMPANDING,
         note:'With $\\operatorname{sinc}(x)=\\sin(\\pi x)/(\\pi x)$: $m(0.6)=8\\,|\\sin(1.4\\pi)|/(1.4\\pi)=8(0.951)/4.398=1.73$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 4 · Regions, levels and code words', tex:'\\begin{array}{c|ccccccc}v&0.5&1.5&1.5&7.5&6.5&0.5&1.5\\\\k&0&1&1&7&6&0&1\\\\\\hline\\text{code}&000&001&001&111&110&000&001\\end{array}',
-        note:'A sample in $[k\\Delta,(k+1)\\Delta)$ takes region $k$: $1.73$ lies in $[1,2)$, so $k=1$ and $v=1.5$. Write $k$ in three bits.'}]}
+        note:'A sample in $(k\\Delta,(k+1)\\Delta]$ takes region $k$, and $0$ joins region $0$: $1.73$ lies in $(1,2]$, so $k=1$ and $v=1.5$. Write $k$ in three bits.'}]}
   ]}
 ]},
 

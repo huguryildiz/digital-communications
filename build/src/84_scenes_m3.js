@@ -121,7 +121,7 @@ function plane(o){
 /* The two waveforms of the opening: neither is a multiple of the other. With
    A = 1 and T = 1 each has unit energy and they are orthogonal. */
 const S0 = [[0,0.5,1],[0.5,1,-1]];
-const S1 = [[0,0.25,1],[0.25,0.75,-1],[0.75,1,1]];
+const S1 = [[0,0.25,-1],[0.25,0.75,1],[0.75,1,-1]];
 const s0f = pwc(S0), s1f = pwc(S1);
 
 /* The basis of two unit pulses on [0,2] and the four signals of 3.1.6, which
@@ -1191,7 +1191,7 @@ REAL_CONST,
     {t:'eq', label:'Step 1', tex:'E_1=\\int s_1^{2}(t)\\,dt,\\qquad \\psi_1(t)=\\frac{s_1(t)}{\\sqrt{E_1}}',
       note:'The first axis is the first signal scaled to unit energy.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step k', tex:'\\begin{aligned}s_{ki}&=\\int s_k(t)\\,\\psi_i(t)\\,dt,\\qquad g_k(t)=s_k(t)-\\sum_{i=1}^{k-1}s_{ki}\\,\\psi_i(t)\\\\\\psi_k(t)&=\\frac{g_k(t)}{\\sqrt{E_{g_k}}},\\qquad E_{g_k}=\\int g_k^{2}(t)\\,dt\\end{aligned}',
+      {t:'eq', label:'Step k', tex:'\\begin{aligned}s_{ki}&=\\int s_k(t)\\,\\psi_i(t)\\,dt,\\qquad g_k(t)=s_k(t)-\\sum_{i=1}^{L}s_{ki}\\,\\psi_i(t)\\\\\\psi_{L+1}(t)&=\\frac{g_k(t)}{\\sqrt{E_{g_k}}}\\ \\text{if}\\ E_{g_k}>0,\\qquad E_{g_k}=\\int g_k^{2}(t)\\,dt\\end{aligned}',
         note:'Remove what the earlier axes already hold. Scale the remainder to unit energy.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'warn', head:'Stop rule', html:'If $g_k(t)=0$, then $s_k$ is a combination of earlier signals and adds no axis. So $N\\le M$, with $N=M$ only when no signal is a combination of the others.'}]},
@@ -1489,7 +1489,7 @@ REAL_GS,
     {q:'How far apart are the points of M-PSK?', glyph:G.psk,
      a:'$d_{\\min}=2\\sqrt{E}\\sin(\\pi/M)$. All $M$ points lie on the circle of radius $\\sqrt{E}$.'},
     {q:'What is one Gram–Schmidt step?', glyph:G.gs,
-     a:'$g_k=s_k-\\sum_{i<k}s_{ki}\\psi_i$, then $\\psi_k=g_k/\\sqrt{E_{g_k}}$. A zero $g_k$ adds no axis.'},
+     a:'$g_k=s_k-\\sum_{i\\le L}s_{ki}\\psi_i$ over the $L$ axes found so far, then $\\psi_{L+1}=g_k/\\sqrt{E_{g_k}}$. A zero $g_k$ adds no axis.'},
     {q:'How many axes does a set of $M$ signals need?', glyph:G.dim,
      a:'$N\\le M$, with $N=M$ only when no signal is a combination of the others.'},
     {q:'What does another basis change?', glyph:G.rot,
