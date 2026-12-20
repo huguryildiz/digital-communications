@@ -236,10 +236,6 @@ practice questions) and fails when a number on the cover disagrees.
 `pdftoppm -r 72 -jpeg -jpegopt quality=80 -singlefile -f N -l N` into
 `web/img/{ln,wb,fr}_{cover,page}.jpg`. Re-render them when those pages change.
 
-The backdrop is `web/grid.js` (Radiant Shaders, "Kinetic Grid", MIT; see `THIRD_PARTY_NOTICES.md`),
-inside the pinned frame, blended with `screen` at opacity .5 and masked to the left third so it never
-runs through the figure. It does not take pointer input on this page.
-
 ## Typography
 
 Serif for the display and scene titles, sans for everything read as a sentence, mono uppercase with

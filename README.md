@@ -214,7 +214,7 @@ The repository separates original course content from original software.
 - **Generated HTML files** combine both, plus third-party components, and each part keeps its own
   license.
 
-KaTeX, the grid shader on the public page and the Pyodide runtime keep their upstream licenses; see
+KaTeX, the backdrop shader on the public page and the Pyodide runtime keep their upstream licenses; see
 `THIRD_PARTY_NOTICES.md`. Material in `source/` is third-party and is covered by neither project
 license.
 
