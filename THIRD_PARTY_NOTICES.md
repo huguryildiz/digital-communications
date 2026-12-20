@@ -16,12 +16,12 @@ Copyright (c) 2013–2020 Khan Academy and other contributors.
 The MIT license text is included in `LICENSE` and applies to this component
 under its original copyright notice.
 
-## Radiant Shaders, “Signal Decay”
+## Radiant Shaders, “Dither Gradient”
 
-The hero background of the public page, `web/backdrop.js`, is the upstream shader as adapted for the
-sibling course covers. What was changed is written at the top of that file.
+The hero background of the public page, `web/backdrop.js`, is adapted from the upstream shader for
+this course. What was changed is written at the top of that file.
 
-Copyright (c) Paul Bakaus
+Copyright (c) 2025 Paul Bakaus
 
 Released under the MIT License. Source project:
 https://github.com/pbakaus/radiant

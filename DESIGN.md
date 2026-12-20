@@ -221,11 +221,11 @@ drawn with a standard deviation of 0.55/√(Eb/N0) of the pulse height: proporti
 scaled for the eye. The figure moves only when the reader scrolls, so it needs no reduced-motion
 branch.
 
-**The backdrop** (`web/backdrop.js`) is the Signals and Systems cover's own file, Radiant Shaders
-"Signal Decay" (MIT): ten waveform tracks that degrade by clipping, quantisation and noise along their
-length. It is animated, sits behind the left of the stage at 22% opacity and fades out towards the
-figure; under reduced motion it draws one still frame. It replaced the spring-coupled grid on
-2026-09-25 so the two covers read the same.
+**The backdrop** (`web/backdrop.js`) is Radiant Shaders "Dither Gradient" (MIT; see
+`THIRD_PARTY_NOTICES.md`): a drifting gradient quantized to a few levels and dithered, with a wave of
+bit depth sweeping across it. Each sibling cover has its own backdrop, chosen for its course. It is
+animated, sits behind the left of the stage at 22% opacity and fades out towards the figure; under
+reduced motion it draws one still frame.
 
 **The facts row** is written by hand, one `data-fact` attribute per number. `web/sitecheck.js` counts
 the same four things in the published artifact (modules, scenes, scenes whose id matches `-lab-x`,
