@@ -341,7 +341,7 @@ pdfPair('c8-pdfs', {});
       xt: [[-2, '−2'], [0, '0'], [2, '2']], yt: k ? [] : [[0, '0'], [0.2, '0.2'], [0.4, '0.4']]});
     FN(ax, y => pp[0] * gpdf(y, -1, v), -3.5, 3.5, 260, {c: C.blue}); FN(ax, y => pp[1] * gpdf(y, 1, v), -3.5, 3.5, 260, {c: C.red});
     PL(ax, [[lam, 0], [lam, 0.48]], {c: C.ink, w: 2, dash: '8 6'});
-    T(s, x + 220, 36, `*P*(*s*_0) = ${pp[0]}, *P*(*s*_1) = ${pp[1]}`, {fs: 24});
+    T(s, x + 220, 36, `*p*_0 = ${pp[0]}, *p*_1 = ${pp[1]}`, {fs: 24});
     T(s, x + 220, 60 + 250 + 72, `*λ*_{opt} = ${lam.toFixed(2).replace('-', '−')}`, {fs: 28, c: C.red});
   });
 })();
@@ -358,10 +358,10 @@ pdfPair('c8-pdfs', {});
   FN(ax, z => gpdf(z, 0, 1), -4, 4, 300, {c: C.blue});
   T(s, ax.X(2.4), ax.Y(0.12), '*Q*(*x*)', {fs: 26, c: C.red}); T(s, ax.X(-2.4), ax.Y(0.12), '*Q*(*x*)', {fs: 26, c: C.red});
 })();
-function berFig(id, mark) { const s = SV(id); if (!s) return;  // P_e = Q(√(2Eb/N0)) against Eb/N0 in dB
+function berFig(id, mark) { const s = SV(id); if (!s) return;  // P_b = Q(√(2Eb/N0)) against Eb/N0 in dB
   const ax = AX(s, {frame: true, logy: true, x: 130, y: 20, w: s._w - 160, h: s._h - 110, xr: [0, 10], yr: [-6, -1], fs: 26,
     xt: [[0, '0'], [2, '2'], [4, '4'], [6, '6'], [8, '8'], [10, '10']], yt: [[1e-6, '10^{−6}'], [1e-5, '10^{−5}'], [1e-4, '10^{−4}'], [1e-3, '10^{−3}'], [1e-2, '10^{−2}'], [1e-1, '10^{−1}']],
-    xl: 'E_b/N_0 (dB)', yl: 'P_e', ylOff: 90});
+    xl: 'E_b/N_0 (dB)', yl: 'P_b', ylOff: 90});
   FN(ax, d => Q(Math.sqrt(2 * Math.pow(10, d / 10))), 0, 10, 200, {c: C.blue});
   if (mark) { PL(ax, [[0, 1e-5], [9.59, 1e-5], [9.59, 1e-6]], {c: C.red, w: 2, dash: '8 6'}); DOT(ax, 9.59, 1e-5, {c: C.red, r: 8}); }
 }
@@ -439,8 +439,8 @@ const ramp = t => (t <= 0 ? 0 : t >= 1 ? 1 : 0.5 - 0.5 * Math.cos(Math.PI * t));
   const xin = y => cx - W + W * (y - top - 10) / (bot - top - 20);   // left edge of the opening at height y
   LN(s, cx - W - 60, cy, cx + W + 15, cy, {c: C.mute, w: 1.6, dash: '10 8'});                     // decision threshold
   LN(s, cx, 72, cx, bot + 40, {c: C.mute, w: 1.6, dash: '10 8'}); T(s, cx, 60, 'best sampling time', {fs: 26, b: true});
-  LN(s, cx + 24, top + 12, cx + 24, cy - 4, {c: C.green, w: 2.6, arrow: true, arrow2: true, mk: 'green'});           // trace to threshold
-  T(s, cx + 40, 100, 'margin over noise', {fs: 22, a: 'start', c: C.green});
+  LN(s, cx + 24, top + 22, cx + 24, bot - 22, {c: C.green, w: 2.6, arrow: true, arrow2: true, mk: 'green'});         // whole vertical opening
+  T(s, cx + 40, 100, 'eye opening', {fs: 22, a: 'start', c: C.green});
   LN(s, cx - 24, top - 2, cx - 24, top + 22, {c: C.red, w: 2.6, arrow: true, arrow2: true, mk: 'red'});               // band thickness
   T(s, cx - 40, 100, 'distortion at the sampling time', {fs: 22, a: 'end', c: C.red});
   LN(s, cx - W / 2 - 10, cy - 30, cx - W / 2 + 70, cy - 30 - 64, {c: C.blue, w: 2.6, arrow: true, arrow2: true, mk: 'blue'});

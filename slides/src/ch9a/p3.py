@@ -178,7 +178,7 @@ def build():
             note='Correlation form of the MAP rule.'))
     A(slide(S7, 'Correlation metric and bias', f'''
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:50px">
-   {card('Correlation metric', M(r"\bar r\cdot\bar s_i=\int_0^T r(t)\,s_i(t)\,dt", 40) + ann('key property: $r(t)=\\sum_k r_k\\psi_k(t)+n_0(t)$, and $n_0(t)$ is orthogonal to $s_i(t)$, so $\\int r(t)s_i(t)\\,dt=\\sum_k r_ks_{ik}$'))}
+   {card('Correlation metric', M(r"\bar r\cdot\bar s_i=\int_0^T r(t)\,s_i(t)\,dt", 40) + ann('key property: $r(t)=\\sum_k r_k\\psi_k(t)+n^{\\prime}(t)$, and $n^{\\prime}(t)$ is orthogonal to $s_i(t)$, so $\\int r(t)s_i(t)\\,dt=\\sum_k r_ks_{ik}$'))}
    {card('Bias', M(r"a_i=\frac{N_0}{2}\ln P(s_i)-\frac{E_i}{2}", 40) + ann('energy penalty and prior reward'))}
   </div>
   <div class="f" style="margin-top:30px">{ul(['Select the largest correlation metric plus bias.',
@@ -266,13 +266,13 @@ def build():
     {step(13, r"P(e\mid s_2)=P\Big(n>\frac{A^2T}{6}\Big)=Q\Big(\sqrt{\frac{A^2T}{6N_0}}\Big)", 'symmetry of the zero-mean Gaussian', 34)}
    </div>
   </div>
-  <div class="f" style="margin-top:22px">{M(r"P_e=\tfrac12P(e\mid s_1)+\tfrac12P(e\mid s_2)=\R{Q\Big(\sqrt{\frac{A^2T}{6N_0}}\Big)}", 46, 'result', 'display:inline-block')}{ann('total probability with equal priors 1/2')}</div>''',
+  <div class="f" style="margin-top:22px">{M(r"P_b=\tfrac12P(e\mid s_1)+\tfrac12P(e\mid s_2)=\R{Q\Big(\sqrt{\frac{A^2T}{6N_0}}\Big)}", 46, 'result', 'display:inline-block')}{ann('total probability with equal priors 1/2')}</div>''',
             st='Solution (4/4)', cls='tint', note='Example 5: conditional and average error probabilities. The case s2 is completed here.'))
     A(summary(S7, 'Receiver structures',
               [('MAP, correlation form', r"\hat s=\arg\max\{\bar r\cdot\bar s_i+a_i\}"),
                ('Bias', r"a_i=\tfrac{N_0}{2}\ln P(s_i)-\tfrac{E_i}{2}"),
                ('Correlation', r"\bar r\cdot\bar s_i=\int_0^T r(t)s_i(t)\,dt"),
-               ('Example 5', r"P_e=Q\big(\sqrt{A^2T/6N_0}\big)")],
+               ('Example 5', r"P_b=Q\big(\sqrt{A^2T/6N_0}\big)")],
               'drop $E_i/2$ when the energies differ; the largest correlation alone then favours the high-energy signal.',
               'Summary of section 7.'))
     return out

@@ -431,10 +431,10 @@ def repPe(n, p=0.1):
 
 
 for n, want, tol in [(1, 0.1, 1e-12), (3, 0.028, 1e-12), (5, 0.0086, 0.00005), (15, 3.36e-5, 0.005e-5)]:
-    check(f"m6-repetition P_e n={n}", repPe(n), want, tol)
+    check(f"m6-repetition P_b n={n}", repPe(n), want, tol)
 check("m6-repetition n=3 by hand", 3 * 0.01 * 0.9 + 0.001, 0.028, 1e-12)
 check("m6-repetition C(0.1)", 1 - hb(0.1), 0.531, 0.0005)
-truth("m6-repetition P_e falls with n", all(repPe(n) > repPe(n + 2) for n in range(1, 15, 2)))
+truth("m6-repetition P_b falls with n", all(repPe(n) > repPe(n + 2) for n in range(1, 15, 2)))
 check("m6-coding-thm R=0.5 edge", solve(lambda p: 1 - hb(p) - 0.5, 0.001, 0.5), 0.11, 0.0005)
 check("m6-transmission H(U)", hb(0.1), 0.469, 0.0005)
 e_star = solve(lambda e: 1 - hb(e) - hb(0.1), 1e-9, 0.5)
@@ -602,9 +602,9 @@ check("m6-ex-symmetric term 0.6", -0.6 * L2(0.6), 0.442, 0.0005)
 check("m6-ex-symmetric term 0.2", -0.2 * L2(0.2), 0.464, 0.0005)
 check("m6-ex-phone SNR ratio", 10 ** (30 / 10), 1000, 1e-9)
 check("m6-ex-phone C (kb/s)", 3100 * L2(1001) / 1e3, 30.9, 0.05)
-zp = 1 / 5
-check("m6-ex-zchannel (1-p)/p = 4", (1 - zp) / zp, 4, 1e-12)
-check("m6-ex-zchannel q* = 1 - 2p", 1 - 2 * zp, 0.6, 1e-12)
+zu = 1 / 5
+check("m6-ex-zchannel (1-u)/u = 4", (1 - zu) / zu, 4, 1e-12)
+check("m6-ex-zchannel q* = 1 - 2u", 1 - 2 * zu, 0.6, 1e-12)
 zI = lambda q: hb((1 - q) / 2) - (1 - q)
 zdI = (zI(0.6 + 1e-6) - zI(0.6 - 1e-6)) / 2e-6
 check("m6-ex-zchannel dI/dq at 0.6", zdI, 0.0, 1e-6)

@@ -54,7 +54,7 @@
   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:36px;margin:0">P(e\,|\,s_0)=P\big(-\sqrt{E_b}+n>0\big)=P\big(n>\sqrt{E_b}\big)</div><p class="ann" style="margin-top:4px"><span class="m">r=-\sqrt{E_b}+n</span>; an error happens when <span class="m">r</span> crosses the threshold 0</p></div></div>
   <div class="nstep f" style="margin-top:10px"><span class="n">2</span><div><div class="M" style="font-size:36px;margin:0">=Q\!\left(\frac{\sqrt{E_b}}{\sqrt{N_0/2}}\right)=Q\!\left(\sqrt{\frac{2E_b}{N_0}}\right)</div><p class="ann" style="margin-top:4px"><span class="m">n\sim N(0,N_0/2)</span>: divide the distance to the threshold by the standard deviation</p></div></div>
   <div class="nstep f" style="margin-top:10px"><span class="n">3</span><div><div class="M" style="font-size:36px;margin:0">P(e\,|\,s_1)=P\big(n<-\sqrt{E_b}\big)=Q\!\left(\sqrt{\frac{2E_b}{N_0}}\right)</div><p class="ann" style="margin-top:4px">the Gaussian density is symmetric: <span class="m">P(n&lt;-a)=P(n&gt;a)</span></p></div></div>
-  <div class="nstep f" style="margin-top:10px"><span class="n">4</span><div><div class="M" style="font-size:36px;margin:0">P_e=\tfrac12 P(e|s_0)+\tfrac12 P(e|s_1)=\R{Q\!\left(\sqrt{\frac{2E_b}{N_0}}\right)}</div><p class="ann" style="margin-top:4px">equal priors; check: <span class="m">d^2/(2N_0)=2E_b/N_0</span>, the two-point rule. Binary antipodal pulse-amplitude modulation (PAM) has the same <span class="m">P_e</span>.</p></div></div>
+  <div class="nstep f" style="margin-top:10px"><span class="n">4</span><div><div class="M" style="font-size:36px;margin:0">P_b=\tfrac12 P(e|s_0)+\tfrac12 P(e|s_1)=\R{Q\!\left(\sqrt{\frac{2E_b}{N_0}}\right)}</div><p class="ann" style="margin-top:4px">equal priors; check: <span class="m">d^2/(2N_0)=2E_b/N_0</span>, the two-point rule. Binary antipodal pulse-amplitude modulation (PAM) has the same <span class="m">P_b</span>.</p></div></div>
  </div>
  <aside>Derivation of the BPSK error probability from the Gaussian tail.</aside>
 </section>
@@ -64,7 +64,7 @@
  <div class="stage" style="align-items:center">
   <svg data-fig="bpskPdf" width="1180" height="460" viewBox="0 0 1180 460" aria-label="Two Gaussian densities of the correlator output centred at minus and plus square root of Eb, threshold at zero, the tails beyond zero shaded as error probabilities"></svg>
   <p class="ann" style="margin-top:16px;font-size:32px">Each shaded tail is one conditional error probability. A larger <span class="m">E_b/N_0</span> moves the peaks apart or narrows them, and both tails shrink.</p>
-  <p class="ann f" style="margin-top:8px;font-size:32px">Limit case: as <span class="m">E_b/N_0\to0</span>, <span class="m">P_e\to Q(0)=1/2</span>, the same as guessing.</p>
+  <p class="ann f" style="margin-top:8px;font-size:32px">Limit case: as <span class="m">E_b/N_0\to0</span>, <span class="m">P_b\to Q(0)=1/2</span>, the same as guessing.</p>
  </div>
  <aside>Picture of the two conditional densities and the threshold.</aside>
 </section>
@@ -79,7 +79,7 @@
     <div class="M f" style="font-size:34px;margin:18px 0 6px">r(t)=\pm\sqrt{\tfrac{2E_b}{T_b}}\cos(2\pi f_ct+\theta)+n(t)</div>
     <p class="ann f"><span class="m">\theta</span>: phase offset from the propagation delay or poor synchronization</p>
     <div class="M f" style="font-size:34px;margin:18px 0 6px">r=\pm\sqrt{E_b}\,\cos\theta+n</div>
-    <p class="ann f">correlating with the local carrier scales the distance by <span class="m">|\cos\theta|</span>; at <span class="m">\theta=90^\circ</span> the bits cannot be told apart, and for <span class="m">\cos\theta&lt;0</span> the decisions flip, so <span class="m">P_e=Q\big(\sqrt{2E_b/N_0}\cos\theta\big)&gt;\tfrac12</span></p>
+    <p class="ann f">correlating with the local carrier scales the distance by <span class="m">|\cos\theta|</span>; at <span class="m">\theta=90^\circ</span> the bits cannot be told apart, and for <span class="m">\cos\theta&lt;0</span> the decisions flip, so <span class="m">P_b=Q\big(\sqrt{2E_b/N_0}\cos\theta\big)&gt;\tfrac12</span></p>
    </div>
   </div>
  </div>

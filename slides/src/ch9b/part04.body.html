@@ -37,7 +37,7 @@
   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:36px;margin:0">P(e|s_0)=P\Big(0+n>\tfrac{\sqrt{2E_b}}{2}\Big)=Q\!\left(\frac{\sqrt{2E_b}/2}{\sqrt{N_0/2}}\right)</div><p class="ann" style="margin-top:4px"><span class="m">r=n</span> when <span class="m">s_0</span> is sent; error if <span class="m">r</span> passes the threshold; divide by the standard deviation</p></div></div>
   <div class="nstep f" style="margin-top:2px"><span class="n">2</span><div><div class="M" style="font-size:36px;margin:0">\frac{\sqrt{2E_b}/2}{\sqrt{N_0/2}}=\sqrt{\frac{2E_b/4}{N_0/2}}=\sqrt{\frac{E_b}{N_0}}</div><p class="ann" style="margin-top:4px">put both under one square root and simplify</p></div></div>
   <div class="nstep f" style="margin-top:2px"><span class="n">3</span><div><div class="M" style="font-size:36px;margin:0">P(e|s_1)=P\Big(\sqrt{2E_b}+n<\tfrac{\sqrt{2E_b}}{2}\Big)=P\Big(n<-\tfrac{\sqrt{2E_b}}{2}\Big)=Q\!\left(\sqrt{\frac{E_b}{N_0}}\right)</div><p class="ann" style="margin-top:4px">symmetry of the Gaussian density</p></div></div>
-  <div class="nstep f" style="margin-top:2px"><span class="n">4</span><div><div class="M" style="font-size:36px;margin:0">P_e=\tfrac12P(e|s_0)+\tfrac12P(e|s_1)=\R{Q\!\left(\sqrt{\frac{E_b}{N_0}}\right)}</div><p class="ann" style="margin-top:4px">equal priors; the same as BFSK, because the distance is the same, <span class="m">\sqrt{2E_b}</span></p></div></div>
+  <div class="nstep f" style="margin-top:2px"><span class="n">4</span><div><div class="M" style="font-size:36px;margin:0">P_b=\tfrac12P(e|s_0)+\tfrac12P(e|s_1)=\R{Q\!\left(\sqrt{\frac{E_b}{N_0}}\right)}</div><p class="ann" style="margin-top:4px">equal priors; the same as BFSK, because the distance is the same, <span class="m">\sqrt{2E_b}</span></p></div></div>
  </div>
  <aside>Derivation of the BASK error probability.</aside>
 </section>
@@ -50,11 +50,11 @@
     <tr><th></th><th>BPSK</th><th>BFSK</th><th>BASK</th></tr>
     <tr><td>distance</td><td><span class="m">2\sqrt{E_b}</span></td><td><span class="m">\sqrt{2E_b}</span></td><td><span class="m">\sqrt{2E_b}</span></td></tr>
     <tr><td><span class="m">d^2/(2N_0)</span></td><td><span class="m">2E_b/N_0</span></td><td><span class="m">E_b/N_0</span></td><td><span class="m">E_b/N_0</span></td></tr>
-    <tr><td><span class="m">P_e</span></td><td><span class="m">Q\big(\sqrt{2E_b/N_0}\big)</span></td><td><span class="m">Q\big(\sqrt{E_b/N_0}\big)</span></td><td><span class="m">Q\big(\sqrt{E_b/N_0}\big)</span></td></tr>
+    <tr><td><span class="m">P_b</span></td><td><span class="m">Q\big(\sqrt{2E_b/N_0}\big)</span></td><td><span class="m">Q\big(\sqrt{E_b/N_0}\big)</span></td><td><span class="m">Q\big(\sqrt{E_b/N_0}\big)</span></td></tr>
    </table>
    <svg data-fig="binPe" width="920" height="520" viewBox="0 0 920 520" style="width:880px;height:497px" aria-label="Error probability against Eb/N0 in dB: BPSK lies 3 dB to the left of the common BASK and BFSK curve"></svg>
   </div>
-  <p class="ann f" style="margin-top:14px;font-size:32px">BPSK has the largest distance for the same bit energy: BFSK and BASK need twice the <span class="m">E_b/N_0</span>, 3 dB more, for the same <span class="m">P_e</span>.</p>
+  <p class="ann f" style="margin-top:14px;font-size:32px">BPSK has the largest distance for the same bit energy: BFSK and BASK need twice the <span class="m">E_b/N_0</span>, 3 dB more, for the same <span class="m">P_b</span>.</p>
  </div>
  <aside>Comparison of the three binary schemes.</aside>
 </section>
@@ -63,7 +63,7 @@
  <div class="hd" data-s="Binary Modulation" data-t="One rule for every binary scheme"></div>
  <div class="stage">
   <p class="lead">Every binary scheme above is two points in signal space. With equal priors, white Gaussian noise and the ML rule, only their distance matters:</p>
-  <div class="result M f" style="font-size:64px;margin:26px auto 30px">P_e=Q\!\left(\sqrt{\frac{d^{2}}{2N_0}}\right)</div>
+  <div class="result M f" style="font-size:64px;margin:26px auto 30px">P_b=Q\!\left(\sqrt{\frac{d^{2}}{2N_0}}\right)</div>
   <div class="f" style="display:grid;grid-template-columns:1fr 1fr;gap:32px">
    <div class="card"><h3>Coherent detection</h3><p class="lead" style="font-size:30px">The receiver knows and tracks the carrier phase. All results in this chapter assume it.</p></div>
    <div class="card"><h3>Non-coherent detection</h3><p class="lead" style="font-size:30px">Used when exact phase tracking is not possible: non-coherent FSK and differential PSK (DPSK). Not treated in this course.</p></div>
@@ -77,10 +77,10 @@
  <div class="hd" data-s="Binary Modulation" data-t="Summary" data-st="Binary modulation"></div>
  <div class="stage">
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">
-   <div class="card"><h3>BPSK: antipodal (<span class="m">\pm</span>), <span class="m">d=2\sqrt{E_b}</span></h3><div class="M" style="font-size:44px;margin:0">P_e=Q\big(\sqrt{2E_b/N_0}\big)</div></div>
-   <div class="card"><h3>BFSK: orthogonal, <span class="m">d=\sqrt{2E_b}</span></h3><div class="M" style="font-size:44px;margin:0">P_e=Q\big(\sqrt{E_b/N_0}\big)</div></div>
-   <div class="card"><h3>BASK: on-off, <span class="m">d=\sqrt{2E_b}</span></h3><div class="M" style="font-size:44px;margin:0">P_e=Q\big(\sqrt{E_b/N_0}\big)</div></div>
-   <div class="card"><h3>Any two points, equal priors</h3><div class="M" style="font-size:44px;margin:0">P_e=Q\big(\sqrt{d^2/(2N_0)}\big)</div></div>
+   <div class="card"><h3>BPSK: antipodal (<span class="m">\pm</span>), <span class="m">d=2\sqrt{E_b}</span></h3><div class="M" style="font-size:44px;margin:0">P_b=Q\big(\sqrt{2E_b/N_0}\big)</div></div>
+   <div class="card"><h3>BFSK: orthogonal, <span class="m">d=\sqrt{2E_b}</span></h3><div class="M" style="font-size:44px;margin:0">P_b=Q\big(\sqrt{E_b/N_0}\big)</div></div>
+   <div class="card"><h3>BASK: on-off, <span class="m">d=\sqrt{2E_b}</span></h3><div class="M" style="font-size:44px;margin:0">P_b=Q\big(\sqrt{E_b/N_0}\big)</div></div>
+   <div class="card"><h3>Any two points, equal priors</h3><div class="M" style="font-size:44px;margin:0">P_b=Q\big(\sqrt{d^2/(2N_0)}\big)</div></div>
   </div>
   <p class="ann" style="margin-top:22px;font-size:32px;color:#C8102E">Common error: using the peak energy of BASK as <span class="m">E_b</span>. With <span class="m">E=2E_b</span> the distance is <span class="m">\sqrt{2E_b}</span>, not <span class="m">\sqrt{E_b}</span>.</p>
  </div>

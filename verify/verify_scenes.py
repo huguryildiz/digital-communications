@@ -349,7 +349,7 @@ def _raised_cosine(t, alpha, w=0.5):
 
 # The remaining Module 2 helpers work numerically on grids: energies and
 # filter outputs by quadrature, the RC channel by convolution, thresholds by a
-# search over P_e. None of them uses the closed forms the slides derive.
+# search over P_b. None of them uses the closed forms the slides derive.
 
 _M2_N = 20_000
 
@@ -463,7 +463,7 @@ def _m2_tail(m, s, x):
 
 
 def _m2_argmin_pe(eb, n0, p0):
-    """The threshold that minimises P_e, found by a golden-section search."""
+    """The threshold that minimises P_b, found by a golden-section search."""
     a, s = math.sqrt(eb), math.sqrt(n0 / 2)
     pe = lambda l: p0 * float(_Q((l + a) / s)) + (1 - p0) * float(_Q((a - l) / s))
     lo, hi, g = -a, a, (math.sqrt(5) - 1) / 2
@@ -1437,7 +1437,7 @@ CHECKS: list[dict] = [
     {"name": "2.3.8 Q argument for s1", "stated": 4.377, "derive": lambda: (1 - _m2_example()["lam"]) / math.sqrt(0.05), "tol": 2e-4},
     {"name": "2.3.8 ratio of the two, about 1.10", "stated": 1.10,
      "derive": lambda: _m2_example()["pe0"] / _m2_example()["pe"], "tol": 5e-3},
-    {"name": "2.3.8 the wrong sigma raises Pe over a hundred times (ratio / 100 > 1)", "stated": 2.0,
+    {"name": "2.3.8 the wrong sigma raises P_b over a hundred times (ratio / 100 > 1)", "stated": 2.0,
      "derive": lambda: 1.0 + (_m2_example(sig=math.sqrt(0.1))["pe"] / _m2_example()["pe"] > 100), "tol": 1e-9},
     {"name": "2.3.9 Eb/N0 for Pb = 1e-10, dB", "stated": 13.1,
      "derive": lambda: 10 * math.log10(_m6_qinv(1e-10) ** 2 / 2), "tol": 4e-3},

@@ -323,7 +323,7 @@ Object.assign(LABS, (function(){
       const ticks = Array.from({length:ns+1}, (_,j)=>j*Ts);
       const a1 = P.Axes({w:W1,h:hA,xr:[0,len],yr:[-1.75,1.75],ylabel:'I(t),\\;Q(t)',
         pad:{l:PAD.l,r:PAD.r,t:24,b:12},ytarget:3,xticksOverride:ticks,xtickfmt:()=>''});
-      const a2 = P.Axes({w:W1,h:hB,xr:[0,len],yr:[-1.75,1.75],xlabel:st.rate === 'bit' ? 't/T_b' : 't/T',ylabel:'s(t)',
+      const a2 = P.Axes({w:W1,h:hB,xr:[0,len],yr:[-1.75,1.75],xlabel:st.rate === 'bit' ? 't/T_b' : 't/T_s',ylabel:'s(t)',
         pad:{l:PAD.l,r:PAD.r,t:24,b:40},ytarget:3,xticksOverride:ticks,xtickfmt:()=>''});
       const step = Math.max(1, Math.round(ns/6));
       footTicks(a2, ticks, -1.75, v => (Math.round(v/Ts) % step === 0) ? fmt(v,2) : '');
@@ -426,7 +426,7 @@ Object.assign(LABS, (function(){
       const has = !!pos;
       root.querySelector('.ro').innerHTML = M(`
         <div><dt>Bits a symbol</dt><dd>${k}</dd></div>
-        <div><dt>${st.rate === 'bit' ? 'Symbol time' : 'Bit time'}</dt><dd>${st.rate === 'bit' ? `$${k === 1 ? '' : k}T_b$` : (k === 1 ? '$T$' : `$T/${k}$`)}</dd></div>
+        <div><dt>${st.rate === 'bit' ? 'Symbol time' : 'Bit time'}</dt><dd>${st.rate === 'bit' ? `$${k === 1 ? '' : k}T_b$` : (k === 1 ? '$T_s$' : `$T_s/${k}$`)}</dd></div>
         <div><dt>Symbols</dt><dd>${ns}</dd></div>
         <div><dt>Amplitude $A$</dt><dd>${has ? N(A,3) : '…'}</dd></div>
         <div><dt>Phase $\\theta$</dt><dd>${has ? (A > 0.02 ? N(th,1) + '°' : 'none') : '…'}</dd></div>
@@ -451,7 +451,7 @@ Object.assign(LABS, (function(){
       root.querySelector('.verdict').innerHTML = M(`<div class="note warn"><span class="note-h">${hd}</span>${tx}${rate}</div>`);
 
       root.querySelector('[data-out=fc]').textContent = String(st.fc);
-      root.querySelector('[data-fc-name]').innerHTML = M(st.rate === 'bit' ? 'Carrier cycles a bit, $f_cT_b$' : 'Carrier cycles a symbol, $f_cT$');
+      root.querySelector('[data-fc-name]').innerHTML = M(st.rate === 'bit' ? 'Carrier cycles a bit, $f_cT_b$' : 'Carrier cycles a symbol, $f_cT_s$');
       const sl = root.querySelector('[data-v=phase]'); sl.max = String(ns); sl.value = String(st.phase);
       root.querySelector('[data-out=phase]').textContent = String(st.phase);
       root.querySelectorAll('[data-seg]').forEach(b=>
@@ -808,7 +808,7 @@ Object.assign(LABS, (function(){
       const cl = v => Math.log10(Math.max(1e-12, v));
       const Wp = ph ? 300 : 560, hP = ph ? 300 : gh(390);
       const a = P.Axes({w:Wp,h:hP,xr:[0,20],yr:[-5.4,-0.02],
-        xlabel:'E_s/N_0\\;(\\mathrm{dB})', ylabel:'P_s', ytickfmt:P.decade, yticksOverride:P.decades(-5,-1), zeroAxes:false,
+        xlabel:'E_s/N_0\\;(\\mathrm{dB})', ylabel:S.M===2 ? 'P_b' : 'P_e', ytickfmt:P.decade, yticksOverride:P.decades(-5,-1), zeroAxes:false,
         pad:{l:ph?48:60,r:ph?12:22,t:26,b:46}, xtarget:5, ytarget:6});
       a.curve(d=>cl(closed(st.set, d)), {color:P.COL.in, width:2.3, dash:showEx ? '8 5' : null});
       if(showEx) a.curve(d=>cl(exact(st.set, d)), {color:P.COL.in, width:2.3});
@@ -839,14 +839,14 @@ Object.assign(LABS, (function(){
       root.querySelector('.ro').innerHTML = M(`
         <div><dt>Points $M$</dt><dd>${S.M}, ${S.k} bits</dd></div>
         <div><dt>$d_{\\min}$</dt><dd>${N(g.dmin,4)}</dd></div>
-        <div><dt>$N_{\\min}$</dt><dd>${N(g.Nmin,3)}</dd></div>
+        <div><dt>$\\bar N_{\\min}$</dt><dd>${N(g.Nmin,3)}</dd></div>
         <div><dt>Measured</dt><dd class="okv">${w} of ${n}${n ? ' = ' + N(w/n,5) : ''}</dd></div>
         <div><dt>Closed form</dt><dd>${pH(here)}</dd></div>
         <div><dt>${hx !== null ? 'Exact' : '$E_b/N_0$ at the mark'}</dt><dd>${hx !== null ? pH(hx) : N(st.esn0 - dB(S.k),3) + ' dB'}</dd></div>`);
       const arg = g.dmin/Math.sqrt(2/lin(st.esn0));
       root.querySelector('.derive:not(.verdict)').innerHTML = M(st.curve === 'exact' && S.kind === 'qam'
-        ? `<div class="eq"><span class="eq-label">Exact, axis by axis</span>${T(`\\begin{aligned}P_{\\sqrt M}&=2\\Big(1-\\tfrac{1}{\\sqrt M}\\Big)Q\\Big(\\sqrt{\\tfrac{3E_s}{(M-1)N_0}}\\Big)\\\\ P_s&=1-\\big(1-P_{\\sqrt M}\\big)^{2}=${pTeX(hx)}\\end{aligned}`, true)}</div>`
-        : `<div class="eq"><span class="eq-label">Closed form at the mark</span>${T(`P_s\\approx N_{\\min}\\,Q\\Big(\\frac{d_{\\min}}{\\sqrt{2N_0}}\\Big)=${N(g.Nmin,3)}\\,Q(${N(arg,3)})=${pTeX(here)}`, true)}</div>`);
+        ? `<div class="eq"><span class="eq-label">Exact, axis by axis</span>${T(`\\begin{aligned}P_{\\sqrt M}&=2\\Big(1-\\tfrac{1}{\\sqrt M}\\Big)Q\\Big(\\sqrt{\\tfrac{3E_s}{(M-1)N_0}}\\Big)\\\\ P_e&=1-\\big(1-P_{\\sqrt M}\\big)^{2}=${pTeX(hx)}\\end{aligned}`, true)}</div>`
+        : `<div class="eq"><span class="eq-label">Closed form at the mark</span>${T(`${S.M===2 ? 'P_b' : 'P_e'}\\approx \\bar N_{\\min}\\,Q\\Big(\\frac{d_{\\min}}{\\sqrt{2N_0}}\\Big)=${N(g.Nmin,3)}\\,Q(${N(arg,3)})=${pTeX(here)}`, true)}</div>`);
 
       const sd = Math.sqrt(Math.max(here,1e-9)*(1-here)*Math.max(n,1));
       const off = (w - here*n)/Math.max(sd, 1e-9);
@@ -1060,7 +1060,7 @@ Object.assign(LABS, (function(){
       root.querySelector('.verdict').innerHTML = M(st.ebn0 < LIMIT
         ? `<div class="note err"><span class="note-h">Below the limit</span>At $E_b/N_0<-1.6$ dB no orthogonal set gives a small error rate, however large $M$ is. Module 6 shows why.</div>`
         : nc
-        ? `<div class="note warn"><span class="note-h">Without the phase</span>The envelope ignores the carrier phase. It needs tones $1/T$ apart, twice the band, and costs ${N(cost,2)} dB at $10^{-5}$.</div>`
+        ? `<div class="note warn"><span class="note-h">Without the phase</span>The envelope ignores the carrier phase. It needs tones $1/T_s$ apart, twice the band, and costs ${N(cost,2)} dB at $10^{-5}$.</div>`
         : `<div class="note ok"><span class="note-h">More tones</span>Each doubling of $M$ adds a bit a symbol and lowers the $E_b/N_0$ needed. It also doubles the number of tones and widens the band.</div>`);
 
       root.querySelectorAll('[data-out]').forEach(o=>{ o.textContent = String(st[o.dataset.out]); });

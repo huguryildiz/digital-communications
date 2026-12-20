@@ -280,7 +280,7 @@ plt.show()`},
 /* -------------------------------------------------------------- 1.3 ---- */
 'quant-midrise': {
   title:'A uniform mid-rise quantizer',
-  what:'Builds an $L=8$ mid-rise quantizer with levels $\\pm\\Delta/2,\\pm3\\Delta/2,\\dots$ and prints the region, level, and error for four samples.',
+  what:'Builds an $L=8$ mid-rise quantizer with levels $\\pm\\Delta/2,\\pm3\\Delta/2,\\dots$ and prints the cell, level, and error for four samples.',
   try:'Move the third sample to $m=4.2$, outside the range. Predict what the quantizer returns.',
   out:'m =  0.30   level =  0.50   error = -0.20\nm = -1.20   level = -1.50   error =  0.30\nm =  2.70   level =  2.50   error =  0.20\nm = -3.90   level = -3.50   error = -0.40',
   m:`% Mid-rise quantizer: L = 8 levels, step D = 1, so levels are D/2, 3D/2, ...
@@ -360,7 +360,7 @@ plt.show()`},
 
 'quant-signal': {
   title:'Quantizing samples of a signal',
-  what:'Samples $m(t)=5\\cos t$ and passes each sample through a mid-rise quantizer with $L=8$, printing the region, level and error at four times.',
+  what:'Samples $m(t)=5\\cos t$ and passes each sample through a mid-rise quantizer with $L=8$, printing the cell, level and error at four times.',
   try:'Change $L$ to 16. Predict whether the printed errors grow or shrink.',
   out:'t = 0.00   m =  5.00   level =  4.38   error =  0.62\nt = 1.00   m =  2.70   level =  3.12   error = -0.42\nt = 2.00   m = -2.08   level = -1.88   error = -0.21\nt = 3.00   m = -4.95   level = -4.38   error = -0.57',
   m:`% m(t) = 5 cos(t), quantized by a mid-rise quantizer with L = 8 over [-5, 5]
@@ -444,7 +444,7 @@ plt.show()`},
 
 'sqnr-uniform': {
   title:'SQNR of a uniform source',
-  what:'Quantizes $M\\sim U(-1,1)$ with $L=256$ levels and computes $E[Q^2]$ by integrating over each region, then the SQNR.',
+  what:'Quantizes $M\\sim U(-1,1)$ with $L=256$ levels and computes $E[Q^2]$ by integrating over each cell, then the SQNR.',
   try:'Predict the SQNR from $R=\\log_2 256=8$ bits and $6.02$ dB a bit before you run it.',
   out:'E[Q^2] = 5.086e-06\nSQNR = 48.16 dB',
   m:`% M ~ U(-1,1), L = 256 levels: integrate the error over the density
@@ -483,9 +483,9 @@ plt.show()`},
 
 'sqnr-gauss': {
   title:'A five-level quantizer on a Gaussian source',
-  what:'Integrates the noise power of a five-level quantizer region by region against a Gaussian density with variance 400, and computes the SQNR.',
-  try:'Predict which region contributes the most noise power before you run it: the centre region or an outer one.',
-  out:'region powers = 7.98 46.36 79.50 46.36 7.98\nP_Q = 188.17\nSQNR = 3.28 dB',
+  what:'Integrates the noise power of a five-level quantizer cell by cell against a Gaussian density with variance 400, and computes the SQNR.',
+  try:'Predict which cell contributes the most noise power before you run it: the centre cell or an outer one.',
+  out:'cell powers = 7.98 46.36 79.50 46.36 7.98\nP_Q = 188.17\nSQNR = 3.28 dB',
   m:`% Zero-mean Gaussian, var = 400; five levels -30,-10,0,10,30; edges +/-40,+/-20
 var = 400; sd = sqrt(var);
 edges  = [-8*sd -40 -20 20 40 8*sd];         % +/- 8 sd stands in for +/- inf
@@ -497,7 +497,7 @@ for k = 1:5
     x = linspace(edges(k), edges(k+1), 400001);
     P(k) = trapz(x, (x - levels(k)).^2 .* dens(x));
 end
-fprintf('region powers =%s\\n', sprintf(' %.2f', P))
+fprintf('cell powers =%s\\n', sprintf(' %.2f', P))
 PQ = sum(P);
 fprintf('P_Q = %.2f\\n', PQ)
 fprintf('SQNR = %.2f dB\\n', 10*log10(400/PQ))
@@ -518,7 +518,7 @@ P = []
 for k in range(5):
     x = np.linspace(edges[k], edges[k+1], 400001)
     P.append(np.trapezoid((x - levels[k])**2 * dens(x), x))
-print('region powers =', ' '.join(f'{p:.2f}' for p in P))
+print('cell powers =', ' '.join(f'{p:.2f}' for p in P))
 PQ = sum(P)
 print(f'P_Q = {PQ:.2f}')
 print(f'SQNR = {10*np.log10(400/PQ):.2f} dB')

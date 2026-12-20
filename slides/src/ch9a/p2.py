@@ -226,7 +226,7 @@ def build():
        'Each symbol is a finite-energy waveform $s_i(t)$ on $0\\le t\\le T$, with coordinates $s_{ik}$:'], 38)}
   {M(r"s_i(t)=\sum_{k=1}^N s_{ik}\psi_k(t),\qquad s_{ik}=\int_0^T s_i(t)\psi_k(t)\,dt", 44, 'result', 'display:inline-block;margin:6px 0 20px 40px')}
   <div class="f">{ul(['The channel adds zero-mean white Gaussian noise (AWGN), independent of the symbol sent:'], 38)}
-   {M(r"r(t)=s_i(t)+n(t),\qquad S_n(f)=\frac{N_0}{2},\qquad E[n(t)n(u)]=\frac{N_0}{2}\delta(t-u)", 44, style='margin-left:40px')}
+   {M(r"r(t)=s_i(t)+n(t),\qquad S_N(f)=\frac{N_0}{2},\qquad E[n(t)n(u)]=\frac{N_0}{2}\delta(t-u)", 44, style='margin-left:40px')}
    {ann('Chapter 8: a two-sided PSD $N_0/2$ means the autocorrelation is an impulse of weight $N_0/2$', 'margin-left:40px')}</div>''',
             note='Transmitted symbols, priors and the AWGN channel.'))
     A(slide(S5, 'Correlator outputs', f'''
@@ -246,11 +246,11 @@ def build():
   {step(4, r"E[n_jn_k]=\R{\begin{cases}N_0/2, & j=k\\ 0, & j\neq k\end{cases}}", 'orthonormality of the basis', 31)}''',
             note='Mean and correlation of the noise coordinates.'))
     A(slide(S5, 'The noise outside the signal space', f'''
-  {lead('Define $n_0(t)$ as the part of the noise that the correlators cannot see:', 'font-size:30px')}
-  {M(r"n(t)=\sum_{k=1}^N n_k\psi_k(t)+n_0(t)\quad\Rightarrow\quad r(t)=\sum_{k=1}^N r_k\psi_k(t)+n_0(t)", 33, style='margin:6px 0 8px 40px')}
-  {step(1, r"E[n_0(t)\,n_j]=E[n(t)n_j]-\sum_k\psi_k(t)E[n_kn_j]", 'substitute $n_0(t)=n(t)-\\sum_k n_k\\psi_k(t)$', 31)}
+  {lead('Define $n^{\\prime}(t)$ as the part of the noise that the correlators cannot see:', 'font-size:30px')}
+  {M(r"n(t)=\sum_{k=1}^N n_k\psi_k(t)+n'(t)\quad\Rightarrow\quad r(t)=\sum_{k=1}^N r_k\psi_k(t)+n'(t)", 33, style='margin:6px 0 8px 40px')}
+  {step(1, r"E[n'(t)\,n_j]=E[n(t)n_j]-\sum_k\psi_k(t)E[n_kn_j]", 'substitute $n^{\\prime}(t)=n(t)-\\sum_k n_k\\psi_k(t)$', 31)}
   {step(2, r"=\frac{N_0}{2}\psi_j(t)-\frac{N_0}{2}\psi_j(t)=\R{0}", '$E[n(t)n_j]=(N_0/2)\\psi_j(t)$ by sifting; $E[n_kn_j]$ from the last slide', 31)}
-  <div class="f" style="margin-top:20px">{tbox('Result', lead('$n_0(t)$ and the $n_j$ are linear operations on the same Gaussian noise, so they are jointly Gaussian; uncorrelated, they are independent. The noise is independent of the symbol sent. It carries <b>no information</b> about $s_i$: the decision can use $\\bar r$ alone.', 'font-size:30px'))}</div>''',
+  <div class="f" style="margin-top:20px">{tbox('Result', lead('$n^{\\prime}(t)$ and the $n_j$ are linear operations on the same Gaussian noise, so they are jointly Gaussian; uncorrelated, they are independent. The noise is independent of the symbol sent. It carries <b>no information</b> about $s_i$: the decision can use $\\bar r$ alone.', 'font-size:30px'))}</div>''',
             note='The noise outside the signal space is irrelevant to the decision; derived (both sources state it).'))
     A(slide(S5, 'The vector channel', f'''
   <div style="display:grid;grid-template-columns:1fr 500px;gap:50px;align-items:center">
@@ -284,7 +284,7 @@ def build():
               [('Correlator output', r"r_k=s_{ik}+n_k,\ \ \bar r=\bar s_i+\bar n"),
                ('Noise coordinates', r"n_k\sim\mathcal N(0,N_0/2)\ \text{independent}"),
                ('Joint PDF', r"f_{\bar n}=(\pi N_0)^{-N/2}e^{-\lVert\bar n\rVert^2/N_0}"),
-               ('Irrelevant part', r"n_0(t)\ \text{independent of}\ \bar n,\ s_i")],
+               ('Irrelevant part', r"n'(t)\ \text{independent of}\ \bar n,\ s_i")],
               'use $N_0$ as the variance of a noise coordinate; with the two-sided PSD $N_0/2$ the variance is $N_0/2$.',
               'Summary of section 5.'))
     return out

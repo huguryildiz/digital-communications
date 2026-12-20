@@ -30,7 +30,7 @@
 <section class="slide" data-p="S21 · N18">
  <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Probability of Error</p></div><h2>Variance of the noise sample (1/2)</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
-  <div class="nstep f"><span class="n">2</span><div><div class="M" style="font-size:42px;margin:0">\sigma_n^2=\text{Var}(n)=E[n^2]-\big(\underbrace{E[n]}_{\B{=0}}\big)^2=E[n^2]</div><p class="ann">definition of variance; the mean is zero</p></div></div>
+  <div class="nstep f"><span class="n">2</span><div><div class="M" style="font-size:42px;margin:0">\sigma^2=\text{Var}(n)=E[n^2]-\big(\underbrace{E[n]}_{\B{=0}}\big)^2=E[n^2]</div><p class="ann">definition of variance; the mean is zero</p></div></div>
   <div class="nstep f" style="margin-top:24px"><span class="n">3</span><div><div class="M" style="font-size:42px;margin:0">E[n^2]=E\left[\int_0^{T_b}w(\tau)\psi(\tau)\,d\tau\int_0^{T_b}w(u)\psi(u)\,du\right]</div><p class="ann">write <span class="m">n^2=n\cdot n</span> with two names for the variable</p></div></div>
   <div class="nstep f" style="margin-top:24px"><span class="n">4</span><div><div class="M" style="font-size:42px;margin:0">E[n^2]=\int_0^{T_b}\!\!\int_0^{T_b}\underbrace{E[w(\tau)w(u)]}_{\B{=R_w(\tau-u)=\frac{N_0}{2}\delta(\tau-u)}}\psi(\tau)\psi(u)\,du\,d\tau</div><p class="ann">expectation inside; autocorrelation of white noise</p></div></div>
  </div>
@@ -41,7 +41,7 @@
  <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Probability of Error</p></div><h2>Variance of the noise sample (2/2)</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
   <div class="nstep f"><span class="n">5</span><div><div class="M" style="font-size:42px;margin:0">\int_0^{T_b}\frac{N_0}{2}\delta(u-\tau)\psi(u)\,du=\frac{N_0}{2}\psi(\tau)</div><p class="ann">inner integral over <span class="m">u</span>; <span class="m">\delta</span> is even, then the sifting property</p></div></div>
-  <div class="nstep f" style="margin-top:24px"><span class="n">6</span><div><div class="M" style="font-size:42px;margin:0">\sigma_n^2=\frac{N_0}{2}\int_0^{T_b}\psi^2(\tau)\,d\tau=\frac{N_0}{2}</div><p class="ann">outer integral; <span class="m">\psi</span> has unit energy</p></div></div>
+  <div class="nstep f" style="margin-top:24px"><span class="n">6</span><div><div class="M" style="font-size:42px;margin:0">\sigma^2=\frac{N_0}{2}\int_0^{T_b}\psi^2(\tau)\,d\tau=\frac{N_0}{2}</div><p class="ann">outer integral; <span class="m">\psi</span> has unit energy</p></div></div>
   <div class="f" style="display:flex;gap:44px;align-items:center;margin-top:30px">
    <div class="result M" style="font-size:54px;margin:0;flex:none">n\sim\mathcal{N}\!\left(0,\ \tfrac{N_0}{2}\right)</div>
    <p class="lead" style="font-size:34px"><span class="m">n</span> is Gaussian: it is a limit of weighted sums of Gaussian noise samples, and a weighted sum of jointly Gaussian variables is Gaussian.</p>
@@ -57,7 +57,7 @@
    <p class="Mt f" style="font-size:40px;margin:0;text-align:left;line-height:1.5;white-space:nowrap"><span class="m">E[y\,|\,s_m]=E[s_m+n]=s_m+E[n]=s_m</span></p>
    <div class="f"><div class="M" style="font-size:38px;margin:0">\text{Var}(y\,|\,s_m)=\text{Var}(s_m+n)=\text{Var}(n)=\tfrac{N_0}{2}</div><p class="ann">adding a constant does not change the variance</p></div>
   </div>
-  <div class="result M f" style="font-size:46px;margin:14px 0 4px">f_Y(y\,|\,s_m)=\frac{1}{\sqrt{2\pi\sigma_n^2}}\exp\!\left(-\frac{(y-s_m)^2}{2\sigma_n^2}\right)=\frac{1}{\sqrt{\pi N_0}}\exp\!\left(-\frac{(y-s_m)^2}{N_0}\right)</div>
+  <div class="result M f" style="font-size:46px;margin:14px 0 4px">f_Y(y\,|\,s_m)=\frac{1}{\sqrt{2\pi\sigma^2}}\exp\!\left(-\frac{(y-s_m)^2}{2\sigma^2}\right)=\frac{1}{\sqrt{\pi N_0}}\exp\!\left(-\frac{(y-s_m)^2}{N_0}\right)</div>
   <svg id="c8-pdfs" class="f" width="1100" height="400" aria-label="Two Gaussian densities of equal width centred at minus A root Tb (blue, given s0) and plus A root Tb (red, given s1), with N0/2 = 0.5; they overlap near zero" style="align-self:center"></svg>
  </div>
  <aside>Slide 22, notes p.18. The figure uses A = Tb = 1 and N0/2 = 0.5. The overlap of the two densities is where errors come from.</aside>
@@ -89,10 +89,10 @@
 <section class="slide" data-p="S24 · N19">
  <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Probability of Error</p></div><h2>Average probability of error</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
-  <p class="lead">Either symbol can be sent. <span class="m">P(s_m)</span>: the <span class="term">a priori probability</span> of sending <span class="m">s_m</span>, with <span class="m">P(s_0)+P(s_1)=1</span>.</p>
-  <div class="nstep f" style="margin-top:28px"><span class="n">1</span><div><p class="Mt" style="font-size:44px;margin:0;text-align:left;line-height:1.5;white-space:nowrap"><span class="m">P_e=P(e\,|\,s_0)P(s_0)+P(e\,|\,s_1)P(s_1)</span></p><p class="ann">total probability theorem over the two symbols</p></div></div>
-  <div class="nstep f" style="margin-top:28px"><span class="n">2</span><div><div class="result M" style="font-size:44px;margin:0">P_e=P(s_0)\int_\lambda^{\infty}f_Y(y\,|\,s_0)\,dy+P(s_1)\int_{-\infty}^{\lambda}f_Y(y\,|\,s_1)\,dy</div><p class="ann">the two areas of the previous slide</p></div></div>
-  <div class="tbox f" style="margin-top:30px"><p class="tab">Aim</p><div class="tbody"><p>Find the threshold <span class="m">\lambda_{\text{opt}}</span> that makes <span class="m">P_e</span> smallest.</p></div></div>
+  <p class="lead">Either symbol can be sent. <span class="m">p_m</span>: the <span class="term">a priori probability</span> of sending <span class="m">s_m</span>, with <span class="m">p_0+p_1=1</span>.</p>
+  <div class="nstep f" style="margin-top:28px"><span class="n">1</span><div><p class="Mt" style="font-size:44px;margin:0;text-align:left;line-height:1.5;white-space:nowrap"><span class="m">P_b=P(e\,|\,s_0)p_0+P(e\,|\,s_1)p_1</span></p><p class="ann">total probability theorem over the two symbols</p></div></div>
+  <div class="nstep f" style="margin-top:28px"><span class="n">2</span><div><div class="result M" style="font-size:44px;margin:0">P_b=p_0\int_\lambda^{\infty}f_Y(y\,|\,s_0)\,dy+p_1\int_{-\infty}^{\lambda}f_Y(y\,|\,s_1)\,dy</div><p class="ann">the two areas of the previous slide</p></div></div>
+  <div class="tbox f" style="margin-top:30px"><p class="tab">Aim</p><div class="tbody"><p>Find the threshold <span class="m">\lambda_{\text{opt}}</span> that makes <span class="m">P_b</span> smallest.</p></div></div>
  </div>
  <aside>Slide 24, notes p.19.</aside>
 </section>
@@ -100,13 +100,13 @@
 <section class="slide" data-p="S25 · N20">
  <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Probability of Error</p></div><h2>Optimum threshold (1/3)</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
-  <p class="lead" style="font-size:38px">Set the derivative of <span class="m">P_e</span> with respect to <span class="m">\lambda</span> to zero. <span class="m">\lambda</span> sits in the limits of the integrals.</p>
+  <p class="lead" style="font-size:38px">Set the derivative of <span class="m">P_b</span> with respect to <span class="m">\lambda</span> to zero. <span class="m">\lambda</span> sits in the limits of the integrals.</p>
   <div class="f" style="display:grid;grid-template-columns:1.25fr 1fr;gap:30px;margin-top:24px;align-items:center">
    <div class="tbox"><p class="tab">Leibniz rule</p><div class="tbody"><div class="M" style="font-size:38px;margin:0">\frac{\partial}{\partial b}\int_a^b\!f\,dx=f(b),\ \ \frac{\partial}{\partial a}\int_a^b\!f\,dx=-f(a)</div></div></div>
    <p class="lead" style="font-size:32px">Why: with an antiderivative <span class="m">F</span>, the integral is <span class="m">F(b)-F(a)</span>, and <span class="m">F'=f</span> (fundamental theorem of calculus).</p>
   </div>
   <div class="nstep f" style="margin-top:24px"><span class="n">1</span><div><div class="M" style="font-size:40px;margin:0">\frac{\partial}{\partial\lambda}\int_\lambda^{\infty}f_Y(y|s_0)\,dy=-f_Y(\lambda|s_0),\quad\frac{\partial}{\partial\lambda}\int_{-\infty}^{\lambda}f_Y(y|s_1)\,dy=f_Y(\lambda|s_1)</div><p class="ann">lower limit and upper limit cases of the rule</p></div></div>
-  <div class="nstep f" style="margin-top:20px"><span class="n">2</span><div><div class="M" style="font-size:40px;margin:0">\frac{\partial P_e}{\partial\lambda}=-P(s_0)f_Y(\lambda|s_0)+P(s_1)f_Y(\lambda|s_1)=0</div></div></div>
+  <div class="nstep f" style="margin-top:20px"><span class="n">2</span><div><div class="M" style="font-size:40px;margin:0">\frac{\partial P_b}{\partial\lambda}=-p_0f_Y(\lambda|s_0)+p_1f_Y(\lambda|s_1)=0</div></div></div>
  </div>
  <aside>Slide 25, notes p.20.</aside>
 </section>
@@ -114,9 +114,9 @@
 <section class="slide" data-p="S26 · N20">
  <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Probability of Error</p></div><h2>Optimum threshold (2/3)</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
-  <div class="nstep f"><span class="n">3</span><div><div class="M" style="font-size:40px;margin:0">\frac{P(s_0)}{P(s_1)}=\frac{f_Y(\lambda|s_1)}{f_Y(\lambda|s_0)}=\frac{\exp\!\big(-(\lambda-A\sqrt{T_b})^2/N_0\big)}{\exp\!\big(-(\lambda+A\sqrt{T_b})^2/N_0\big)}</div><p class="ann">rearrange step 2; the factors <span class="m">1/\sqrt{\pi N_0}</span> cancel</p></div></div>
-  <div class="nstep f" style="margin-top:22px"><span class="n">4</span><div><div class="M" style="font-size:40px;margin:0">\frac{P(s_0)}{P(s_1)}=\exp\!\left(\frac{(\lambda+A\sqrt{T_b})^2-(\lambda-A\sqrt{T_b})^2}{N_0}\right)</div><p class="ann">ratio of exponentials: subtract the exponents</p></div></div>
-  <div class="nstep f" style="margin-top:22px"><span class="n">5</span><div><div class="M" style="font-size:40px;margin:0">(\lambda+a)^2-(\lambda-a)^2=4\lambda a\ \Rightarrow\ \frac{P(s_0)}{P(s_1)}=\exp\!\left(\frac{4\lambda A\sqrt{T_b}}{N_0}\right)</div><p class="ann">expand both squares with <span class="m">a=A\sqrt{T_b}</span>; the <span class="m">\lambda^2</span> and <span class="m">a^2</span> terms cancel</p></div></div>
+  <div class="nstep f"><span class="n">3</span><div><div class="M" style="font-size:40px;margin:0">\frac{p_0}{p_1}=\frac{f_Y(\lambda|s_1)}{f_Y(\lambda|s_0)}=\frac{\exp\!\big(-(\lambda-A\sqrt{T_b})^2/N_0\big)}{\exp\!\big(-(\lambda+A\sqrt{T_b})^2/N_0\big)}</div><p class="ann">rearrange step 2; the factors <span class="m">1/\sqrt{\pi N_0}</span> cancel</p></div></div>
+  <div class="nstep f" style="margin-top:22px"><span class="n">4</span><div><div class="M" style="font-size:40px;margin:0">\frac{p_0}{p_1}=\exp\!\left(\frac{(\lambda+A\sqrt{T_b})^2-(\lambda-A\sqrt{T_b})^2}{N_0}\right)</div><p class="ann">ratio of exponentials: subtract the exponents</p></div></div>
+  <div class="nstep f" style="margin-top:22px"><span class="n">5</span><div><div class="M" style="font-size:40px;margin:0">(\lambda+a)^2-(\lambda-a)^2=4\lambda a\ \Rightarrow\ \frac{p_0}{p_1}=\exp\!\left(\frac{4\lambda A\sqrt{T_b}}{N_0}\right)</div><p class="ann">expand both squares with <span class="m">a=A\sqrt{T_b}</span>; the <span class="m">\lambda^2</span> and <span class="m">a^2</span> terms cancel</p></div></div>
  </div>
  <aside>Slide 26, notes p.20.</aside>
 </section>
@@ -124,9 +124,9 @@
 <section class="slide" data-p="S26 · N20">
  <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Probability of Error</p></div><h2>Optimum threshold (3/3)</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
-  <div class="nstep f"><span class="n">6</span><div><div class="M" style="font-size:42px;margin:0">\ln\frac{P(s_0)}{P(s_1)}=\frac{4\lambda A\sqrt{T_b}}{N_0}</div><p class="ann">natural logarithm of both sides</p></div></div>
-  <div class="f" style="margin-top:26px"><div class="result M" style="font-size:54px;margin:0">\lambda_{\text{opt}}=\frac{N_0}{4A\sqrt{T_b}}\,\ln\frac{P(s_0)}{P(s_1)}</div></div>
-  <div class="nstep f" style="margin-top:26px"><span class="n">7</span><div><div class="M" style="font-size:38px;margin:0">\frac{\partial^2P_e}{\partial\lambda^2}=\frac{P(s_0)f_0\,(\lambda+a)-P(s_1)f_1\,(\lambda-a)}{\sigma_n^2}\overset{\lambda=\lambda_{\text{opt}}}{=}\frac{2ac}{\sigma_n^2}&gt;0</div><p class="ann">use <span class="m">f'(y|s_m)=-\frac{y-s_m}{\sigma_n^2}f(y|s_m)</span>; at <span class="m">\lambda_{\text{opt}}</span> both products equal some <span class="m">c&gt;0</span>: a minimum</p></div></div>
+  <div class="nstep f"><span class="n">6</span><div><div class="M" style="font-size:42px;margin:0">\ln\frac{p_0}{p_1}=\frac{4\lambda A\sqrt{T_b}}{N_0}</div><p class="ann">natural logarithm of both sides</p></div></div>
+  <div class="f" style="margin-top:26px"><div class="result M" style="font-size:54px;margin:0">\lambda_{\text{opt}}=\frac{N_0}{4A\sqrt{T_b}}\,\ln\frac{p_0}{p_1}</div></div>
+  <div class="nstep f" style="margin-top:26px"><span class="n">7</span><div><div class="M" style="font-size:38px;margin:0">\frac{\partial^2P_b}{\partial\lambda^2}=\frac{p_0f_0\,(\lambda+a)-p_1f_1\,(\lambda-a)}{\sigma^2}\overset{\lambda=\lambda_{\text{opt}}}{=}\frac{2ac}{\sigma^2}&gt;0</div><p class="ann">use <span class="m">f'(y|s_m)=-\frac{y-s_m}{\sigma^2}f(y|s_m)</span>; at <span class="m">\lambda_{\text{opt}}</span> both products equal some <span class="m">c&gt;0</span>: a minimum</p></div></div>
  </div>
  <aside>Slide 26, notes p.20. f0 and f1 are the two densities at lambda; a = A root Tb.</aside>
 </section>
@@ -134,12 +134,12 @@
 <section class="slide" data-p="S27 · N20">
  <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Probability of Error</p></div><h2>Threshold and the a priori probabilities</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage" style="justify-content:flex-start">
-  <p class="lead" style="font-size:36px;margin-bottom:6px">Weighted densities <span class="m">P(s_0)f_Y(y|s_0)</span> (blue) and <span class="m">P(s_1)f_Y(y|s_1)</span> (red); <span class="m">\lambda_{\text{opt}}</span> is where they cross.</p>
+  <p class="lead" style="font-size:36px;margin-bottom:6px">Weighted densities <span class="m">p_0f_Y(y|s_0)</span> (blue) and <span class="m">p_1f_Y(y|s_1)</span> (red); <span class="m">\lambda_{\text{opt}}</span> is where they cross.</p>
   <svg id="c8-priors" width="1660" height="400" aria-label="Three panels of weighted densities: priors 0.8 and 0.2 give lambda opt = 0.35; equal priors give 0; priors 0.2 and 0.8 give -0.35"></svg>
   <div class="f" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;margin-top:6px">
-   <p class="lead" style="font-size:32px;text-align:center"><span class="m">P(s_0)&gt;P(s_1)\Rightarrow\lambda_{\text{opt}}&gt;0</span></p>
-   <p class="lead" style="font-size:32px;text-align:center"><span class="m">P(s_0)=P(s_1)\Rightarrow\lambda_{\text{opt}}=0</span></p>
-   <p class="lead" style="font-size:32px;text-align:center"><span class="m">P(s_0)&lt;P(s_1)\Rightarrow\lambda_{\text{opt}}&lt;0</span></p>
+   <p class="lead" style="font-size:32px;text-align:center"><span class="m">p_0&gt;p_1\Rightarrow\lambda_{\text{opt}}&gt;0</span></p>
+   <p class="lead" style="font-size:32px;text-align:center"><span class="m">p_0=p_1\Rightarrow\lambda_{\text{opt}}=0</span></p>
+   <p class="lead" style="font-size:32px;text-align:center"><span class="m">p_0&lt;p_1\Rightarrow\lambda_{\text{opt}}&lt;0</span></p>
   </div>
  </div>
  <aside>Slide 27, notes p.20. With A root Tb = 1 and N0 = 1: lambda opt = 0.25 ln 4 = 0.35. The threshold moves away from the more likely symbol, giving it a larger decision region.</aside>
@@ -186,8 +186,8 @@
 <section class="slide" data-p="S27–S29 · N20–N21">
  <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Probability of Error</p></div><h2>Equal a priori probabilities</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
-  <p class="lead">Now take <span class="m">P(s_0)=P(s_1)=0.5</span>, so <span class="m">\lambda_{\text{opt}}=\tfrac{N_0}{4A\sqrt{T_b}}\ln1=0</span>.</p>
-  <div class="nstep f" style="margin-top:26px"><span class="n">1</span><div><div class="M" style="font-size:42px;margin:0">P_e=0.5\underbrace{\int_0^{\infty}f_Y(y|s_0)\,dy}_{\B{\text{(i)}}}+0.5\underbrace{\int_{-\infty}^{0}f_Y(y|s_1)\,dy}_{\B{\text{(ii)}}}</div><p class="ann">average error probability with <span class="m">\lambda=0</span></p></div></div>
+  <p class="lead">Now take <span class="m">p_0=p_1=0.5</span>, so <span class="m">\lambda_{\text{opt}}=\tfrac{N_0}{4A\sqrt{T_b}}\ln1=0</span>.</p>
+  <div class="nstep f" style="margin-top:26px"><span class="n">1</span><div><div class="M" style="font-size:42px;margin:0">P_b=0.5\underbrace{\int_0^{\infty}f_Y(y|s_0)\,dy}_{\B{\text{(i)}}}+0.5\underbrace{\int_{-\infty}^{0}f_Y(y|s_1)\,dy}_{\B{\text{(ii)}}}</div><p class="ann">average error probability with <span class="m">\lambda=0</span></p></div></div>
   <div class="nstep f" style="margin-top:26px"><span class="n">2</span><div><div class="M" style="font-size:42px;margin:0">E_{s_0}=\int_0^{T_b}(-A)^2dt=A^2T_b,\qquad E_{s_1}=\int_0^{T_b}A^2dt=A^2T_b</div><p class="ann">energy of each bit waveform</p></div></div>
   <div class="nstep f" style="margin-top:26px"><span class="n">3</span><div><div class="M" style="font-size:42px;margin:0">E_b\triangleq A^2T_b\ \Rightarrow\ A\sqrt{T_b}=\sqrt{E_b}</div><p class="ann"><span class="m">E_b</span>: energy per bit (J); both bits have the same energy</p></div></div>
  </div>
@@ -210,10 +210,10 @@
  <div class="stage">
   <div class="nstep f"><span class="n">4</span><div><div class="M" style="font-size:40px;margin:0">P(y&lt;0\,|\,s_1)=1-P(y&gt;0\,|\,s_1)=1-Q\!\left(\frac{0-\sqrt{E_b}}{\sqrt{N_0/2}}\right)=1-Q\!\left(-\sqrt{2E_b/N_0}\right)</div><p class="ann">complement; tail with <span class="m">\mu=+\sqrt{E_b}</span></p></div></div>
   <div class="nstep f" style="margin-top:18px"><span class="n">5</span><div><div class="M" style="font-size:42px;margin:0">P(y&lt;0\,|\,s_1)=1-\Big[1-Q\big(\sqrt{2E_b/N_0}\big)\Big]=Q\big(\sqrt{2E_b/N_0}\big)</div><p class="ann"><span class="m">Q(-x)=1-Q(x)</span></p></div></div>
-  <div class="nstep f" style="margin-top:18px"><span class="n">6</span><div><div class="M" style="font-size:42px;margin:0">P_e=0.5\,Q\big(\sqrt{2E_b/N_0}\big)+0.5\,Q\big(\sqrt{2E_b/N_0}\big)</div><p class="ann">both conditional errors are equal: symmetry</p></div></div>
+  <div class="nstep f" style="margin-top:18px"><span class="n">6</span><div><div class="M" style="font-size:42px;margin:0">P_b=0.5\,Q\big(\sqrt{2E_b/N_0}\big)+0.5\,Q\big(\sqrt{2E_b/N_0}\big)</div><p class="ann">both conditional errors are equal: symmetry</p></div></div>
   <div class="f" style="display:flex;gap:40px;align-items:center;margin-top:26px">
-   <div class="result M" style="font-size:56px;margin:0">P_e=Q\!\left(\sqrt{\frac{2E_b}{N_0}}\right)</div>
-   <p class="lead" style="font-size:34px">Polar NRZ, equal priors, matched filter: <span class="m">P_e</span> depends only on <span class="m">E_b/N_0</span>.</p>
+   <div class="result M" style="font-size:56px;margin:0">P_b=Q\!\left(\sqrt{\frac{2E_b}{N_0}}\right)</div>
+   <p class="lead" style="font-size:34px">Polar NRZ, equal priors, matched filter: <span class="m">P_b</span> depends only on <span class="m">E_b/N_0</span>.</p>
   </div>
  </div>
  <aside>Slide 30, notes p.21.</aside>
@@ -226,8 +226,8 @@
    <svg id="c8-ber" width="820" height="560" aria-label="Pe = Q of root 2Eb/N0 on a log scale against Eb/N0 from 0 to 10 dB: falls from about 8e-2 to about 4e-6"></svg>
    <ul class="b f" style="font-size:36px">
     <li>x-axis: <span class="m">10\log_{10}(E_b/N_0)</span> in dB.</li>
-    <li>y-axis: <span class="m">P_e</span> on a log scale.</li>
-    <li>As <span class="m">E_b/N_0</span> grows, the curve gets steeper on the logarithmic <span class="m">P_e</span> axis: it bends down like <span class="m">\tfrac12e^{-E_b/N_0}</span>, an upper bound.</li>
+    <li>y-axis: <span class="m">P_b</span> on a log scale.</li>
+    <li>As <span class="m">E_b/N_0</span> grows, the curve gets steeper on the logarithmic <span class="m">P_b</span> axis: it bends down like <span class="m">\tfrac12e^{-E_b/N_0}</span>, an upper bound.</li>
    </ul>
   </div>
  </div>
@@ -239,14 +239,14 @@
  <div class="ex">
   <div class="panel">
    <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE</p></div>
-   <p class="gx">Binary antipodal signalling: the correlator output is <span class="m">y=\pm\sqrt{E_b}+n</span>. <span class="m">P(s_1)=p=0.3</span>, <span class="m">P(s_0)=0.7</span>, <span class="m">E_b=1</span>, <span class="m">N_0=0.1</span>.</p>
+   <p class="gx">Binary antipodal signalling: the correlator output is <span class="m">y=\pm\sqrt{E_b}+n</span>. <span class="m">p_1=0.3</span>, <span class="m">p_0=0.7</span>, <span class="m">E_b=1</span>, <span class="m">N_0=0.1</span>.</p>
    <p class="q on"><b>(a)</b> Find the optimum threshold <span class="m">\lambda_{\text{opt}}</span>.</p>
    <p class="q"><b>(b)</b> Find <span class="m">P(e|s_0)</span> and <span class="m">P(e|s_1)</span> at this threshold.</p>
-   <p class="q"><b>(c)</b> Find <span class="m">P_e</span> and compare it with <span class="m">\lambda=0</span>.</p>
+   <p class="q"><b>(c)</b> Find <span class="m">P_b</span> and compare it with <span class="m">\lambda=0</span>.</p>
   </div>
   <div class="solv">
    <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION (a)</p></div>
-   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:42px;margin:0">\lambda_{\text{opt}}=\frac{N_0}{4\sqrt{E_b}}\ln\frac{P(s_0)}{P(s_1)}</div><p class="ann">optimum threshold with <span class="m">A\sqrt{T_b}=\sqrt{E_b}</span></p></div></div>
+   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:42px;margin:0">\lambda_{\text{opt}}=\frac{N_0}{4\sqrt{E_b}}\ln\frac{p_0}{p_1}</div><p class="ann">optimum threshold with <span class="m">A\sqrt{T_b}=\sqrt{E_b}</span></p></div></div>
    <div class="nstep f" style="margin-top:24px"><span class="n">2</span><div><div class="M" style="font-size:42px;margin:0">=\frac{0.1}{4}\ln\frac{0.7}{0.3}=0.025\times0.847=\R{0.0212}</div></div></div>
    <p class="ann f" style="margin-top:22px;font-size:32px">Decide 1 if <span class="m">y&gt;0.0212</span>. The threshold moves a little toward <span class="m">+\sqrt{E_b}</span>, since 0 is more likely.</p>
   </div>
@@ -259,14 +259,14 @@
  <div class="ex">
   <div class="panel">
    <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE</p></div>
-   <p class="gx">Binary antipodal signalling: the correlator output is <span class="m">y=\pm\sqrt{E_b}+n</span>. <span class="m">P(s_1)=p=0.3</span>, <span class="m">P(s_0)=0.7</span>, <span class="m">E_b=1</span>, <span class="m">N_0=0.1</span>.</p>
+   <p class="gx">Binary antipodal signalling: the correlator output is <span class="m">y=\pm\sqrt{E_b}+n</span>. <span class="m">p_1=0.3</span>, <span class="m">p_0=0.7</span>, <span class="m">E_b=1</span>, <span class="m">N_0=0.1</span>.</p>
    <p class="q"><b>(a)</b> Find the optimum threshold <span class="m">\lambda_{\text{opt}}</span>.</p>
    <p class="q on"><b>(b)</b> Find <span class="m">P(e|s_0)</span> and <span class="m">P(e|s_1)</span> at this threshold.</p>
-   <p class="q"><b>(c)</b> Find <span class="m">P_e</span> and compare it with <span class="m">\lambda=0</span>.</p>
+   <p class="q"><b>(c)</b> Find <span class="m">P_b</span> and compare it with <span class="m">\lambda=0</span>.</p>
   </div>
   <div class="solv">
    <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION (b)</p></div>
-   <div class="nstep f"><span class="n">3</span><div><div class="M" style="font-size:40px;margin:0">\sigma_n=\sqrt{N_0/2}=\sqrt{0.05}=0.2236</div></div></div>
+   <div class="nstep f"><span class="n">3</span><div><div class="M" style="font-size:40px;margin:0">\sigma=\sqrt{N_0/2}=\sqrt{0.05}=0.2236</div></div></div>
    <div class="nstep f" style="margin-top:14px"><span class="n">4</span><div><div class="M" style="font-size:36px;margin:0">\begin{aligned}P(y&gt;\lambda|s_0)&amp;=Q\!\left(\tfrac{0.0212-(-1)}{0.2236}\right)\\ &amp;=Q(4.5669)\approx\R{2.475\times10^{-6}}\end{aligned}</div><p class="ann">Gaussian tail with <span class="m">\mu=-1</span></p></div></div>
    <div class="nstep f" style="margin-top:14px"><span class="n">5</span><div><div class="M" style="font-size:36px;margin:0">\begin{aligned}P(y&lt;\lambda|s_1)&amp;=1-Q\!\left(\tfrac{0.0212-1}{0.2236}\right)\\ &amp;=1-Q(-4.3774)\end{aligned}</div><p class="ann">complement of the tail with <span class="m">\mu=+1</span></p></div></div>
    <div class="nstep f" style="margin-top:14px"><span class="n">6</span><div><p class="Mt" style="font-size:36px;margin:0;text-align:left;line-height:1.5;white-space:nowrap"><span class="m">=1-\big[1-Q(4.3774)\big]\approx\R{6.005\times10^{-6}}</span></p><p class="ann"><span class="m">Q(-x)=1-Q(x)</span></p></div></div>
@@ -280,16 +280,16 @@
  <div class="ex">
   <div class="panel">
    <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE</p></div>
-   <p class="gx">Binary antipodal signalling: the correlator output is <span class="m">y=\pm\sqrt{E_b}+n</span>. <span class="m">P(s_1)=p=0.3</span>, <span class="m">P(s_0)=0.7</span>, <span class="m">E_b=1</span>, <span class="m">N_0=0.1</span>.</p>
+   <p class="gx">Binary antipodal signalling: the correlator output is <span class="m">y=\pm\sqrt{E_b}+n</span>. <span class="m">p_1=0.3</span>, <span class="m">p_0=0.7</span>, <span class="m">E_b=1</span>, <span class="m">N_0=0.1</span>.</p>
    <p class="q"><b>(a)</b> Find the optimum threshold <span class="m">\lambda_{\text{opt}}</span>.</p>
    <p class="q"><b>(b)</b> Find <span class="m">P(e|s_0)</span> and <span class="m">P(e|s_1)</span> at this threshold.</p>
-   <p class="q on"><b>(c)</b> Find <span class="m">P_e</span> and compare it with <span class="m">\lambda=0</span>.</p>
+   <p class="q on"><b>(c)</b> Find <span class="m">P_b</span> and compare it with <span class="m">\lambda=0</span>.</p>
   </div>
   <div class="solv">
    <div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION (c)</p></div>
-   <div class="nstep f"><span class="n">7</span><div><div class="M" style="font-size:40px;margin:0">\begin{aligned}P_e&amp;=0.7(2.475\times10^{-6})+0.3(6.005\times10^{-6})\\ &amp;\approx\R{3.53\times10^{-6}}\end{aligned}</div><p class="ann">total probability</p></div></div>
-   <div class="nstep f" style="margin-top:22px"><span class="n">8</span><div><div class="M" style="font-size:40px;margin:0">\lambda=0:\ \ P_e=Q(\sqrt{20})=3.87\times10^{-6}</div><p class="ann">check: the optimum threshold gives the smaller error, as it must</p></div></div>
-   <p class="note f" style="margin-top:22px;font-size:30px"><b>Common error:</b> <span class="m">\sigma_n=\sqrt{N_0}</span>. The noise variance is <span class="m">N_0/2</span>, so <span class="m">\sigma_n=\sqrt{0.05}</span>, not <span class="m">\sqrt{0.1}</span>.</p>
+   <div class="nstep f"><span class="n">7</span><div><div class="M" style="font-size:40px;margin:0">\begin{aligned}P_b&amp;=0.7(2.475\times10^{-6})+0.3(6.005\times10^{-6})\\ &amp;\approx\R{3.53\times10^{-6}}\end{aligned}</div><p class="ann">total probability</p></div></div>
+   <div class="nstep f" style="margin-top:22px"><span class="n">8</span><div><div class="M" style="font-size:40px;margin:0">\lambda=0:\ \ P_b=Q(\sqrt{20})=3.87\times10^{-6}</div><p class="ann">check: the optimum threshold gives the smaller error, as it must</p></div></div>
+   <p class="note f" style="margin-top:22px;font-size:30px"><b>Common error:</b> <span class="m">\sigma=\sqrt{N_0}</span>. The noise variance is <span class="m">N_0/2</span>, so <span class="m">\sigma=\sqrt{0.05}</span>, not <span class="m">\sqrt{0.1}</span>.</p>
   </div>
  </div>
  <aside>Slide 34, notes p.22. Rounding the threshold to 0.02 gives arguments 4.5616 and 4.3827; rounding these further to 4.56 and 4.38 gives about 3.57e-6. Keep full precision until the end.</aside>
@@ -303,11 +303,11 @@
  <div class="stage">
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:26px">
    <div class="card"><h3>Sample</h3><div class="M" style="font-size:40px;margin:0">y\,|\,s_m\sim\mathcal{N}(s_m,\,N_0/2)</div></div>
-   <div class="card"><h3>Optimum threshold</h3><div class="M" style="font-size:40px;margin:0">\lambda_{\text{opt}}=\tfrac{N_0}{4A\sqrt{T_b}}\ln\tfrac{P(s_0)}{P(s_1)}</div></div>
+   <div class="card"><h3>Optimum threshold</h3><div class="M" style="font-size:40px;margin:0">\lambda_{\text{opt}}=\tfrac{N_0}{4A\sqrt{T_b}}\ln\tfrac{p_0}{p_1}</div></div>
    <div class="card"><h3>Gaussian tail</h3><div class="M" style="font-size:40px;margin:0">P(Y&gt;y)=Q\big(\tfrac{y-\mu}{\sigma}\big),\ \ Q(-x)=1-Q(x)</div></div>
-   <div class="card"><h3>Polar NRZ, equal priors</h3><div class="M" style="font-size:40px;margin:0">P_e=Q\big(\sqrt{2E_b/N_0}\big)</div></div>
+   <div class="card"><h3>Polar NRZ, equal priors</h3><div class="M" style="font-size:40px;margin:0">P_b=Q\big(\sqrt{2E_b/N_0}\big)</div></div>
   </div>
-  <p class="note" style="margin-top:28px;font-size:32px"><b>Common error:</b> using <span class="m">\sigma_n^2=N_0</span>. With two-sided PSD <span class="m">N_0/2</span> the variance is <span class="m">N_0/2</span>; the wrong value costs 3 dB.</p>
+  <p class="note" style="margin-top:28px;font-size:32px"><b>Common error:</b> using <span class="m">\sigma^2=N_0</span>. With two-sided PSD <span class="m">N_0/2</span> the variance is <span class="m">N_0/2</span>; the wrong value costs 3 dB.</p>
  </div>
  <aside>Summary of the error-probability section.</aside>
 </section>

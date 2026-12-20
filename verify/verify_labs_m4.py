@@ -5,7 +5,7 @@ the formulas it exposes on `core` are evaluated at a few settings. Every value
 is compared with an independent route in NumPy/SciPy:
 
   * Q(x) against scipy.special.erfc,
-  * the MAP threshold and the binary P_e against numerical integration of the
+  * the MAP threshold and the binary P_b against numerical integration of the
     two weighted densities, and the threshold against a numerical minimiser,
   * the face neighbours of every constellation against scipy.spatial.Voronoi,
     and every bound against its own sum written out here,
@@ -110,17 +110,17 @@ for row in js["V"]:
     tag = f"V P(s1)={p1}, Eb/N0={db} dB"
     check(f"{tag}: tau_MAP = N0/(4 sqrt Eb) ln(P2/P1)", row["tau"], N0 / (4 * A) * math.log(p2 / p1), 1e-12)
     t_min = optimize.minimize_scalar(pe_int, bounds=(-3, 3), method="bounded", options={"xatol": 1e-9}).x
-    check(f"{tag}: tau_MAP is the minimiser of the integrated P_e", row["tau"], t_min, 2e-5)
-    check(f"{tag}: P_e at tau_MAP against integration", row["pe"], pe_int(row["tau"]), 1e-6, rel=True)
-    check(f"{tag}: P_e at the ML threshold against integration", row["peML"], pe_int(0.0), 1e-6, rel=True)
-    check(f"{tag}: P_e at tau = 0.3 against integration", row["pe03"], pe_int(0.3), 1e-6, rel=True)
+    check(f"{tag}: tau_MAP is the minimiser of the integrated P_b", row["tau"], t_min, 2e-5)
+    check(f"{tag}: P_b at tau_MAP against integration", row["pe"], pe_int(row["tau"]), 1e-6, rel=True)
+    check(f"{tag}: P_b at the ML threshold against integration", row["peML"], pe_int(0.0), 1e-6, rel=True)
+    check(f"{tag}: P_b at tau = 0.3 against integration", row["pe03"], pe_int(0.3), 1e-6, rel=True)
     truth(f"{tag}: ML is never better than MAP", row["peML"] >= row["pe"] - 1e-15)
 
 # the numbers the laboratory shows on opening: P(s1) = 0.8, Eb/N0 = 1 dB, MAP
 v0 = js["V"][0]
 check("V opening state: tau_MAP shown as -0.275", round(v0["tau"], 3), -0.275, 1e-12)
-check("V opening state: P_e shown as 0.0422", round(v0["pe"], 4), 0.0422, 1e-12)
-check("V opening state, ML chosen: P_e shown as 0.0563", round(v0["peML"], 4), 0.0563, 1e-12)
+check("V opening state: P_b shown as 0.0422", round(v0["pe"], 4), 0.0422, 1e-12)
+check("V opening state, ML chosen: P_b shown as 0.0563", round(v0["peML"], 4), 0.0563, 1e-12)
 check("V opening state, ML chosen: card says 1.333 times the MAP value", round(v0["peML"] / v0["pe"], 3), 1.333, 1e-12)
 
 # ---------------------------------------------------------------- constellations (G, W)

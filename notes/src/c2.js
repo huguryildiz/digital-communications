@@ -900,13 +900,13 @@ function figQ(x){
 }
 const pbDb=d=>Qf(Math.sqrt(2*Math.pow(10,d/10)));
 function figPe(dB){
-  const a=ax1({h:270,xr:[0,12],yr:[-8,-0.02],xlabel:'E_b/N_0\\;(\\mathrm{dB})',ylabel:'P_e',
+  const a=ax1({h:270,xr:[0,12],yr:[-8,-0.02],xlabel:'E_b/N_0\\;(\\mathrm{dB})',ylabel:'P_b',
     ytickfmt:P.decade,yticksOverride:P.decades(-8,-1),zeroAxes:false,pad:{l:64,r:22,t:20,b:46},xtarget:6});
   a.curve(d=>{ const p=pbDb(d); return p>3e-8?Math.log10(p):NaN; },{color:C.in,width:2.4});
   const p=pbDb(dB);
   a.vline(dB,{color:C.muted});
   a.point(dB,Math.log10(p),{color:C.in,r:5.5});
-  a.note(dB-0.35,Math.log10(p)-0.7,`P_e=${sci(p)}`,{tex:true,fs:15,color:C.in,anchor:'end'});
+  a.note(dB-0.35,Math.log10(p)-0.7,`P_b=${sci(p)}`,{tex:true,fs:15,color:C.in,anchor:'end'});
   return a.svg();
 }
 const EX={A:1,N0:0.1,p0:0.7};
@@ -929,7 +929,7 @@ function figExLog(){
 }
 function figExPe(){
   const {lam}=EX, lg=l=>Math.log10(EX.pe(l));
-  const a=ax1({xr:[-0.12,0.16],yr:[-5.75,-4.45],xlabel:'\\lambda',ylabel:'P_e',
+  const a=ax1({xr:[-0.12,0.16],yr:[-5.75,-4.45],xlabel:'\\lambda',ylabel:'P_b',
     ytickfmt:()=>'',yticksOverride:[Math.log10(4e-6),Math.log10(1e-5),Math.log10(2e-5)],
     xticksOverride:[-0.1,-0.05,0,0.05,0.1,0.15],zeroAxes:false,pad:{l:88,r:22,t:20,b:44}});
   leftTicks(a,[Math.log10(4e-6),Math.log10(1e-5),Math.log10(2e-5)],mdec);
@@ -1106,7 +1106,7 @@ function figEyeRead(){
   const lead=(x0,y0,y1,c)=>a.poly([[x0,y0],[1.03,y1]],{color:c,width:1.8});
   const cap=(x,ya,yb,c)=>{ a.poly([[x,ya],[x,yb]],{color:c,width:3.2}); a.poly([[x-0.03,ya],[x+0.03,ya]],{color:c,width:3.2}); a.poly([[x-0.03,yb],[x+0.03,yb]],{color:c,width:3.2}); };
   a.vline(0,{color:C.ink,dash:'6 4',width:2.2,opacity:1}); a.note(0.04,1.66,'\\text{best sampling time}',{tex:true,fs:13,color:C.ink});
-  cap(0.11,-h,h,C.mid); lead(0.14,0.55,0.55,C.mid); lab(0.55,'\\text{margin over noise}',C.mid);
+  cap(0.11,-h,h,C.mid); lead(0.14,0.55,0.55,C.mid); lab(0.55,'\\text{eye opening}',C.mid);
   cap(0.05,h,1,C.err); lead(0.08,0.95,1.25,C.err); lab(1.25,'\\text{distortion at }t=0',C.err);
   const [c0,c1]=eyeCross(tr);
   [[c0,c1],[-c1,-c0]].forEach(([p,r])=>a.rect(p,-0.045,r,0.045,{fill:C.err}));
@@ -2038,11 +2038,11 @@ window.C2 = [
 
 {t:'h3', text:'The optimal threshold'},
 {t:'p', text:'The best threshold minimises the average error probability. The priors $p_0=P(s_0)$ and $p_1=P(s_1)$ weight the two conditional errors.'},
-{t:'eqbox', cap:'Minimise the average error', tex:'P_e(\\lambda)=p_0\\int_{\\lambda}^{\\infty}f_Y(y\\mid s_0)\\,dy+p_1\\int_{-\\infty}^{\\lambda}f_Y(y\\mid s_1)\\,dy',
+{t:'eqbox', cap:'Minimise the average error', tex:'P_b(\\lambda)=p_0\\int_{\\lambda}^{\\infty}f_Y(y\\mid s_0)\\,dy+p_1\\int_{-\\infty}^{\\lambda}f_Y(y\\mid s_1)\\,dy',
  after:'The first integral is $P(\\text{err}\\mid s_0)$, the second $P(\\text{err}\\mid s_1)$. Both depend on $\\lambda$ only through a limit of integration.'},
 {t:'p', text:'The Leibniz rule gives the derivative of an integral with respect to one of its limits.'},
 {t:'eqbox', cap:'Leibniz rule', tex:'\\frac{d}{db}\\int_{a}^{b}f(x)\\,dx=f(b),\\qquad\\frac{d}{da}\\int_{a}^{b}f(x)\\,dx=-f(a)'},
-{t:'eqbox', cap:'Set the derivative to zero', tex:'\\frac{dP_e}{d\\lambda}=-p_0\\,f_Y(\\lambda\\mid s_0)+p_1\\,f_Y(\\lambda\\mid s_1)=0',
+{t:'eqbox', cap:'Set the derivative to zero', tex:'\\frac{dP_b}{d\\lambda}=-p_0\\,f_Y(\\lambda\\mid s_0)+p_1\\,f_Y(\\lambda\\mid s_1)=0',
  after:'$\\lambda$ is the lower limit of the first integral, so its derivative carries a minus sign. It is the upper limit of the second.'},
 {t:'p', text:'The ratio $p_1f_Y(\\lambda\\mid s_1)/p_0f_Y(\\lambda\\mid s_0)$ grows with $\\lambda$, so the derivative changes sign once, from negative to positive. The zero is therefore a minimum. At the minimum the two weighted densities are equal. Cancel the common factor $1/\\sqrt{\\pi N_0}$, take logarithms, then expand the two squares.'},
 {t:'eq', tex:'\\begin{aligned}p_0\\,e^{-(\\lambda+\\sqrt{E_b})^{2}/N_0}&=p_1\\,e^{-(\\lambda-\\sqrt{E_b})^{2}/N_0}\\\\\\ln p_0-\\frac{(\\lambda+\\sqrt{E_b})^{2}}{N_0}&=\\ln p_1-\\frac{(\\lambda-\\sqrt{E_b})^{2}}{N_0}\\\\(\\lambda+\\sqrt{E_b})^{2}-(\\lambda-\\sqrt{E_b})^{2}&=N_0\\ln\\frac{p_0}{p_1}\\\\4\\lambda\\sqrt{E_b}&=N_0\\ln\\frac{p_0}{p_1}\\end{aligned}'},
@@ -2050,7 +2050,7 @@ window.C2 = [
 {t:'eqbox', cap:'The optimal threshold', big:true, tex:'\\lambda_{\\mathrm{opt}}=\\frac{N_0}{4\\sqrt{E_b}}\\ln\\frac{p_0}{p_1}',
  after:'For example, $p_0=0.7$, $E_b=1$ and $N_0=0.5$ give $\\lambda_{\\mathrm{opt}}=\\frac{0.5}{4}\\ln\\frac{0.7}{0.3}=0.125(0.847)=0.106$. It moves toward the less likely symbol.'},
 {t:'fig', svg:()=>figThreshold(),
- cap:'The two densities weighted by their priors, for $p_0=0.7$, $E_b=1$ and $N_0=0.5$. The weighted density of $s_0$ is violet. They cross at $\\lambda_{\\mathrm{opt}}$, right of zero. The shaded area is $P_e$.'},
+ cap:'The two densities weighted by their priors, for $p_0=0.7$, $E_b=1$ and $N_0=0.5$. The weighted density of $s_0$ is violet. They cross at $\\lambda_{\\mathrm{opt}}$, right of zero. The shaded area is $P_b$.'},
 
 {t:'h3', text:'Threshold, priors and noise'},
 {t:'p', text:'The formula for $\\lambda_{\\mathrm{opt}}$ shows two effects.'},
@@ -2078,13 +2078,13 @@ window.C2 = [
 {t:'p', text:'With equal priors the threshold is $\\lambda=0$. Put $\\lambda=0$ in both conditional errors. The last step uses $Q(-x)=1-Q(x)$.'},
 {t:'eqbox', cap:'Conditional errors at $\\lambda=0$', tex:'\\begin{aligned}P(\\text{err}\\mid s_0)&=Q\\!\\left(\\frac{0+\\sqrt{E_b}}{\\sigma}\\right)=Q\\!\\left(\\frac{\\sqrt{E_b}}{\\sigma}\\right)\\\\P(\\text{err}\\mid s_1)&=1-Q\\!\\left(\\frac{0-\\sqrt{E_b}}{\\sigma}\\right)=1-Q\\!\\left(-\\frac{\\sqrt{E_b}}{\\sigma}\\right)\\\\&=1-\\left[1-Q\\!\\left(\\frac{\\sqrt{E_b}}{\\sigma}\\right)\\right]=Q\\!\\left(\\frac{\\sqrt{E_b}}{\\sigma}\\right)\\end{aligned}'},
 {t:'p', text:'The two conditional errors are equal, so each prior multiplies the same value.'},
-{t:'eqbox', cap:'Equal priors', tex:'\\begin{aligned}P_e&=\\underbrace{p_0}_{=1/2}\\underbrace{\\int_{0}^{\\infty}f_Y(y\\mid s_0)\\,dy}_{=Q(\\sqrt{E_b}/\\sigma)}+\\underbrace{p_1}_{=1/2}\\underbrace{\\int_{-\\infty}^{0}f_Y(y\\mid s_1)\\,dy}_{=Q(\\sqrt{E_b}/\\sigma)}=Q\\!\\left(\\frac{\\sqrt{E_b}}{\\sigma}\\right)\\\\\\frac{\\sqrt{E_b}}{\\sigma}&=\\frac{\\sqrt{E_b}}{\\sqrt{N_0/2}}=\\sqrt{\\frac{2E_b}{N_0}}\\end{aligned}'},
+{t:'eqbox', cap:'Equal priors', tex:'\\begin{aligned}P_b&=\\underbrace{p_0}_{=1/2}\\underbrace{\\int_{0}^{\\infty}f_Y(y\\mid s_0)\\,dy}_{=Q(\\sqrt{E_b}/\\sigma)}+\\underbrace{p_1}_{=1/2}\\underbrace{\\int_{-\\infty}^{0}f_Y(y\\mid s_1)\\,dy}_{=Q(\\sqrt{E_b}/\\sigma)}=Q\\!\\left(\\frac{\\sqrt{E_b}}{\\sigma}\\right)\\\\\\frac{\\sqrt{E_b}}{\\sigma}&=\\frac{\\sqrt{E_b}}{\\sqrt{N_0/2}}=\\sqrt{\\frac{2E_b}{N_0}}\\end{aligned}'},
 {t:'p', text:'The result is the bit error probability of polar signalling.'},
-{t:'eqbox', cap:'Polar signalling', big:true, tex:'P_e=Q\\!\\left(\\sqrt{\\frac{2E_b}{N_0}}\\right)',
- after:'$2E_b/N_0$ is the peak SNR of the matched filter, so $P_e=Q\\bigl(\\sqrt{\\eta_{\\max}}\\bigr)$.'},
+{t:'eqbox', cap:'Polar signalling', big:true, tex:'P_b=Q\\!\\left(\\sqrt{\\frac{2E_b}{N_0}}\\right)',
+ after:'$2E_b/N_0$ is the peak SNR of the matched filter, so $P_b=Q\\bigl(\\sqrt{\\eta_{\\max}}\\bigr)$.'},
 {t:'p', text:'The error probability falls slowly at low $E_b/N_0$ and steeply at high $E_b/N_0$.'},
 {t:'fig', svg:()=>figPe(9.6),
- cap:'Bit error probability of polar signalling against $E_b/N_0$. The marked point is $E_b/N_0=9.6$ dB, where $P_e=9.74\\times10^{-6}$.'},
+ cap:'Bit error probability of polar signalling against $E_b/N_0$. The marked point is $E_b/N_0=9.6$ dB, where $P_b=9.74\\times10^{-6}$.'},
 
 {t:'ex', hd:'Example 2.4 — unequal priors: the threshold', rows:[
  ['Given','Polar signalling with $E_b=1$, $N_0=0.1$ and $P(s_1)=0.3$.'],
@@ -2099,14 +2099,14 @@ window.C2 = [
 
 {t:'ex', hd:'Example 2.5 — unequal priors: the error probability', rows:[
  ['Given','$E_b=1$, $N_0=0.1$, $p_0=0.7$ and $\\lambda_{\\mathrm{opt}}=0.0212$, from Example 2.4.'],
- ['Find','(b) $P_e$ at $\\lambda_{\\mathrm{opt}}$, against $P_e$ at $\\lambda=0$.'],
- ['Method','Weight the two conditional errors by their priors: $P_e=p_0\\,Q\\bigl((\\lambda+\\sqrt{E_b})/\\sigma\\bigr)+p_1\\,Q\\bigl((\\sqrt{E_b}-\\lambda)/\\sigma\\bigr)$, with $\\sigma=\\sqrt{N_0/2}=0.2236$.'],
- ['Solution','$\\sigma=\\sqrt{N_0/2}=\\sqrt{0.05}=0.2236$. Each conditional error is the distance from the symbol to $\\lambda$, in units of $\\sigma$. $P(\\text{err}\\mid s_0)=P(y>\\lambda\\mid s_0)=Q(1.0212/0.2236)=Q(4.567)\\approx2.475\\times10^{-6}$. $P(\\text{err}\\mid s_1)=P(y<\\lambda\\mid s_1)=Q(0.9788/0.2236)=Q(4.377)\\approx6.005\\times10^{-6}$. Weight each by its prior. In units of $10^{-6}$, $P_e=0.7(2.475)+0.3(6.005)=1.733+1.802\\approx3.53$, computed from unrounded values, so $P_e=3.53\\times10^{-6}$.'],
- ['Check','At $\\lambda=0$ both conditional errors are $Q(1/0.2236)=Q(4.472)$, so $P_e=Q(4.472)=3.87\\times10^{-6}$. The ratio $3.87/3.53=1.10$, so the zero threshold is about $10$ per cent worse.']
+ ['Find','(b) $P_b$ at $\\lambda_{\\mathrm{opt}}$, against $P_b$ at $\\lambda=0$.'],
+ ['Method','Weight the two conditional errors by their priors: $P_b=p_0\\,Q\\bigl((\\lambda+\\sqrt{E_b})/\\sigma\\bigr)+p_1\\,Q\\bigl((\\sqrt{E_b}-\\lambda)/\\sigma\\bigr)$, with $\\sigma=\\sqrt{N_0/2}=0.2236$.'],
+ ['Solution','$\\sigma=\\sqrt{N_0/2}=\\sqrt{0.05}=0.2236$. Each conditional error is the distance from the symbol to $\\lambda$, in units of $\\sigma$. $P(\\text{err}\\mid s_0)=P(y>\\lambda\\mid s_0)=Q(1.0212/0.2236)=Q(4.567)\\approx2.475\\times10^{-6}$. $P(\\text{err}\\mid s_1)=P(y<\\lambda\\mid s_1)=Q(0.9788/0.2236)=Q(4.377)\\approx6.005\\times10^{-6}$. Weight each by its prior. In units of $10^{-6}$, $P_b=0.7(2.475)+0.3(6.005)=1.733+1.802\\approx3.53$, computed from unrounded values, so $P_b=3.53\\times10^{-6}$.'],
+ ['Check','At $\\lambda=0$ both conditional errors are $Q(1/0.2236)=Q(4.472)$, so $P_b=Q(4.472)=3.87\\times10^{-6}$. The ratio $3.87/3.53=1.10$, so the zero threshold is about $10$ per cent worse.']
 ]},
 {t:'fig', svg:()=>figExPe(),
- cap:'Example 2.5: $P_e$ against the threshold for the same link. The minimum sits at $\\lambda_{\\mathrm{opt}}=0.0212$. At $\\lambda=0$ (grey dot) it is about $10$ per cent higher.'},
-{t:'box', kind:'err', hd:'Common error', html:'Use $\\sigma=\\sqrt{N_0/2}$, not $\\sqrt{N_0}$. The wrong $\\sigma$ raises $P_e$ over a hundred times.'},
+ cap:'Example 2.5: $P_b$ against the threshold for the same link. The minimum sits at $\\lambda_{\\mathrm{opt}}=0.0212$. At $\\lambda=0$ (grey dot) it is about $10$ per cent higher.'},
+{t:'box', kind:'err', hd:'Common error', html:'Use $\\sigma=\\sqrt{N_0/2}$, not $\\sqrt{N_0}$. The wrong $\\sigma$ raises $P_b$ over a hundred times.'},
 
 {t:'h3', text:'Error rates around us'},
 {t:'p', text:'The error probability sets link targets, moves the threshold for rare events, and is measured by counting errors.'},
@@ -2200,23 +2200,23 @@ window.C2 = [
 {t:'p', text:'An eye diagram is read at a few places. The bit is sampled at its centre $t=t_k$, where the eye is widest.'},
 {t:'ul', items:[
  '<b>Best sampling time.</b> The instant where the eye is most open.',
- '<b>Margin over noise.</b> The vertical gap at that instant. Noise smaller than half of it cannot cause an error.',
+ '<b>Eye opening.</b> The whole vertical gap at that instant. Half of it is the margin over noise: smaller noise cannot cause an error.',
  '<b>Distortion at $t=0$.</b> The thickness of the band of traces at that instant. Interference from the other bits causes it.',
  '<b>Zero-crossing spread.</b> The range of times at which the traces cross zero.',
  '<b>Sampling window.</b> The time between the inner crossings, where a sample still decides correctly.',
  '<b>Timing sensitivity.</b> The slope of the sides of the eye.'
 ]},
 {t:'fig', svg:()=>figEyeRead(),
- cap:'The eye of the Gaussian channel with $BT_b=0.5$, from $128$ bit patterns. Its readings are the best sampling time, the margin over noise, the distortion at $t=0$, the zero-crossing spread, the sampling window and the timing sensitivity.', short:'Reading the eye diagram.'},
+ cap:'The eye of the Gaussian channel with $BT_b=0.5$, from $128$ bit patterns. Its readings are the best sampling time, the eye opening, the distortion at $t=0$, the zero-crossing spread, the sampling window and the timing sensitivity.', short:'Reading the eye diagram.'},
 {t:'p', text:'The size of the opening follows from the worst pattern, in which every other bit is opposite to the sampled one. A share $q$ of each bit leaks past each of its two edges, so the sampled bit keeps $1-2q$. The leaks of the other bits add up to $2q$ against it.'},
-{t:'eqbox', cap:'Opening', tex:'\\begin{aligned}\\min_{\\text{patterns}}|y_k|&=(1-2q)-2q=1-4q\\\\\\text{opening}&=2(1-4q)\\end{aligned}',
+{t:'eqbox', cap:'Opening', tex:'\\begin{aligned}\\min_{\\text{patterns}}a_ky_k&=(1-2q)-2q=1-4q\\\\\\text{opening}&=2(1-4q)\\end{aligned}',
  after:'For $BT_b=0.5$, $q=Q(0.5\\pi/\\sqrt{\\ln 2})=Q(1.887)=0.030$, so the eye opening at the sampling instant is $2(1-4q)=2(0.882)=1.76$.'},
 
 {t:'h3', text:'Eye closure'},
 {t:'p', text:'A narrower channel closes the eye. It is fully closed when the opening reaches zero. Set $1-4q=0$ and read the argument of $Q$ from a table.'},
 {t:'eqbox', cap:'Closure', big:true, tex:'\\begin{aligned}1-4q&=0\\\\Q\\!\\left(\\frac{\\pi BT_b}{\\sqrt{\\ln 2}}\\right)&=\\tfrac14\\\\\\frac{\\pi BT_b}{\\sqrt{\\ln 2}}&=0.674\\\\BT_b&=\\frac{0.674\\sqrt{\\ln 2}}{\\pi}=0.179\\end{aligned}',
  after:'Below $BT_b=0.179$ some patterns cross zero at the sampling instant, and decisions fail with no noise at all. At $BT_b=0.15$, $q=Q(0.566)=0.286>0.25$, so $1-4q=-0.14<0$ and the eye is closed.'},
-{t:'box', kind:'ok', hd:'Noise margin', html:'Noise must move a sample by more than $1-4q$ to cause an error. A half-closed eye halves the margin, which costs $6$ dB of SNR.'},
+{t:'box', kind:'ok', hd:'Noise margin', html:'Noise must move a sample by more than $1-4q$, half the opening, to cause an error. A half-closed eye halves the margin, which costs $6$ dB of SNR.'},
 {t:'box', kind:'err', hd:'Common error', html:'Use the worst pattern, not a typical one. A random stream may run for a long time before it shows the pattern that closes the eye.'},
 {t:'fig', svg:()=>figEyeClose(0.25),
  cap:'The eye of the Gaussian channel at $BT_b=0.25$, where $q=0.173$ and the opening has shrunk to $0.618$. Below $BT_b=0.179$ the eye is closed.'},

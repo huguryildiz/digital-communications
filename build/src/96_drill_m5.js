@@ -451,7 +451,7 @@ function figCorr(){
   const env = f => { const x = Math.PI*f*T; return f<1e-9 ? 1 : Math.abs(Math.sin(x)/x); };
   const a = P.Axes({w:720, h:310, xr:[0,1650], yr:[-0.32,1.12], xlabel:'\\Delta f\\;(\\mathrm{Hz})', ylabel:'\\rho',
     pad:{l:52,r:30,t:22,b:44}, xticksOverride:[250,500,750,1000,1250,1500], yticksOverride:[-0.2,0.5,1]});
-  [[250,'\\tfrac{1}{2T}'],[500,'\\tfrac{1}{T}']].forEach(([f,t])=>{
+  [[250,'\\tfrac{1}{2T_s}'],[500,'\\tfrac{1}{T_s}']].forEach(([f,t])=>{
     a.poly([[f,-0.32],[f,0.9]], {color:C.muted, width:1.1, dash:'3 4'});
     a.note(f, 0.97, t, {tex:true, fs:14, color:C.ink, anchor:'middle'}); });
   a.curve(env, {color:C.mid, width:2.2, dash:'7 5'});
@@ -596,28 +596,28 @@ const gfig = pts => {
 CONTENT.DRILLTYPES.M5 = [
   { k:'psk', name:'Equal-energy phase sets',
     asks:'Waveforms $A\\cos(2\\pi f_ct+\\theta_k)$ with one amplitude and $M$ phases, often with an offset or an odd $M$. Draw the constellation and regions, then give $P_e$.',
-    method:['Expand each waveform on $\\psi_1=\\sqrt{2/T}\\cos(2\\pi f_ct)$ and $\\psi_2=-\\sqrt{2/T}\\sin(2\\pi f_ct)$. A phase $\\theta_k$ becomes the angle $\\theta_k$ on a circle of radius $A\\sqrt{T/2}$.',
+    method:['Expand each waveform on $\\psi_1=\\sqrt{2/T_s}\\cos(2\\pi f_ct)$ and $\\psi_2=-\\sqrt{2/T_s}\\sin(2\\pi f_ct)$. A phase $\\theta_k$ becomes the angle $\\theta_k$ on a circle of radius $A\\sqrt{T_s/2}$.',
             'The regions are wedges centred on the points. Their boundaries bisect the angles between neighbouring points, so an offset only rotates the picture.',
             '$d_{\\min}=2\\sqrt{E_s}\\sin(\\pi/M)$ and $N_{\\min}=2$ for $M\\ge3$. Write $d_{\\min}^{2}$ as a multiple of $E_{s,\\text{avg}}$ before substituting into $N_{\\min}Q\\big(\\sqrt{d_{\\min}^{2}/2N_0}\\big)$.'],
     go:'m5-mpsk-pe' },
 
   { k:'pam', name:'Amplitude sets on one carrier',
     asks:'Waveforms $c_k\\cos(2\\pi f_ct)$ with one phase and several amplitudes, possibly with a zero or an asymmetric level. Draw the line constellation and thresholds, then give $P_e$.',
-    method:['One basis function carries every waveform. The coordinate of $c_k\\cos(2\\pi f_ct)$ on $\\psi_1$ is $c_k\\sqrt{T/2}$, and a negative amplitude is a negative coordinate.',
+    method:['One basis function carries every waveform. The coordinate of $c_k\\cos(2\\pi f_ct)$ on $\\psi_1$ is $c_k\\sqrt{T_s/2}$, and a negative amplitude is a negative coordinate.',
             'The thresholds are the midpoints between neighbouring points. The two end regions run to infinity.',
             'Count neighbours at $d_{\\min}$ point by point. An end point has one, an inner point has two, and a point further than $d_{\\min}$ from everything has none. Average over the $M$ points.'],
     go:'m5-mask' },
 
   { k:'qam', name:'Amplitude-and-phase sets',
     asks:'A square or rectangular grid, two rings, a set with a zero signal, or a constellation drawn on a grid. Draw it with its regions and give $P_e$ with the neighbour count averaged.',
-    method:['Write each waveform as $a_k\\sqrt{2/T}\\cos-b_k\\sqrt{2/T}\\sin$ and read $(a_k,b_k)$ off it, or convert amplitude and phase with $\\cos(x+\\theta)=\\cos\\theta\\cos x-\\sin\\theta\\sin x$.',
+    method:['Write each waveform as $a_k\\sqrt{2/T_s}\\cos-b_k\\sqrt{2/T_s}\\sin$ and read $(a_k,b_k)$ off it, or convert amplitude and phase with $\\cos(x+\\theta)=\\cos\\theta\\cos x-\\sin\\theta\\sin x$.',
             'Draw the perpendicular bisector of every close pair. Each region is the part of the plane nearer its own point than any other.',
             'Find $d_{\\min}$ from the distance table, then count for each point how many others sit at exactly $d_{\\min}$. $N_{\\min}$ is the average, and it need not be a whole number.'],
     go:'m5-qam' },
 
   { k:'fsk', name:'Sets built from two frequencies',
     asks:'Waveforms on two carrier frequencies, possibly with the zero signal or with both signs. Check orthogonality, choose the two axes, draw the set and give $P_e$.',
-    method:['Two cosines on $0\\le t\\le T$ are orthogonal when their frequencies differ by a multiple of $1/(2T)$. Then each frequency is its own axis.',
+    method:['Two cosines on $0\\le t\\le T_s$ are orthogonal when their frequencies differ by a multiple of $1/(2T_s)$. Then each frequency is its own axis.',
             'If they are not orthogonal, compute $\\rho=\\langle s_1,s_2\\rangle/E$ and use Gram–Schmidt. The distance is $d^{2}=2E(1-\\rho)$.',
             'Orthogonal points of energy $E$ are $\\sqrt{2E}$ apart, antipodal ones $2\\sqrt{E}$. Everything else follows from the distance table.'],
     go:'m5-bfsk' },
@@ -651,10 +651,10 @@ CONTENT.DRILLTYPES.M5 = [
     go:'m5-phase-offset' },
 
   { k:'spacing', name:'Tone spacing for FSK',
-    asks:'Two tones on $0\\le t\\le T$. Find their inner product, the least spacing for orthogonality with equal phases and with any phases, and the band of $M$-FSK.',
+    asks:'Two tones on $0\\le t\\le T_s$. Find their inner product, the least spacing for orthogonality with equal phases and with any phases, and the band of $M$-FSK.',
     method:['Write the product of two cosines as half a difference-frequency cosine plus half a sum-frequency cosine. Drop the sum-frequency term and integrate.',
-            'With equal phases $\\rho=\\sin(2\\pi\\Delta fT)/(2\\pi\\Delta fT)$, which is zero first at $\\Delta f=1/(2T)$.',
-            'For every phase the difference term must run whole periods, so $\\Delta f=1/T$. $M$ tones take a band of about $M\\Delta f$.'],
+            'With equal phases $\\rho=\\sin(2\\pi\\Delta fT_s)/(2\\pi\\Delta fT_s)$, which is zero first at $\\Delta f=1/(2T_s)$.',
+            'For every phase the difference term must run whole periods, so $\\Delta f=1/T_s$. $M$ tones take a band of about $M\\Delta f$.'],
     go:'m5-noncoh' },
 
   { k:'sens', name:'Sensitivity of several schemes',
@@ -771,7 +771,7 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
      +'$$\\begin{aligned}P_e&\\approx1.5\\,Q\\Big(\\sqrt{\\frac{0.8E_{s,\\text{avg}}}{2N_0}}\\Big)\\\\&=1.5\\,Q\\Big(\\sqrt{0.4\\frac{E_{s,\\text{avg}}}{N_0}}\\Big).\\end{aligned}$$<br>'
      +'<b>Solution — (c).</b> The argument is $\\sqrt{0.4\\times22.5}=\\sqrt9=3.00$. With $Q(3.00)=0.001350$, $P_e\\approx1.5(0.001350)=2.03\\times10^{-3}$.<br>'
      +'<b>Check.</b> Integrate one waveform directly: $\\int_0^1 36\\cos^2(5000\\pi t)\\,dt=18\\big[t+\\frac{\\sin(10000\\pi t)}{10000\\pi}\\big]_0^1=18$. This equals $(3\\sqrt2)^{2}$. The family formula $d_{\\min}^{2}=12E_{s,\\text{avg}}/(M^{2}-1)=120/15=8$ also agrees.',
-  err:'Placing the points at $\\pm2,\\pm6$. Those are amplitudes. The coordinate is the amplitude times $\\sqrt{T/2}$, and with $T=1$ that divides by $\\sqrt2$.',
+  err:'Placing the points at $\\pm2,\\pm6$. Those are amplitudes. The coordinate is the amplitude times $\\sqrt{T_s/2}$, and with $T_s=1$ that divides by $\\sqrt2$.',
   teach:'The examination shape on four amplitude levels. The fractional $N_{\\min}=1.5$ is the point to press.',
   figSol:()=>cfig([-3,-1,1,3].map(c=>[c*R2,0]), {oneD:true, dTex:'2\\sqrt{2}', margin:2.4, xticks:[-3,-1,1,3].map(c=>+(c*R2).toFixed(3))}) },
 
@@ -1025,41 +1025,41 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
   figSol:()=>cfig(grid([-2,0,2],[2,0,-2]), {dTex:'2', tick:1, margin:1.3}) },
 
 { id:'D5-14', module:'M5', type:'spacing', src:'Madhow P4.18',
-  stem:'Two tones are sent on $0\\le t\\le T$ with $T=2$ ms: $$s_0(t)=A\\cos(2\\pi f_0t+\\varphi_0),\\qquad s_1(t)=A\\cos(2\\pi f_1t+\\varphi_1),$$ with $f_0=20$ kHz and $f_1=f_0+\\Delta f$, $\\Delta f>0$. Both tones have energy $E=A^{2}T/2$. Neglect every term at the sum frequency $f_0+f_1$. The correlation coefficient is $\\rho=\\langle s_0,s_1\\rangle/E$.',
+  stem:'Two tones are sent on $0\\le t\\le T_s$ with $T_s=2$ ms: $$s_0(t)=A\\cos(2\\pi f_0t+\\varphi_0),\\qquad s_1(t)=A\\cos(2\\pi f_1t+\\varphi_1),$$ with $f_0=20$ kHz and $f_1=f_0+\\Delta f$, $\\Delta f>0$. Both tones have energy $E=A^{2}T_s/2$. Neglect every term at the sum frequency $f_0+f_1$. The correlation coefficient is $\\rho=\\langle s_0,s_1\\rangle/E$.',
   parts:['Find $\\langle s_0,s_1\\rangle$ as a function of $\\Delta f$ and $\\Delta\\varphi=\\varphi_1-\\varphi_0$. Evaluate $\\rho$ for $\\Delta f=125$ Hz and equal phases.',
          'With equal phases, find the smallest $\\Delta f$ that makes the two tones orthogonal.',
          'Find the smallest $\\Delta f$ that makes the tones orthogonal for every $\\Delta\\varphi$. Show that the spacing of part (b) fails for $\\Delta\\varphi=90^{\\circ}$.',
-         'An 8-FSK set uses tones of this kind with the same $T$. Find its bit rate, and its band with the spacing of part (b) and with that of part (c).'],
+         'An 8-FSK set uses tones of this kind with the same $T_s$. Find its bit rate, and its band with the spacing of part (b) and with that of part (c).'],
   sol:'<b>Given.</b> Two tones of amplitude $A$ on $0\\le t\\le2$ ms, at $f_0=20$ kHz and $f_0+\\Delta f$, with phases $\\varphi_0$ and $\\varphi_1$. Terms at the sum frequency are neglected.<br>'
      +'<b>Find.</b> $\\langle s_0,s_1\\rangle$ and $\\rho$ at $125$ Hz, the least orthogonal spacing with equal phases and with any phases, and the band of 8-FSK with each.<br>'
      +'<b>Method.</b> Turn the product of two cosines into a sum with $\\cos a\\cos b=\\tfrac12[\\cos(a-b)+\\cos(a+b)]$. Drop the sum-frequency term and integrate the difference term. Two tones are orthogonal when $\\rho=0$.<br>'
      +'<b>Solution — (a).</b> Apply the identity with $a=2\\pi f_1t+\\varphi_1$ and $b=2\\pi f_0t+\\varphi_0$. Then $a-b=2\\pi\\Delta f\\,t+\\Delta\\varphi$, and'
-     +'$$\\begin{aligned}\\langle s_0,s_1\\rangle&=\\frac{A^{2}}{2}\\int_0^T\\cos(2\\pi\\Delta f\\,t+\\Delta\\varphi)\\,dt\\\\&=\\frac{A^{2}}{2}\\Big[\\frac{\\sin(2\\pi\\Delta f\\,t+\\Delta\\varphi)}{2\\pi\\Delta f}\\Big]_0^T\\\\&=\\frac{A^{2}\\big[\\sin(2\\pi\\Delta fT+\\Delta\\varphi)-\\sin\\Delta\\varphi\\big]}{4\\pi\\Delta f}.\\end{aligned}$$'
-     +'Divide by $E=A^{2}T/2$:'
-     +'$$\\rho=\\frac{\\sin(2\\pi\\Delta fT+\\Delta\\varphi)-\\sin\\Delta\\varphi}{2\\pi\\Delta fT}.$$'
-     +'For $\\Delta f=125$ Hz, $2\\pi\\Delta fT=2\\pi(125)(0.002)=\\pi/2$. With $\\Delta\\varphi=0$,'
+     +'$$\\begin{aligned}\\langle s_0,s_1\\rangle&=\\frac{A^{2}}{2}\\int_0^{T_s}\\cos(2\\pi\\Delta f\\,t+\\Delta\\varphi)\\,dt\\\\&=\\frac{A^{2}}{2}\\Big[\\frac{\\sin(2\\pi\\Delta f\\,t+\\Delta\\varphi)}{2\\pi\\Delta f}\\Big]_0^{T_s}\\\\&=\\frac{A^{2}\\big[\\sin(2\\pi\\Delta fT_s+\\Delta\\varphi)-\\sin\\Delta\\varphi\\big]}{4\\pi\\Delta f}.\\end{aligned}$$'
+     +'Divide by $E=A^{2}T_s/2$:'
+     +'$$\\rho=\\frac{\\sin(2\\pi\\Delta fT_s+\\Delta\\varphi)-\\sin\\Delta\\varphi}{2\\pi\\Delta fT_s}.$$'
+     +'For $\\Delta f=125$ Hz, $2\\pi\\Delta fT_s=2\\pi(125)(0.002)=\\pi/2$. With $\\Delta\\varphi=0$,'
      +'$$\\rho=\\frac{\\sin(\\pi/2)-0}{\\pi/2}=\\frac{2}{\\pi}=0.637.$$<br>'
      +'<b>Solution — (b).</b> With $\\Delta\\varphi=0$ the result of part (a) becomes'
-     +'$$\\rho=\\frac{\\sin(2\\pi\\Delta fT)}{2\\pi\\Delta fT}.$$'
-     +'It is zero when $2\\pi\\Delta fT=n\\pi$ for a whole number $n\\ge1$. The smallest spacing takes $n=1$:'
-     +'$$\\Delta f=\\frac{1}{2T}=\\frac{1}{2(0.002)}=250\\ \\text{Hz}.$$<br>'
-     +'<b>Solution — (c).</b> For every $\\Delta\\varphi$ we need $\\sin(2\\pi\\Delta fT+\\Delta\\varphi)=\\sin\\Delta\\varphi$. Take $\\Delta\\varphi=0$: this asks $\\sin(2\\pi\\Delta fT)=0$. Take $\\Delta\\varphi=90^{\\circ}$: this asks $\\cos(2\\pi\\Delta fT)=1$. '
-     +'Both hold only when $2\\pi\\Delta fT$ is a whole multiple of $2\\pi$. Then the sine has run whole periods, and every phase works. The smallest spacing is'
-     +'$$\\Delta f=\\frac{1}{T}=\\frac{1}{0.002}=500\\ \\text{Hz}.$$'
-     +'At $250$ Hz with $\\Delta\\varphi=90^{\\circ}$, $2\\pi\\Delta fT=\\pi$ and'
+     +'$$\\rho=\\frac{\\sin(2\\pi\\Delta fT_s)}{2\\pi\\Delta fT_s}.$$'
+     +'It is zero when $2\\pi\\Delta fT_s=n\\pi$ for a whole number $n\\ge1$. The smallest spacing takes $n=1$:'
+     +'$$\\Delta f=\\frac{1}{2T_s}=\\frac{1}{2(0.002)}=250\\ \\text{Hz}.$$<br>'
+     +'<b>Solution — (c).</b> For every $\\Delta\\varphi$ we need $\\sin(2\\pi\\Delta fT_s+\\Delta\\varphi)=\\sin\\Delta\\varphi$. Take $\\Delta\\varphi=0$: this asks $\\sin(2\\pi\\Delta fT_s)=0$. Take $\\Delta\\varphi=90^{\\circ}$: this asks $\\cos(2\\pi\\Delta fT_s)=1$. '
+     +'Both hold only when $2\\pi\\Delta fT_s$ is a whole multiple of $2\\pi$. Then the sine has run whole periods, and every phase works. The smallest spacing is'
+     +'$$\\Delta f=\\frac{1}{T_s}=\\frac{1}{0.002}=500\\ \\text{Hz}.$$'
+     +'At $250$ Hz with $\\Delta\\varphi=90^{\\circ}$, $2\\pi\\Delta fT_s=\\pi$ and'
      +'$$\\rho=\\frac{\\sin(\\pi+\\pi/2)-\\sin(\\pi/2)}{\\pi}=\\frac{-1-1}{\\pi}=-0.637.$$'
-     +'The tones are far from orthogonal. A noncoherent receiver does not know the phases, so it needs the spacing $1/T$.<br>'
+     +'The tones are far from orthogonal. A noncoherent receiver does not know the phases, so it needs the spacing $1/T_s$.<br>'
      +'<b>Solution — (d).</b> Eight tones carry $\\log_28=3$ bits a symbol:'
-     +'$$R_b=\\frac{3}{T}=\\frac{3}{0.002}=1500\\ \\text{b/s}.$$'
+     +'$$R_b=\\frac{3}{T_s}=\\frac{3}{0.002}=1500\\ \\text{b/s}.$$'
      +'$M$ tones spaced $\\Delta f$ apart take a band of about $M\\Delta f$:'
      +'$$\\begin{aligned}\\text{coherent:}\\quad W&=8(250)=2000\\ \\text{Hz},\\\\\\text{noncoherent:}\\quad W&=8(500)=4000\\ \\text{Hz}.\\end{aligned}$$'
      +'The coherent value is the band of orthogonal signals, $MR_b/(2\\log_2M)=8(1500)/6=2000$ Hz. Not knowing the phase doubles the band.<br>'
-     +'<b>Check.</b> Put $\\Delta f=500$ Hz and $\\Delta\\varphi=90^{\\circ}$ into $\\rho$. Then $2\\pi\\Delta fT=2\\pi$ and $\\rho=[\\sin(5\\pi/2)-\\sin(\\pi/2)]/(2\\pi)=(1-1)/(2\\pi)=0$. '
-     +'For the largest $|\\rho|$ over all phases, write the difference of sines as a product, with $x=2\\pi\\Delta fT$:'
+     +'<b>Check.</b> Put $\\Delta f=500$ Hz and $\\Delta\\varphi=90^{\\circ}$ into $\\rho$. Then $2\\pi\\Delta fT_s=2\\pi$ and $\\rho=[\\sin(5\\pi/2)-\\sin(\\pi/2)]/(2\\pi)=(1-1)/(2\\pi)=0$. '
+     +'For the largest $|\\rho|$ over all phases, write the difference of sines as a product, with $x=2\\pi\\Delta fT_s$:'
      +'$$\\sin(x+\\Delta\\varphi)-\\sin\\Delta\\varphi=2\\cos\\Big(\\Delta\\varphi+\\frac x2\\Big)\\sin\\frac x2.$$'
      +'The cosine reaches $\\pm1$, so the largest $|\\rho|$ is $2|\\sin(x/2)|/x$. At $250$ Hz, $x=\\pi$ and this is $2/\\pi=0.637$, the value found in part (c). The figure shows it against $\\Delta f$.',
-  err:'Taking $1/T$ as the coherent spacing. With known, equal phases the tones are already orthogonal at $1/(2T)$. The spacing $1/T$ is the price of an unknown phase.',
-  teach:'Tone spacing from one integral. The equal-phase zeros sit at every multiple of $1/(2T)$, but only every second one survives an arbitrary phase. That is why noncoherent FSK needs twice the band.',
+  err:'Taking $1/T_s$ as the coherent spacing. With known, equal phases the tones are already orthogonal at $1/(2T_s)$. The spacing $1/T_s$ is the price of an unknown phase.',
+  teach:'Tone spacing from one integral. The equal-phase zeros sit at every multiple of $1/(2T_s)$, but only every second one survives an arbitrary phase. That is why noncoherent FSK needs twice the band.',
   figSol:()=>figCorr() },
 
 { id:'D5-15', module:'M5', type:'link', src:'Madhow P6.38',
@@ -1164,8 +1164,8 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
          + cfig(Cp, {oneD:true, names:G, dTex:'1.309', margin:1.9, xticks:[-4.582, 4.582], title:'\\text{C}'}); } },
 
 { id:'D5-17', module:'M5', type:'phase', src:'Madhow P6.29',
-  stem:'A BPSK link sends $s_{1,2}(t)=\\pm\\sqrt{2E_b/T}\\cos(2\\pi f_ct)$ on $0\\le t\\le T$ over an AWGN channel with $\\mathcal{N}(0,N_0/2)$. The carrier reaches the receiver with an extra phase $\\varphi$ that the receiver does not know. '
-      +'The receiver correlates with $\\psi_1(t)=\\sqrt{2/T}\\cos(2\\pi f_ct)$ and $\\psi_2(t)=-\\sqrt{2/T}\\sin(2\\pi f_ct)$. It decides from the sign of the $\\psi_1$ output alone. Take $E_b/N_0=8$.',
+  stem:'A BPSK link sends $s_{1,2}(t)=\\pm\\sqrt{2E_b/T_b}\\cos(2\\pi f_ct)$ on $0\\le t\\le T_b$ over an AWGN channel with $\\mathcal{N}(0,N_0/2)$. The carrier reaches the receiver with an extra phase $\\varphi$ that the receiver does not know. '
+      +'The receiver correlates with $\\psi_1(t)=\\sqrt{2/T_b}\\cos(2\\pi f_ct)$ and $\\psi_2(t)=-\\sqrt{2/T_b}\\sin(2\\pi f_ct)$. It decides from the sign of the $\\psi_1$ output alone. Take $E_b/N_0=8$.',
   parts:['For $\\varphi=25^{\\circ}$, find the noiseless outputs on $\\psi_1$ and $\\psi_2$ in units of $\\sqrt{E_b}$. Sketch the two points against the decision boundary.',
          'Find the bit error probability as a function of $\\varphi$ and $E_b/N_0$ for $0\\le\\varphi<90^{\\circ}$. Evaluate it at $\\varphi=0$, $25^{\\circ}$ and $60^{\\circ}$.',
          'Find the loss in decibels at $\\varphi=25^{\\circ}$ and at $\\varphi=60^{\\circ}$.',
@@ -1173,8 +1173,8 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
   sol:'<b>Given.</b> BPSK with energy $E_b$ a bit, a carrier phase error $\\varphi$, a decision from the sign of the $\\psi_1$ output, and $E_b/N_0=8$.<br>'
      +'<b>Find.</b> The noiseless outputs at $25^{\\circ}$, and $P_b$ as a function of $\\varphi$ at three angles. The loss in decibels, and the result at $155^{\\circ}$.<br>'
      +'<b>Method.</b> Project the received waveform on each basis function. A phase error turns the constellation by $\\varphi$, while the boundary stays where the receiver put it. The distance from a point to the boundary sets $P_b$. The noise on the $\\psi_1$ output has variance $N_0/2$.<br>'
-     +'<b>Solution — (a).</b> The noiseless received waveform is $\\pm\\sqrt{2E_b/T}\\cos(2\\pi f_ct+\\varphi)$. Expand the cosine of a sum:'
-     +'$$\\begin{aligned}\\sqrt{\\tfrac{2E_b}{T}}\\cos(2\\pi f_ct+\\varphi)&=\\sqrt{\\tfrac{2E_b}{T}}\\big[\\cos\\varphi\\cos(2\\pi f_ct)-\\sin\\varphi\\sin(2\\pi f_ct)\\big]\\\\&=\\sqrt{E_b}\\cos\\varphi\\,\\psi_1(t)+\\sqrt{E_b}\\sin\\varphi\\,\\psi_2(t).\\end{aligned}$$'
+     +'<b>Solution — (a).</b> The noiseless received waveform is $\\pm\\sqrt{2E_b/T_b}\\cos(2\\pi f_ct+\\varphi)$. Expand the cosine of a sum:'
+     +'$$\\begin{aligned}\\sqrt{\\tfrac{2E_b}{T_b}}\\cos(2\\pi f_ct+\\varphi)&=\\sqrt{\\tfrac{2E_b}{T_b}}\\big[\\cos\\varphi\\cos(2\\pi f_ct)-\\sin\\varphi\\sin(2\\pi f_ct)\\big]\\\\&=\\sqrt{E_b}\\cos\\varphi\\,\\psi_1(t)+\\sqrt{E_b}\\sin\\varphi\\,\\psi_2(t).\\end{aligned}$$'
      +'So the two points sit at $\\pm\\sqrt{E_b}\\,(\\cos\\varphi,\\sin\\varphi)$. With $\\varphi=25^{\\circ}$ they are'
      +'$$\\pm\\sqrt{E_b}\\,(\\cos25^{\\circ},\\sin25^{\\circ})=\\pm\\sqrt{E_b}\\,(0.906,\\;0.423).$$'
      +'The boundary is still the $\\psi_2$ axis, $\\psi_1=0$, because the receiver uses only the sign of the $\\psi_1$ output. The points have turned by $25^{\\circ}$ about the origin. '
@@ -1443,8 +1443,8 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
          'Use Gram–Schmidt to find the signal points, and draw the constellation with its optimal decision boundary.',
          'Find the error probability as a function of $E_{s,\\text{avg}}/N_0$. Compare it with the orthogonal choice $f_2=1000.5$ Hz at $E_{s,\\text{avg}}/N_0=7.5$.'],
   sol:'<b>Given.</b> Two cosines of amplitude $2$ on $0\\le t\\le1$, at $1000$ Hz and $1000.75$ Hz.<br>'
-     +'<b>Find.</b> $E$, $\\rho$, the two points, the boundary, and $P_e$ against the orthogonal choice.<br>'
-     +'<b>Method.</b> A frequency gap of $0.75$ Hz is not a multiple of $1/(2T)=0.5$ Hz, so the two waveforms are not orthogonal. The distance is $d^{2}=2E(1-\\rho)$.<br>'
+     +'<b>Find.</b> $E$, $\\rho$, the two points, the boundary, and $P_b$ against the orthogonal choice.<br>'
+     +'<b>Method.</b> A frequency gap of $0.75$ Hz is not a multiple of $1/(2T_b)=0.5$ Hz, so the two waveforms are not orthogonal. The distance is $d^{2}=2E(1-\\rho)$.<br>'
      +'<b>Solution — (a).</b> The energy of $s_1$ is $\\int_0^1 4\\cos^{2}(2000\\pi t)\\,dt=2\\big[t+\\frac{\\sin(4000\\pi t)}{4000\\pi}\\big]_0^1=2$. The same step gives $2$ for $s_2$, since $\\sin(4003\\pi)=0$. Now the inner product:'
      +'$$\\begin{aligned}\\langle s_1,s_2\\rangle&=\\int_0^1 4\\cos(2000\\pi t)\\cos(2001.5\\pi t)\\,dt\\\\&\\approx2\\int_0^1\\cos(1.5\\pi t)\\,dt\\\\&=2\\Big[\\frac{\\sin(1.5\\pi t)}{1.5\\pi}\\Big]_0^1\\\\&=2\\cdot\\frac{-1}{1.5\\pi}=-0.4244.\\end{aligned}$$'
      +'So $\\rho=-0.4244/2=-0.2122$.<br>'
@@ -1453,11 +1453,11 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
      +'So $\\mathbf{s}_2=(-0.300,\\,1.382)$. The angle between the points is $\\arccos(-0.2122)=102.3^{\\circ}$. The boundary is their perpendicular bisector, a line through the origin.<br>'
      +'<b>Solution — (c).</b> The distance is'
      +'$$\\begin{aligned}d^{2}&=2E(1-\\rho)\\\\&=2(2)(1.2122)=4.849,\\end{aligned}$$'
-     +'so $d=2.202$. With two points, $P_e=Q\\big(\\sqrt{d^{2}/2N_0}\\big)=Q\\big(\\sqrt{1.2122E_{s,\\text{avg}}/N_0}\\big)$. '
+     +'so $d=2.202$. With two points, $P_b=Q\\big(\\sqrt{d^{2}/2N_0}\\big)=Q\\big(\\sqrt{1.2122E_{s,\\text{avg}}/N_0}\\big)$. '
      +'At $7.5$ the argument is $\\sqrt{9.092}=3.015$, and $Q(3.02)=1.26\\times10^{-3}$. The orthogonal choice has $\\rho=0$ and $Q(\\sqrt{7.5})=Q(2.74)=3.07\\times10^{-3}$. '
      +'The negative correlation gains $10\\log_{10}1.2122=0.84$ dB.<br>'
      +'<b>Check.</b> The coordinates give $d^{2}=(1.414+0.300)^{2}+1.382^{2}=2.938+1.910=4.848$. This agrees with $2E(1-\\rho)$.',
-  err:'Assuming any two frequencies give orthogonal waveforms. The correlation is zero only when the gap is a multiple of $1/(2T)$. Here it is negative, which helps.',
+  err:'Assuming any two frequencies give orthogonal waveforms. The correlation is zero only when the gap is a multiple of $1/(2T_b)$. Here it is negative, which helps.',
   teach:'A frequency pair that is not orthogonal, worked through Gram–Schmidt. The negative correlation beats the orthogonal spacing, which surprises most students.',
   figSol:()=>cfig([[R2,0],[R2*(-2/(3*Math.PI)), R2*Math.sqrt(1-(2/(3*Math.PI))**2)]], {dTex:'2.202', tick:0.5, margin:1.1}) },
 
@@ -1514,7 +1514,7 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
          'Compare this set with $8$-PSK at the same $E_{s,\\text{avg}}$, both in decibels and in bits per symbol.'],
   sol:'<b>Given.</b> The zero signal and eight waveforms of amplitude $3$ at $1500$ Hz, $45^{\\circ}$ apart, on $0\\le t\\le2$.<br>'
      +'<b>Find.</b> The constellation and regions, $P_e$ against $E_{s,\\text{avg}}/N_0$, and the comparison with $8$-PSK.<br>'
-     +'<b>Method.</b> With $T=2$ the orthonormal pair is $\\psi_1(t)=\\cos(3000\\pi t)$ and $\\psi_2(t)=-\\sin(3000\\pi t)$. The radius is $3\\sqrt{T/2}=3$.<br>'
+     +'<b>Method.</b> With $T_s=2$ the orthonormal pair is $\\psi_1(t)=\\cos(3000\\pi t)$ and $\\psi_2(t)=-\\sin(3000\\pi t)$. The radius is $3\\sqrt{T_s/2}=3$.<br>'
      +'<b>Solution — (a).</b> $\\mathbf{s}_0$ is the origin and $\\mathbf{s}_1,\\ldots,\\mathbf{s}_8$ lie on a circle of radius $3$ at $45^{\\circ},90^{\\circ},\\ldots,360^{\\circ}$. '
      +'The bisectors between the centre and the ring form a regular octagon at distance $1.5$ from the origin, which is $D_0$. The ring regions are wedges outside it, split by the rays at $22.5^{\\circ},67.5^{\\circ},\\ldots$.<br>'
      +'<b>Solution — (b).</b> Average the energies:'

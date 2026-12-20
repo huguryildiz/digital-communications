@@ -119,8 +119,8 @@
  <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">The Matched Filter</p></div><h2>Peak pulse SNR</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
   <p class="lead">Let the filtered pulse <span class="m">g_0(t)</span> reach its peak at the sampling time <span class="m">t=T</span>.</p>
-  <div class="result M" style="font-size:56px;margin:34px 0">(\text{SNR})_o=\frac{|g_0(T)|^2}{E[n^2(t)]}\quad\begin{aligned}&amp;\B{\leftarrow\text{ power of the signal sample}}\\ &amp;\B{\leftarrow\text{ average power of the noise}}\end{aligned}</div>
-  <div class="tbox f"><p class="tab">Aim</p><div class="tbody"><p>Find the filter <span class="m">h(t)</span> that makes <span class="m">(\text{SNR})_o</span> as large as possible.</p></div></div>
+  <div class="result M" style="font-size:56px;margin:34px 0">\eta=\frac{|g_0(T)|^2}{E[n^2(t)]}\quad\begin{aligned}&amp;\B{\leftarrow\text{ power of the signal sample}}\\ &amp;\B{\leftarrow\text{ average power of the noise}}\end{aligned}</div>
+  <div class="tbox f"><p class="tab">Aim</p><div class="tbody"><p>Find the filter <span class="m">h(t)</span> that makes <span class="m">\eta</span> as large as possible.</p></div></div>
  </div>
  <aside>Slide 4, notes p.13. "Peak pulse SNR": instantaneous power of the output pulse at T over average output noise power.</aside>
 </section>
@@ -168,7 +168,7 @@
  <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">The Matched Filter</p></div><h2>The optimization problem</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
   <p class="lead">Put the two results into the definition of the peak pulse SNR:</p>
-  <div class="result M" style="font-size:54px;margin:34px 0">(\text{SNR})_o=\frac{\left|\int_{-\infty}^{\infty}G(f)H(f)\,e^{j2\pi fT}\,df\right|^2}{\dfrac{N_0}{2}\displaystyle\int_{-\infty}^{\infty}|H(f)|^2\,df}</div>
+  <div class="result M" style="font-size:54px;margin:34px 0">\eta=\frac{\left|\int_{-\infty}^{\infty}G(f)H(f)\,e^{j2\pi fT}\,df\right|^2}{\dfrac{N_0}{2}\displaystyle\int_{-\infty}^{\infty}|H(f)|^2\,df}</div>
   <div class="tbox f"><p class="tab">Optimization problem</p><div class="tbody"><p>The pulse <span class="m">G(f)</span> is given. Choose <span class="m">H(f)</span> to maximize this ratio.</p></div></div>
  </div>
  <aside>Slide 6, notes p.14. The tool for this is the Schwarz inequality.</aside>
@@ -212,7 +212,7 @@
   <p class="lead">Apply the inequality with <span class="m">x\to f</span>, <span class="m">\phi_1(f)=H(f)</span> and <span class="m">\phi_2(f)=G(f)e^{j2\pi fT}</span>.</p>
   <div class="nstep f" style="margin-top:28px"><span class="n">1</span><div><div class="M" style="font-size:42px;margin:0">\left|\int G(f)H(f)e^{j2\pi fT}df\right|^2\le\int|H(f)|^2df\int\big|G(f)e^{j2\pi fT}\big|^2df</div><p class="ann">Schwarz inequality</p></div></div>
   <div class="nstep f" style="margin-top:28px"><span class="n">2</span><div><div class="M" style="font-size:42px;margin:0">\big|G(f)e^{j2\pi fT}\big|^2=|G(f)|^2\,\underbrace{|e^{j2\pi fT}|^2}_{\B{=1}}=|G(f)|^2</div><p class="ann">a complex exponential has magnitude 1</p></div></div>
-  <div class="nstep f" style="margin-top:28px"><span class="n">3</span><div><div class="M" style="font-size:42px;margin:0">\R{|g_0(T)|^2\le\int|H(f)|^2df\int|G(f)|^2df}</div><p class="ann">the left side is the numerator of <span class="m">(\text{SNR})_o</span></p></div></div>
+  <div class="nstep f" style="margin-top:28px"><span class="n">3</span><div><div class="M" style="font-size:42px;margin:0">\R{|g_0(T)|^2\le\int|H(f)|^2df\int|G(f)|^2df}</div><p class="ann">the left side is the numerator of <span class="m">\eta</span></p></div></div>
  </div>
  <aside>Slide 7, notes p.14. All integrals run over the whole real line.</aside>
 </section>

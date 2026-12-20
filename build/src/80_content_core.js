@@ -100,7 +100,7 @@ const CONTENT = {
     Q:{ s:'Q(x)', d:'The Gaussian tail: the probability that a standard normal variable exceeds $x$.' },
     M:{ s:'M,\\;N', d:'The number of signals in the set, and the number of basis functions they need. $M$ signals carry $\\log_2 M$ bits a symbol.' },
     Nmin:{ s:'N_{\\min}', d:'The average number of signal points at the minimum distance. An average, so not usually a whole number.' },
-    Pb:{ s:'P_b,\\;P_e,\\;P_s', d:'Bit error probability, error probability in general, and symbol error probability.' },
+    Pb:{ s:'P_b,\\;P_e', d:'Bit error probability and symbol error probability. A binary scheme has one bit a symbol, and its result is written $P_b$.' },
 
     /* Chapter 5 */
     Eb:{ s:'E_b,\\;E_s', d:'Energy per information bit and energy per transmitted symbol, with $E_s=(\\log_2 M)E_b$.' },

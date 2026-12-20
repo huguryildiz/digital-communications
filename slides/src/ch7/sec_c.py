@@ -52,7 +52,7 @@ def fig_compander():
 
 
 def fig_curves(kind):
-    p = Plot(80, 60, 560, 460, (0, 1.05), (0, 1.05), xname='|*m*|', yname='|*v*|', xt=[(k / 5, f'{k/5:.1f}') for k in range(1, 6)], yt=[(k / 5, f'{k/5:.1f}') for k in range(1, 6)], grid=True)
+    p = Plot(80, 60, 560, 460, (0, 1.05), (0, 1.05), xname='|*x*|', yname='|*y*|', xt=[(k / 5, f'{k/5:.1f}') for k in range(1, 6)], yt=[(k / 5, f'{k/5:.1f}') for k in range(1, 6)], grid=True)
     if kind == 'mu':
         vals = [(0, '*μ* = 0'), (5, '*μ* = 5'), (100, '*μ* = 100'), (255, '*μ* = 255')]
         f = mu_c
@@ -79,7 +79,7 @@ def fig_nonuni():
             v = f(x / 10)
             k = min(L - 1, max(0, math.floor((v + 1) / (2 / L))))
             return 10 * e(-1 + (k + 0.5) * 2 / L)
-        p = Plot(70 + 680 * i, 100, 540, 440, (-10.5, 10.5), (-10.5, 10.5), xname='*m*', yname='ℚ(*m*)', xt=[(k, str(k).replace('-', '−')) for k in (-10, -5, 5, 10)], yt=[(k, str(k).replace('-', '−')) for k in (-10, -5, 5, 10)], grid=True)
+        p = Plot(70 + 680 * i, 100, 540, 440, (-10.5, 10.5), (-10.5, 10.5), xname='*x*', yname='ℚ(*x*)', xt=[(k, str(k).replace('-', '−')) for k in (-10, -5, 5, 10)], yt=[(k, str(k).replace('-', '−')) for k in (-10, -5, 5, 10)], grid=True)
         pts, prev = [], None
         for j in range(6001):
             x = -10 + 20 * j / 6000; y = q(x)
@@ -144,17 +144,17 @@ def build():
     out.append(slide(EB5, 'Companding', body, aside='Slide 30, notes p. 9. Learns: the compander as compressor, uniform quantizer and expander.', k=0.9))
 
     body = ('<div class="stage"><div style="display:grid;grid-template-columns:1fr 680px;gap:40px;align-items:center"><div>'
-            '<p class="lead" style="font-size:36px">Inputs are scaled to <span class="m">|m|\\le1</span>. The sign of <span class="m">m</span> is kept; the curve acts on <span class="m">|m|</span>.</p>'
-            + M('|v|=\\frac{\\ln(1+\\mu|m|)}{\\ln(1+\\mu)}', 56, 'margin:30px 0', cls='f')
-            + '<p class="lead f" style="font-size:36px">As <span class="m">\\mu\\to0</span> the ratio tends to <span class="m">|m|</span>: a straight line, a uniform quantizer. Larger <span class="m">\\mu</span> lifts small inputs more.</p>'
+            '<p class="lead" style="font-size:36px">Inputs are scaled to <span class="m">|x|\\le1</span>. The sign of <span class="m">x</span> is kept; the curve acts on <span class="m">|x|</span>.</p>'
+            + M('|y|=\\frac{\\ln(1+\\mu|x|)}{\\ln(1+\\mu)}', 56, 'margin:30px 0', cls='f')
+            + '<p class="lead f" style="font-size:36px">As <span class="m">\\mu\\to0</span> the ratio tends to <span class="m">|x|</span>: a straight line, a uniform quantizer. Larger <span class="m">\\mu</span> lifts small inputs more.</p>'
             + '<p class="ann f" style="margin-top:20px">Standard value: <span class="m">\\mu=255</span>.</p>'
             f'</div><div class="f">{fig_curves("mu")}</div></div></div>')
     out.append(slide(EB5, 'The μ-law compressor', body, aside='Slides 31–32, notes p. 9. Learns: the μ-law curve and the role of μ.'))
 
     body = ('<div class="stage"><div style="display:grid;grid-template-columns:1fr 680px;gap:40px;align-items:center"><div>'
-            '<p class="lead" style="font-size:36px">A straight segment near zero, a logarithm above <span class="m">|m|=1/A</span>:</p>'
-            + M('|v|=\\begin{cases}\\dfrac{A|m|}{1+\\ln A}, & 0\\le|m|\\le\\dfrac1A\\\\[3mm] \\dfrac{1+\\ln(A|m|)}{1+\\ln A}, & \\dfrac1A\\le|m|\\le1\\end{cases}', 46, 'margin:30px 0', cls='f')
-            + '<p class="lead f" style="font-size:36px">Both pieces give <span class="m">1/(1+\\ln A)</span> at <span class="m">|m|=1/A</span>, so the curve is continuous. <span class="m">A=1</span> is a straight line.</p>'
+            '<p class="lead" style="font-size:36px">A straight segment near zero, a logarithm above <span class="m">|x|=1/A</span>:</p>'
+            + M('|y|=\\begin{cases}\\dfrac{A|x|}{1+\\ln A}, & 0\\le|x|\\le\\dfrac1A\\\\[3mm] \\dfrac{1+\\ln(A|x|)}{1+\\ln A}, & \\dfrac1A\\le|x|\\le1\\end{cases}', 46, 'margin:30px 0', cls='f')
+            + '<p class="lead f" style="font-size:36px">Both pieces give <span class="m">1/(1+\\ln A)</span> at <span class="m">|x|=1/A</span>, so the curve is continuous. <span class="m">A=1</span> is a straight line.</p>'
             + '<p class="ann f" style="margin-top:20px">Standard value: <span class="m">A=87.6</span>.</p>'
             f'</div><div class="f">{fig_curves("A")}</div></div></div>')
     out.append(slide(EB5, 'The A-law compressor', body, aside='Slide 32, notes p. 9. Learns: the A-law curve, its two pieces and A = 87.6.'))
@@ -164,41 +164,41 @@ def build():
     out.append(slide(EB5, 'The resulting non-uniform quantizers', body, aside='Slide 31, notes p. 9. Learns: what the compander does to the staircase, plotted for both laws.'))
 
     st.reset()
-    body = ('<div class="stage"><p class="lead" style="font-size:36px">The expander undoes the compressor: solve <span class="m">|v|=\\ln(1+\\mu|m|)/\\ln(1+\\mu)</span> for <span class="m">|m|</span>.</p>'
-            + st('|v|\\ln(1+\\mu)=\\ln(1+\\mu|m|)', 'multiply both sides by $\\ln(1+\\mu)$', gap=26)
-            + st('(1+\\mu)^{|v|}=1+\\mu|m|', 'exponentiate both sides: $e^{a\\ln b}=b^a$')
-            + st('\\R{|m|=\\frac{(1+\\mu)^{|v|}-1}{\\mu}}', 'subtract 1, divide by $\\mu$; the sign of $m$ is the sign of $v$')
-            + '<p class="ann f" style="margin-top:20px">Check: <span class="m">|v|=0\\Rightarrow|m|=0</span> and <span class="m">|v|=1\\Rightarrow|m|=\\mu/\\mu=1</span>.</p></div>')
+    body = ('<div class="stage"><p class="lead" style="font-size:36px">The expander undoes the compressor: solve <span class="m">|y|=\\ln(1+\\mu|x|)/\\ln(1+\\mu)</span> for <span class="m">|x|</span>.</p>'
+            + st('|y|\\ln(1+\\mu)=\\ln(1+\\mu|x|)', 'multiply both sides by $\\ln(1+\\mu)$', gap=26)
+            + st('(1+\\mu)^{|y|}=1+\\mu|x|', 'exponentiate both sides: $e^{a\\ln b}=b^a$')
+            + st('\\R{|x|=\\frac{(1+\\mu)^{|y|}-1}{\\mu}}', 'subtract 1, divide by $\\mu$; the sign of $x$ is the sign of $y$')
+            + '<p class="ann f" style="margin-top:20px">Check: <span class="m">|y|=0\\Rightarrow|x|=0</span> and <span class="m">|y|=1\\Rightarrow|x|=\\mu/\\mu=1</span>.</p></div>')
     out.append(slide(EB5, 'The μ-law expander', body, st='Derivation', aside='Notes p. 9 (expander formulas are only in the notes). Learns: inverting the μ-law curve.'))
 
     st.reset()
-    body = ('<div class="stage"><p class="lead" style="font-size:36px">Invert each piece of the A-law curve. The pieces meet at <span class="m">|v|=1/(1+\\ln A)</span>.</p>'
-            + st('|v|=\\frac{A|m|}{1+\\ln A}\\ \\Rightarrow\\ \\R{|m|=\\frac{|v|(1+\\ln A)}{A}},\\quad |v|\\le\\frac{1}{1+\\ln A}', 'first piece: solve the straight line for $|m|$', gap=26, size=42)
-            + st('|v|(1+\\ln A)=1+\\ln(A|m|)', 'second piece: multiply by $1+\\ln A$', size=42)
-            + st('\\ln(A|m|)=|v|(1+\\ln A)-1', 'subtract 1', size=42)
-            + st('\\R{|m|=\\frac{e^{\\,|v|(1+\\ln A)-1}}{A}},\\quad \\frac{1}{1+\\ln A}\\le|v|\\le1', 'exponentiate, divide by $A$', size=42)
+    body = ('<div class="stage"><p class="lead" style="font-size:36px">Invert each piece of the A-law curve. The pieces meet at <span class="m">|y|=1/(1+\\ln A)</span>.</p>'
+            + st('|y|=\\frac{A|x|}{1+\\ln A}\\ \\Rightarrow\\ \\R{|x|=\\frac{|y|(1+\\ln A)}{A}},\\quad |y|\\le\\frac{1}{1+\\ln A}', 'first piece: solve the straight line for $|x|$', gap=26, size=42)
+            + st('|y|(1+\\ln A)=1+\\ln(A|x|)', 'second piece: multiply by $1+\\ln A$', size=42)
+            + st('\\ln(A|x|)=|y|(1+\\ln A)-1', 'subtract 1', size=42)
+            + st('\\R{|x|=\\frac{e^{\\,|y|(1+\\ln A)-1}}{A}},\\quad \\frac{1}{1+\\ln A}\\le|y|\\le1', 'exponentiate, divide by $A$', size=42)
             + '</div>')
     out.append(slide(EB5, 'The A-law expander', body, st='Derivation', aside='Notes p. 9. Learns: inverting the A-law curve piece by piece.'))
 
     st.reset()
-    body = ('<div class="stage"><p class="lead" style="font-size:36px">For a small step, a uniform step <span class="m">\\Delta</span> in <span class="m">v</span> is about <span class="m">\\Delta/(dv/dm)</span> in <span class="m">m</span>. Near zero the compressor is steep, so the steps there are fine.</p>'
-            + st('\\frac{d|v|}{d|m|}=\\frac{\\mu}{(1+\\mu|m|)\\ln(1+\\mu)}\\ \\xrightarrow{|m|\\to0}\\ \\frac{\\mu}{\\ln(1+\\mu)}=\\frac{255}{5.545}=46.0', 'derivative of $\\ln(1+\\mu|m|)$; $\\mu=255$', gap=24, size=40)
-            + st('\\frac{d|v|}{d|m|}\\Big|_{0}=\\frac{A}{1+\\ln A}=\\frac{87.6}{5.473}=16.0', 'A-law: slope of the straight piece', size=40)
+    body = ('<div class="stage"><p class="lead" style="font-size:36px">For a small step, a uniform step <span class="m">\\Delta</span> in <span class="m">y</span> is about <span class="m">\\Delta/(dy/dx)</span> in <span class="m">x</span>. Near zero the compressor is steep, so the steps there are fine.</p>'
+            + st('\\frac{d|y|}{d|x|}=\\frac{\\mu}{(1+\\mu|x|)\\ln(1+\\mu)}\\ \\xrightarrow{|x|\\to0}\\ \\frac{\\mu}{\\ln(1+\\mu)}=\\frac{255}{5.545}=46.0', 'derivative of $\\ln(1+\\mu|x|)$; $\\mu=255$', gap=24, size=40)
+            + st('\\frac{d|y|}{d|x|}\\Big|_{0}=\\frac{A}{1+\\ln A}=\\frac{87.6}{5.473}=16.0', 'A-law: slope of the straight piece', size=40)
             + st('20\\log_{10}46.0\\approx\\R{33.3\\ \\text{dB}},\\qquad 20\\log_{10}16.0\\approx\\R{24.1\\ \\text{dB}}', 'the step shrinks by the slope, the noise power by its square', size=40)
             + '<p class="ann f" style="margin-top:16px">In the small-step model, small inputs gain about 33 dB (μ-law) and 24 dB (A-law) of SQNR over a uniform quantizer with the same bits.</p></div>')
     out.append(slide(EB5, 'Small inputs: the gain near zero', body, st='Derivation', aside='Derivation added. Learns: why companding helps quiet signals, as a number.'))
 
     st.reset()
     body = ('<div class="stage">'
-            + st('\\mu|m|\\gg1:\\ \\ |v|\\approx\\frac{\\ln(\\mu|m|)}{\\ln(1+\\mu)},\\qquad \\frac{d|v|}{d|m|}\\approx\\frac{1}{|m|\\ln(1+\\mu)}', 'drop the 1 inside the log; derivative of $\\ln|m|$ is $1/|m|$', gap=0, size=40)
-            + st('\\Delta_m\\approx\\frac{\\Delta}{d|v|/d|m|}=\\Delta\\,|m|\\ln(1+\\mu)', 'local step in $m$: it grows in proportion to $|m|$', size=40)
-            + st('E[Q^2]\\approx E\\!\\left[\\frac{\\Delta_m^2}{12}\\right]=\\frac{\\Delta^2\\ln^2(1+\\mu)}{12}\\,E[M^2]', 'uniform noise within each local step, averaged over $M$', size=40)
-            + st('\\text{SQNR}=\\frac{E[M^2]}{E[Q^2]}\\approx\\frac{12}{\\Delta^2\\ln^2(1+\\mu)}=\\frac{3L^2}{\\ln^2(1+\\mu)}', '$E[M^2]$ cancels; $\\Delta=2/L$ on $[-1,1]$', size=40)
+            + st('\\mu|x|\\gg1:\\ \\ |y|\\approx\\frac{\\ln(\\mu|x|)}{\\ln(1+\\mu)},\\qquad \\frac{d|y|}{d|x|}\\approx\\frac{1}{|x|\\ln(1+\\mu)}', 'drop the 1 inside the log; derivative of $\\ln|x|$ is $1/|x|$', gap=0, size=40)
+            + st('\\Delta_x\\approx\\frac{\\Delta}{d|y|/d|x|}=\\Delta\\,|x|\\ln(1+\\mu)', 'local step in $x$: it grows in proportion to $|x|$', size=40)
+            + st('E[Q^2]\\approx E\\!\\left[\\frac{\\Delta_x^2}{12}\\right]=\\frac{\\Delta^2\\ln^2(1+\\mu)}{12}\\,E[X^2]', 'uniform noise within each local step, averaged over $X$', size=40)
+            + st('\\text{SQNR}=\\frac{E[X^2]}{E[Q^2]}\\approx\\frac{12}{\\Delta^2\\ln^2(1+\\mu)}=\\frac{3L^2}{\\ln^2(1+\\mu)}', '$E[X^2]$ cancels; $\\Delta=2/L$ on $[-1,1]$', size=40)
             + '<p class="ann f" style="margin-top:14px">The signal power cancels: while most of the input lies on the log part and the steps are small, the SQNR does not depend on the input level.</p></div>')
     out.append(slide(EB5, 'Large inputs: an SQNR independent of level', body, st='Derivation · part 1', aside='Derivation added. Learns: the log curve makes noise proportional to signal.', k=0.83))
     st_ = st('\\mu=255,\\ L=256:\\ 10\\log_{10}\\frac{3(256)^2}{(\\ln256)^2}=\\R{38.06\\ \\text{dB}}', 'μ-law, 8 bits: $\\ln256=5.545$', gap=0, size=42)
     body = ('<div class="stage">' + st_
-            + st('\\text{A-law: }\\frac{d|v|}{d|m|}=\\frac{1}{|m|(1+\\ln A)}\\ \\Rightarrow\\ \\text{SQNR}=\\frac{3L^2}{(1+\\ln A)^2}', 'same steps with the log piece of the A-law', size=42)
+            + st('\\text{A-law: }\\frac{d|y|}{d|x|}=\\frac{1}{|x|(1+\\ln A)}\\ \\Rightarrow\\ \\text{SQNR}=\\frac{3L^2}{(1+\\ln A)^2}', 'same steps with the log piece of the A-law', size=42)
             + st('A=87.6,\\ L=256:\\ 10\\log_{10}\\frac{3(256)^2}{(5.473)^2}=\\R{38.17\\ \\text{dB}}', '$1+\\ln87.6=5.473$', size=42)
             + '<p class="lead f" style="margin-top:30px">The constants <span class="m">\\ln(1+\\mu)=5.545</span> and <span class="m">1+\\ln A=5.473</span> are almost equal. So the two laws give <b>nearly the same SQNR</b>.</p></div>')
     out.append(slide(EB5, 'Large inputs: μ-law against A-law', body, st='Derivation · part 2', aside='Added analysis: slide 33 and notes p. 10 state the result with a speech example only. Learns: why both laws give nearly the same SQNR, with numbers.'))
@@ -221,8 +221,8 @@ def build():
 
 
     out.append(summary_slide(EB5, 'Companding', [
-        ('μ-law', M('|v|=\\frac{\\ln(1+\\mu|m|)}{\\ln(1+\\mu)}', 40)),
-        ('μ-law expander', M('|m|=\\frac{(1+\\mu)^{|v|}-1}{\\mu}', 40)),
+        ('μ-law', M('|y|=\\frac{\\ln(1+\\mu|x|)}{\\ln(1+\\mu)}', 40)),
+        ('μ-law expander', M('|x|=\\frac{(1+\\mu)^{|y|}-1}{\\mu}', 40)),
         ('Large-input SQNR', M('\\frac{3L^2}{\\ln^2(1+\\mu)}\\approx\\frac{3L^2}{(1+\\ln A)^2}', 38)),
         ('8 bits', '<p class="lead" style="font-size:34px">$\\approx38$ dB over a wide range of levels; both laws nearly equal.</p>')],
         'quantize without expanding at the receiver; the output is then the compressed curve, not the signal.'))

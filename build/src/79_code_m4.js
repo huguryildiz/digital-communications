@@ -176,20 +176,20 @@ plt.show()`},
 /* -------------------------------------------------------------- 4.2 ---- */
 'rule-map': {
   title:'MAP and ML thresholds for binary antipodal signals',
-  what:'Takes $s_1=+\\sqrt{E_b}$, $s_2=-\\sqrt{E_b}$ with $E_b=1$, $N_0=0.5$, $P(s_1)=0.25$, computes $\\tau=\\frac{N_0}{4\\sqrt{E_b}}\\ln\\frac{P(s_2)}{P(s_1)}$, and prints $P_e$ at $\\tau$ and at the ML threshold $0$.',
+  what:'Takes $s_1=+\\sqrt{E_b}$, $s_2=-\\sqrt{E_b}$ with $E_b=1$, $N_0=0.5$, $P(s_1)=0.25$, computes $\\tau=\\frac{N_0}{4\\sqrt{E_b}}\\ln\\frac{P(s_2)}{P(s_1)}$, and prints $P_b$ at $\\tau$ and at the ML threshold $0$.',
   try:'Set $P(s_1)=0.5$. Predict $\\tau$ and the two error probabilities before you run it.',
-  out:'MAP threshold tau = 0.1373\nat tau: P(s1)f(r|s1) = 0.0450   P(s2)f(r|s2) = 0.0450\nPe at tau (MAP) = 0.0192\nPe at 0   (ML)  = 0.0228',
+  out:'MAP threshold tau = 0.1373\nat tau: P(s1)f(r|s1) = 0.0450   P(s2)f(r|s2) = 0.0450\nPb at tau (MAP) = 0.0192\nPb at 0   (ML)  = 0.0228',
   m:`% Binary antipodal: s1 = +sqrt(Eb), s2 = -sqrt(Eb); Eb = 1, N0 = 0.5, P(s1) = 0.25
 Eb = 1; N0 = 0.5; P1 = 0.25; P2 = 0.75; sigma = sqrt(N0/2);
 Q = @(x) 0.5*erfc(x/sqrt(2));
 tau = N0/(4*sqrt(Eb)) * log(P2/P1);                   % MAP: decide s1 when r > tau
-Pe = @(th) P1*Q((sqrt(Eb) - th)/sigma) + P2*Q((sqrt(Eb) + th)/sigma);
+Pb = @(th) P1*Q((sqrt(Eb) - th)/sigma) + P2*Q((sqrt(Eb) + th)/sigma);
 g1 = @(r) P1*exp(-(r - sqrt(Eb)).^2/N0)/sqrt(pi*N0);  % P(s1) f(r|s1)
 g2 = @(r) P2*exp(-(r + sqrt(Eb)).^2/N0)/sqrt(pi*N0);  % P(s2) f(r|s2)
 fprintf('MAP threshold tau = %.4f\\n', tau)
 fprintf('at tau: P(s1)f(r|s1) = %.4f   P(s2)f(r|s2) = %.4f\\n', g1(tau), g2(tau))
-fprintf('Pe at tau (MAP) = %.4f\\n', Pe(tau))
-fprintf('Pe at 0   (ML)  = %.4f\\n', Pe(0))
+fprintf('Pb at tau (MAP) = %.4f\\n', Pb(tau))
+fprintf('Pb at 0   (ML)  = %.4f\\n', Pb(0))
 r = linspace(-3, 3, 601);
 plot(r, g1(r), r, g2(r), 'LineWidth', 1.5), xline(tau, '--'), grid on
 xlabel('r'), legend('P(s_1) f(r|s_1)', 'P(s_2) f(r|s_2)')`,
@@ -200,13 +200,13 @@ Eb, N0, P1, P2 = 1, 0.5, 0.25, 0.75
 sigma = sqrt(N0/2)
 def Q(x): return 0.5*erfc(x/sqrt(2))
 tau = N0/(4*sqrt(Eb)) * log(P2/P1)  # MAP: decide s1 when r > tau
-def Pe(th): return P1*Q((sqrt(Eb) - th)/sigma) + P2*Q((sqrt(Eb) + th)/sigma)
+def Pb(th): return P1*Q((sqrt(Eb) - th)/sigma) + P2*Q((sqrt(Eb) + th)/sigma)
 def g1(r): return P1*np.exp(-(r - sqrt(Eb))**2/N0)/np.sqrt(np.pi*N0)  # P(s1) f(r|s1)
 def g2(r): return P2*np.exp(-(r + sqrt(Eb))**2/N0)/np.sqrt(np.pi*N0)  # P(s2) f(r|s2)
 print(f'MAP threshold tau = {tau:.4f}')
 print(f'at tau: P(s1)f(r|s1) = {g1(tau):.4f}   P(s2)f(r|s2) = {g2(tau):.4f}')
-print(f'Pe at tau (MAP) = {Pe(tau):.4f}')
-print(f'Pe at 0   (ML)  = {Pe(0):.4f}')
+print(f'Pb at tau (MAP) = {Pb(tau):.4f}')
+print(f'Pb at 0   (ML)  = {Pb(0):.4f}')
 r = np.linspace(-3, 3, 601)
 plt.plot(r, g1(r), r, g2(r), linewidth=1.5); plt.axvline(tau, linestyle='--')
 plt.xlabel(r'$r$'); plt.grid(True)
@@ -223,33 +223,33 @@ Eb = 1; N0 = 0.5; P1 = 0.25; P2 = 0.75;
 dr = 1e-3; r = ((0:7999) + 0.5)*dr - 4;          % midpoint grid on [-4, 4]
 g1 = P1*exp(-(r - sqrt(Eb)).^2/N0)/sqrt(pi*N0);  % P(s1) f(r|s1)
 g2 = P2*exp(-(r + sqrt(Eb)).^2/N0)/sqrt(pi*N0);  % P(s2) f(r|s2)
-th = (-500:500)*1e-3; Pe = zeros(size(th));
+th = (-500:500)*1e-3; Pb = zeros(size(th));
 for k = 1:length(th)
     % s1 is lost below the threshold, s2 above it
-    Pe(k) = sum(g1(r < th(k)))*dr + sum(g2(r > th(k)))*dr;
+    Pb(k) = sum(g1(r < th(k)))*dr + sum(g2(r > th(k)))*dr;
 end
-[Pmin, k] = min(Pe);
+[Pmin, k] = min(Pb);
 fprintf('smallest error area at threshold = %.3f\\n', th(k))
 fprintf('smallest error area = %.4f\\n', Pmin)
-fprintf('error area at threshold 0 = %.4f\\n', Pe(th == 0))
-plot(th, Pe, 'LineWidth', 1.5), grid on
-xlabel('threshold'), ylabel('P_e')`,
+fprintf('error area at threshold 0 = %.4f\\n', Pb(th == 0))
+plot(th, Pb, 'LineWidth', 1.5), grid on
+xlabel('threshold'), ylabel('P_b')`,
   py:`import numpy as np, matplotlib.pyplot as plt
 # Error area against the threshold: Eb = 1, N0 = 0.5, P(s1) = 0.25
 Eb, N0, P1, P2 = 1, 0.5, 0.25, 0.75
 dr = 1e-3; r = (np.arange(8000) + 0.5)*dr - 4               # midpoint grid on [-4, 4]
 g1 = P1*np.exp(-(r - np.sqrt(Eb))**2/N0)/np.sqrt(np.pi*N0)  # P(s1) f(r|s1)
 g2 = P2*np.exp(-(r + np.sqrt(Eb))**2/N0)/np.sqrt(np.pi*N0)  # P(s2) f(r|s2)
-th = np.arange(-500, 501)*1e-3; Pe = np.zeros(len(th))
+th = np.arange(-500, 501)*1e-3; Pb = np.zeros(len(th))
 for k in range(len(th)):
     # s1 is lost below the threshold, s2 above it
-    Pe[k] = np.sum(g1[r < th[k]])*dr + np.sum(g2[r > th[k]])*dr
-k = np.argmin(Pe)
+    Pb[k] = np.sum(g1[r < th[k]])*dr + np.sum(g2[r > th[k]])*dr
+k = np.argmin(Pb)
 print(f'smallest error area at threshold = {th[k]:.3f}')
-print(f'smallest error area = {Pe[k]:.4f}')
-print(f'error area at threshold 0 = {Pe[th == 0][0]:.4f}')
-plt.plot(th, Pe, linewidth=1.5)
-plt.xlabel('threshold'); plt.ylabel(r'$P_e$'); plt.grid(True)
+print(f'smallest error area = {Pb[k]:.4f}')
+print(f'error area at threshold 0 = {Pb[th == 0][0]:.4f}')
+plt.plot(th, Pb, linewidth=1.5)
+plt.xlabel('threshold'); plt.ylabel(r'$P_b$'); plt.grid(True)
 plt.show()`},
 
 'rule-mindist': {
@@ -364,16 +364,16 @@ plt.show()`},
 
 'reg-binary': {
   title:'Binary error probability from the distance',
-  what:'For two points $d=2$ apart with $N_0=0.5$, prints $P_e=Q\\big(\\sqrt{d^2/2N_0}\\big)$ next to the area of the noise tail beyond $d/2$. Then compares antipodal, $d^2=4E_b$, with on-off, $d^2=2E_b$, at $E_b/N_0=6$ dB.',
+  what:'For two points $d=2$ apart with $N_0=0.5$, prints $P_b=Q\\big(\\sqrt{d^2/2N_0}\\big)$ next to the area of the noise tail beyond $d/2$. Then compares antipodal, $d^2=4E_b$, with on-off, $d^2=2E_b$, at $E_b/N_0=6$ dB.',
   try:'Predict, before you run it, how many dB more $E_b/N_0$ the on-off curve needs to reach the antipodal $P_b$.',
-  out:'Pe = Q(sqrt(d^2/(2 N0))) = 0.0228\nPe = area of the tail    = 0.0228\nEb/N0 = 6 dB: antipodal Pb = 2.388e-03\nEb/N0 = 6 dB: on-off    Pb = 2.301e-02',
+  out:'Pb = Q(sqrt(d^2/(2 N0))) = 0.0228\nPb = area of the tail    = 0.0228\nEb/N0 = 6 dB: antipodal Pb = 2.388e-03\nEb/N0 = 6 dB: on-off    Pb = 2.301e-02',
   m:`% Two equally likely points d apart; the boundary is at d/2 from each
 Q = @(x) 0.5*erfc(x/sqrt(2));
 d = 2; N0 = 0.5;
 dx = 1e-4; x = d/2 + ((0:59999) + 0.5)*dx;  % from the boundary outwards
 tail = sum(exp(-x.^2/N0)/sqrt(pi*N0))*dx;   % noise along the line beyond d/2
-fprintf('Pe = Q(sqrt(d^2/(2 N0))) = %.4f\\n', Q(sqrt(d^2/(2*N0))))
-fprintf('Pe = area of the tail    = %.4f\\n', tail)
+fprintf('Pb = Q(sqrt(d^2/(2 N0))) = %.4f\\n', Q(sqrt(d^2/(2*N0))))
+fprintf('Pb = area of the tail    = %.4f\\n', tail)
 g = 10^(6/10);                              % Eb/N0 = 6 dB
 fprintf('Eb/N0 = 6 dB: antipodal Pb = %.3e\\n', Q(sqrt(4*g/2)))
 fprintf('Eb/N0 = 6 dB: on-off    Pb = %.3e\\n', Q(sqrt(2*g/2)))
@@ -387,8 +387,8 @@ def Q(x): return 0.5*erfc(x/sqrt(2))
 d, N0 = 2, 0.5
 dx = 1e-4; x = d/2 + (np.arange(60000) + 0.5)*dx      # from the boundary outwards
 tail = np.sum(np.exp(-x**2/N0)/np.sqrt(np.pi*N0))*dx  # the tail beyond d/2
-print(f'Pe = Q(sqrt(d^2/(2 N0))) = {Q(sqrt(d**2/(2*N0))):.4f}')
-print(f'Pe = area of the tail    = {tail:.4f}')
+print(f'Pb = Q(sqrt(d^2/(2 N0))) = {Q(sqrt(d**2/(2*N0))):.4f}')
+print(f'Pb = area of the tail    = {tail:.4f}')
 g = 10**(6/10)                                        # Eb/N0 = 6 dB
 print(f'Eb/N0 = 6 dB: antipodal Pb = {Q(sqrt(4*g/2)):.3e}')
 print(f'Eb/N0 = 6 dB: on-off    Pb = {Q(sqrt(2*g/2)):.3e}')
@@ -400,21 +400,21 @@ plt.show()`},
 
 'reg-priors': {
   title:'Binary error probability with unequal priors',
-  what:'Two points $d=2$ apart, $N_0=0.5$, $P(\\mathbf s_1)=0.9$. Places the boundary at $\\mu=\\frac d2+\\frac{N_0}{2d}\\ln\\frac{P(\\mathbf s_1)}{P(\\mathbf s_0)}$ from $\\mathbf s_1$ and prints $P_e$ from the formula, at the midpoint, and from $200\\,000$ simulated symbols.',
+  what:'Two points $d=2$ apart, $N_0=0.5$, $P(\\mathbf s_1)=0.9$. Places the boundary at $\\mu=\\frac d2+\\frac{N_0}{2d}\\ln\\frac{P(\\mathbf s_1)}{P(\\mathbf s_0)}$ from $\\mathbf s_1$ and prints $P_b$ from the formula, at the midpoint, and from $200\\,000$ simulated symbols.',
   try:'Set $P(\\mathbf s_1)=0.5$. Predict $\\mu$ and whether the two formula values become equal, before you run it.',
-  out:'boundary mu = 1.275 (midpoint 1.000)\nPe with mu       = 0.0122\nPe with midpoint = 0.0228\nPe simulated     = 0.0123',
+  out:'boundary mu = 1.275 (midpoint 1.000)\nPb with mu       = 0.0122\nPb with midpoint = 0.0228\nPb simulated     = 0.0123',
   m:`% Two points d apart, P(s1) = 0.9, P(s0) = 0.1; positions measured from s1
 Q = @(x) 0.5*erfc(x/sqrt(2));
 d = 2; N0 = 0.5; P1 = 0.9; P0 = 0.1; sigma = sqrt(N0/2);
 mu = d/2 + N0/(2*d)*log(P1/P0);                   % the boundary, measured from s1
 fprintf('boundary mu = %.3f (midpoint %.3f)\\n', mu, d/2)
-fprintf('Pe with mu       = %.4f\\n', P0*Q((d - mu)/sigma) + P1*Q(mu/sigma))
-fprintf('Pe with midpoint = %.4f\\n', Q(d/2/sigma))
+fprintf('Pb with mu       = %.4f\\n', P0*Q((d - mu)/sigma) + P1*Q(mu/sigma))
+fprintf('Pb with midpoint = %.4f\\n', Q(d/2/sigma))
 L = 200000; rng(1, 'twister'); u = rand(1, 3*L);  % the same numbers as NumPy seed 1
 x = d*(u(1:L) > P1);                              % s1 at 0 (probability P1), s0 at d
 n = sigma*sqrt(-2*log(u(L+1:2*L))) .* cos(2*pi*u(2*L+1:end));
 dec = d*((x + n) > mu);                           % s0 is chosen beyond the boundary
-fprintf('Pe simulated     = %.4f\\n', mean(dec ~= x))
+fprintf('Pb simulated     = %.4f\\n', mean(dec ~= x))
 r = linspace(-2, 4, 601); k = 1/sqrt(pi*N0);
 plot(r, P1*k*exp(-r.^2/N0), r, P0*k*exp(-(r - d).^2/N0), 'LineWidth', 1.5)
 xline(mu, '--'), grid on
@@ -428,13 +428,13 @@ d, N0, P1, P0 = 2, 0.5, 0.9, 0.1
 sigma = sqrt(N0/2)
 mu = d/2 + N0/(2*d)*log(P1/P0)  # the boundary, measured from s1
 print(f'boundary mu = {mu:.3f} (midpoint {d/2:.3f})')
-print(f'Pe with mu       = {P0*Q((d - mu)/sigma) + P1*Q(mu/sigma):.4f}')
-print(f'Pe with midpoint = {Q(d/2/sigma):.4f}')
+print(f'Pb with mu       = {P0*Q((d - mu)/sigma) + P1*Q(mu/sigma):.4f}')
+print(f'Pb with midpoint = {Q(d/2/sigma):.4f}')
 L = 200000; np.random.seed(1); u = np.random.rand(3*L)  # same as MATLAB rng(1)
 x = d*(u[:L] > P1)  # s1 at 0 (probability P1), s0 at d
 n = sigma*np.sqrt(-2*np.log(u[L:2*L])) * np.cos(2*np.pi*u[2*L:])
 dec = d*((x + n) > mu)  # s0 is chosen beyond the boundary
-print(f'Pe simulated     = {np.mean(dec != x):.4f}')
+print(f'Pb simulated     = {np.mean(dec != x):.4f}')
 r = np.linspace(-2, 4, 601); k = 1/sqrt(np.pi*N0)
 plt.plot(r, P1*k*np.exp(-r**2/N0), r, P0*k*np.exp(-(r - d)**2/N0))
 plt.axvline(mu, linestyle='--'); plt.grid(True)

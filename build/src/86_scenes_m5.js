@@ -426,7 +426,7 @@ function figIQ(v){
     seg(b, stair(1), {color:C.mid, width:2.4, dash:'7 5'});
   }
   for(let n=0;n<4;n++){ const o = clamp01(f-n); if(o > 0.5) lbl(b, n+0.5, 1.72, QLAB[n], C.ink, 'middle', 16); }
-  const c = TAx(Object.assign({w:W, h:H-hA-hB, xr:[-0.05,4.05], yr:[-1.9,1.9], xlabel:'t/T', ylabel:'s(t)',
+  const c = TAx(Object.assign({w:W, h:H-hA-hB, xr:[-0.05,4.05], yr:[-1.9,1.9], xlabel:'t/T_s', ylabel:'s(t)',
     pad:{l:56,r:26,t:20,b:36}, xt:[0,1,2,3], yticksOverride:[-1,1]}, drop));
   [Math.SQRT2, -Math.SQRT2].forEach(y=>seg(c, [[0,y],[4,y]], {color:C.muted, width:1.1, dash:'4 5'}));
   if(f > 0.01) trace(c, iqBurst, 0, f, {color:C.in, width:2.2, n:Math.max(20, Math.round(500*f))});
@@ -599,7 +599,7 @@ function figMPSK(v){
 function figQPSK(v){
   const H = takeH(430), hp = Math.round(0.31*H), f = frameOf(v, 3), op = k => clamp01(f-k+1);
   const panel = (h, ylabel, fn, o, last) => {
-    const a = TAx({w:560, h, xr:[-0.05,4.05], yr:[-1.9,2.3], xlabel:last ? 't/T' : '', ylabel,
+    const a = TAx({w:560, h, xr:[-0.05,4.05], yr:[-1.9,2.3], xlabel:last ? 't/T_s' : '', ylabel,
       pad:{l:56,r:26,t:20,b:last ? 36 : 8}, xt:last ? [0,1,2,3] : null, yticksOverride:[-1,1]});
     for(let n=1;n<4;n++) a.vline(n, {color:C.muted, dash:'2 4', width:1});
     if(o > 0.02) trace(a, fn, 0, 4, {color:C.in, width:2.2, n:900, opacity:o});
@@ -1345,7 +1345,7 @@ const REAL_CHOICE = realGallery({ id:'m5-real-choice', nav:'Choosing a scheme ar
         a.rect(x, 0, x+0.75, r, {fill:rgba(C.in, 0.3)}); lbl(a, x+0.375, r+0.15, n, C.in, 'middle', 13); });
       return a.svg(); },
       'Bluetooth Classic sends $1$ million symbols a second. GFSK carries $1$ bit a symbol, $\\pi/4$-DQPSK carries $2$ and 8DPSK $3$, for $1$, $2$ and $3$ Mb/s.'],
-    [()=>{ const a = TAx(EXO({xt:[0,4,8,12], xr:[0,14], yr:[0,1.55], xlabel:'t/T', ylabel:'|s(t)|', yticksOverride:[0,1]}));
+    [()=>{ const a = TAx(EXO({xt:[0,4,8,12], xr:[0,14], yr:[0,1.55], xlabel:'t/T_s', ylabel:'|s(t)|', yticksOverride:[0,1]}));
       a.poly(outline(Q16E.map((y,n)=>[n, n+1, y]), 0, 14).slice(1, -1), {color:C.in, width:2.2, dash:'6 4'});
       seg(a, [[0,1],[14,1]], {color:C.in, width:2.6});
       return a.svg(); },
@@ -1392,7 +1392,7 @@ function figChain(v){
   const b = TAx({w:W, h:hb, xr:[0,1], yr:[-3.6,3.6], xlabel:'', ylabel:'s(t),\\;r(t)', pad:{l:56,r:26,t:20,b:10}, yticksOverride:[-2,0,2]});
   if(op(2) > 0.02) seg(b, CH.t.map((x,i)=>[x, CH.s[i]]), {color:C.in, width:2.2, opacity:op(2)*(1-0.6*op(3))});
   if(op(3) > 0.02) seg(b, CH.t.map((x,i)=>[x, CH.r[i]]), {color:C.out, width:1.3, opacity:op(3)});
-  const c = TAx(Object.assign({w:W, h:H-ha-hb, xr:[0,1.12], yr:[-1.6,1.3], xlabel:'t/T', ylabel:'c_1,\\;c_2', pad:{l:56,r:26,t:20,b:36}, xt:[0,0.5,1], yticksOverride:[-1,1]}, drop));
+  const c = TAx(Object.assign({w:W, h:H-ha-hb, xr:[0,1.12], yr:[-1.6,1.3], xlabel:'t/T_s', ylabel:'c_1,\\;c_2', pad:{l:56,r:26,t:20,b:36}, xt:[0,0.5,1], yticksOverride:[-1,1]}, drop));
   const m = Math.round(CH_N*op(4));
   if(m > 1){ seg(c, CH.t.slice(0,m).map((x,i)=>[x, CH.c1[i+1]]), {color:C.mid, width:2.4});
     seg(c, CH.t.slice(0,m).map((x,i)=>[x, CH.c2[i+1]]), {color:C.mid, width:2.4, dash:'7 5'}); }
@@ -1503,7 +1503,7 @@ const SC = [
       caption:'Four QPSK symbols at $(\\pm1,\\pm1)$, one a press. Each point sets $I$ (solid) and $Q$ (dashed) for one symbol. The carrier burst below follows them.'}
   ], right:[
     {t:'eq', label:'The IQ modulator', tex:'s(t)=I\\cos(2\\pi f_ct)-Q\\sin(2\\pi f_ct)',
-      note:'Two baseband numbers ride two carriers $90^{\\circ}$ apart. One point of the plane is one symbol.'},
+      note:'Two baseband numbers ride two carriers $90^{\\circ}$ apart. One point of the plane is one symbol, sent for the symbol time $T_s$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Amplitude and phase', tex:'s(t)=A\\cos(2\\pi f_ct+\\theta),\\qquad A=\\sqrt{I^{2}+Q^{2}},\\quad \\theta=\\operatorname{atan2}(Q,I)',
         note:'The same point in polar form. PSK moves only $\\theta$ and ASK moves only $A$.'}]},
@@ -1542,7 +1542,7 @@ const SC = [
 
 { id:'m5-bfsk', module:'M5', nav:'Binary frequency-shift keying', title:'Binary frequency-shift keying',
   objective:'Send a bit as one of two tones and find the spacing that makes them orthogonal.',
-  keywords:'bfsk binary frequency shift keying two tones correlation rho sinc spacing 1/2T orthogonal listen 1200 2200 hz slider',
+  keywords:'bfsk binary frequency shift keying two tones correlation rho sinc spacing 1/2Tb orthogonal listen 1200 2200 hz slider',
   src:'CH9 s.68–69', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 5 · Putting bits on a carrier'},
   {t:'title', text:'Binary frequency-shift keying'},
@@ -1668,7 +1668,7 @@ codeScene('m5-code-binary', 'Binary keying', 'Binary keying in code',
       svg:figMPSK,
       caption:'$M$ points on a circle of radius $\\sqrt{E_s}$, here $E_s=1$. Drag $M$. The red chord is $d_{\\min}$.'}
   ], right:[
-    {t:'eq', label:'M-PSK', tex:'s_m(t)=\\sqrt{\\frac{2E_s}{T}}\\cos\\!\\left(2\\pi f_ct+\\frac{2\\pi m}{M}\\right),\\quad m=0,\\ldots,M-1',
+    {t:'eq', label:'M-PSK', tex:'s_m(t)=\\sqrt{\\frac{2E_s}{T_s}}\\cos\\!\\left(2\\pi f_ct+\\frac{2\\pi m}{M}\\right),\\quad m=0,\\ldots,M-1',
       note:'Equal energy, $M$ phases. Each symbol carries $k=\\log_2M$ bits.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Neighbour distance', tex:'\\begin{aligned}d_{\\min}^{2}&=E_s+E_s-2E_s\\cos\\frac{2\\pi}{M}\\\\&=4E_s\\sin^{2}\\frac{\\pi}{M}\\end{aligned}',
@@ -1714,8 +1714,8 @@ codeScene('m5-code-binary', 'Binary keying', 'Binary keying in code',
     {t:'fig', frame:true, grow:true, frames:{labels:['points','$50^{\\circ}$','$160^{\\circ}$','$-100^{\\circ}$']}, svg:figPSKDetect,
       caption:'8-PSK and its wedges. Step through three received points. The receiver keeps the angle $\\theta$ and picks the nearest phase.'}
   ], right:[
-    {t:'eq', label:'Two correlators', tex:'y_1=\\int_0^{T}r(t)\\,\\psi_1(t)\\,dt,\\qquad y_2=\\int_0^{T}r(t)\\,\\psi_2(t)\\,dt',
-      note:'$\\psi_1=\\sqrt{2/T}\\cos(2\\pi f_ct)$ and $\\psi_2=-\\sqrt{2/T}\\sin(2\\pi f_ct)$, the basis of the IQ modulator.'},
+    {t:'eq', label:'Two correlators', tex:'y_1=\\int_0^{T_s}r(t)\\,\\psi_1(t)\\,dt,\\qquad y_2=\\int_0^{T_s}r(t)\\,\\psi_2(t)\\,dt',
+      note:'$\\psi_1=\\sqrt{2/T_s}\\cos(2\\pi f_ct)$ and $\\psi_2=-\\sqrt{2/T_s}\\sin(2\\pi f_ct)$, the basis of the IQ modulator.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Phase decision', tex:'\\theta=\\operatorname{atan2}(y_2,y_1),\\qquad \\hat m=\\text{the }m\\text{ with }\\tfrac{2\\pi m}{M}\\text{ nearest }\\theta',
         note:'All points have equal energy, so the nearest point has the nearest phase. The length of $\\mathbf y$ plays no part.'}]},
@@ -1767,7 +1767,7 @@ codeScene('m5-code-binary', 'Binary keying', 'Binary keying in code',
         note:'The pairwise error of Module 4. Substitute Step 1: $d_{\\min}^{2}/2N_0=4E_s\\sin^{2}(\\pi/M)/2N_0$.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Step 3 · Two neighbours', tex:'P_e\\le2Q\\!\\left(\\sqrt{\\frac{2E_s}{N_0}}\\,\\sin\\frac{\\pi}{M}\\right)',
-        note:'The two wrong half-planes overlap only far from $\\mathbf s_0$, so at high SNR the bound is close and is used as $P_e$. For $M=2$ the two neighbours are one point, and $P_e=Q(\\sqrt{2E_s/N_0})$.'}]}
+        note:'The two wrong half-planes overlap only far from $\\mathbf s_0$, so at high SNR the bound is close and is used as $P_e$. For $M=2$ the two neighbours are one point, and $P_e=P_b=Q(\\sqrt{2E_s/N_0})$.'}]}
   ]}
 ]},
 { id:'m5-gray', module:'M5', nav:'Gray labels', title:'Gray labels',
@@ -1830,7 +1830,7 @@ codeScene('m5-code-binary', 'Binary keying', 'Binary keying in code',
       svg:figPhaseOffset,
       caption:'QPSK with $200$ noisy symbols, decided in the fixed quadrants. The green rings are the points turned by a carrier phase error $\\varphi$. Drag $\\varphi$.'}
   ], right:[
-    {t:'eq', label:'A phase error', tex:'r(t)=\\sqrt{\\tfrac{2E_s}{T}}\\cos(2\\pi f_ct+\\theta_m+\\varphi)+n(t)',
+    {t:'eq', label:'A phase error', tex:'r(t)=\\sqrt{\\tfrac{2E_s}{T_s}}\\cos(2\\pi f_ct+\\theta_m+\\varphi)+n(t)',
       note:'A receiver whose carrier is off by $\\varphi$ sees every point turned by $\\varphi$.'},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'warn', head:'Ambiguity', html:'M-PSK looks the same after a turn of $2\\pi/M$. A receiver can lock its carrier to any of these $M$ phases.'}]},
@@ -2142,7 +2142,7 @@ codeScene('m5-code-qam', 'Amplitude and quadrature', 'QAM in code',
     {t:'fig', frame:true, grow:true, frames:{labels:['axes','distances','decide']}, svg:figMFSK,
       caption:'Three orthogonal signals, one on each axis at $\\sqrt{E_s}$ from the origin. Every pair is $\\sqrt{2E_s}$ apart. The receiver picks the largest correlator output.'}
   ], right:[
-    {t:'eq', label:'M-FSK', tex:'s_m(t)=\\sqrt{\\frac{2E_s}{T}}\\cos\\bigl(2\\pi(f_c+m\\,\\Delta f)\\,t\\bigr),\\qquad \\Delta f=\\frac{1}{2T}',
+    {t:'eq', label:'M-FSK', tex:'s_m(t)=\\sqrt{\\frac{2E_s}{T_s}}\\cos\\bigl(2\\pi(f_c+m\\,\\Delta f)\\,t\\bigr),\\qquad \\Delta f=\\frac{1}{2T_s}',
       note:'$M$ tones, each orthogonal to the others. Each is one axis of an $M$-dimensional space.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Distances', tex:'\\|\\mathbf s_i-\\mathbf s_j\\|^{2}=2E_s,\\qquad i\\ne j',
@@ -2182,7 +2182,7 @@ codeScene('m5-code-qam', 'Amplitude and quadrature', 'QAM in code',
 
 { id:'m5-noncoh', module:'M5', nav:'Noncoherent FSK', title:'Noncoherent FSK',
   objective:'Detect FSK without the carrier phase and read what it costs.',
-  keywords:'noncoherent fsk envelope detector unknown phase cosine sine correlators spacing 1/T error probability 1/2 exp(-Eb/2N0) slider',
+  keywords:'noncoherent fsk envelope detector unknown phase cosine sine correlators spacing 1/Tb error probability 1/2 exp(-Eb/2N0) slider',
   slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 5 · Frequency-shift keying'},
   {t:'title', text:'Noncoherent FSK'},
@@ -2195,15 +2195,15 @@ codeScene('m5-code-qam', 'Amplitude and quadrature', 'QAM in code',
     {t:'eq', label:'Envelope detector', tex:'\\ell_i=\\sqrt{y_{c,i}^{2}+y_{s,i}^{2}}',
       note:'A cosine and a sine correlator for each tone. The length of $(y_c,y_s)$ does not depend on $\\varphi$. Pick the larger $\\ell_i$.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Spacing', tex:'\\Delta f=\\frac1T',
+      {t:'eq', label:'Spacing', tex:'\\Delta f=\\frac{1}{T_b}',
         note:'Without the phase the tones must stay orthogonal for every $\\varphi$. That takes twice the coherent spacing.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', result:true, label:'Key result · noncoherent BFSK', tex:'P_b=\\frac12e^{-E_b/2N_0}',
         note:'At $10^{-5}$: $13.4$ dB against $12.6$ dB coherent. It needs twice the energy of binary DPSK.'}]},
     {t:'reveal', at:3, items:[
-      {t:'note', kind:'def', head:'Given', html:'A noncoherent BFSK receiver with symbol time $T$.<div class="nsep"></div>What spacing keeps the tones orthogonal for every phase?',
-        ask:{key:'m5-noncoh', choices:['$1/(4T)$','$1/(2T)$','$1/T$'], answer:2,
-          why:'Both the cosine and the sine correlations must vanish. That first happens at $\\Delta f=1/T$.'}}]}
+      {t:'note', kind:'def', head:'Given', html:'A noncoherent BFSK receiver with bit time $T_b$.<div class="nsep"></div>What spacing keeps the tones orthogonal for every phase?',
+        ask:{key:'m5-noncoh', choices:['$1/(4T_b)$','$1/(2T_b)$','$1/T_b$'], answer:2,
+          why:'Both the cosine and the sine correlations must vanish. That first happens at $\\Delta f=1/T_b$.'}}]}
   ]}
 ]},
 
@@ -2231,7 +2231,7 @@ codeScene('m5-code-fsk', 'Frequency-shift keying', 'FSK in code',
       svg:figSpectrum,
       caption:'Top: PSK or QAM with a rectangular pulse at a fixed bit rate. Dashed: $k=1$. Drag $k$: the main lobe narrows to $2R_b/k$. Bottom: the band each family needs.'}
   ], right:[
-    {t:'eq', label:'Spectrum', tex:'S(f)\\propto T\\operatorname{sinc}^{2}(fT),\\qquad T=kT_b',
+    {t:'eq', label:'Spectrum', tex:'S(f)\\propto T_s\\operatorname{sinc}^{2}(fT_s),\\qquad T_s=kT_b',
       note:'Here $\\operatorname{sinc}x=\\sin(\\pi x)/(\\pi x)$. Longer symbols give a narrower spectrum, and the passband copy sits at $\\pm f_c$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Band of each family', tex:'\\text{PAM (SSB): }\\frac{R_b}{2\\log_2M},\\qquad\\text{PSK, QAM: }\\frac{R_b}{\\log_2M},\\qquad\\text{orthogonal: }\\frac{MR_b}{2\\log_2M}',
@@ -2526,7 +2526,7 @@ codeScene('m5-code-compare', 'Comparing schemes', 'Comparing schemes in code',
     {q:'What do M orthogonal signals give?', glyph:G.fsk,
      a:'$M-1$ neighbours at $\\sqrt{2E_s}$. The $E_b/N_0$ needed falls as $M$ grows, toward $-1.6$ dB.'},
     {q:'What does noncoherent BFSK need?', glyph:G.noncoh,
-     a:'Tones $1/T$ apart and an envelope detector. $P_b=\\tfrac12e^{-E_b/2N_0}$.'},
+     a:'Tones $1/T_b$ apart and an envelope detector. $P_b=\\tfrac12e^{-E_b/2N_0}$.'},
     {q:'What is MSK?', glyph:G.msk,
      a:'BFSK at $\\Delta f=1/(2T_b)$ with a continuous phase. Its envelope is constant.'},
     {q:'How wide is each family?', glyph:G.spectrum,

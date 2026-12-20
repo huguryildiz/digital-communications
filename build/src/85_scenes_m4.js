@@ -807,12 +807,12 @@ function figOptimal(v){
   a.curve(w1, {color:C.mid, width:2.6});
   a.vline(tau, {color:C.ink, dash:'6 4', width:1.6});
   lbl(a, tau+0.08, 0.62, '\\tau', C.ink);
-  const b = P.Axes({w:560, h:hb, xr:[-2.6,2.6], yr:[0,0.85], xlabel:'r,\\;\\tau', ylabel:'P_e(\\tau)',
+  const b = P.Axes({w:560, h:hb, xr:[-2.6,2.6], yr:[0,0.85], xlabel:'r,\\;\\tau', ylabel:'P_b(\\tau)',
     pad:{l:56,r:26,t:24,b:42}, xticksOverride:[-2,-1,1,2], yticksOverride:[0.25,0.5,0.75]});
   b.vline(OPT.ts, {color:C.muted, dash:'2 4', width:1.3});
   b.curve(peTau, {color:C.err, width:2.4});
   dot(b, tau, peTau(tau), {color:C.err, r:6});
-  lbl(b, 2.5, 0.62, 'P_e='+num(peTau(tau),4), C.err, 'end');
+  lbl(b, 2.5, 0.62, 'P_b='+num(peTau(tau),4), C.err, 'end');
   lbl(b, OPT.ts+0.08, 0.72, '\\tau^{\\ast}', C.muted);
   return stack(560, [[a.svg(),H-hb],[b.svg(),hb]]);
 }
@@ -876,7 +876,7 @@ const REAL_RULE = realGallery({ id:'m4-real-rule', nav:'Decision rules around us
       a.curve(r=>gpdf(r,0,9), {color:C.out, width:2.2}); a.curve(r=>gpdf(r,20,9), {color:C.out, width:2.2, dash:'7 5'});
       wash(a, r=>gpdf(r,0,9), 10, 32, C.err, 0.3);
       a.vline(10, {color:C.ink, dash:'6 4', width:1.6});
-      return a.svg(); }, 'An optical receiver sees $0$ or $20\\ \\mu$A. The energy term puts the threshold at $10\\ \\mu$A. With $\\sigma=3\\ \\mu$A, $P_e=Q(10/3)=4.3\\times10^{-4}$.'],
+      return a.svg(); }, 'An optical receiver sees $0$ or $20\\ \\mu$A. The energy term puts the threshold at $10\\ \\mu$A. With $\\sigma=3\\ \\mu$A, $P_b=Q(10/3)=4.3\\times10^{-4}$.'],
     [()=>{ const T = 1/1.2, a = TAx(EXO({xt:[0,0.2,0.4,0.6], xr:[-0.03,0.9], yr:[-1.45,1.45], xlabel:'t\\;(\\text{ms})', ylabel:'s_0(t),\\;s_1(t)', yticksOverride:[-1,0,1]}));
       a.curve(t=>t>=0&&t<=T?Math.cos(2*Math.PI*1.2*t):NaN, {color:C.in, width:2.2, n:700});
       a.curve(t=>t>=0&&t<=T?Math.cos(2*Math.PI*2.2*t):NaN, {color:C.in, width:1.8, n:700, dash:'6 4'});
@@ -923,7 +923,7 @@ function figRegionsPriors(v){
 
 /* Two equally likely points a distance d apart, N0 = 1: the two densities
    along the line joining them, and the tail of the left one beyond the
-   midpoint, which is P_e. */
+   midpoint, which is P_b. */
 function figBinary(v){
   const d = v ? v.d : 2, h = d/2;
   const a = P.Axes(SZ({xr:[-3.6,3.6], yr:[0,0.8], xlabel:'\\text{position along the line from }\\mathbf{s}_0\\text{ to }\\mathbf{s}_1',
@@ -935,12 +935,12 @@ function figBinary(v){
   a.vline(0, {color:C.ink, dash:'6 4', width:1.5});
   a.point(-h, 0, {color:C.in, r:6}); a.point(h, 0, {color:C.in, r:6});
   a.span(-h, h, 0.64, 'd', {tex:true, color:C.mid});
-  lbl(a, 3.5, 0.73, 'P_e='+sci(Qf(d/Math.SQRT2)), C.err, 'end');
+  lbl(a, 3.5, 0.73, 'P_b='+sci(Qf(d/Math.SQRT2)), C.err, 'end');
   return a.svg();
 }
 
 /* Unequal priors, d = 2 and N0 = 0.5: s0 at -1 and s1 at +1, the boundary
-   a distance mu from s1, and both weighted tails, whose sum is P_e. */
+   a distance mu from s1, and both weighted tails, whose sum is P_b. */
 function figBinaryPriors(v){
   const p = v ? v.p : 0.9, d = 2, N0 = 0.5, sg = Math.sqrt(N0/2);
   const mu = d/2 + N0/(2*d)*Math.log(p/(1-p)), xb = d/2 - mu;
@@ -954,7 +954,7 @@ function figBinaryPriors(v){
   a.vline(xb, {color:C.ink, dash:'6 4', width:1.6});
   a.point(-1, 0, {color:C.in, r:6}); a.point(1, 0, {color:C.in, r:6});
   a.span(xb, 1, 0.84, '\\mu', {tex:true, color:C.ink});
-  lbl(a, -2.7, 0.84, 'P_e='+num(pe,4), C.err);
+  lbl(a, -2.7, 0.84, 'P_b='+num(pe,4), C.err);
   return a.svg();
 }
 
@@ -1330,8 +1330,8 @@ const SC = [
     {t:'fig', frame:true, grow:true, frames:{labels:['$\\psi_k(t)$','Weights','$s_1(t)$','$+\\,n(t)$']}, svg:figModel,
       caption:'Top: two basis functions build $s_1(t)$, and noise turns it into $r(t)$. Bottom: the four signal points. A larger point is a more likely symbol, and $p_i$ is its prior. Here $T=1$.'}
   ], right:[
-    {t:'note', kind:'def', head:'Symbols and waveforms', html:'The transmitter sends one of $M$ symbols $\\mathbf s_i$, with prior $p_i=P(\\mathbf s_i)$. Each is a waveform $s_i(t)$ on $0<t<T$ with $\\int s_i^{2}(t)\\,dt<\\infty$.'},
-    {t:'eq', label:'Signal-space representation', tex:'\\begin{aligned}s_i(t)&=\\sum_{k=1}^{N}s_{ik}\\,\\psi_k(t),\\qquad 0<t<T\\\\s_{ik}&=\\int_0^{T}s_i(t)\\,\\psi_k(t)\\,dt,\\qquad k\\in\\{1,\\ldots,N\\}\\end{aligned}',
+    {t:'note', kind:'def', head:'Symbols and waveforms', html:'The transmitter sends one of $M$ symbols $\\mathbf s_i$, with prior $p_i=P(\\mathbf s_i)$. Each is a waveform $s_i(t)$ on $0\\le t\\le T$ with $\\int s_i^{2}(t)\\,dt<\\infty$.'},
+    {t:'eq', label:'Signal-space representation', tex:'\\begin{aligned}s_i(t)&=\\sum_{k=1}^{N}s_{ik}\\,\\psi_k(t),\\qquad 0\\le t\\le T\\\\s_{ik}&=\\int_0^{T}s_i(t)\\,\\psi_k(t)\\,dt,\\qquad k\\in\\{1,\\ldots,N\\}\\end{aligned}',
       note:'Each transmitted waveform is a weighted sum of $N$ basis functions. The weights $s_{ik}$ are its coordinates.'},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'warn', head:'The AWGN channel', html:'Zero-mean additive white Gaussian noise corrupts $s_i(t)$, so $r(t)=s_i(t)+n(t)$. The noise $n(t)$ is white, with $S_N(f)=N_0/2$ for every $f$.'}]},
@@ -1665,18 +1665,18 @@ REAL_OBSERVE,
     {t:'fig', frame:true, grow:true,
       live:{controls:[{k:'tau', label:'$\\tau$', min:-1.5, max:1.5, step:0.05, v:0.6, show:v=>'$'+num(v)+'$'}]},
       svg:figOptimal,
-      caption:'$\\pm1$ with $P(s_1)=0.25$ at $+1$, $N_0=0.5$. Drag $\\tau$. The red areas add up to $P_e$, drawn below.'}
+      caption:'$\\pm1$ with $P(s_1)=0.25$ at $+1$, $N_0=0.5$. Drag $\\tau$. The red areas add up to $P_b$, drawn below.'}
   ], right:[
-    {t:'eq', label:'Error as an area', tex:'P_e(\\tau)=P(s_1)\\int_{-\\infty}^{\\tau}f(r\\mid s_1)\\,dr+P(s_2)\\int_{\\tau}^{\\infty}f(r\\mid s_2)\\,dr',
+    {t:'eq', label:'Error as an area', tex:'P_b(\\tau)=P(s_1)\\int_{-\\infty}^{\\tau}f(r\\mid s_1)\\,dr+P(s_2)\\int_{\\tau}^{\\infty}f(r\\mid s_2)\\,dr',
       note:'Each red area is a weighted density on the wrong side of $\\tau$.'},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'def', head:'The best threshold', html:'Move $\\tau$ right by $\\Delta$. The first area gains $P(s_1)f(\\tau\\mid s_1)\\Delta$ and the second loses $P(s_2)f(\\tau\\mid s_2)\\Delta$. No move helps where the two are equal.'}]},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'ok', head:'In any dimension', html:'Give each $\\mathbf r$ to the largest weighted density. Any other choice adds area, so MAP has the smallest $P_e$.'}]},
+      {t:'note', kind:'ok', head:'In any dimension', html:'Give each $\\mathbf r$ to the largest weighted density. Any other choice adds area, so MAP has the smallest $P_b$.'}]},
     {t:'reveal', at:3, items:[
-      {t:'note', kind:'def', head:'Given', html:'The link as drawn.<div class="nsep"></div>Where is $P_e(\\tau)$ smallest?',
+      {t:'note', kind:'def', head:'Given', html:'The link as drawn.<div class="nsep"></div>Where is $P_b(\\tau)$ smallest?',
         ask:{key:'m4-optimal', choices:['at $\\tau=0$','at $\\tau^{\\ast}=0.137$','at $\\tau=1$'], answer:1,
-          why:'The weighted densities cross at $\\tau^{\\ast}=0.137$, where $P_e=0.0192$. At $\\tau=0$ it is $0.0228$.'}}]}
+          why:'The weighted densities cross at $\\tau^{\\ast}=0.137$, where $P_b=0.0192$. At $\\tau=0$ it is $0.0228$.'}}]}
   ]}
 ]},
 
@@ -1690,7 +1690,7 @@ REAL_OBSERVE,
     {t:'fig', frame:true, grow:true, sketch:{label:'Mark the threshold, then check it.'}, svg:figExMap,
       caption:'Solid: $0.25\\,f(r\\mid s_1)$ at $+1$. Dashed: $0.75\\,f(r\\mid s_2)$ at $-1$. The answer marks $\\tau$ and the two error areas.'}
   ], right:[
-    {t:'note', kind:'def', head:'Given', html:'$\\pm1$, so $E_b=1$, with $P(s_1)=0.25$ at $+1$, $P(s_2)=0.75$ at $-1$ and $N_0=0.5$.<div class="nsep"></div>Find $\\tau$ and $P_e$. Which way does $\\tau$ move?',
+    {t:'note', kind:'def', head:'Given', html:'$\\pm1$, so $E_b=1$, with $P(s_1)=0.25$ at $+1$, $P(s_2)=0.75$ at $-1$ and $N_0=0.5$.<div class="nsep"></div>Find $\\tau$ and $P_b$. Which way does $\\tau$ move?',
       ask:{key:'m4-ex-map', choices:['toward $+1$','toward $-1$','it stays at $0$'], answer:0,
         why:'$s_1$ is the less likely signal, so its region shrinks. The threshold moves toward $+1$.'}},
     {t:'reveal', at:1, items:[
@@ -1717,7 +1717,7 @@ REAL_OBSERVE,
     {t:'eq', label:'Step 3 · The two conditional errors', tex:'\\begin{aligned}P(\\text{err}\\mid s_1)&=P(r<\\tau\\mid s_1)=Q\\!\\left(\\frac{1-\\tau}{\\sigma}\\right)=Q\\!\\left(\\frac{0.8627}{0.5}\\right)=Q(1.725)=0.0422\\\\P(\\text{err}\\mid s_2)&=P(r>\\tau\\mid s_2)=Q\\!\\left(\\frac{\\tau+1}{\\sigma}\\right)=Q\\!\\left(\\frac{1.1373}{0.5}\\right)=Q(2.275)=0.0115\\end{aligned}',
       note:'$\\sigma=\\sqrt{N_0/2}=\\sqrt{0.25}=0.5$. Each argument is the distance from the point to $\\tau$, in units of $\\sigma$.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 4 · Weight by the priors', tex:'P_e=0.25(0.0422)+0.75(0.0115)=0.0106+0.0086=0.0192',
+      {t:'eq', label:'Step 4 · Weight by the priors', tex:'P_b=0.25(0.0422)+0.75(0.0115)=0.0106+0.0086=0.0192',
         note:'Each conditional error counts as often as its signal is sent.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'ok', head:'Check', html:'ML keeps $\\tau=0$, so both errors are $Q(1/0.5)=Q(2)=0.0228$. MAP is about $16\\%$ better.'}]}
@@ -1845,16 +1845,16 @@ REAL_RULE,
     {t:'fig', frame:true, grow:true,
       live:{controls:[{k:'d', label:'$d$', min:0.5, max:4, step:0.1, v:2, show:v=>'$'+num(v,1)+'$'}]},
       svg:figBinary,
-      caption:'Two equally likely points a distance $d$ apart, $N_0=1$. Drag $d$. The red tail past the midpoint is $P_e$.'}
+      caption:'Two equally likely points a distance $d$ apart, $N_0=1$. Drag $d$. The red tail past the midpoint is $P_b$.'}
   ], right:[
-    {t:'eq', label:'Along the line', tex:'P_e=P\\Bigl(n>\\frac d2\\Bigr)=Q\\!\\left(\\frac{d/2}{\\sqrt{N_0/2}}\\right)=Q\\!\\left(\\sqrt{\\frac{d^{2}}{2N_0}}\\right)',
+    {t:'eq', label:'Along the line', tex:'P_b=P\\Bigl(n>\\frac d2\\Bigr)=Q\\!\\left(\\frac{d/2}{\\sqrt{N_0/2}}\\right)=Q\\!\\left(\\sqrt{\\frac{d^{2}}{2N_0}}\\right)',
       note:'Only the noise along the line through the two points matters. It has variance $N_0/2$, and an error needs more than $d/2$.'},
     {t:'reveal', at:1, items:[
-      {t:'note', kind:'def', head:'Two special cases', html:'<div class="cmp"><div><b>Antipodal</b>, $d=2\\sqrt{E_b}$: $P_e=Q\\bigl(\\sqrt{2E_b/N_0}\\bigr)$.</div><div><b>Orthogonal or on-off</b>, $d=\\sqrt{2E_b}$: $P_e=Q\\bigl(\\sqrt{E_b/N_0}\\bigr)$.</div></div>'}]},
+      {t:'note', kind:'def', head:'Two special cases', html:'<div class="cmp"><div><b>Antipodal</b>, $d=2\\sqrt{E_b}$: $P_b=Q\\bigl(\\sqrt{2E_b/N_0}\\bigr)$.</div><div><b>Orthogonal or on-off</b>, $d=\\sqrt{2E_b}$: $P_b=Q\\bigl(\\sqrt{E_b/N_0}\\bigr)$.</div></div>'}]},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'def', head:'Given', html:'$d=2$ and $N_0=0.5$.<div class="nsep"></div>What is $P_e$?',
+      {t:'note', kind:'def', head:'Given', html:'$d=2$ and $N_0=0.5$.<div class="nsep"></div>What is $P_b$?',
         ask:{key:'m4-binary', choices:['$Q(1)$','$Q(2)$','$Q(4)$'], answer:1,
-          why:'$d^{2}/2N_0=4/1=4$, so $P_e=Q(2)=0.0228$.'}}]}
+          why:'$d^{2}/2N_0=4/1=4$, so $P_b=Q(2)=0.0228$.'}}]}
   ]}
 ]},
 
@@ -1868,15 +1868,15 @@ REAL_RULE,
     {t:'fig', frame:true, grow:true,
       live:{controls:[{k:'p', label:'$P(s_1)$', min:0.1, max:0.95, step:0.05, v:0.9, show:v=>'$'+num(v)+'$'}]},
       svg:figBinaryPriors,
-      caption:'$s_0=-1$ and $s_1=+1$, so $d=2$, with $N_0=0.5$. Drag $P(s_1)$. The boundary sits $\\mu$ from $s_1$, and the red tails add up to $P_e$.'}
+      caption:'$s_0=-1$ and $s_1=+1$, so $d=2$, with $N_0=0.5$. Drag $P(s_1)$. The boundary sits $\\mu$ from $s_1$, and the red tails add up to $P_b$.'}
   ], right:[
-    {t:'eq', label:'Two tails', tex:'P_e=P(s_0)\\,Q\\!\\left(\\frac{d-\\mu}{\\sqrt{N_0/2}}\\right)+P(s_1)\\,Q\\!\\left(\\frac{\\mu}{\\sqrt{N_0/2}}\\right)',
+    {t:'eq', label:'Two tails', tex:'P_b=P(s_0)\\,Q\\!\\left(\\frac{d-\\mu}{\\sqrt{N_0/2}}\\right)+P(s_1)\\,Q\\!\\left(\\frac{\\mu}{\\sqrt{N_0/2}}\\right)',
       note:'If $s_0$ is sent, an error needs noise past $d-\\mu$. If $s_1$ is sent, past $\\mu$. Weight each by its prior.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'The boundary', tex:'\\mu=\\frac d2+\\frac{N_0}{2d}\\ln\\frac{P(s_1)}{P(s_0)}',
         note:'Equal priors give $\\mu=d/2$ and the formula of the last slide.'}]},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'def', head:'Given', html:'$P(s_1)=0.9$ as drawn, $d=2$, $N_0=0.5$.<div class="nsep"></div>Which receiver has the smaller $P_e$?',
+      {t:'note', kind:'def', head:'Given', html:'$P(s_1)=0.9$ as drawn, $d=2$, $N_0=0.5$.<div class="nsep"></div>Which receiver has the smaller $P_b$?',
         ask:{key:'m4-binary-priors', choices:['MAP, $0.0122$','ML, $0.0228$','both the same'], answer:0,
           why:'MAP uses $\\mu=1.27$ and gets $0.0122$. ML keeps the midpoint and gets $Q(2)=0.0228$.'}}]}
   ]}
@@ -2208,7 +2208,7 @@ REAL_UNION,
     [{t:'note', kind:'def', head:'Priors', html:'$P(\\mathbf s_1)$ rises. The boundary between $\\mathbf s_1$ and $\\mathbf s_2$ moves',
       ask:{key:'m4-qc3', choices:['toward $\\mathbf s_1$','away from $\\mathbf s_1$','nowhere'], answer:1,
         why:'A likely point gets a larger region, so the line moves toward $\\mathbf s_2$.'}}],
-    [{t:'note', kind:'def', head:'Binary error', html:'Two equally likely points, $d=2$ and $N_0=2$. $P_e$ is',
+    [{t:'note', kind:'def', head:'Binary error', html:'Two equally likely points, $d=2$ and $N_0=2$. $P_b$ is',
       ask:{key:'m4-qc4', choices:['$Q(1)$','$Q(\\sqrt2)$','$Q(2)$'], answer:0,
         why:'$d^{2}/2N_0=4/4=1$, so $Q(1)$.'}}],
     [{t:'note', kind:'def', head:'Union bound', html:'A set of $M=8$ points. For one sent point, the general bound has',

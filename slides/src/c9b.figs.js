@@ -226,7 +226,7 @@ F.bfskTRx = svg => {                                 // switched-tone transmitte
 F.baskConst = svg => line1d(svg, {x: 120, y: 120, w: 860, xr: [-0.35, 1.35], axis: 'ψ(t)', thr: [0.5],
   regions: [[0.18, 'R₀'], [0.82, 'R₁']], pts: [[0, 's₀', '0'], [1, 's₁', '√(2E_b)']]});
 F.binPe = svg => {                                   // BPSK against BASK and BFSK
-  const ax = peAxes(svg, {x: 120, y: 30, w: 760, h: 400, xr: [0, 15], xs: 3, ylo: -6});
+  const ax = peAxes(svg, {x: 120, y: 30, w: 760, h: 400, xr: [0, 15], xs: 3, ylo: -6, yl: 'P_b'});
   peCurve(ax, PE.bpsk, COLS[0]); peCurve(ax, PE.bfsk, COLS[1], true);
   legend(ax, ax.o.x + 470, ax.o.y + 16, [['BPSK', COLS[0]], ['BASK, BFSK', COLS[1], 1]], 270);
   const y = ax.Y(-5), A = arrowDefs(svg, '#c8102e');
@@ -236,26 +236,26 @@ F.binPe = svg => {                                   // BPSK against BASK and BF
 
 
 const gray = (k, n) => (k ^ (k >> 1)).toString(2).padStart(n, '0');   // reflected Gray code word
-// an M-PSK panel: points clockwise from the positive axis, decision rays, Gray labels
+// an M-PSK panel: points counter-clockwise from the positive axis, decision rays, Gray labels
 function pskPanel(svg, cx, cy, R, M, o) {
   const g = mk('g', {}, svg), k = lg(M), L = R * 1.32;
   line(g, cx - L, cy, cx + L, cy, 'stroke:#9aa3ad;stroke-width:1.5'); line(g, cx, cy - L, cx, cy + L, 'stroke:#9aa3ad;stroke-width:1.5');
   mk('circle', {cx, cy, r: R, fill: 'none', stroke: '#d3d9df', 'stroke-width': 1.5}, g);
-  for (let j = 0; j < M; j++) { const a = (2 * j + 1) * PI / M; line(g, cx, cy, cx + L * 1.0 * Math.cos(a), cy + L * Math.sin(a), 'stroke:#0b7a4b;stroke-width:2.5'); }
+  for (let j = 0; j < M; j++) { const a = (2 * j + 1) * PI / M; line(g, cx, cy, cx + L * 1.0 * Math.cos(a), cy - L * Math.sin(a), 'stroke:#0b7a4b;stroke-width:2.5'); }
   if (M === 2) line(g, cx, cy - L, cx, cy + L, 'stroke:#0b7a4b;stroke-width:2.5');
   for (let i = 0; i < M; i++) {
-    const a = 2 * PI * i / M, x = cx + R * Math.cos(a), y = cy + R * Math.sin(a);   // second coordinate is −sin: clockwise on screen is +y
+    const a = 2 * PI * i / M, x = cx + R * Math.cos(a), y = cy - R * Math.sin(a);   // second coordinate is +sin: counter-clockwise, screen y points down
     dot(g, x, y, M > 8 ? 8 : 11);
-    if (o.gray) label(g, cx + R * (M > 8 ? 1.22 : 1.3) * Math.cos(a), cy + R * (M > 8 ? 1.22 : 1.3) * Math.sin(a) + 8, M === 2 ? ['1', '0'][i] : gray(i, k), M > 8 ? 18 : 26, '#c8102e', 'middle', 'font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:7px');
+    if (o.gray) label(g, cx + R * (M > 8 ? 1.22 : 1.3) * Math.cos(a), cy - R * (M > 8 ? 1.22 : 1.3) * Math.sin(a) + 8, M === 2 ? ['1', '0'][i] : gray(i, k), M > 8 ? 18 : 26, '#c8102e', 'middle', 'font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:7px');
   }
-  if (o.dmin) { const a2 = 2 * PI / M; line(g, cx + R, cy, cx + R * Math.cos(a2), cy + R * Math.sin(a2), 'stroke:#c8102e;stroke-width:3;stroke-dasharray:7 5'); }
+  if (o.dmin) { const a2 = 2 * PI / M; line(g, cx + R, cy, cx + R * Math.cos(a2), cy - R * Math.sin(a2), 'stroke:#c8102e;stroke-width:3;stroke-dasharray:7 5'); }
   if (o.title) label(g, cx, cy - L - 14, o.title, 28, '#1C2A5E', 'middle', 'font-weight:700');
   label(g, cx + L + 4, cy + 36, 'ψ₁', 22, '#4E5370', 'end', 'font-style:italic'); label(g, cx - 34, cy - L + 6, 'ψ₂', 22, '#4E5370', 'end', 'font-style:italic');
   return g;
 }
 F.pskConst = svg => {
   [[2, 'BPSK'], [4, 'QPSK'], [8, '8-PSK'], [16, '16-PSK']].forEach(([M, t], j) => pskPanel(svg, 205 + 410 * j, 262, 128, M, {gray: true, title: t, dmin: true}));
-  label(svg, 820, 500, 'points run clockwise from the first axis, s₁, s₂, …; green: decision boundaries; red dashes: dₘᵢₙ', 24, '#4E5370');
+  label(svg, 820, 500, 'for M ≥ 4 points run counter-clockwise from the first axis, s₀, s₁, …; green: decision boundaries; red dashes: dₘᵢₙ', 24, '#4E5370');
 };
 F.pskTri = svg => {                                  // two neighbours and the angle between them
   const cx = 90, cy = 300, R = 360, a = 2 * PI / 8;
@@ -265,8 +265,8 @@ F.pskTri = svg => {                                  // two neighbours and the a
   mk('path', {d: `M${cx + 80} ${cy}A80 80 0 0 0 ${cx + 80 * Math.cos(a)} ${cy - 80 * Math.sin(a)}`, fill: 'none', stroke: '#1f6fb8', 'stroke-width': 3}, svg);
   label(svg, cx + 110, cy - 26, '2π/M', 28, '#1f6fb8', 'start');
   dot(svg, x1, y1, 13); dot(svg, x2, y2, 13);
-  label(svg, x1 + 18, y1 + 8, 'sₘ₊₁', 30, '#1d2126', 'start', 'font-style:italic;font-weight:700');
-  label(svg, x2 + 18, y2 - 6, 'sₘ', 30, '#1d2126', 'start', 'font-style:italic;font-weight:700');
+  label(svg, x1 + 18, y1 + 8, 'sₘ', 30, '#1d2126', 'start', 'font-style:italic;font-weight:700');
+  label(svg, x2 + 18, y2 - 6, 'sₘ₊₁', 30, '#1d2126', 'start', 'font-style:italic;font-weight:700');
   label(svg, (cx + x1) / 2, cy + 40, '√E_s', 28); label(svg, (cx + x2) / 2 - 30, (cy + y2) / 2 - 8, '√E_s', 28, '#1d2126', 'end');
   label(svg, (x1 + x2) / 2 + 20, (y1 + y2) / 2, 'dₘᵢₙ', 30, '#c8102e', 'start', 'font-style:italic');
 };
@@ -275,10 +275,10 @@ F.pskPe = svg => {
   [2, 4, 8, 16].forEach((M, j) => peCurve(ax, PE.psk(M), COLS[j], j === 1));
   legend(ax, ax.o.x + 16, ax.o.y + ax.o.h - 168, [['BPSK', COLS[0]], ['QPSK', COLS[1], 1], ['8-PSK', COLS[2]], ['16-PSK', COLS[3]]], 200);
 };
-F.qpsk = svg => {                                    // QPSK with the distances from s1
+F.qpsk = svg => {                                    // QPSK with the distances from s0
   const P = plane(svg, {cx: 300, cy: 280, k: 170, xr: [-1.45, 1.45], yr: [-1.45, 1.45], xl: 'ψ₁', yl: 'ψ₂'});
   line(P.g, P.X(-1.3), P.Y(-1.3), P.X(1.3), P.Y(1.3), 'stroke:#0b7a4b;stroke-width:2.5'); line(P.g, P.X(-1.3), P.Y(1.3), P.X(1.3), P.Y(-1.3), 'stroke:#0b7a4b;stroke-width:2.5');
-  const pt = [[1, 0, 's₁'], [0, -1, 's₂'], [-1, 0, 's₃'], [0, 1, 's₄']];
+  const pt = [[1, 0, 's₀'], [0, 1, 's₁'], [-1, 0, 's₂'], [0, -1, 's₃']];
   [[1], [2], [3]].forEach(([j]) => line(P.g, P.X(1), P.Y(0), P.X(pt[j][0]), P.Y(pt[j][1]), `stroke:${j === 2 ? '#7a2d9c' : '#c8102e'};stroke-width:3;stroke-dasharray:8 6`));
   pt.forEach(([x, y, n]) => { dot(P.g, P.X(x), P.Y(y), 12); label(P.g, P.X(x) + (x ? 24 * x : 26), P.Y(y) + (y ? -22 * y : -16) + 8, n, 28, '#1d2126', x < 0 ? 'end' : 'start', 'font-style:italic;font-weight:700'); });
   label(P.g, P.X(0.62), P.Y(-0.5) + 12, '√(2E_s)', 32, '#c8102e', 'start'); label(P.g, P.X(0.62), P.Y(0.5) - 2, '√(2E_s)', 32, '#c8102e', 'start');
@@ -304,18 +304,18 @@ F.fskPe = svg => {
 
 
 F.askWave = svg => keyed(svg, {x: 110, y: 50, w: 1500, h: 240, ymax: 3.4, bits: [-3, -1, 1, 3], amp: b => b, freq: () => 3, phase: () => 0, T: 's',
-  labels: (b, k) => 's' + '₁₂₃₄'[k] + '(t)', yt: [[3, '3A'], [1, 'A'], [0, '0'], [-1, '−A'], [-3, '−3A']]});
+  labels: (b, k) => 's' + '₁₂₃₄'[k] + '(t)', yt: [[3, '3d/2'], [1, 'd/2'], [0, '0'], [-1, '−d/2'], [-3, '−3d/2']]});
 F.askConst = svg => {                                // 2-, 4- and 8-ASK with Gray labels and thresholds
   [[2, 70], [4, 230], [8, 390]].forEach(([M, y]) => {
     const pts = range(1, M).map(i => [2 * i - 1 - M, 's' + (i < 10 ? '₀₁₂₃₄₅₆₇₈₉'[i] : i), gray(i - 1, lg(M))]);
     const thr = range(1, M - 1).map(i => 2 * i - M);
-    const L = line1d(svg, {x: 220, y, w: 1300, xr: [-8, 8], thr, axis: 'ψ', pts: pts.map(([v, n]) => [v, n, (v < 0 ? '−' : '') + (Math.abs(v) === 1 ? '' : Math.abs(v)) + 'A'])});
+    const L = line1d(svg, {x: 220, y, w: 1300, xr: [-8, 8], thr, axis: 'ψ', pts: pts.map(([v, n]) => [v, n, (v < 0 ? '−' : '') + (Math.abs(v) === 1 ? '' : Math.abs(v)) + 'd/2'])});
     pts.forEach(([v, n, g]) => label(L.g, L.X(v), y - 50, g, 26, '#c8102e', 'middle', 'font-weight:700'));
     label(svg, 30, y + 10, M + '-ASK', 32, '#1C2A5E', 'start', 'font-weight:700');
   });
 };
 F.ask4 = svg => line1d(svg, {x: 60, y: 110, w: 760, xr: [-4, 4], thr: [-2, 0, 2], axis: 'ψ',
-  pts: [[-3, 's₁', '−3A'], [-1, 's₂', '−A'], [1, 's₃', 'A'], [3, 's₄', '3A']], nameUp: 0});
+  pts: [[-3, 's₁', '−3d/2'], [-1, 's₂', '−d/2'], [1, 's₃', 'd/2'], [3, 's₄', '3d/2']], nameUp: 0});
 F.askPe = svg => {
   const ax = peAxes(svg, {x: 120, y: 30, w: 820, h: 420, xr: [0, 25], xs: 5, ylo: -6, xl: 'average E_b/N₀ (dB)'});
   [2, 4, 8, 16].forEach((M, j) => peCurve(ax, PE.ask(M), COLS[j], j === 1));
@@ -339,7 +339,7 @@ function qamPanel(svg, cx, cy, step, L, o) {
     dot(g, X, Y, o.r || 9, col);
     if (o.gray) label(g, X, Y - 16, gray(i, n) + gray(j, n), 19, '#c8102e', 'middle', 'font-weight:700');
     if (o.cls) label(g, X + 18, Y - 12, String((edgeX ? 1 : 2) + (edgeY ? 1 : 2)), 24, col, 'start', 'font-weight:700');
-    if (o.ring) label(g, X, Y + 34, String(((2 * x) ** 2 + (2 * y) ** 2)) + 'E₀', 24, '#4E5370');
+    if (o.ring) label(g, X, Y + 34, String(((2 * x) ** 2 + (2 * y) ** 2)), 24, '#4E5370');
   }));
   if (o.ticks) v.forEach(x => { label(g, cx + x * step, cy + h + 26, String(2 * x).replace('-', '−'), 20, '#4E5370'); });
   if (o.title) label(g, cx, cy - h - 16, o.title, 28, '#1C2A5E', 'middle', 'font-weight:700');
@@ -388,7 +388,7 @@ function needDb(f) {                                 // Eb/N0 in dB for Pe = 1e-
 F.tradeoff = svg => {                                // bandwidth efficiency against energy efficiency
   const ax = axes(svg, {x: 130, y: 30, w: 900, h: 440, xr: [0, 30], yr: [-3, 3], grid: true,
     xt: [0, 5, 10, 15, 20, 25, 30].map(v => [v, String(v)]), yt: [[-3, '1/8'], [-2, '1/4'], [-1, '1/2'], [0, '1'], [1, '2'], [2, '4'], [3, '8']],
-    xl: 'E_b/N₀ needed for Pₑ = 10⁻⁵ (dB)', yl: 'ρ (bit/s/Hz)', ylOff: 80, zero: false});
+    xl: 'E_b/N₀ needed for Pₑ = 10⁻⁵ (dB)', yl: 'r (bit/s/Hz)', ylOff: 80, zero: false});
   const set = (Ms, f, rho, col, nm) => {
     const P = Ms.map(M => [needDb(f(M)), Math.log2(rho(M)), M]);
     sty(pts(ax, P.map(p => [p[0], p[1]])), `fill:none;stroke:${col};stroke-width:2.5;stroke-dasharray:8 6`);
@@ -416,7 +416,7 @@ function scatter(svg, C, gs, theory) {               // gs: Es/N0 as a ratio
   const fm = v => v === 0 ? '0' : v < 1e-3 ? v.toExponential(1).replace('e-', '·10⁻').replace(/\d+$/, d => [...d].map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('')) : v.toFixed(3);
   label(svg, cx, 28, 'theory ' + fm(theory) + ' · sim. ' + fm(err / N), 27, '#1d2126');
 }
-const PSKC = M => range(0, M - 1).map(i => [Math.cos(2 * PI * i / M), -Math.sin(2 * PI * i / M)]);
+const PSKC = M => range(0, M - 1).map(i => [Math.cos(2 * PI * i / M), Math.sin(2 * PI * i / M)]);
 const QAMC = M => { const L = Math.sqrt(M), v = range(0, L - 1).map(k => 2 * k - L + 1); return v.flatMap(a => v.map(b => [a, b])); };
 F.sim = (svg, d) => {                                // one panel; data-m, data-k ('psk' or 'qam'), data-s (dB per symbol for PSK, per bit for QAM)
   const M = +d.m, e = +d.s, g = dB(e);

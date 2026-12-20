@@ -440,9 +440,9 @@ plt.show()`},
 /* -------------------------------------------------------------- 2.4 ---- */
 'dec-example': {
   title:'The optimal threshold with unequal priors',
-  what:'Finds $\\lambda_{\\mathrm{opt}}=\\tfrac{N_0}{4\\sqrt{E_b}}\\ln\\tfrac{P(s_0)}{P(s_1)}$ and prints both error terms and $P_e$, against $P_e$ at $\\lambda=0$.',
+  what:'Finds $\\lambda_{\\mathrm{opt}}=\\tfrac{N_0}{4\\sqrt{E_b}}\\ln\\tfrac{P(s_0)}{P(s_1)}$ and prints both error terms and $P_b$, against $P_b$ at $\\lambda=0$.',
   try:'Set $P(s_1)=0.5$. Predict whether $\\lambda_{\\mathrm{opt}}$ moves toward zero.',
-  out:'lambda_opt = 0.0212\nP(err|s0) = 2.475e-06\nP(err|s1) = 6.005e-06\nPe = 3.534e-06\nPe at lambda=0 = 3.872e-06',
+  out:'lambda_opt = 0.0212\nP(err|s0) = 2.475e-06\nP(err|s1) = 6.005e-06\nPb = 3.534e-06\nPb at lambda=0 = 3.872e-06',
   m:`% Q(x) = 0.5 erfc(x/sqrt(2)); MAP threshold for unequal priors P(s0), P(s1)
 Eb = 1; N0 = 0.1; P0 = 0.7; P1 = 0.3;
 Q = @(x) 0.5*erfc(x/sqrt(2));
@@ -451,13 +451,13 @@ sigma = sqrt(N0/2);
 lam = N0/(4*sqrt(Eb)) * log(P0/P1);
 pe0 = Q((lam + sqrt(Eb))/sigma);
 pe1 = Q((sqrt(Eb) - lam)/sigma);
-Pe  = P0*pe0 + P1*pe1;
-Pe0 = P0*Q(sqrt(Eb)/sigma) + P1*Q(sqrt(Eb)/sigma);
+Pb  = P0*pe0 + P1*pe1;
+Pb0 = P0*Q(sqrt(Eb)/sigma) + P1*Q(sqrt(Eb)/sigma);
 fprintf('lambda_opt = %.4f\\n', lam)
 fprintf('P(err|s0) = %.3e\\n', pe0)
 fprintf('P(err|s1) = %.3e\\n', pe1)
-fprintf('Pe = %.3e\\n', Pe)
-fprintf('Pe at lambda=0 = %.3e\\n', Pe0)
+fprintf('Pb = %.3e\\n', Pb)
+fprintf('Pb at lambda=0 = %.3e\\n', Pb0)
 
 y = linspace(-2, 2, 900);
 f0 = P0 * exp(-(y+sqrt(Eb)).^2/(2*sigma^2)) / sqrt(2*pi*sigma^2);
@@ -477,8 +477,8 @@ pe0, pe1 = Qf((lam+sqrt(Eb))/sigma), Qf((sqrt(Eb)-lam)/sigma)
 print(f'lambda_opt = {lam:.4f}')
 print(f'P(err|s0) = {pe0:.3e}')
 print(f'P(err|s1) = {pe1:.3e}')
-print(f'Pe = {P0*pe0 + P1*pe1:.3e}')
-print(f'Pe at lambda=0 = {Qf(sqrt(Eb)/sigma):.3e}')
+print(f'Pb = {P0*pe0 + P1*pe1:.3e}')
+print(f'Pb at lambda=0 = {Qf(sqrt(Eb)/sigma):.3e}')
 y = np.linspace(-2, 2, 900)
 f0 = P0 * np.exp(-(y+sqrt(Eb))**2/(2*sigma**2)) / np.sqrt(2*np.pi*sigma**2)
 f1 = P1 * np.exp(-(y-sqrt(Eb))**2/(2*sigma**2)) / np.sqrt(2*np.pi*sigma**2)
@@ -523,43 +523,43 @@ plt.show()`},
 
 'dec-scan': {
   title:'Scanning the threshold for the minimum error',
-  what:'Scans $\\lambda$ from $-0.2$ to $0.2$ and prints the $\\lambda$ that minimizes $P_e(\\lambda)$, next to $P_e$ at $\\lambda=0$.',
+  what:'Scans $\\lambda$ from $-0.2$ to $0.2$ and prints the $\\lambda$ that minimizes $P_b(\\lambda)$, next to $P_b$ at $\\lambda=0$.',
   try:'Predict, before you run it, whether the scanned minimum lands close to the formula value from the worked example.',
-  out:'lambda at minimum = 0.0212\nminimum Pe = 3.534e-06\nPe(0)/Pe(lambda_opt) = 1.096',
-  m:`% Scan lambda in steps of 1e-4 and find where Pe(lambda) is smallest
+  out:'lambda at minimum = 0.0212\nminimum Pb = 3.534e-06\nPb(0)/Pb(lambda_opt) = 1.096',
+  m:`% Scan lambda in steps of 1e-4 and find where Pb(lambda) is smallest
 Eb = 1; N0 = 0.1; P0 = 0.7; P1 = 0.3;
 Q = @(x) 0.5*erfc(x/sqrt(2));
 sigma = sqrt(N0/2);
-Pe_fn = @(lam) P0*Q((lam+sqrt(Eb))/sigma) + P1*Q((sqrt(Eb)-lam)/sigma);
+Pb_fn = @(lam) P0*Q((lam+sqrt(Eb))/sigma) + P1*Q((sqrt(Eb)-lam)/sigma);
 
 lam = -0.2:1e-4:0.2;
-Pe = arrayfun(Pe_fn, lam);
-[Pemin, k] = min(Pe);
+Pb = arrayfun(Pb_fn, lam);
+[Pbmin, k] = min(Pb);
 fprintf('lambda at minimum = %.4f\\n', lam(k))
-fprintf('minimum Pe = %.3e\\n', Pemin)
-fprintf('Pe(0)/Pe(lambda_opt) = %.3f\\n', Pe_fn(0)/Pemin)
+fprintf('minimum Pb = %.3e\\n', Pbmin)
+fprintf('Pb(0)/Pb(lambda_opt) = %.3f\\n', Pb_fn(0)/Pbmin)
 
-plot(lam, log10(Pe), 'LineWidth', 1.5), grid on
-xlabel('\\lambda'), ylabel('log_{10} P_e')`,
+plot(lam, log10(Pb), 'LineWidth', 1.5), grid on
+xlabel('\\lambda'), ylabel('log_{10} P_b')`,
   py:`import numpy as np
 import matplotlib.pyplot as plt
 from math import erfc, sqrt
 
-# Scan lambda in steps of 1e-4 and find where Pe(lambda) is smallest
+# Scan lambda in steps of 1e-4 and find where Pb(lambda) is smallest
 Eb, N0, P0, P1 = 1, 0.1, 0.7, 0.3
 def Qf(x): return 0.5*erfc(x/sqrt(2))
 sigma = sqrt(N0/2)
-def Pe_fn(lam): return P0*Qf((lam+sqrt(Eb))/sigma) + P1*Qf((sqrt(Eb)-lam)/sigma)
+def Pb_fn(lam): return P0*Qf((lam+sqrt(Eb))/sigma) + P1*Qf((sqrt(Eb)-lam)/sigma)
 
 lam = np.arange(-0.2, 0.2+1e-9, 1e-4)
-Pe = np.array([Pe_fn(l) for l in lam])
-k = np.argmin(Pe)
+Pb = np.array([Pb_fn(l) for l in lam])
+k = np.argmin(Pb)
 print(f'lambda at minimum = {lam[k]:.4f}')
-print(f'minimum Pe = {Pe[k]:.3e}')
-print(f'Pe(0)/Pe(lambda_opt) = {Pe_fn(0)/Pe[k]:.3f}')
+print(f'minimum Pb = {Pb[k]:.3e}')
+print(f'Pb(0)/Pb(lambda_opt) = {Pb_fn(0)/Pb[k]:.3f}')
 
-plt.plot(lam, np.log10(Pe), linewidth=1.5)
-plt.xlabel(r'$\\lambda$'); plt.ylabel(r'$\\log_{10}P_e$'); plt.grid(True)
+plt.plot(lam, np.log10(Pb), linewidth=1.5)
+plt.xlabel(r'$\\lambda$'); plt.ylabel(r'$\\log_{10}P_b$'); plt.grid(True)
 plt.show()`},
 
 /* -------------------------------------------------------------- 2.5 ---- */
@@ -647,33 +647,33 @@ plt.show()`},
 
 'isi-bandwidth': {
   title:'Eye opening against channel bandwidth',
-  what:'Prints the eye half-opening $1-2e^{-2\\pi BT_b}$ over five values of $BT_b$ and the value where the eye closes.',
+  what:'Prints the eye opening $2\\bigl(1-2e^{-2\\pi BT_b}\\bigr)$ over five values of $BT_b$ and the value where the eye closes.',
   try:'Predict the sign of the opening at $BT_b=0.1$ before you run it.',
-  out:'BTb = 0.1   opening = -0.0670\nBTb = 0.2   opening =  0.4308\nBTb = 0.3   opening =  0.6963\nBTb = 0.5   opening =  0.9136\nBTb = 1.0   opening =  0.9963\nBTb at closure = 0.1103',
-  m:`% Eye half-opening for polar NRZ through an RC channel: 1 - 2*exp(-2*pi*BTb)
+  out:'BTb = 0.1   opening = -0.1340\nBTb = 0.2   opening =  0.8616\nBTb = 0.3   opening =  1.3927\nBTb = 0.5   opening =  1.8271\nBTb = 1.0   opening =  1.9925\nBTb at closure = 0.1103',
+  m:`% Eye opening for polar NRZ through an RC channel: 2*(1 - 2*exp(-2*pi*BTb))
 BTb_list = [0.1 0.2 0.3 0.5 1.0];
 for BTb = BTb_list
-    opening = 1 - 2*exp(-2*pi*BTb);
+    opening = 2*(1 - 2*exp(-2*pi*BTb));
     fprintf('BTb = %.1f   opening = %7.4f\\n', BTb, opening)
 end
 fprintf('BTb at closure = %.4f\\n', log(2)/(2*pi))
 
 BTb = linspace(0.05, 1.2, 300);
-plot(BTb, 1 - 2*exp(-2*pi*BTb), 'LineWidth', 1.5), grid on
-xlabel('BT_b'), ylabel('eye half-opening')`,
+plot(BTb, 2*(1 - 2*exp(-2*pi*BTb)), 'LineWidth', 1.5), grid on
+xlabel('BT_b'), ylabel('eye opening')`,
   py:`import numpy as np
 import matplotlib.pyplot as plt
 
-# Eye half-opening for polar NRZ through an RC channel: 1 - 2*exp(-2*pi*BTb)
+# Eye opening for polar NRZ through an RC channel: 2*(1 - 2*exp(-2*pi*BTb))
 BTb_list = [0.1, 0.2, 0.3, 0.5, 1.0]
 for BTb in BTb_list:
-    opening = 1 - 2*np.exp(-2*np.pi*BTb)
+    opening = 2*(1 - 2*np.exp(-2*np.pi*BTb))
     print(f'BTb = {BTb:.1f}   opening = {opening:7.4f}')
 print(f'BTb at closure = {np.log(2)/(2*np.pi):.4f}')
 
 BTb = np.linspace(0.05, 1.2, 300)
-plt.plot(BTb, 1 - 2*np.exp(-2*np.pi*BTb), linewidth=1.5)
-plt.xlabel(r'$BT_b$'); plt.ylabel(r'eye half-opening'); plt.grid(True)
+plt.plot(BTb, 2*(1 - 2*np.exp(-2*np.pi*BTb)), linewidth=1.5)
+plt.xlabel(r'$BT_b$'); plt.ylabel(r'eye opening'); plt.grid(True)
 plt.show()`},
 
 /* -------------------------------------------------------------- 2.6 ---- */

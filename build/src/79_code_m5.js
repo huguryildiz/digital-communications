@@ -493,9 +493,9 @@ plt.show()`},
 /* -------------------------------------------------------------- 5.4 ---- */
 'm5-fsk-rho': {
   title:'Orthogonal tone spacing',
-  what:'Correlates a $50$ Hz tone with a second tone $\\Delta f$ higher over one bit, $T=1$ s, for $\\Delta f\\,T$ from $0$ to $2$. The correlation $\\rho$ first reaches zero at $\\Delta f=1/(2T)$, the closest orthogonal spacing.',
-  try:'Shorten the bit to $T=0.5$ s. Predict the smallest orthogonal spacing in hertz before you run it.',
-  out:'df T = 0.25   rho = 0.638\ndf T = 0.50   rho = 0.000\ndf T = 1.00   rho = 0.000',
+  what:'Correlates a $50$ Hz tone with a second tone $\\Delta f$ higher over one bit, $T_b=1$ s, for $\\Delta f\\,T_b$ from $0$ to $2$. The correlation $\\rho$ first reaches zero at $\\Delta f=1/(2T_b)$, the closest orthogonal spacing.',
+  try:'Shorten the bit to $T_b=0.5$ s. Predict the smallest orthogonal spacing in hertz before you run it.',
+  out:'df Tb = 0.25   rho = 0.638\ndf Tb = 0.50   rho = 0.000\ndf Tb = 1.00   rho = 0.000',
   m:`% Two tones over one bit, T = 1: f1 = 50 Hz and f1 + df
 K = 2000; dt = 1/K; t = ((1:K) - 0.5)*dt; f1 = 50;
 df = (0:400)/200;                                % df T from 0 to 2
@@ -505,11 +505,11 @@ for k = 1:length(df)
 end
 rho(abs(rho) < 1e-9) = 0;                        % rounding error counts as zero
 for x = [0.25 0.5 1]
-    fprintf('df T = %.2f   rho = %.3f\\n', x, rho(200*x + 1))
+    fprintf('df Tb = %.2f   rho = %.3f\\n', x, rho(200*x + 1))
 end
 plot(df, rho, 'LineWidth', 1.5), hold on
 plot([0.5 1 1.5 2], [0 0 0 0], 'o'), hold off, grid on
-xlabel('df T'), ylabel('correlation rho')`,
+xlabel('df T_b'), ylabel('correlation rho')`,
   py:`import numpy as np, matplotlib.pyplot as plt
 # Two tones over one bit, T = 1: f1 = 50 Hz and f1 + df
 K = 2000; dt = 1/K; t = (np.arange(1, K+1) - 0.5)*dt; f1 = 50
@@ -519,15 +519,15 @@ for k in range(len(df)):
     rho[k] = 2*np.sum(np.cos(2*np.pi*f1*t)*np.cos(2*np.pi*(f1 + df[k])*t))*dt
 rho[np.abs(rho) < 1e-9] = 0                      # rounding error counts as zero
 for x in [0.25, 0.5, 1]:
-    print(f'df T = {x:.2f}   rho = {rho[round(200*x)]:.3f}')
+    print(f'df Tb = {x:.2f}   rho = {rho[round(200*x)]:.3f}')
 plt.plot(df, rho, linewidth=1.5)
 plt.plot([0.5, 1, 1.5, 2], [0, 0, 0, 0], 'o'); plt.grid(True)
-plt.xlabel(r'$\\Delta f\\,T$'); plt.ylabel(r'correlation $\\rho$')
+plt.xlabel(r'$\\Delta f\\,T_b$'); plt.ylabel(r'correlation $\\rho$')
 plt.show()`},
 
 'm5-fsk-bank': {
   title:'4-FSK: the tones and the correlator bank',
-  what:'Four tones $4,4.5,5,5.5$ Hz, spaced $1/(2T)$ with $T=1$ s, carry two bits a symbol. The third tone is sent in white noise with $N_0=0.05$. A bank of four correlators, one a tone, measures each tone. The largest output names the tone.',
+  what:'Four tones $4,4.5,5,5.5$ Hz, spaced $1/(2T_s)$ with $T_s=1$ s, carry two bits a symbol. The third tone is sent in white noise with $N_0=0.05$. A bank of four correlators, one a tone, measures each tone. The largest output names the tone.',
   try:'Set $N_0=0.5$. Predict whether the third output is still the largest before you run it.',
   out:'without noise:    0.000   0.000   1.000   0.000\nwith noise:      -0.166   0.188   0.637   0.142\ndecision: tone 3 (5.0 Hz)',
   m:`% 4-FSK, T = 1: tones 4, 4.5, 5, 5.5 Hz; tone 3 is sent, white noise N0 = 0.05

@@ -6,24 +6,24 @@ S1, S2, S3 = 'Why Signal Space', 'Vectors and Orthonormal Bases', 'Constellation
 
 # ---------- drawings ----------
 def fig_two_waves():
-    s = wave_panel(70, 60, 330, 220, [(0, .5, 1), (.5, 1, -1)], (0, 1.15), (-1.3, 1.3), 's_0(t)',
+    s = wave_panel(70, 60, 330, 220, [(0, .5, 1), (.5, 1, -1)], (0, 1.15), (-1.3, 1.3), 's_1(t)',
                    [(.5, ''), (1, '')], [(1, 'A'), (-1, '−A')])
-    s += wave_panel(560, 60, 330, 220, [(0, .25, -1), (.25, .75, 1), (.75, 1, -1)], (0, 1.15), (-1.3, 1.3), 's_1(t)',
+    s += wave_panel(560, 60, 330, 220, [(0, .25, -1), (.25, .75, 1), (.75, 1, -1)], (0, 1.15), (-1.3, 1.3), 's_2(t)',
                     [(.25, ''), (.75, ''), (1, '')], [(1, 'A'), (-1, '−A')], RED)
     # tick labels set just right of the jumps, clear of the vertical edges
     a0, a1 = Ax(70, 60, 330, 220, (0, 1.15), (-1.3, 1.3)), Ax(560, 60, 330, 220, (0, 1.15), (-1.3, 1.3))
     for ax_, ticks in ((a0, [(.5, 'T/2'), (1, 'T')]), (a1, [(.25, 'T/4'), (.75, '3T/4'), (1, 'T')])):
         for u, t in ticks:
             s += T(ax_.X(u) + 8, ax_.Y(0) - 12, t, 26, 'start')
-    return svg(980, 330, 's0(t) is A on the first half of the bit and −A on the second; s1(t) is −A, then A from T/4 to 3T/4, then −A', s, top=10)
+    return svg(980, 330, 's1(t) is A on the first half of the bit and −A on the second; s2(t) is −A, then A from T/4 to 3T/4, then −A', s, top=10)
 
 
 def fig_two_mf():
-    b = [(250, 20, 300, 90, 'filter matched|to s_0(t)'), (250, 170, 300, 90, 'filter matched|to s_1(t)')]
+    b = [(250, 20, 300, 90, 'filter matched|to s_1(t)'), (250, 170, 300, 90, 'filter matched|to s_2(t)')]
     w = [((40, 140), (180, 140), False), ((180, 65), (180, 215), False), ((180, 65), (250, 65), True), ((180, 215), (250, 215), True),
          ((550, 65), (660, 65), True), ((550, 215), (660, 215), True)]
-    l = [(40, 125, 'r(t)', 30, 'start'), (672, 75, 'output 0', 28, 'start'), (672, 225, 'output 1', 28, 'start')]
-    return svg(800, 280, 'The received signal feeds two filters, one matched to s0(t) and one matched to s1(t)', blocks(b, w, l))
+    l = [(40, 125, 'r(t)', 30, 'start'), (672, 75, 'output 1', 28, 'start'), (672, 225, 'output 2', 28, 'start')]
+    return svg(800, 280, 'The received signal feeds two filters, one matched to s1(t) and one matched to s2(t)', blocks(b, w, l))
 
 
 def fig_vec2d():
@@ -149,11 +149,11 @@ def build():
              'Motivation: binary waveforms that one basis function cannot describe; bandpass signal forms.'))
     A(slide(S1, 'Two waveforms for one bit', f'''
   <div style="display:grid;grid-template-columns:980px 1fr;gap:40px;align-items:center">
-   <div>{lead('Bit “0” is sent as $s_0(t)$ and bit “1” as $s_1(t)$, each lasting $T$ seconds.')}
+   <div>{lead('Bit “0” is sent as $s_1(t)$ and bit “1” as $s_2(t)$, each lasting $T$ seconds.')}
     <div style="margin-top:20px">{fig_two_waves()}</div></div>
    <div>
-    {step(1, r"\begin{aligned}&\int_0^T s_0(t)s_1(t)\,dt\\&\quad=\tfrac{A^2T}{4}(-1+1-1+1)=0\end{aligned}", 'four quarters of the bit; the signs of the products alternate', 36, 0)}
-    {step(2, r"s_1(t)\neq c\,s_0(t)\ \text{for every } c", 'the two waveforms are orthogonal, so neither is a scaled copy of the other', 40)}
+    {step(1, r"\begin{aligned}&\int_0^T s_1(t)s_2(t)\,dt\\&\quad=\tfrac{A^2T}{4}(-1+1-1+1)=0\end{aligned}", 'four quarters of the bit; the signs of the products alternate', 36, 0)}
+    {step(2, r"s_2(t)\neq c\,s_1(t)\ \text{for every } c", 'the two waveforms are orthogonal, so neither is a scaled copy of the other', 40)}
    </div>
   </div>
   <div class="f" style="margin-top:30px">{tbox('Question', lead('One basis function $\\psi(t)$ cannot describe both waveforms. What are the decision variables, where is the optimum threshold, and what is the error probability?', 'font-size:36px'))}</div>''',
@@ -189,7 +189,7 @@ def build():
    </div>
   </div>''', note='The three forms describe the same bandpass signal. Signal space, next, is a more convenient way to study modulation schemes.'))
     A(summary(S1, 'Why signal space',
-              [('Orthogonal waveforms', r"s_0,s_1\neq0,\ \int_0^T s_0(t)s_1(t)\,dt=0\Rightarrow N=2"),
+              [('Orthogonal waveforms', r"s_1,s_2\neq0,\ \int_0^T s_1(t)s_2(t)\,dt=0\Rightarrow N=2"),
                ('Magnitude–phase', r"s=a\cos(2\pi f_ct+\theta)"),
                ('Quadrature', r"s=x_I\cos(2\pi f_ct)-x_Q\sin(2\pi f_ct)"),
                ('Complex envelope', r"s=\operatorname{Re}\{(x_I+jx_Q)e^{j2\pi f_ct}\}")],

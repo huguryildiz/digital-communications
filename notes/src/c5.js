@@ -246,7 +246,7 @@ function figIQ(){
   const stair=j=>{ const pts=[]; for(let n=0;n<4;n++) pts.push([n,QPSK[n][j]],[n+1,QPSK[n][j]]); return pts; };
   seg(b,stair(0),{color:C.mid,width:2.4}); seg(b,stair(1),{color:C.mid,width:2.4,dash:'7 5'});
   for(let n=0;n<4;n++) lbl(b,n+0.5,1.55,'\\mathtt{'+QLAB[n]+'}',C.ink,'middle',16);
-  const c=TAx({w:W,h:H-hA-hB,xr:[-0.05,4.05],yr:[-1.9,1.9],xlabel:'t/T',ylabel:'s(t)',pad:{l:56,r:26,t:20,b:36},xt:[0,1,2,3],yticksOverride:[-1,1]});
+  const c=TAx({w:W,h:H-hA-hB,xr:[-0.05,4.05],yr:[-1.9,1.9],xlabel:'t/T_s',ylabel:'s(t)',pad:{l:56,r:26,t:20,b:36},xt:[0,1,2,3],yticksOverride:[-1,1]});
   [Math.SQRT2,-Math.SQRT2].forEach(y=>seg(c,[[0,y],[4,y]],{color:C.muted,width:1.1,dash:'4 5'}));
   trace(c,iqBurst,0,4,{color:C.in,width:2.2,n:500});
   return stack(W,[[a.svg(),hA],[b.svg(),hB],[c.svg(),H-hA-hB]]);
@@ -338,7 +338,7 @@ function figMPSK(M){
 function figQPSK(){
   const H=400, hp=124;
   const panel=(h,ylabel,fn,last)=>{
-    const a=TAx({w:560,h,xr:[-0.05,4.05],yr:[-1.9,2.3],xlabel:last?'t/T':'',ylabel,
+    const a=TAx({w:560,h,xr:[-0.05,4.05],yr:[-1.9,2.3],xlabel:last?'t/T_s':'',ylabel,
       pad:{l:56,r:26,t:20,b:last?36:8},xt:last?[0,1,2,3]:null,yticksOverride:[-1,1]});
     for(let n=1;n<4;n++) a.vline(n,{color:C.muted,dash:'2 4',width:1});
     trace(a,fn,0,4,{color:C.in,width:2.2,n:900});
@@ -836,7 +836,7 @@ function figChain(){
   const b=TAx({w:W,h:hb,xr:[0,1],yr:[-3.6,3.6],xlabel:'',ylabel:'s(t),\\;r(t)',pad:{l:56,r:26,t:20,b:10},yticksOverride:[-2,0,2]});
   seg(b,CH.t.map((u,i)=>[u,CH.s[i]]),{color:C.in,width:2.2,opacity:0.4});
   seg(b,CH.t.map((u,i)=>[u,CH.r[i]]),{color:C.out,width:1.3});
-  const c=TAx({w:W,h:H-ha-hb,xr:[0,1.12],yr:[-1.6,1.3],xlabel:'t/T',ylabel:'c_1,\\;c_2',pad:{l:56,r:26,t:20,b:36},xt:[0,0.5,1],yticksOverride:[-1,1]});
+  const c=TAx({w:W,h:H-ha-hb,xr:[0,1.12],yr:[-1.6,1.3],xlabel:'t/T_s',ylabel:'c_1,\\;c_2',pad:{l:56,r:26,t:20,b:36},xt:[0,0.5,1],yticksOverride:[-1,1]});
   seg(c,CH.t.map((u,i)=>[u,CH.c1[i+1]]),{color:C.mid,width:2.4});
   seg(c,CH.t.map((u,i)=>[u,CH.c2[i+1]]),{color:C.mid,width:2.4,dash:'7 5'});
   lbl(c,1.02,CH.rv[0]-0.1,'r_1',C.mid); lbl(c,1.02,CH.rv[1]-0.1,'r_2',C.mid);
@@ -867,7 +867,7 @@ window.C5 = [
 {t:'h3', text:'The IQ modulator'},
 {t:'p', text:'Two baseband numbers can share one carrier frequency. The IQ modulator puts $I$ on the cosine and $Q$ on the sine.'},
 {t:'eqbox', cap:'The IQ modulator', tex:'s(t)=I\\cos(2\\pi f_ct)-Q\\sin(2\\pi f_ct)',
- after:'Two baseband numbers ride two carriers $90^{\\circ}$ apart. One point $(I,Q)$ of the plane is one symbol.'},
+ after:'Two baseband numbers ride two carriers $90^{\\circ}$ apart. One point $(I,Q)$ of the plane is one symbol, sent for the symbol time $T_s$.'},
 {t:'p', text:'The same point can be written in polar form. Put $I=A\\cos\\theta$ and $Q=A\\sin\\theta$, then use $\\cos(a+b)=\\cos a\\cos b-\\sin a\\sin b$.'},
 {t:'eq', tex:'\\begin{aligned}A\\cos(2\\pi f_ct+\\theta)&=A\\cos\\theta\\cos(2\\pi f_ct)-A\\sin\\theta\\sin(2\\pi f_ct)\\\\&=I\\cos(2\\pi f_ct)-Q\\sin(2\\pi f_ct)\\end{aligned}'},
 {t:'eqbox', cap:'Amplitude and phase', tex:'s(t)=A\\cos(2\\pi f_ct+\\theta),\\qquad A=\\sqrt{I^{2}+Q^{2}},\\quad \\theta=\\operatorname{atan2}(Q,I)',
@@ -949,7 +949,7 @@ window.C5 = [
 
 {t:'h3', text:'M-ary phase-shift keying'},
 {t:'p', text:'M-ary PSK puts $M$ points on a circle of radius $\\sqrt{E_s}$. All points have equal energy and differ only in phase. Each symbol carries $k=\\log_2M$ bits, so $E_s=kE_b$.'},
-{t:'eqbox', cap:'M-PSK', tex:'s_m(t)=\\sqrt{\\frac{2E_s}{T}}\\cos\\!\\left(2\\pi f_ct+\\frac{2\\pi m}{M}\\right),\\quad m=0,\\ldots,M-1'},
+{t:'eqbox', cap:'M-PSK', tex:'s_m(t)=\\sqrt{\\frac{2E_s}{T_s}}\\cos\\!\\left(2\\pi f_ct+\\frac{2\\pi m}{M}\\right),\\quad m=0,\\ldots,M-1'},
 {t:'p', text:'Two neighbours are each $\\sqrt{E_s}$ from the origin, and the angle between them is $2\\pi/M$. The cosine rule gives their squared distance.'},
 {t:'eq', tex:'\\begin{aligned}d_{\\min}^{2}&=E_s+E_s-2E_s\\cos\\frac{2\\pi}{M}\\\\&=2E_s\\Bigl(1-\\cos\\frac{2\\pi}{M}\\Bigr)\\\\&=4E_s\\sin^{2}\\frac{\\pi}{M}\\end{aligned}'},
 {t:'p', text:'The last line uses $1-\\cos2x=2\\sin^{2}x$ with $x=\\pi/M$.'},
@@ -968,8 +968,8 @@ window.C5 = [
 {t:'h3', text:'Detecting PSK by phase'},
 {t:'p', text:'The receiver uses two correlators on the basis of the IQ modulator.'},
 {t:'eqbox', cap:'Two correlators', tex:[
-  'y_1=\\int_0^{T}r(t)\\,\\psi_1(t)\\,dt,\\qquad y_2=\\int_0^{T}r(t)\\,\\psi_2(t)\\,dt',
-  '\\psi_1(t)=\\sqrt{2/T}\\cos(2\\pi f_ct),\\qquad \\psi_2(t)=-\\sqrt{2/T}\\sin(2\\pi f_ct)']},
+  'y_1=\\int_0^{T_s}r(t)\\,\\psi_1(t)\\,dt,\\qquad y_2=\\int_0^{T_s}r(t)\\,\\psi_2(t)\\,dt',
+  '\\psi_1(t)=\\sqrt{2/T_s}\\cos(2\\pi f_ct),\\qquad \\psi_2(t)=-\\sqrt{2/T_s}\\sin(2\\pi f_ct)']},
 {t:'p', text:'Write the received vector $\\mathbf y$ in polar form, with length $\\|\\mathbf y\\|$ and angle $\\theta$. Its squared distance to the point $\\mathbf s_m$ follows from the cosine rule.'},
 {t:'eq', tex:'\\|\\mathbf y-\\mathbf s_m\\|^{2}=\\|\\mathbf y\\|^{2}+E_s-2\\|\\mathbf y\\|\\sqrt{E_s}\\,\\cos\\Bigl(\\theta-\\frac{2\\pi m}{M}\\Bigr)'},
 {t:'p', text:'Only the cosine depends on $m$. The distance is least where that cosine is largest, which is where $2\\pi m/M$ is nearest $\\theta$.'},
@@ -982,7 +982,7 @@ window.C5 = [
 {t:'p', text:'For $M>2$ each point has two neighbours, $2\\pi/M$ away on a circle of radius $\\sqrt{E_s}$. Half the chord between them is $\\sqrt{E_s}\\sin(\\pi/M)$, so $d_{\\min}=2\\sqrt{E_s}\\sin(\\pi/M)$. The symbol is wrong when noise carries it across the boundary to either neighbour. Each crossing has the pairwise probability $Q\\bigl(d_{\\min}/\\sqrt{2N_0}\\bigr)$ of Chapter 4, and the union bound adds the two. The two wrong half-planes overlap only far from the sent point, so at high SNR the bound is close and is used as $P_e$. Substitute the neighbour distance.'},
 {t:'eq', tex:'\\frac{d_{\\min}^{2}}{2N_0}=\\frac{4E_s\\sin^{2}(\\pi/M)}{2N_0}=\\frac{2E_s}{N_0}\\sin^{2}\\frac{\\pi}{M}'},
 {t:'eqbox', cap:'Symbol error', tex:'P_e\\approx2Q\\!\\left(\\sqrt{\\frac{2E_s}{N_0}}\\,\\sin\\frac{\\pi}{M}\\right),\\qquad E_s=kE_b',
- after:'This holds for $M>2$. For $M=2$ the two neighbours are one point, and $P_e=Q\\bigl(\\sqrt{2E_s/N_0}\\bigr)$.'},
+ after:'This holds for $M>2$. For $M=2$ the two neighbours are one point, and $P_e=P_b=Q\\bigl(\\sqrt{2E_s/N_0}\\bigr)$.'},
 {t:'p', text:'Doubling $M$ brings the points closer. To keep the same $d_{\\min}$, the symbol energy must grow by the ratio of the two $\\sin^{2}$ terms. From QPSK to 8-PSK:'},
 {t:'eq', tex:'\\frac{E_{s,8}}{E_{s,4}}=\\frac{\\sin^{2}(\\pi/4)}{\\sin^{2}(\\pi/8)}=\\frac{0.5}{0.1464}=3.41\\;(5.33\\text{ dB})'},
 {t:'p', text:'Each 8-PSK symbol now carries $3$ bits, not $2$. Per bit the cost is $5.33-10\\log_{10}1.5=5.33-1.76=3.57$ dB. For large $M$, $\\sin(\\pi/M)\\approx\\pi/M$, so each doubling divides $\\sin^{2}$ by $4$. The cost then tends to $6$ dB a doubling.'},
@@ -1014,7 +1014,7 @@ window.C5 = [
 
 {t:'h3', text:'A carrier phase error'},
 {t:'p', text:'A receiver whose carrier is off by $\\varphi$ receives'},
-{t:'eqbox', cap:'A phase error', tex:'r(t)=\\sqrt{\\tfrac{2E_s}{T}}\\cos(2\\pi f_ct+\\theta_m+\\varphi)+n(t)',
+{t:'eqbox', cap:'A phase error', tex:'r(t)=\\sqrt{\\tfrac{2E_s}{T_s}}\\cos(2\\pi f_ct+\\theta_m+\\varphi)+n(t)',
  after:'It sees every point turned by $\\varphi$.'},
 {t:'box', kind:'warn', hd:'Ambiguity', html:'M-PSK looks the same after a turn of $2\\pi/M$. A receiver can lock its carrier to any of these $M$ phases.'},
 {t:'p', text:'For example, take QPSK with $\\varphi=90^{\\circ}$ and no noise. Each point lands exactly on a neighbour, so every symbol is decided as that neighbour. No decision is right.'},
@@ -1156,8 +1156,8 @@ window.C5 = [
 {t:'h2', num:'5.4', text:'Frequency-shift keying and orthogonal signals'},
 
 {t:'h3', text:'M-ary frequency-shift keying'},
-{t:'p', text:'M-ary FSK sends one of $M$ tones, each orthogonal to the others. The spacing $1/(2T)$ keeps every pair orthogonal, as for BFSK.'},
-{t:'eqbox', cap:'M-FSK', tex:'s_m(t)=\\sqrt{\\frac{2E_s}{T}}\\cos\\bigl(2\\pi(f_c+m\\,\\Delta f)\\,t\\bigr),\\qquad \\Delta f=\\frac{1}{2T}',
+{t:'p', text:'M-ary FSK sends one of $M$ tones, each orthogonal to the others. The spacing $1/(2T_s)$ keeps every pair orthogonal, as for BFSK.'},
+{t:'eqbox', cap:'M-FSK', tex:'s_m(t)=\\sqrt{\\frac{2E_s}{T_s}}\\cos\\bigl(2\\pi(f_c+m\\,\\Delta f)\\,t\\bigr),\\qquad \\Delta f=\\frac{1}{2T_s}',
  after:'Each tone is one axis of an $M$-dimensional space, with its point at $\\sqrt{E_s}$ on that axis.'},
 {t:'p', text:'Two points on different axes are at right angles. By Pythagoras their squared distance is $E_s+E_s$.'},
 {t:'eqbox', cap:'Distances', tex:'\\|\\mathbf s_i-\\mathbf s_j\\|^{2}=2E_s,\\qquad i\\ne j',
@@ -1180,9 +1180,9 @@ window.C5 = [
 {t:'eqbox', cap:'Envelope detector', tex:'\\ell_i=\\sqrt{y_{c,i}^{2}+y_{s,i}^{2}}',
  after:'The envelope $\\ell_i$ does not depend on $\\varphi$. The receiver picks the larger $\\ell_i$.'},
 {t:'p', text:'Without the phase, the tones must stay orthogonal for every $\\varphi$. Both the cosine and the sine correlations must then vanish.'},
-{t:'eq', tex:'\\frac1T\\int_0^{T}\\cos(2\\pi\\Delta f\\,t)\\,dt=\\frac{\\sin(2\\pi\\Delta fT)}{2\\pi\\Delta fT},\\qquad \\frac1T\\int_0^{T}\\sin(2\\pi\\Delta f\\,t)\\,dt=\\frac{1-\\cos(2\\pi\\Delta fT)}{2\\pi\\Delta fT}'},
-{t:'p', text:'Both are zero first at $2\\pi\\Delta fT=2\\pi$. This is twice the coherent spacing.'},
-{t:'eqbox', cap:'Spacing', tex:'\\Delta f=\\frac1T'},
+{t:'eq', tex:'\\frac{1}{T_b}\\int_0^{T_b}\\cos(2\\pi\\Delta f\\,t)\\,dt=\\frac{\\sin(2\\pi\\Delta fT_b)}{2\\pi\\Delta fT_b},\\qquad \\frac{1}{T_b}\\int_0^{T_b}\\sin(2\\pi\\Delta f\\,t)\\,dt=\\frac{1-\\cos(2\\pi\\Delta fT_b)}{2\\pi\\Delta fT_b}'},
+{t:'p', text:'Both are zero first at $2\\pi\\Delta fT_b=2\\pi$. This is twice the coherent spacing.'},
+{t:'eqbox', cap:'Spacing', tex:'\\Delta f=\\frac{1}{T_b}'},
 {t:'eqbox', cap:'Key result · noncoherent BFSK', tex:'P_b=\\frac12e^{-E_b/2N_0}',
  after:'At $10^{-5}$ it needs $13.4$ dB against $12.6$ dB coherent. The exponent holds $E_b/2N_0$ in place of $E_b/N_0$, so it needs twice the energy of binary DPSK.'},
 {t:'fig', svg:()=>nar(figNoncoh(),0.6), cap:'A tone with unknown phase $\\varphi=60^{\\circ}$ gives $y_c=\\cos\\varphi$ and $y_s=\\sin\\varphi$, and its envelope stays $1$ (top). Coherent (solid) and noncoherent (dashed) BFSK, $12.6$ against $13.4$ dB at $10^{-5}$ (bottom).', short:'Noncoherent detection of FSK and its price.'},
@@ -1204,10 +1204,10 @@ window.C5 = [
 {t:'h2', num:'5.5', text:'Bandwidth and the choice of scheme'},
 
 {t:'h3', text:'Spectrum and bandwidth'},
-{t:'p', text:'Take PSK or QAM with a rectangular pulse of length $T$. The pulse has the Fourier transform $T\\operatorname{sinc}(fT)$, so the spectrum of the signal is a $\\operatorname{sinc}^{2}$.'},
-{t:'eqbox', cap:'Spectrum', tex:'S(f)\\propto T\\operatorname{sinc}^{2}(fT),\\qquad T=kT_b',
+{t:'p', text:'Take PSK or QAM with a rectangular pulse of length $T_s$. The pulse has the Fourier transform $T_s\\operatorname{sinc}(fT_s)$, so the spectrum of the signal is a $\\operatorname{sinc}^{2}$.'},
+{t:'eqbox', cap:'Spectrum', tex:'S(f)\\propto T_s\\operatorname{sinc}^{2}(fT_s),\\qquad T_s=kT_b',
  after:'Here $\\operatorname{sinc}x=\\sin(\\pi x)/(\\pi x)$. Longer symbols give a narrower spectrum, and the passband copy sits at $\\pm f_c$.'},
-{t:'p', text:'The $\\operatorname{sinc}^{2}$ is first zero at $f=\\pm1/T$, so the main lobe is $2/T=2R_b/k$ wide. At the same bit rate, QPSK symbols last $2T_b$. Its main lobe is $R_b$ wide, half the $2R_b$ of BPSK.'},
+{t:'p', text:'The $\\operatorname{sinc}^{2}$ is first zero at $f=\\pm1/T_s$, so the main lobe is $2/T_s=2R_b/k$ wide. At the same bit rate, QPSK symbols last $2T_b$. Its main lobe is $R_b$ wide, half the $2R_b$ of BPSK.'},
 {t:'p', text:'A band $W$ carries $2W$ dimensions a second. A scheme that uses $N$ dimensions a symbol at $R_s=R_b/\\log_2M$ symbols a second needs $W=NR_s/2$. PAM on one sideband uses one dimension, PSK and QAM two, and orthogonal signals $M$.'},
 {t:'eqbox', cap:'Band of each family', tex:'\\text{PAM (SSB): }\\frac{R_b}{2\\log_2M},\\qquad\\text{PSK, QAM: }\\frac{R_b}{\\log_2M},\\qquad\\text{orthogonal: }\\frac{MR_b}{2\\log_2M}',
  after:'Orthogonal signals need $M$ dimensions a symbol, so their band grows with $M$.'},
@@ -1353,7 +1353,7 @@ window.C5 = [
  ['What is the square-QAM error?','$4(1-1/\\sqrt M)\\,Q\\bigl(\\sqrt{3E_s/((M-1)N_0)}\\bigr)$, with $E_s=(M-1)d^{2}/6$.','PS CH8.7.3'],
  ['How much does QAM save over PSK?','$4.20$ dB at $M=16$ and $9.95$ dB at $M=64$.','PS CH8.7.3'],
  ['What do M orthogonal signals give?','$M-1$ neighbours at $\\sqrt{2E_s}$. The $E_b/N_0$ needed falls as $M$ grows, toward $-1.6$ dB.','PS CH9.1.1, 9.1.2'],
- ['What does noncoherent BFSK need?','Tones $1/T$ apart and an envelope detector. $P_b=\\tfrac12e^{-E_b/2N_0}$.','PS CH9.5.2, 9.5.3'],
+ ['What does noncoherent BFSK need?','Tones $1/T_b$ apart and an envelope detector. $P_b=\\tfrac12e^{-E_b/2N_0}$.','PS CH9.5.2, 9.5.3'],
  ['What is MSK?','BFSK at $\\Delta f=1/(2T_b)$ with a continuous phase. Its envelope is constant.','PS CH9.6.1, 9.6.2'],
  ['How wide is each family?','PSK and QAM: $R_b/\\log_2M$. Orthogonal: $MR_b/(2\\log_2M)$.','PS CH10.2, 9.7'],
  ['Where does each family sit on the plane?','PAM, PSK and QAM: bandwidth-limited, $r>1$. Orthogonal: power-limited, $r<1$.','PS CH9.7']

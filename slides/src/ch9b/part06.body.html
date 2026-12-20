@@ -49,10 +49,10 @@
 <section class="slide" data-p="">
  <div class="hd" data-s="M-FSK" data-t="Symbol error probability of M-FSK" data-st="Derivation"></div>
  <div class="stage">
-  <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:38px;margin:0">d_{\min}=\sqrt{2E_s},\qquad N_{d_{\min}}(k)=M-1\ \Rightarrow\ \bar N_{d_{\min}}=M-1</div><p class="ann" style="margin-top:4px">all <span class="m">M-1</span> other points are at the same distance</p></div></div>
+  <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:38px;margin:0">d_{\min}=\sqrt{2E_s},\qquad N_{\min}(i)=M-1\ \Rightarrow\ \bar N_{\min}=M-1</div><p class="ann" style="margin-top:4px">all <span class="m">M-1</span> other points are at the same distance</p></div></div>
   <div class="nstep f" style="margin-top:16px"><span class="n">2</span><div><div class="M" style="font-size:38px;margin:0">P_e\approx(M-1)\,Q\!\left(\sqrt{\frac{2E_s}{2N_0}}\right)=\R{(M-1)\,Q\!\left(\sqrt{\frac{E_s}{N_0}}\right)}</div><p class="ann" style="margin-top:4px">nearest-neighbour approximation; here it is also the union bound, so <span class="m">P_e</span> is never larger than this value</p></div></div>
   <div class="nstep f" style="margin-top:16px"><span class="n">3</span><div><div class="M" style="font-size:38px;margin:0">E_s=\log_2M\cdot E_b\ \Rightarrow\ P_e\approx(M-1)\,Q\!\left(\sqrt{\frac{\log_2M\,E_b}{N_0}}\right)</div><p class="ann" style="margin-top:4px">SNR per bit form</p></div></div>
-  <div class="nstep f" style="margin-top:16px"><span class="n">4</span><div><div class="M" style="font-size:38px;margin:0">\text{3-FSK: }\ \bar N_{d_{\min}}=2,\quad P_e\approx2\,Q\!\left(\sqrt{\frac{E_s}{N_0}}\right)</div><p class="ann" style="margin-top:4px">any <span class="m">M</span> works; <span class="m">M=3</span> carries no whole number of bits, so use the per-symbol form</p></div></div>
+  <div class="nstep f" style="margin-top:16px"><span class="n">4</span><div><div class="M" style="font-size:38px;margin:0">\text{3-FSK: }\ \bar N_{\min}=2,\quad P_e\approx2\,Q\!\left(\sqrt{\frac{E_s}{N_0}}\right)</div><p class="ann" style="margin-top:4px">any <span class="m">M</span> works; <span class="m">M=3</span> carries no whole number of bits, so use the per-symbol form</p></div></div>
  </div>
  <aside>Derivation of the M-FSK symbol error probability.</aside>
 </section>
@@ -80,7 +80,7 @@
  <div class="stage">
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">
    <div class="card"><h3>Orthogonal tones, spacing <span class="m">1/(2T_s)</span></h3><div class="M" style="font-size:36px;margin:0">f_i=\tfrac{n_c+i}{2T_s},\ \ M\ \text{dimensions}</div></div>
-   <div class="card"><h3>Distances</h3><div class="M" style="font-size:36px;margin:0">d_{\min}=\sqrt{2E_s},\quad \bar N_{d_{\min}}=M-1</div></div>
+   <div class="card"><h3>Distances</h3><div class="M" style="font-size:36px;margin:0">d_{\min}=\sqrt{2E_s},\quad \bar N_{\min}=M-1</div></div>
    <div class="card"><h3>Symbol error probability</h3><div class="M" style="font-size:36px;margin:0">P_e\lessapprox(M-1)\,Q\big(\sqrt{\log_2M\,E_b/N_0}\big)</div></div>
    <div class="card"><h3>Bandwidth</h3><div class="M" style="font-size:36px;margin:0">B\approx M/(2T_s)</div></div>
   </div>

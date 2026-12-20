@@ -155,18 +155,18 @@ def build():
             steps([(r'p(y_0)=p(y_1)=0.5', 'equally likely inputs, as in section 10'),
                    (r'I=2\cdot0.5(1-p)\log_2\tfrac{1-p}{0.5}+2\cdot0.5\,p\log_2\tfrac{p}{0.5}', 'four terms of $(\\star\\star)$: two with $1-p$, two with $p$'),
                    (r'=(1-p)\big[1+\log_2(1-p)\big]+p\big[1+\log_2p\big]', '$\\log_2(a/0.5)=1+\\log_2a$'),
-                   (r'=1+p\log_2p+(1-p)\log_2(1-p)=\R{1-H(p)}', 'collect terms; binary entropy function')], size=36, top=20))
+                   (r'=1+p\log_2p+(1-p)\log_2(1-p)=\R{1-H_b(p)}', 'collect terms; binary entropy function')], size=36, top=20))
     slide('Capacity of the BSC: the best input',
           '<div style="display:grid;grid-template-columns:1fr 770px;gap:30px;align-items:center"><div>' +
           steps([(r'I(X;Y)=H(Y)-H(Y|X)', 'symmetry of mutual information'),
-                 (r'H(Y|X)=q\,H(p)+(1-q)\,H(p)=H(p)', 'each input flips with the same probability $p$'),
+                 (r'H(Y|X)=q\,H_b(p)+(1-q)\,H_b(p)=H_b(p)', 'each input flips with the same probability $p$'),
                  (r'H(Y)\le1,\ \text{equality at}\ q=\tfrac12', 'binary output; $p(y_0)=q(1-p)+(1-q)p$ equals 1/2 at $q=1/2$, and only there unless $p=1/2$'),
-                 (r'\R{C=1-H(p)}\ \text{at}\ q=\tfrac12', 'only $H(Y)$ depends on $q$')], size=36, top=18, first=0) + '</div>' +
+                 (r'\R{C=1-H_b(p)}\ \text{at}\ q=\tfrac12', 'only $H(Y)$ depends on $q$')], size=36, top=18, first=0) + '</div>' +
           fig_bsc_q() + '</div>',
           st='Example · part (b)', note='Equally likely inputs are the best choice for every p; at p = 0.5 every q gives I = 0, so every q is equally good.')
     slide('Capacity of the BSC against the crossover probability',
           '<div style="display:grid;grid-template-columns:740px 1fr;gap:50px;align-items:center">' + fig_bsc_cap() + '<div>' +
-          M(r'C(p)=1-H(p)', 48, 'margin-bottom:26px') +
+          M(r'C(p)=1-H_b(p)', 48, 'margin-bottom:26px') +
           li('$p=0.5$: $C=0$. The output is independent of the input: a useless channel.', 34, True) +
           li('$p=0$: $C=1$ bit per use. Each output bit gives the input bit.', 34, True) +
           li('$p=1$: $C=1$ as well. Every bit is flipped, and the receiver flips it back.', 34, True) +
@@ -175,10 +175,10 @@ def build():
     slide('The BSC over both parameters',
           '<div style="display:grid;grid-template-columns:760px 1fr;gap:40px;align-items:center">' + fig_bsc_p() + '<div>' +
           lead('$I(X;Y)$ depends on the input $q$ and on the channel $p$:', 34) +
-          M(r'I(p,q)=H\big(q(1-p)+(1-q)p\big)-H(p)', 36, 'margin:14px 0 18px') +
+          M(r'I(p,q)=H_b\big(q(1-p)+(1-q)p\big)-H_b(p)', 36, 'margin:14px 0 18px') +
           li('Against $q$ (fixed $p\\ne0.5$): a hill with its top at $q=\\tfrac12$. The top is the capacity.', 32, True) +
           li('Against $p$ (fixed $q$): a valley, zero at $p=0.5$, highest at $p=0$ and $p=1$.', 32, True) +
-          li('The $q=0.5$ curve lies on or above the others for every $p$: it is $C(p)=1-H(p)$.', 32, True) + '</div></div>',
+          li('The $q=0.5$ curve lies on or above the others for every $p$: it is $C(p)=1-H_b(p)$.', 32, True) + '</div></div>',
           note='The two families of curves are the two views of one surface I(p, q) over the unit square.')
     example('Capacity of the Z-channel', 'Example (1/3)', 'EXAMPLE',
             ['Input 0 always arrives as 0. Input 1 arrives as 1 or as 0, each with probability 0.5. Let $q=P(X=0)$.', fig_z(480, 240)],
@@ -217,68 +217,68 @@ def build():
           li("$I'(q)=1+\\tfrac12\\log_2\\tfrac{1-q}{1+q}$ falls steadily from 1 at $q=0$, so its single zero is the maximum.", 34, True) +
           li('Equally likely inputs give $I(0.5)=0.3113$: close to capacity, but below it.', 34, True) + '</div></div>')
     summary('Channel capacity',
-            [('Definition', r'C=\max_{p(x)}I(X;Y)'), ('BSC', r'C=1-H(p),\ q=\tfrac12'),
+            [('Definition', r'C=\max_{p(x)}I(X;Y)'), ('BSC', r'C=1-H_b(p),\ q=\tfrac12'),
              ('Z-channel, $1\\to0$ w.p. 0.5', r'C=0.3219\ \text{at}\ P(X=0)=0.6')],
             'capacity is a maximum over the <b>input distribution</b> for a fixed channel; do not maximise over the channel parameter $p$.')
 
     # ---------------- Section 13 ----------------
     opener(13, 'Shannon’s Capacity Law', ['Capacity of a band-limited channel', 'Channel-coding theorem', 'Shannon limit', 'Bandwidth efficiency'])
     slide('Information capacity of a band-limited channel',
-          lead('A continuous channel has bandwidth $B$ Hz, adds white Gaussian noise of two-sided power spectral density $N_0/2$, and the transmitter has average power $P$. Its capacity is', 36) +
-          result(r'C=B\log_2\!\Big(1+\frac{P}{N_0B}\Big)\quad\text{bits/s}', 54, 'margin:26px 0;align-self:flex-start') +
-          li('$N_0B$ is the noise power in the band, so $P/(N_0B)$ is the signal-to-noise ratio.', 36, True) +
+          lead('A continuous channel has bandwidth $W$ Hz, adds white Gaussian noise of two-sided power spectral density $N_0/2$, and the transmitter has average power $P$. Its capacity is', 36) +
+          result(r'C=W\log_2\!\Big(1+\frac{P}{N_0W}\Big)\quad\text{bits/s}', 54, 'margin:26px 0;align-self:flex-start') +
+          li('$N_0W$ is the noise power in the band, so $P/(N_0W)$ is the signal-to-noise ratio.', 36, True) +
           li('Power is energy per bit times bits per second: $P=E_bR_b$; at $R_b=C$, $P=E_bC$.', 36, True) +
           ann('This result is also called the Shannon–Hartley law.', 30, 'margin-top:14px'))
     slide('Where the capacity law comes from',
-          steps([(r'2B\ \text{samples per second}', 'a signal of bandwidth $B$ is fixed by $2B$ samples per second (sampling theorem)'),
-                 (r'\sigma^2=N_0B,\quad \text{received power}=P+N_0B', 'noise power in the band; signal and noise are independent, so powers add'),
-                 (r'\#\text{levels}\approx\sqrt{\frac{P+N_0B}{N_0B}}', 'rough picture: amplitudes span about $\\sqrt{P+N_0B}$; noise blurs each level over about $\\sqrt{N_0B}$'),
-                 (r'\log_2\sqrt{1+\tfrac{P}{N_0B}}=\tfrac12\log_2\Big(1+\tfrac{P}{N_0B}\Big)\ \text{bits/sample}', 'bits needed to name one distinguishable level'),
-                 (r'C=2B\cdot\tfrac12\log_2\Big(1+\tfrac{P}{N_0B}\Big)=\R{B\log_2\Big(1+\tfrac{P}{N_0B}\Big)}', 'bits per sample times samples per second')], size=36, top=14),
+          steps([(r'2W\ \text{samples per second}', 'a signal of bandwidth $W$ is fixed by $2W$ samples per second (sampling theorem)'),
+                 (r'\sigma^2=N_0W,\quad \text{received power}=P+N_0W', 'noise power in the band; signal and noise are independent, so powers add'),
+                 (r'\#\text{levels}\approx\sqrt{\frac{P+N_0W}{N_0W}}', 'rough picture: amplitudes span about $\\sqrt{P+N_0W}$; noise blurs each level over about $\\sqrt{N_0W}$'),
+                 (r'\log_2\sqrt{1+\tfrac{P}{N_0W}}=\tfrac12\log_2\Big(1+\tfrac{P}{N_0W}\Big)\ \text{bits/sample}', 'bits needed to name one distinguishable level'),
+                 (r'C=2W\cdot\tfrac12\log_2\Big(1+\tfrac{P}{N_0W}\Big)=\R{W\log_2\Big(1+\tfrac{P}{N_0W}\Big)}', 'bits per sample times samples per second')], size=36, top=14),
           st='Derivation · a heuristic counting argument',
-          note='Gaussian noise has no fixed amplitude range, so the level count is only a heuristic. The exact result: each sample carries at most ½ log2(1 + P/(N0 B)) bits of mutual information, and there are 2B samples per second; Shannon reached it by coding long blocks.')
+          note='Gaussian noise has no fixed amplitude range, so the level count is only a heuristic. The exact result: each sample carries at most ½ log2(1 + P/(N0 W)) bits of mutual information, and there are 2W samples per second; Shannon reached it by coding long blocks.')
     slide('The channel-coding theorem',
           '<div style="display:grid;grid-template-columns:1fr 1fr;gap:36px">' +
-          card('$R_b<C$', lead('Codes exist whose error probability goes to zero as the block length grows: <b>arbitrarily small</b> error.', 34)) +
-          card('$R_b>C$', lead('No scheme can make the error probability arbitrarily small.', 34)) + '</div>' +
+          card('$R<C$', lead('$R$: code rate in bits per channel use. Codes exist whose error probability goes to zero as the block length grows: <b>arbitrarily small</b> error.', 34)) +
+          card('$R>C$', lead('No scheme can make the error probability arbitrarily small.', 34)) + '</div>' +
           '<p class="lead" style="font-size:34px;margin-top:26px;color:#1C2A5E;font-weight:700">' + tx('Why the limit is $C$: counting over $n$ uses of a discrete memoryless channel') + '</p>' +
           steps([(r'\approx2^{nH(Y)}\ \text{typical output words}', 'input words drawn with a fixed distribution; long output words'),
                  (r'\approx2^{nH(Y|X)}\ \text{outputs per input word}', 'the noise spreads each typical input word over this many outputs'),
                  (r'\#\text{input words}\lesssim2^{n[H(Y)-H(Y|X)]}=2^{nI(X;Y)}\le2^{nC}', 'heuristic count for large $n$: the receiver can separate words only if their output sets barely overlap; $C$ in bits per channel use')], size=34, top=14),
-          note='For the band-limited channel there are 2B channel uses per second, which turns bits per use into the bits per second of the capacity law.')
+          note='For the band-limited channel there are 2W channel uses per second, which turns bits per use into the bits per second of the capacity law.')
     slide('Capacity in terms of $E_b/N_0$',
-          lead('Let $\\rho=R_b/B$, the <span class="term">bandwidth efficiency</span> in bits/s/Hz. At the limit $R_b=C$, so $\\rho=C/B$.', 38) +
-          steps([(r'\frac CB=\log_2\Big(1+\frac{E_bC}{N_0B}\Big)', 'divide the capacity law by $B$ and use $P=E_bC$'),
-                 (r'2^{\rho}=1+\frac{E_b}{N_0}\rho', 'take 2 to the power of both sides'),
-                 (r'\R{\frac{E_b}{N_0}=\frac{2^{\rho}-1}{\rho}}', 'solve for E_b/N_0')], size=44, top=28) +
-          ann('Every bandwidth efficiency $\\rho$ needs at least this $E_b/N_0$; this is the boundary curve $R_b=C$.', 32, 'margin-top:26px'),
+          lead('Let $r=R_b/W$, the <span class="term">bandwidth efficiency</span> in bits/s/Hz. At the limit $R_b=C$, so $r=C/W$.', 38) +
+          steps([(r'\frac CW=\log_2\Big(1+\frac{E_bC}{N_0W}\Big)', 'divide the capacity law by $W$ and use $P=E_bC$'),
+                 (r'2^{r}=1+\frac{E_b}{N_0}r', 'take 2 to the power of both sides'),
+                 (r'\R{\frac{E_b}{N_0}=\frac{2^{r}-1}{r}}', 'solve for E_b/N_0')], size=44, top=28) +
+          ann('Every bandwidth efficiency $r$ needs at least this $E_b/N_0$; this is the boundary curve $R_b=C$.', 32, 'margin-top:26px'),
           st='Derivation')
     slide('The Shannon limit',
           '<div style="display:grid;grid-template-columns:1fr 1fr;gap:50px"><div>' +
-          '<p class="lead" style="font-size:34px;color:#1C2A5E;font-weight:700">' + tx('Smallest $E_b/N_0$ $(B\\to\\infty,\\ \\rho\\to0)$') + '</p>' +
-          steps([(r'\lim_{\rho\to0}\frac{2^\rho-1}{\rho}=\lim_{\rho\to0}\frac{2^\rho\ln2}{1}', "$0/0$ form: L'Hôpital's rule; $d/d\\rho\\,2^\\rho=2^\\rho\\ln 2$"),
-                 (r'=\ln2\approx0.693', 'set $\\rho=0$; since $2^\\rho\\ge1+\\rho\\ln 2$, $(2^\\rho-1)/\\rho\\ge\\ln 2$: this is the minimum'),
+          '<p class="lead" style="font-size:34px;color:#1C2A5E;font-weight:700">' + tx('Smallest $E_b/N_0$ $(W\\to\\infty,\\ r\\to0)$') + '</p>' +
+          steps([(r'\lim_{r\to0}\frac{2^r-1}{r}=\lim_{r\to0}\frac{2^r\ln2}{1}', "$0/0$ form: L'Hôpital's rule; $d/dr\\,2^r=2^r\\ln 2$"),
+                 (r'=\ln2\approx0.693', 'set $r=0$; since $2^r\\ge1+r\\ln 2$, $(2^r-1)/r\\ge\\ln 2$: this is the minimum'),
                  (r'10\log_{10}(\ln2)\approx\R{-1.59\ \text{dB}}', 'below this no reliable transmission is possible')], size=36, top=16, first=10) +
           '</div><div><p class="lead" style="font-size:34px;color:#1C2A5E;font-weight:700">' + tx('Largest $C$ for a given $P$') + '</p>' +
-          steps([(r'x=\frac P{N_0B}\to0\ \text{as}\ B\to\infty', 'the SNR in a very wide band goes to zero'),
-                 (r'\ln(1+x)\approx x\Rightarrow C\approx B\frac{x}{\ln2}', 'first term of the series; $\\log_2=\\ln/\\ln 2$'),
-                 (r'C_\infty=\frac P{N_0}\log_2e', '$B$ cancels; $\\ln(1+x)\\le x$, so $C<C_\\infty$ for every $B$: more bandwidth helps less and less')], size=36, top=16, first=10, start=4) + '</div></div>',
+          steps([(r'x=\frac P{N_0W}\to0\ \text{as}\ W\to\infty', 'the SNR in a very wide band goes to zero'),
+                 (r'\ln(1+x)\approx x\Rightarrow C\approx W\frac{x}{\ln2}', 'first term of the series; $\\log_2=\\ln/\\ln 2$'),
+                 (r'C_\infty=\frac P{N_0}\log_2e', '$W$ cancels; $\\ln(1+x)\\le x$, so $C<C_\\infty$ for every $W$: more bandwidth helps less and less')], size=36, top=16, first=10, start=4) + '</div></div>',
           st='Derivation')
     slide('The bandwidth-efficiency diagram',
           '<div style="display:grid;grid-template-columns:1000px 1fr;gap:30px;align-items:center">' + fig_bwe() + '<div>' +
           li('Navy curve: $R_b=C$. Points to its left cannot reach an arbitrarily small error probability.', 30, True) +
           li('Each marker is the $E_b/N_0$ that a modulation needs for symbol error probability $10^{-5}$, with no coding.', 30, True) +
-          li('PSK and QAM: $\\rho=\\log_2M$ (ideal Nyquist bandwidth) rises with $M$; they need more $E_b/N_0$.', 30, True) +
-          li('FSK: $\\rho=2\\log_2M/M$ (orthogonal tones) is 1 for $M=2,4$, then falls; it needs less $E_b/N_0$.', 30, True) +
-          li('ASK: same $\\rho$ as PSK, but more $E_b/N_0$ for $M\\ge4$.', 30, True) + '</div></div>',
+          li('PSK and QAM: $r=\\log_2M$ (ideal Nyquist bandwidth) rises with $M$; they need more $E_b/N_0$.', 30, True) +
+          li('FSK: $r=2\\log_2M/M$ (orthogonal tones) is 1 for $M=2,4$, then falls; it needs less $E_b/N_0$.', 30, True) +
+          li('ASK: same $r$ as PSK, but more $E_b/N_0$ for $M\\ge4$.', 30, True) + '</div></div>',
           note='Points are computed from the Chapter 9 error-probability expressions; M-FSK is coherent orthogonal signalling.')
     slide('Two ways to approach capacity',
           '<div style="display:grid;grid-template-columns:1fr 1fr;gap:36px">' +
-          card('Bandwidth-limited ($\\rho>1$)', lead('Bandwidth is scarce. Raise $E_b/N_0$ and use large $M$-QAM or $M$-PSK: more bits per hertz.', 34), 'card f') +
-          card('Power-limited ($\\rho<1$)', lead('Power is scarce. Spend bandwidth: $M$-FSK or strong coding, at low $E_b/N_0$.', 34), 'card f') + '</div>' +
+          card('Bandwidth-limited ($r>1$)', lead('Bandwidth is scarce. Raise $E_b/N_0$ and use large $M$-QAM or $M$-PSK: more bits per hertz.', 34), 'card f') +
+          card('Power-limited ($r<1$)', lead('Power is scarce. Spend bandwidth: $M$-FSK or strong coding, at low $E_b/N_0$.', 34), 'card f') + '</div>' +
           lead('Moving along the capacity curve trades one resource for the other: more SNR and less bandwidth, or more bandwidth and less SNR.', 36, 'margin-top:30px', True) +
-          tbox('Distance to the bound', 'The horizontal gap between a marker and the curve, at the same $\\rho$, is the gap to the Shannon bound. A given code saves its <b>coding gain</b>: uncoded minus coded $E_b/N_0$ at the same error probability and the same net $\\rho$.', style='margin-top:28px'))
+          tbox('Distance to the bound', 'The horizontal gap between a marker and the curve, at the same $r$, is the gap to the Shannon bound. A given code saves its <b>coding gain</b>: uncoded minus coded $E_b/N_0$ at the same error probability and the same net $r$.', style='margin-top:28px'))
     summary('Shannon’s capacity law',
-            [('Capacity law', r'C=B\log_2\big(1+\tfrac{P}{N_0B}\big)'), ('Coding theorem', r'R_b<C\Rightarrow P_e\to0\ \text{possible}'),
-             ('Boundary', r'\tfrac{E_b}{N_0}=\tfrac{2^\rho-1}{\rho}'), ('Shannon limit', r'\tfrac{E_b}{N_0}\ge\ln2\approx0.693\ (-1.59\ \text{dB})')],
-            'more bandwidth does not raise capacity without bound: $C\\to(P/N_0)\\log_2e$ as $B\\to\\infty$.')
+            [('Capacity law', r'C=W\log_2\big(1+\tfrac{P}{N_0W}\big)'), ('Coding theorem', r'R_b<C\Rightarrow P_e\to0\ \text{possible}'),
+             ('Boundary', r'\tfrac{E_b}{N_0}=\tfrac{2^r-1}{r}'), ('Shannon limit', r'\tfrac{E_b}{N_0}\ge\ln2\approx0.693\ (-1.59\ \text{dB})')],
+            'more bandwidth does not raise capacity without bound: $C\\to(P/N_0)\\log_2e$ as $W\\to\\infty$.')

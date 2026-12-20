@@ -1246,14 +1246,14 @@ function figQ(v){
 const pbDb = d => Qf(Math.sqrt(2*Math.pow(10, d/10)));
 function figPe(v){
   const dB = v && v.dB!=null ? v.dB : null;
-  const a = P.Axes(SZ({xr:[0,12], yr:[-8,-0.02], xlabel:'E_b/N_0\\;(\\mathrm{dB})', ylabel:'P_e',
+  const a = P.Axes(SZ({xr:[0,12], yr:[-8,-0.02], xlabel:'E_b/N_0\\;(\\mathrm{dB})', ylabel:'P_b',
     ytickfmt:P.decade, yticksOverride:P.decades(-8,-1), zeroAxes:false, pad:{l:64,r:26,t:24,b:46}, xtarget:6}));
   a.curve(d=>{ const p = pbDb(d); return p > 3e-8 ? Math.log10(p) : NaN; }, {color:C.in, width:2.4});
   if(dB!=null){ const p = pbDb(dB);
     a.vline(dB, {color:C.muted});
     a.point(dB, Math.log10(p), {color:C.in, r:5.5});
     const hi = dB >= 9, L = P.labelScale(), dn = L>1 ? 28*L/(a.sy(0)-a.sy(1)) : 0.7;
-    a.note(hi ? dB-0.35 : dB+0.35, Math.log10(p)+(hi ? -dn : 0.5), `P_e=${sci(p)}`, {tex:true, fs:16, color:C.in, anchor:hi ? 'end' : 'start'}); }
+    a.note(hi ? dB-0.35 : dB+0.35, Math.log10(p)+(hi ? -dn : 0.5), `P_b=${sci(p)}`, {tex:true, fs:16, color:C.in, anchor:hi ? 'end' : 'start'}); }
   return a.svg();
 }
 
@@ -1282,7 +1282,7 @@ function figExLog(){
    Its minimum sits at lambda_opt; the value at zero is about 10 per cent higher. */
 function figExPe(){
   const {lam} = EX, lg = l => Math.log10(EX.pe(l));
-  const a = P.Axes(SZ({xr:[-0.12,0.16], yr:[-5.75,-4.45], xlabel:'\\lambda', ylabel:'P_e',
+  const a = P.Axes(SZ({xr:[-0.12,0.16], yr:[-5.75,-4.45], xlabel:'\\lambda', ylabel:'P_b',
     ytickfmt:()=>'', yticksOverride:[Math.log10(4e-6),Math.log10(1e-5),Math.log10(2e-5)],
     xticksOverride:[-0.1,-0.05,0,0.05,0.1,0.15], zeroAxes:false, pad:{l:88,r:26,t:24,b:44}}));
   leftTicks(a, [Math.log10(4e-6),Math.log10(1e-5),Math.log10(2e-5)], mdec);
@@ -1654,7 +1654,7 @@ function figEyeRead(v){
     a.poly([[x-0.03,ya],[x+0.03,ya]], {color:c, width:3.4}); a.poly([[x-0.03,yb],[x+0.03,yb]], {color:c, width:3.4}); };
   fade(a, u(0), ()=>{ a.vline(0, {color:C.ink, dash:'6 4', width:2.2, opacity:1});
     a.note(0.04, 1.66, '\\text{best sampling time}', {tex:true, fs:14, color:C.ink}); });
-  fade(a, u(1), ()=>{ cap(0.11, -h, h, C.mid); lead(0.14, 0.55, 0.55, C.mid); lab(0.55, '\\text{margin over noise}', C.mid); });
+  fade(a, u(1), ()=>{ cap(0.11, -h, h, C.mid); lead(0.14, 0.55, 0.55, C.mid); lab(0.55, '\\text{eye opening}', C.mid); });
   fade(a, u(2), ()=>{ cap(0.05, h, 1, C.err); lead(0.08, 0.95, 1.25, C.err); lab(1.25, '\\text{distortion at }t=0', C.err); });
   const [c0, c1] = eyeCross(tr);
   fade(a, u(3), ()=>{ [[c0,c1],[-c1,-c0]].forEach(([p,r])=>a.rect(p, -0.045, r, 0.045, {fill:C.err}));
@@ -3162,14 +3162,14 @@ REAL_DEMOD,
   {t:'title', text:'The optimal threshold'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figThreshold,
-      caption:'The two densities weighted by their priors, for $P(s_0)=0.7$, $E_b=1$ and $N_0=0.5$. They cross at $\\lambda_{\\mathrm{opt}}$, right of zero. The shaded area is $P_e$.'},
-    {t:'legend', items:[['mid','$0.7\\,f_Y(y\\mid s_0)$'],['in','$0.3\\,f_Y(y\\mid s_1)$'],['err','$P_e$']], at:'tr'}
+      caption:'The two densities weighted by their priors, for $P(s_0)=0.7$, $E_b=1$ and $N_0=0.5$. They cross at $\\lambda_{\\mathrm{opt}}$, right of zero. The shaded area is $P_b$.'},
+    {t:'legend', items:[['mid','$0.7\\,f_Y(y\\mid s_0)$'],['in','$0.3\\,f_Y(y\\mid s_1)$'],['err','$P_b$']], at:'tr'}
   ], right:[
-    {t:'eq', label:'Minimise the average error', tex:'P_e(\\lambda)=p_0\\int_{\\lambda}^{\\infty}f_Y(y\\mid s_0)\\,dy+p_1\\int_{-\\infty}^{\\lambda}f_Y(y\\mid s_1)\\,dy',
+    {t:'eq', label:'Minimise the average error', tex:'P_b(\\lambda)=p_0\\int_{\\lambda}^{\\infty}f_Y(y\\mid s_0)\\,dy+p_1\\int_{-\\infty}^{\\lambda}f_Y(y\\mid s_1)\\,dy',
       note:'$p_0$ and $p_1$ are the priors.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Leibniz rule', tex:'\\frac{d}{db}\\int_{a}^{b}f(x)\\,dx=f(b),\\qquad\\frac{d}{da}\\int_{a}^{b}f(x)\\,dx=-f(a)'},
-      {t:'eq', label:'Set the derivative to zero', tex:'\\frac{dP_e}{d\\lambda}=-p_0\\,f_Y(\\lambda\\mid s_0)+p_1\\,f_Y(\\lambda\\mid s_1)=0',
+      {t:'eq', label:'Set the derivative to zero', tex:'\\frac{dP_b}{d\\lambda}=-p_0\\,f_Y(\\lambda\\mid s_0)+p_1\\,f_Y(\\lambda\\mid s_1)=0',
         note:'$\\lambda$ is the lower limit of the first integral, hence the minus sign. The derivative is negative left of the crossing and positive right of it, so the zero is a minimum.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Solve for $\\lambda$', key:true, result:true, tex:'\\begin{aligned}p_0\\,e^{-(\\lambda+\\sqrt{E_b})^{2}/N_0}&=p_1\\,e^{-(\\lambda-\\sqrt{E_b})^{2}/N_0}\\\\(\\lambda+\\sqrt{E_b})^{2}-(\\lambda-\\sqrt{E_b})^{2}&=N_0\\ln\\frac{p_0}{p_1}\\\\4\\lambda\\sqrt{E_b}&=N_0\\ln\\frac{p_0}{p_1}\\\\\\lambda_{\\mathrm{opt}}&=\\frac{N_0}{4\\sqrt{E_b}}\\ln\\frac{p_0}{p_1}\\end{aligned}',
@@ -3240,10 +3240,10 @@ REAL_DEMOD,
   ], right:[
     {t:'eq', label:'Put $\\lambda=0$ in both conditional errors', tex:'\\begin{aligned}P(\\text{err}\\mid s_0)&=Q\\!\\left(\\frac{0+\\sqrt{E_b}}{\\sigma}\\right)=Q\\!\\left(\\frac{\\sqrt{E_b}}{\\sigma}\\right)\\\\P(\\text{err}\\mid s_1)&=1-Q\\!\\left(\\frac{0-\\sqrt{E_b}}{\\sigma}\\right)=1-Q\\!\\left(-\\frac{\\sqrt{E_b}}{\\sigma}\\right)\\\\&=1-\\left[1-Q\\!\\left(\\frac{\\sqrt{E_b}}{\\sigma}\\right)\\right]=Q\\!\\left(\\frac{\\sqrt{E_b}}{\\sigma}\\right)\\end{aligned}',
       note:'The last step uses $Q(-x)=1-Q(x)$. The two conditional errors are equal.'},
-    {t:'eq', label:'Equal priors', tex:'\\begin{aligned}P_e&=\\underbrace{p_0}_{=1/2}\\underbrace{\\int_{0}^{\\infty}f_Y(y\\mid s_0)\\,dy}_{=Q(\\sqrt{E_b}/\\sigma)}+\\underbrace{p_1}_{=1/2}\\underbrace{\\int_{-\\infty}^{0}f_Y(y\\mid s_1)\\,dy}_{=Q(\\sqrt{E_b}/\\sigma)}=Q\\!\\left(\\frac{\\sqrt{E_b}}{\\sigma}\\right)\\\\\\frac{\\sqrt{E_b}}{\\sigma}&=\\frac{\\sqrt{E_b}}{\\sqrt{N_0/2}}=\\sqrt{\\frac{2E_b}{N_0}}\\end{aligned}'},
+    {t:'eq', label:'Equal priors', tex:'\\begin{aligned}P_b&=\\underbrace{p_0}_{=1/2}\\underbrace{\\int_{0}^{\\infty}f_Y(y\\mid s_0)\\,dy}_{=Q(\\sqrt{E_b}/\\sigma)}+\\underbrace{p_1}_{=1/2}\\underbrace{\\int_{-\\infty}^{0}f_Y(y\\mid s_1)\\,dy}_{=Q(\\sqrt{E_b}/\\sigma)}=Q\\!\\left(\\frac{\\sqrt{E_b}}{\\sigma}\\right)\\\\\\frac{\\sqrt{E_b}}{\\sigma}&=\\frac{\\sqrt{E_b}}{\\sqrt{N_0/2}}=\\sqrt{\\frac{2E_b}{N_0}}\\end{aligned}'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Polar signalling', key:true, result:true, tex:'P_e=Q\\!\\left(\\sqrt{\\frac{2E_b}{N_0}}\\right)',
-        note:'$2E_b/N_0$ is the peak SNR of the matched filter, so $P_e=Q\\bigl(\\sqrt{\\eta_{\\max}}\\bigr)$.'}]}
+      {t:'eq', label:'Polar signalling', key:true, result:true, tex:'P_b=Q\\!\\left(\\sqrt{\\frac{2E_b}{N_0}}\\right)',
+        note:'$2E_b/N_0$ is the peak SNR of the matched filter, so $P_b=Q\\bigl(\\sqrt{\\eta_{\\max}}\\bigr)$.'}]}
   ]}
 ]},
 
@@ -3280,11 +3280,11 @@ REAL_DEMOD,
   {t:'title', text:'Worked example: unequal priors (2/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figExPe,
-      caption:'$P_e$ against the threshold for the same link. The minimum sits at $\\lambda_{\\mathrm{opt}}=0.0212$. At $\\lambda=0$ it is about $10$ per cent higher.'}
+      caption:'$P_b$ against the threshold for the same link. The minimum sits at $\\lambda_{\\mathrm{opt}}=0.0212$. At $\\lambda=0$ it is about $10$ per cent higher.'}
   ], right:[
-    {t:'note', kind:'def', head:'Given', html:'$E_b=1$, $N_0=0.1$, $p_0=0.7$, $\\lambda_{\\mathrm{opt}}=0.0212$.<div class="nsep"></div>Find (b) $P_e$ at $\\lambda_{\\mathrm{opt}}$, against $P_e$ at $\\lambda=0$.',
+    {t:'note', kind:'def', head:'Given', html:'$E_b=1$, $N_0=0.1$, $p_0=0.7$, $\\lambda_{\\mathrm{opt}}=0.0212$.<div class="nsep"></div>Find (b) $P_b$ at $\\lambda_{\\mathrm{opt}}$, against $P_b$ at $\\lambda=0$.',
       ask:{key:'m2-ex-pe-b', choices:['about $10$ per cent lower','half as large','the same'], answer:0,
-        why:'$P_e(\\lambda_{\\mathrm{opt}})=3.53\\times10^{-6}$ and $P_e(0)=3.87\\times10^{-6}$, a ratio of $1.10$.'}},
+        why:'$P_b(\\lambda_{\\mathrm{opt}})=3.53\\times10^{-6}$ and $P_b(0)=3.87\\times10^{-6}$, a ratio of $1.10$.'}},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 3 · The noise spread', tex:'\\sigma=\\sqrt{N_0/2}=\\sqrt{0.05}=0.2236',
         note:'The decision value is $y=\\pm\\sqrt{E_b}+n$, with $n$ Gaussian of variance $N_0/2$.'}]},
@@ -3302,15 +3302,15 @@ REAL_DEMOD,
   {t:'title', text:'Worked example: unequal priors (3/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figExPe,
-      caption:'$P_e$ against the threshold for the same link. The minimum sits at $\\lambda_{\\mathrm{opt}}=0.0212$. At $\\lambda=0$ it is about $10$ per cent higher.'}
+      caption:'$P_b$ against the threshold for the same link. The minimum sits at $\\lambda_{\\mathrm{opt}}=0.0212$. At $\\lambda=0$ it is about $10$ per cent higher.'}
   ], right:[
-    {t:'eq', label:'Step 5 · Weight by the priors', tex:'\\begin{aligned}P_e&=p_0\\,P(\\text{err}\\mid s_0)+p_1\\,P(\\text{err}\\mid s_1)\\\\&=\\bigl[0.7(2.475)+0.3(6.005)\\bigr]\\times10^{-6}\\\\&=(1.733+1.802)\\times10^{-6}\\approx3.53\\times10^{-6}\\end{aligned}',
+    {t:'eq', label:'Step 5 · Weight by the priors', tex:'\\begin{aligned}P_b&=p_0\\,P(\\text{err}\\mid s_0)+p_1\\,P(\\text{err}\\mid s_1)\\\\&=\\bigl[0.7(2.475)+0.3(6.005)\\bigr]\\times10^{-6}\\\\&=(1.733+1.802)\\times10^{-6}\\approx3.53\\times10^{-6}\\end{aligned}',
       note:'The total probability rule: each error counts as often as its symbol is sent.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 6 · Against $\\lambda=0$', tex:'P_e(0)=Q\\!\\left(\\frac{1}{0.2236}\\right)=Q(4.472)=3.87\\times10^{-6},\\qquad \\frac{3.87}{3.53}=1.10',
+      {t:'eq', label:'Step 6 · Against $\\lambda=0$', tex:'P_b(0)=Q\\!\\left(\\frac{1}{0.2236}\\right)=Q(4.472)=3.87\\times10^{-6},\\qquad \\frac{3.87}{3.53}=1.10',
         note:'At $\\lambda=0$ both conditional errors equal $Q(\\sqrt{E_b}/\\sigma)$, so the priors drop out.'}]},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'err', head:'Common error', html:'Use $\\sigma=\\sqrt{N_0/2}$, not $\\sqrt{N_0}$. The wrong $\\sigma$ raises $P_e$ over a hundred times.'}]}
+      {t:'note', kind:'err', head:'Common error', html:'Use $\\sigma=\\sqrt{N_0/2}$, not $\\sqrt{N_0}$. The wrong $\\sigma$ raises $P_b$ over a hundred times.'}]}
   ]}
 ]},
 
@@ -3491,18 +3491,18 @@ REAL_DECISION,
 ]},
 
 { id:'m2-eye-read', module:'M2', nav:'Reading the eye', title:'Reading the eye',
-  objective:'Read the sampling time, the noise margin, the distortion and the timing sensitivity off an eye diagram.',
+  objective:'Read the sampling time, the eye opening, the distortion and the timing sensitivity off an eye diagram.',
   keywords:'eye diagram interpretation best sampling time margin over noise distortion zero crossing jitter slope timing error opening',
   src:'CH8 s.39', slide:true, steps:1, blocks:[
   {t:'eyebrow', text:'Module 2 · Intersymbol interference'},
   {t:'title', text:'Reading the eye'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
-      frames:{labels:['the eye','best sampling time','margin over noise','distortion at $t=0$','zero crossings','timing sensitivity'], ms:1100},
+      frames:{labels:['the eye','best sampling time','eye opening','distortion at $t=0$','zero crossings','timing sensitivity'], ms:1100},
       svg:figEyeRead,
       caption:'Step through the frames. Each frame adds one reading to the eye of the Gaussian channel with $BT_b=0.5$, built from $128$ bit patterns.'}
   ], right:[
-    {t:'note', kind:'def', head:'Readings', html:'<b>Best sampling time</b>: the instant where the eye is most open.<div class="nsep"></div><b>Margin over noise</b>: the vertical gap at that instant. Noise smaller than half of it cannot cause an error.<div class="nsep"></div><b>Distortion at $t=0$</b>: the thickness of the band of traces at that instant. Interference from the other bits causes it.<div class="nsep"></div><b>Zero-crossing spread</b>: the range of times at which the traces cross zero. <b>Sampling window</b>: the time between the inner crossings, where a sample still decides correctly.<div class="nsep"></div><b>Timing sensitivity</b>: the slope of the sides of the eye.'},
+    {t:'note', kind:'def', head:'Readings', html:'<b>Best sampling time</b>: the instant where the eye is most open.<div class="nsep"></div><b>Eye opening</b>: the whole vertical gap at that instant. Half of it is the margin over noise: smaller noise cannot cause an error.<div class="nsep"></div><b>Distortion at $t=0$</b>: the thickness of the band of traces at that instant. Interference from the other bits causes it.<div class="nsep"></div><b>Zero-crossing spread</b>: the range of times at which the traces cross zero. <b>Sampling window</b>: the time between the inner crossings, where a sample still decides correctly.<div class="nsep"></div><b>Timing sensitivity</b>: the slope of the sides of the eye.'},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'def', head:'Given', html:'The Gaussian channel has $BT_b=0.5$.<div class="nsep"></div>What is the eye opening at the sampling instant?',
         ask:{key:'m2-eye-read', choices:['$0.94$','$1.76$','$1.88$'], answer:1,
@@ -3522,13 +3522,13 @@ REAL_DECISION,
       svg:figEyeLive,
       caption:'Drag $BT_b$. A narrower Gaussian channel closes the eye. Below $BT_b=0.179$ some patterns cross zero at the sampling instant.'}
   ], right:[
-    {t:'note', kind:'def', head:'Closure', html:'The eye closes when the opening $1-4q$ falls to zero, which needs $q=\\tfrac14$. A $Q$ table gives $Q(x)=\\tfrac14$ at $x=0.674$, so $BT_b=0.674\\sqrt{\\ln 2}/\\pi=0.179$.<div class="nsep"></div>Above this bandwidth the margin against noise is $1-4q$. A half-closed eye halves it, which costs $6$ dB of SNR.'},
+    {t:'note', kind:'def', head:'Closure', html:'The eye closes when the opening $2(1-4q)$ falls to zero, which needs $q=\\tfrac14$. A $Q$ table gives $Q(x)=\\tfrac14$ at $x=0.674$, so $BT_b=0.674\\sqrt{\\ln 2}/\\pi=0.179$.<div class="nsep"></div>Above this bandwidth the margin against noise is $1-4q$, half the opening. A half-closed eye halves it, which costs $6$ dB of SNR.'},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'err', head:'Common error', html:'Use the worst pattern, not a typical one. A random stream may run for a long time before it shows the pattern that closes the eye.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Given', html:'The Gaussian channel has $BT_b=0.15$.<div class="nsep"></div>Is the eye open or closed?',
         ask:{key:'m2-eye-close', choices:['open','closed'], answer:1,
-          why:'$BT_b=0.15$ is below $0.179$. $q=Q(0.566)=0.286>0.25$, so $1-4q=-0.14<0$: the eye is closed.'}}]}
+          why:'$BT_b=0.15$ is below $0.179$. $q=Q(0.566)=0.286>0.25$, so $1-4q=-0.14<0$ and the opening $2(1-4q)$ is negative: the eye is closed.'}}]}
   ]}
 ]},
 

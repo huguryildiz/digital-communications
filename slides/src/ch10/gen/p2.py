@@ -6,7 +6,7 @@ CODES = {'I': ['0', '1', '00', '11'], 'II': ['0', '10', '110', '111'], 'III': ['
 
 
 def tree(name, w=520, h=380):
-    return code_tree({S(k): c for k, c in enumerate(CODES[name])}, w, h, label=f'Code tree of Code {name}: ' + ', '.join(CODES[name]))
+    return code_tree({S(k + 1): c for k, c in enumerate(CODES[name])}, w, h, label=f'Code tree of Code {name}: ' + ', '.join(CODES[name]))
 
 
 def build():
@@ -19,8 +19,8 @@ def build():
           li('With a prefix code the decoder knows a codeword has ended the moment its last bit arrives. No look-ahead is needed, so a prefix code is also called <b>instantaneous</b>.', 38, True))
     example('Which codes are prefix codes?', 'Example', 'EXAMPLE',
             ['A source has four symbols with the codes below.',
-             table(['Symbol', '$p_k$', 'I', 'II', 'III'], [['$s_0$', '0.5', '0', '0', '0'], ['$s_1$', '0.25', '1', '10', '01'],
-                                                          ['$s_2$', '0.125', '00', '110', '011'], ['$s_3$', '0.125', '11', '111', '0111']], 28, 'margin:10px 0')],
+             table(['Symbol', '$p_k$', 'I', 'II', 'III'], [['$s_1$', '0.5', '0', '0', '0'], ['$s_2$', '0.25', '1', '10', '01'],
+                                                          ['$s_3$', '0.125', '00', '110', '011'], ['$s_4$', '0.125', '11', '111', '0111']], 28, 'margin:10px 0')],
             [('a', 'Is each code a prefix code?')], {'a'}, 'SOLUTION',
             steps([(r'\text{I: }0\text{ is a prefix of }00,\ 1\text{ of }11', 'Code I is not a prefix code'),
                    (r'\text{II: }0,\ 10,\ 110,\ 111', 'no codeword starts another one: Code II is a prefix code'),
@@ -37,14 +37,14 @@ def build():
             ['The sequence <b>1011111000</b> is received. Decode it with Codes I, II and III of the table.',
              'I: 0, 1, 00, 11 &nbsp; II: 0, 10, 110, 111 &nbsp; III: 0, 01, 011, 0111'],
             [('a', 'Code I'), ('b', 'Code II'), ('c', 'Code III')], {'a', 'b', 'c'}, 'SOLUTION',
-            steps([(r'1|0|11|11|1|0|00\to s_1s_0s_3s_3s_1s_0s_2', 'Code I, one parsing'),
-                   (r'1|0|1|1|1|1|1|0|0|0\to s_1s_0s_1s_1s_1s_1s_1s_0s_0s_0', 'another parsing of the same bits: Code I is not uniquely decodable'),
-                   (r'10|111|110|0|0\to\R{s_1s_3s_2s_0s_0}', 'Code II: each codeword is recognised as soon as it ends; one answer'),
+            steps([(r'1|0|11|11|1|0|00\to s_2s_1s_4s_4s_2s_1s_3', 'Code I, one parsing'),
+                   (r'1|0|1|1|1|1|1|0|0|0\to s_2s_1s_2s_2s_2s_2s_2s_1s_1s_1', 'another parsing of the same bits: Code I is not uniquely decodable'),
+                   (r'10|111|110|0|0\to\R{s_2s_4s_3s_1s_1}', 'Code II: each codeword is recognised as soon as it ends; one answer'),
                    (r'\text{III: no codeword starts with }1', 'Code III cannot have produced this sequence')], size=34, top=16))
     slide('Uniquely decodable is not the same as prefix',
           '<div style="display:grid;grid-template-columns:1fr 600px;gap:50px;align-items:center"><div>' +
           lead('Code III fails the prefix test, yet every bit sequence it produces decodes in one way only: each codeword starts with 0 and holds no other 0.', 36) +
-          M(r's_0s_1s_2s_3s_0\to\underbrace{0}_{s_0}\,\underbrace{01}_{s_1}\,\underbrace{011}_{s_2}\,\underbrace{0111}_{s_3}\,\underbrace{0}_{s_0}', 44, 'margin:24px 0', cls='f') +
+          M(r's_1s_2s_3s_4s_1\to\underbrace{0}_{s_1}\,\underbrace{01}_{s_2}\,\underbrace{011}_{s_3}\,\underbrace{0111}_{s_4}\,\underbrace{0}_{s_1}', 44, 'margin:24px 0', cls='f') +
           lead('A shorter codeword is known to have ended only when the <b>next 0</b> or the end of the message arrives (0111 is complete at once): decoding is unique but delayed.', 36, frag=True) + '</div>' +
           svg(600, 420, '<rect x="10" y="10" width="580" height="400" rx="30" fill="#F5F7FC" stroke="#1C2A5E" stroke-width="3"/>'
               + T(300, 50, 'all codes', 28, color=NAVY, weight=700) + T(300, 82, 'Code I', 26, color=RED)

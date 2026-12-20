@@ -711,37 +711,37 @@ plt.show()`},
 'm6-cap-rep': {
   title:'Repetition codes on a BSC',
   what:'Sends each bit $n$ times through a BSC with $p=0.1$ and decides by majority. The error probability falls with $n$, but the rate $1/n$ falls with it. The channel coding theorem allows any rate below $C=0.531$ with the error probability going to zero.',
-  try:'Set $p=0.2$. Predict whether $P_e$ at $n=15$ is above or below $10^{-3}$ before you run it.',
-  out:' n    rate 1/n    P_e (majority wrong)\n 1    1.0000      1.00e-01\n 3    0.3333      2.80e-02\n 5    0.2000      8.56e-03\n 7    0.1429      2.73e-03\n 9    0.1111      8.91e-04\n11    0.0909      2.96e-04\n13    0.0769      9.93e-05\n15    0.0667      3.36e-05\ncapacity C = 0.5310 bits a use',
+  try:'Set $p=0.2$. Predict whether $P_b$ at $n=15$ is above or below $10^{-3}$ before you run it.',
+  out:' n    rate 1/n    P_b (majority wrong)\n 1    1.0000      1.00e-01\n 3    0.3333      2.80e-02\n 5    0.2000      8.56e-03\n 7    0.1429      2.73e-03\n 9    0.1111      8.91e-04\n11    0.0909      2.96e-04\n13    0.0769      9.93e-05\n15    0.0667      3.36e-05\ncapacity C = 0.5310 bits a use',
   m:`% Repetition code on a BSC with p = 0.1: send each bit n times, vote
 p = 0.1; C = 1 + p*log2(p) + (1-p)*log2(1-p);    % capacity, 1 - H(p)
-fprintf(' n    rate 1/n    P_e (majority wrong)\\n')
-N = 1:2:15; Pe = zeros(size(N));
+fprintf(' n    rate 1/n    P_b (majority wrong)\\n')
+N = 1:2:15; Pb = zeros(size(N));
 for i = 1:length(N)
     n = N(i); k = (n+1)/2:n;                     % more than half the copies flipped
     nk = factorial(n)./(factorial(k).*factorial(n-k));   % n choose k
-    Pe(i) = sum(nk.*p.^k.*(1-p).^(n-k));
-    fprintf('%2d    %.4f      %.2e\\n', n, 1/n, Pe(i))
+    Pb(i) = sum(nk.*p.^k.*(1-p).^(n-k));
+    fprintf('%2d    %.4f      %.2e\\n', n, 1/n, Pb(i))
 end
 fprintf('capacity C = %.4f bits a use\\n', C)
-semilogy(1./N, Pe, 'o-', 'LineWidth', 1.5), hold on
+semilogy(1./N, Pb, 'o-', 'LineWidth', 1.5), hold on
 xline(C, '--'), hold off, grid on, xlim([0 1])
-xlabel('rate R = 1/n (bits a use)'), ylabel('P_e')`,
+xlabel('rate R = 1/n (bits a use)'), ylabel('P_b')`,
   py:`import numpy as np, matplotlib.pyplot as plt
 from math import comb
 # Repetition code on a BSC with p = 0.1: send each bit n times, vote
 p = 0.1; C = 1 + p*np.log2(p) + (1-p)*np.log2(1-p)   # capacity, 1 - H(p)
-print(' n    rate 1/n    P_e (majority wrong)')
-N = np.arange(1, 16, 2); Pe = np.zeros(len(N))
+print(' n    rate 1/n    P_b (majority wrong)')
+N = np.arange(1, 16, 2); Pb = np.zeros(len(N))
 for i, n in enumerate(N):
     k = np.arange((n+1)//2, n + 1)               # more than half the copies flipped
     nk = np.array([comb(int(n), int(j)) for j in k])     # n choose k
-    Pe[i] = np.sum(nk*p**k*(1-p)**(n-k))
-    print(f'{n:2d}    {1/n:.4f}      {Pe[i]:.2e}')
+    Pb[i] = np.sum(nk*p**k*(1-p)**(n-k))
+    print(f'{n:2d}    {1/n:.4f}      {Pb[i]:.2e}')
 print(f'capacity C = {C:.4f} bits a use')
-plt.semilogy(1/N, Pe, 'o-', linewidth=1.5); plt.axvline(C, linestyle='--')
+plt.semilogy(1/N, Pb, 'o-', linewidth=1.5); plt.axvline(C, linestyle='--')
 plt.grid(True); plt.xlim(0, 1)
-plt.xlabel(r'rate $R = 1/n$ (bits a use)'); plt.ylabel(r'$P_e$')
+plt.xlabel(r'rate $R = 1/n$ (bits a use)'); plt.ylabel(r'$P_b$')
 plt.show()`},
 
 'm6-cap-sym': {

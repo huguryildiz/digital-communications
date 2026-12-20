@@ -37,6 +37,8 @@ Each chapter meets two targets, measured again after every change to its deck:
 
 The sources under `../source/` and the handwritten notes are private. Write every slide in your own words and redraw every figure. Copy no sentence, table or image from a source or from the textbook.
 
+The decks write symbols as the course site does. One difference is deliberate: a vector carries an overbar in the decks ($\bar s$), as in the handwritten notes, and is bold on the course site ($\mathbf s$). Both mean the same vector; do not align them.
+
 The deck title is `EE 413 · Ch. N · <Title>`. The footer is `EE 413 · Digital Communications`. The logo is on the cover only.
 
 ## Build one chapter

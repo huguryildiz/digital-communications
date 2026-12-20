@@ -774,7 +774,7 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
      +'$$\\begin{aligned}P_Q&=2\\int_{0}^{6}(x-3)^{2}\\cdot\\tfrac16\\left(1-\\frac{x}{6}\\right)dx\\\\&=\\tfrac13\\int_{-3}^{3}u^{2}\\left(\\tfrac12-\\frac{u}{6}\\right)du\\\\&=\\tfrac13\\left[\\frac{u^{3}}{6}-\\frac{u^{4}}{24}\\right]_{-3}^{3}\\\\&=\\tfrac13\\left[(4.5-3.375)-(-4.5-3.375)\\right]\\\\&=\\tfrac13\\,(9)=3\\end{aligned}$$'
      +'The $u^{4}$ terms cancel between the two limits, because $u^{3}/6$ is odd and $u^{4}/24$ is even.<br>'
      +'<b>Solution — (d).</b> $\\mathrm{SQNR}=6/3=2$, which is $10\\log_{10}2=3.01$ dB.<br>'
-     +'<b>Check.</b> Each region is one cell of width $\\Delta=6$, the density is a straight line inside it, and the output sits at its midpoint. The odd part of the error integral vanishes, so $P_Q=\\Delta^{2}/12=36/12=3$.',
+     +'<b>Check.</b> Each cell has width $\\Delta=6$, the density is a straight line inside it, and the output sits at its midpoint. The odd part of the error integral vanishes, so $P_Q=\\Delta^{2}/12=36/12=3$.',
   err:'Leaving out the factor $\\tfrac16$ of the density after the substitution. Change the variable in the whole integrand, not only in the square.',
   teach:'Close variant of the triangular examination shape. With the outputs at the cell midpoints the result equals $\\Delta^{2}/12$, which the check explains.',
   figSol:()=>figCoarse({f:x=>{const g=Math.abs(x); return g<=6 ? (1-g/6)/6 : 0;},
@@ -796,7 +796,7 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
      +'$$\\begin{aligned}P_Q&=2\\left[\\int_{0}^{1}\\frac{x^{2}}{6}dx+\\int_{1}^{2}\\frac{(x-2)^{2}}{6}dx+\\int_{0}^{2}\\frac{u^{2}(2-u)}{12}du\\right]\\\\&=2\\left[\\tfrac{1}{18}+\\tfrac{1}{18}+\\tfrac{1}{12}\\left(\\tfrac{16}{3}-4\\right)\\right]\\\\&=2\\left[\\tfrac19+\\tfrac19\\right]=\\tfrac49=0.444\\end{aligned}$$<br>'
      +'<b>Solution — (d).</b> $$\\begin{aligned}\\mathrm{SQNR}&=\\frac{10/3}{4/9}=7.5\\\\&=10\\log_{10}7.5=8.75~\\text{dB}\\end{aligned}$$<br>'
      +'<b>Check.</b> On $[0,1]$, $X$ is uniform with probability $\\tfrac16$ and $E[X^{2}]=\\tfrac13$ there. That gives $\\tfrac16\\cdot\\tfrac13=\\tfrac{1}{18}$, the first term of part (c).',
-  err:'Giving the middle region the output of its neighbours. On $[-1,1]$ the quantizer returns $0$, so the error there is $x$ itself.',
+  err:'Giving the middle cell the output of its neighbours. On $[-1,1]$ the quantizer returns $0$, so the error there is $x$ itself.',
   teach:'Close variant with a mid-tread quantizer whose outputs cover the whole support. It is the one coarse case with no unbounded tail, so the SQNR is higher.',
   figSol:()=>figCoarse({f:x=>{const g=Math.abs(x); return g<=2 ? 1/6 : g<=4 ? (4-g)/12 : 0;},
     q:[[-5,-1,-2],[-1,1,0],[1,5,2]], xr:[-5,5], qr:3.4, xticks:[-4,-2,-1,1,2,4], cuts:[-4,-2,-1,1,2,4], emax:0.3}) },
@@ -829,7 +829,7 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
     levels:[[1,'c',-1],[0.5,'c/2',-3]]}),
   parts:['Determine the value of $c$.',
          'Calculate the power of the samples.',
-         'Calculate the power of the quantization noise, region by region.',
+         'Calculate the power of the quantization noise, cell by cell.',
          'Obtain the SQNR in dB, and compare the noise power with $\\Delta^{2}/12$.'],
   sol:'<b>Given.</b> A density of height $c$ on $|x|<1$ and $c/2$ on $1<|x|<3$. A uniform quantizer with $\\Delta=1.5$ and outputs at the cell midpoints.<br>'
      +'<b>Find.</b> $c$, $P_X$, $P_Q$, the SQNR, and a comparison with $\\Delta^{2}/12$.<br>'
@@ -906,7 +906,7 @@ window.DRILL_M1 = [
   steps:0, blocks:[
   {t:'eyebrow', text:'Module 1 · Practice D1-01 … D1-30'},
   {t:'title', text:'Practice questions'},
-  {t:'small', html:'Work each question before opening its solution. The bit rate is the resolution times the sampling rate. A required level count rounds up to a power of two. A coarse quantizer needs its noise integrated region by region.'},
+  {t:'small', html:'Work each question before opening its solution. The bit rate is the resolution times the sampling rate. A required level count rounds up to a power of two. A coarse quantizer needs its noise integrated cell by cell.'},
   {t:'rule', short:true},
   {t:'drill', module:'M1'}
 ]}

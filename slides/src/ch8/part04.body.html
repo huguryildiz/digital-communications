@@ -109,11 +109,11 @@
  <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 8 &nbsp;|&nbsp; Baseband Transmission of Digital Signals</p><p class="eb">Eye Diagram</p></div><h2>Reading the eye</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
   <div style="display:grid;grid-template-columns:1160px 1fr;gap:20px;align-items:center">
-   <svg id="c8-eyeint" width="1160" height="560" aria-label="Sketch of an eye: best sampling time at the centre, margin over noise as the vertical opening, distortion at the sampling time, slope giving sensitivity to timing error, spread of the zero crossings, and the interval over which the signal can be sampled"></svg>
+   <svg id="c8-eyeint" width="1160" height="560" aria-label="Sketch of an eye: best sampling time at the centre, the eye opening as the vertical gap, distortion at the sampling time, slope giving sensitivity to timing error, spread of the zero crossings, and the interval over which the signal can be sampled"></svg>
    <ul class="b f" style="font-size:32px">
-    <li><b>Height</b> of the opening: twice the margin against noise.</li>
+    <li><b>Height</b>: the eye opening. With the threshold midway, the noise margin is half of it; smaller noise cannot cause an error.</li>
     <li><b>Width</b>: time window for sampling.</li>
-    <li><b>Slope</b>: how fast the margin shrinks with a timing error.</li>
+    <li><b>Slope</b>: how fast the opening shrinks with a timing error.</li>
     <li>Spread of the crossings: <span class="term">jitter</span>.</li>
    </ul>
   </div>
@@ -132,7 +132,7 @@
    <tr><td>Eye height</td><td><span class="m">(\mu_1-3\sigma_1)-(\mu_0+3\sigma_0)</span></td><td>vertical opening left after noise</td></tr>
    <tr><td>Eye width</td><td>time between the two crossing spreads</td><td>tolerance to timing error</td></tr>
    <tr><td>Crossing</td><td>height of the crossing, in % of the amplitude</td><td>50 % for symmetric rise and fall</td></tr>
-   <tr><td>Q-factor</td><td><span class="m">Q_{\text{eye}}=\dfrac{\mu_1-\mu_0}{\sigma_1+\sigma_0}</span></td><td>Gaussian levels, threshold at equal <span class="m">\sigma</span>-distances from both: <span class="m">P_e=Q(Q_{\text{eye}})</span></td></tr>
+   <tr><td>Q-factor</td><td><span class="m">Q_{\text{eye}}=\dfrac{\mu_1-\mu_0}{\sigma_1+\sigma_0}</span></td><td>Gaussian levels, threshold at equal <span class="m">\sigma</span>-distances from both: <span class="m">P_b=Q(Q_{\text{eye}})</span></td></tr>
   </table>
  </div>
  <aside>Slide 40 shows a real oscilloscope screen with these readings. The Q-factor link: with the threshold placed where the two Gaussian tails balance, each tail is Q((mu1 - mu0)/(sigma1 + sigma0)). The 3-sigma eye height is one common convention; instruments differ.</aside>
@@ -159,7 +159,7 @@
  <div class="stage">
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:26px">
    <div class="card"><h3>What it is</h3><p class="lead" style="font-size:34px">All bit intervals of the received signal, overlaid on one time axis.</p></div>
-   <div class="card"><h3>Height</h3><p class="lead" style="font-size:34px">Vertical opening at the best time; with the threshold midway, the noise margin is half of it.</p></div>
+   <div class="card"><h3>Height</h3><p class="lead" style="font-size:34px">The eye opening is the vertical gap at the best time. With the threshold midway, the noise margin is half of it; smaller noise causes no error.</p></div>
    <div class="card"><h3>Width and slope</h3><p class="lead" style="font-size:34px">Tolerance to timing errors.</p></div>
    <div class="card"><h3>Crossings</h3><p class="lead" style="font-size:34px">Their spread is the timing jitter.</p></div>
   </div>

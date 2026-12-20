@@ -254,7 +254,7 @@ function figRegions(){
     xticksOverride:[-2,-1,0,1,2], yticksOverride:[-2,-1,0,1,2]}));
   a.poly([[-X,-X],[X,X]], {color:C.muted, width:1.2, dash:'4 4'});
   for(let k=1;k<4;k++){ a.vline(b[k], {color:C.muted, dash:'4 4'});
-    a.note(b[k], 1.85, `m_{${k}}`, {tex:true, fs:14, color:C.muted, dx:5}); }
+    a.note(b[k], 1.85, `m_{${k+1}}`, {tex:true, fs:14, color:C.muted, dx:5}); }
   const pts = [[-X, v[0]]];
   for(let k=1;k<4;k++) pts.push([b[k], v[k-1]], [b[k], v[k]]);
   pts.push([X, v[3]]);
@@ -315,8 +315,8 @@ function figErrBound(){
   a.poly([[-2.3,-2.3],[2.3,2.3]], {color:C.in, width:1.4, dash:'4 4'});
   for(let k=-2;k<2;k++) a.poly([[k,Q(k+0.5)],[k+1,Q(k+0.5)]], {color:C.mid, width:2.4});
   const yb = -2.05;
-  a.note(k0, yb, 'm_{k-1}', {tex:true, fs:14, color:C.muted, anchor:'end', dx:-4});
-  a.note(k0+1, yb, 'm_k', {tex:true, fs:14, color:C.muted, dx:4});
+  a.note(k0, yb, 'm_k', {tex:true, fs:14, color:C.muted, anchor:'end', dx:-4});
+  a.note(k0+1, yb, 'm_{k+1}', {tex:true, fs:14, color:C.muted, dx:4});
   a.note(k0, vk-0.08, 'v_k', {tex:true, fs:15, color:C.mid, anchor:'end', dx:-8});
   a.span(k0, k0+1, 1.7, '\\Delta', {tex:true, fs:15, color:C.muted});
   a.vline(p, {color:C.muted});
@@ -1243,7 +1243,7 @@ window.C1 = [
  after:'For a range $[m_{\\min},m_{\\max}]$ the step is $\\Delta=(m_{\\max}-m_{\\min})/L$.'},
 {t:'box', kind:'def', hd:'Mid-rise', html:'A decision boundary sits at zero. With $L$ even, the levels are $\\pm\\Delta/2,\\pm3\\Delta/2,\\dots$ and none of them is zero.'},
 {t:'fig', svg:()=>narrow(figQuantizer('midrise'),60), cap:'A mid-rise quantizer with $L=8$ and $\\Delta=1$. A boundary sits at the origin, so the output steps through $\\pm\\Delta/2$.', short:'A mid-rise quantizer.'},
-{t:'p', text:'For example, a mid-rise quantizer with $\\Delta=1$ maps $m=0.2$ to $0.5$. The input lies in the region $(0,1]$, whose level is its midpoint $0.5$.'},
+{t:'p', text:'For example, a mid-rise quantizer with $\\Delta=1$ maps $m=0.2$ to $0.5$. The input lies in the cell $(0,1]$, whose level is its midpoint $0.5$.'},
 
 {t:'h3', text:'Mid-rise and mid-tread'},
 {t:'p', text:'Uniform quantizers come in two families. They differ in what they do at zero.'},
@@ -1259,20 +1259,20 @@ window.C1 = [
 {t:'p', text:'A converter samples first and quantizes second. Each sample passes through three steps.'},
 {t:'ol', items:[
  'Sample: read $m(nT_s)$ off the signal.',
- 'Find the region: the sample lies between two boundaries of the staircase.',
- 'Output: the level of that region, $v[n]=\\mathbb{Q}\\bigl(m(nT_s)\\bigr)$.'
+ 'Find the cell: the sample lies between two boundaries of the staircase.',
+ 'Output: the level of that cell, $v[n]=\\mathbb{Q}\\bigl(m(nT_s)\\bigr)$.'
 ]},
 {t:'fig', svg:()=>narrow(figQuantWalk(),64), cap:'Eight samples $m(nT_s)$ (cyan) enter the mid-tread quantizer with $\\Delta=1$ and leave as the levels $v[n]$ (violet). The lower panel follows the eighth sample across the staircase.', short:'A sampled signal through the quantizer.'},
-{t:'box', kind:'warn', hd:'Many inputs, one level', html:'Every input between $1.5$ and $2.5$ leaves as $2$. The output keeps the region and loses the exact value.'},
+{t:'box', kind:'warn', hd:'Many inputs, one level', html:'Every input between $1.5$ and $2.5$ leaves as $2$. The output keeps the cell and loses the exact value.'},
 {t:'p', text:'For example, the same quantizer maps the sample $m(nT_s)=1.62$ to $v[n]=2$. The sample lies between the boundaries $1.5$ and $2.5$.'},
 
 {t:'h3', text:'The quantizer as a function'},
-{t:'p', text:'A quantizer is a function of its input. Its <b>boundaries</b> $m_k$ cut the range into $L$ regions. Region $k$ is the interval $m_{k-1}<m\\le m_k$, and its level is $v_k$.'},
-{t:'eqbox', cap:'Quantizer function', tex:'\\mathbb{Q}(m)=v_k\\quad\\text{for}\\quad m_{k-1}<m\\le m_k'},
+{t:'p', text:'A quantizer is a function of its input. Its <b>boundaries</b> $m_k$ cut the range into $L$ cells. Cell $k$ is the interval $m_k<m\\le m_{k+1}$, and its level is $v_k$.'},
+{t:'eqbox', cap:'Quantizer function', tex:'\\mathbb{Q}(m)=v_k\\quad\\text{for}\\quad m_k<m\\le m_{k+1}'},
 {t:'p', text:'An optimal quantizer meets two conditions.'},
 {t:'ol', items:[
- 'Each boundary is the midpoint of its two levels: $m_k=\\tfrac12(v_k+v_{k+1})$. Every input then goes to the nearer level.',
- 'Each level is the centroid of its region: $v_k=E[M\\mid M\\in\\text{region }k]$.'
+ 'Each boundary is the midpoint of its two levels: $m_k=\\tfrac12(v_{k-1}+v_k)$. Every input then goes to the nearer level.',
+ 'Each level is the centroid of its cell: $v_k=E[M\\mid M\\in\\text{cell }k]$.'
 ]},
 {t:'p', text:'A quantizer that meets both conditions is the <b>Lloyd&ndash;Max quantizer</b>.'},
 {t:'fig', svg:()=>narrow(figRegions(),60), cap:'The best four-level quantizer for a Gaussian input. The steps widen in the tails, where the input is rare. Each boundary $m_k$ lies midway between two levels.', short:'The optimal four-level quantizer for a Gaussian input.'},
@@ -1312,10 +1312,10 @@ window.C1 = [
 {t:'h3', text:'Quantization noise'},
 {t:'p', text:'The <b>quantization error</b> is the difference between the input and its level.'},
 {t:'eqbox', cap:'Quantization error', tex:'q=m-\\mathbb{Q}(m)'},
-{t:'p', text:'Inside the range, $v_k$ is the midpoint of a region $\\Delta$ wide. The input cannot lie farther from the midpoint than half the region.'},
-{t:'eqbox', cap:'Bound', tex:'\\begin{aligned}|q|&=|m-v_k|\\\\&\\le\\tfrac12(m_k-m_{k-1})\\\\&=\\frac{\\Delta}{2}\\end{aligned}'},
+{t:'p', text:'Inside the range, $v_k$ is the midpoint of a cell $\\Delta$ wide. The input cannot lie farther from the midpoint than half the cell.'},
+{t:'eqbox', cap:'Bound', tex:'\\begin{aligned}|q|&=|m-v_k|\\\\&\\le\\tfrac12(m_{k+1}-m_k)\\\\&=\\frac{\\Delta}{2}\\end{aligned}'},
 {t:'fig', svg:()=>narrow(figErrBound(),64), cap:'The error is the gap between the line $v=m$ and the staircase, shown at $m=0.7\\Delta$. It is largest at a boundary, where it equals $\\Delta/2$.', short:'The quantization error and its bound.'},
-{t:'box', kind:'def', hd:'Uniform model', html:'For a small $\\Delta$ the input density is nearly flat across one region. The error is then modelled as $Q\\sim U(-\\Delta/2,\\Delta/2)$.'},
+{t:'box', kind:'def', hd:'Uniform model', html:'For a small $\\Delta$ the input density is nearly flat across one cell. The error is then modelled as $Q\\sim U(-\\Delta/2,\\Delta/2)$.'},
 {t:'p', text:'For example, a quantizer with $\\Delta=1.25$ whose input stays inside its range has $|q|\\le\\Delta/2=0.625$.'},
 
 {t:'h3', text:'The power of quantization noise'},
@@ -1326,7 +1326,7 @@ window.C1 = [
 {t:'p', text:'For example, a fine uniform quantizer with $\\Delta=0.5$ has $E[Q^{2}]=\\Delta^{2}/12=0.25/12=0.0208$.'},
 
 {t:'h3', text:'Quantization noise in bits'},
-{t:'p', text:'An $R$-bit quantizer has $L=2^{R}$ levels. Substitute $\\Delta=2m_{\\max}/L$ and $L=2^{R}$ into $E[Q^{2}]=\\Delta^{2}/12$.'},
+{t:'p', text:'An $R$-bit word names $2^{R}$ levels, so a quantizer with $L$ levels needs $2^{R}\\ge L$, that is $R=\\lceil\\log_2 L\\rceil$. When $L$ is a power of two, $L=2^{R}$. Substitute $\\Delta=2m_{\\max}/L$ and $L=2^{R}$ into $E[Q^{2}]=\\Delta^{2}/12$.'},
 {t:'eqbox', cap:'In bits', tex:'\\begin{aligned}E[Q^{2}]&=\\frac{\\Delta^{2}}{12}\\\\&=\\frac{1}{12}\\left(\\frac{2m_{\\max}}{2^{R}}\\right)^{2}\\\\&=\\frac{1}{12}\\cdot\\frac{4m_{\\max}^{2}}{2^{2R}}\\\\&=\\frac{m_{\\max}^{2}}{3\\cdot 2^{2R}}\\end{aligned}'},
 {t:'box', kind:'ok', hd:'One bit, a quarter', html:'Each extra bit halves $\\Delta$ and divides the noise power by four.'},
 {t:'fig', svg:()=>narrow(figNoiseBits(),60), cap:'The SQNR of a full-scale sinusoid for $R=1,\\dots,8$. Each added bit halves $\\Delta$, divides $E[Q^{2}]$ by four, and lifts the SQNR by $10\\log_{10}4=6.02$ dB.', short:'Quantization noise in bits.'},
@@ -1364,7 +1364,7 @@ window.C1 = [
  ['Find','The SQNR.'],
  ['Method','Compute the two powers. The signal power comes from the density $f_M(m)=\\tfrac12$ on $[-1,1]$. The noise power is $\\Delta^{2}/12$ with $\\Delta=2/256=1/128$.'],
  ['Solution','Integrate $m^{2}f_M(m)$ and evaluate the antiderivative at its limits. $$P_M=\\int_{-1}^{1}\\tfrac12m^{2}\\,dm=\\tfrac12\\left[\\frac{m^{3}}{3}\\right]_{-1}^{1}=\\tfrac12\\cdot\\tfrac23=\\tfrac13$$ Then the noise power and the ratio follow. $$\\begin{aligned}E[Q^{2}]&=\\frac{(1/128)^{2}}{12}=\\frac{1}{196\\,608}\\end{aligned}\\qquad\\begin{aligned}\\mathrm{SQNR}&=\\tfrac13(196\\,608)\\\\&=65\\,536=2^{16}\\\\&=48.16\\ \\text{dB}\\end{aligned}$$'],
- ['Check','Each region holds a flat piece of the input density, so the error is exactly $U(-\\Delta/2,\\Delta/2)$. The result is $6.02(8)$ dB, so $\\alpha=0$ for this source.']
+ ['Check','Each cell holds a flat piece of the input density, so the error is exactly $U(-\\Delta/2,\\Delta/2)$. The result is $6.02(8)$ dB, so $\\alpha=0$ for this source.']
 ]},
 {t:'fig', svg:()=>narrow(figUniformSource(),60), cap:'The $256$-level quantizer on $[-1,1]$. At full scale the steps are too fine to see. The inset enlarges the six around the origin.', short:'Example 1.3: the 256-level quantizer.'},
 {t:'box', kind:'err', hd:'Common error', html:'Use $\\Delta=2/256$, not $1/256$. The range $[-1,1]$ is $2$ wide.'},
@@ -1372,13 +1372,13 @@ window.C1 = [
 {t:'ex', hd:'Example 1.4 — SQNR of a Gaussian source', rows:[
  ['Given','A zero-mean stationary Gaussian source has $S_X(f)=2$ for $|f|<100$ Hz. Its samples enter a quantizer with five levels $0,\\pm10,\\pm30$ and boundaries $\\pm20,\\pm40$.'],
  ['Find','The SQNR.'],
- ['Method','The signal power is the area under the power spectral density. The quantizer is coarse and its outer regions are unbounded, so the noise power is integrated region by region. Each region has a closed form in $Q$ and the unit Gaussian density.'],
- ['Solution','The signal power is the area under $S_X$, not its height. $$P_X=\\int_{-100}^{100}2\\,df=2(200)=400$$ The mean is zero, so $400$ is also the variance, and $f_X(x)$ is Gaussian with $\\sigma=20$. In each region the error is $x$ minus that region\'s level. The density $f_X(x)$ is even, so each side region has a twin. $$P_Q=\\int_{-20}^{20}x^{2}f_X(x)\\,dx+2\\int_{20}^{40}(x-10)^{2}f_X(x)\\,dx+2\\int_{40}^{\\infty}(x-30)^{2}f_X(x)\\,dx$$ Rescale to the unit Gaussian with $u=x/20$, so that $f_X(x)\\,dx=\\varphi(u)\\,du$ with $\\varphi(u)=e^{-u^{2}/2}/\\sqrt{2\\pi}$. Each region then needs three integrals of $\\varphi$. The first is the definition $Q(z)=\\int_{z}^{\\infty}\\varphi(u)\\,du$. The second follows from $\\varphi\'(u)=-u\\,\\varphi(u)$. The third is integration by parts, $\\int_{a}^{b}u^{2}\\varphi\\,du=\\bigl[-u\\,\\varphi(u)\\bigr]_{a}^{b}+\\int_{a}^{b}\\varphi\\,du$. $$\\begin{aligned}\\int_{a}^{b}\\varphi(u)\\,du&=Q(a)-Q(b)\\\\\\int_{a}^{b}u\\,\\varphi(u)\\,du&=\\varphi(a)-\\varphi(b)\\\\\\int_{a}^{b}u^{2}\\varphi(u)\\,du&=Q(a)-Q(b)+a\\,\\varphi(a)-b\\,\\varphi(b)\\end{aligned}$$ Use $Q(1)=0.15866$, $Q(2)=0.02275$, $\\varphi(1)=0.24197$ and $\\varphi(2)=0.05399$. In the inner region $x^{2}=400u^{2}$, and $Q(-1)=1-Q(1)$. $$\\int_{-20}^{20}x^{2}f_X\\,dx=400\\bigl[1-2Q(1)-2\\varphi(1)\\bigr]=400\\,(0.68269-0.48394)=79.50$$ In the middle region $(20u-10)^{2}=400u^{2}-400u+100$. Collect the terms. $$\\int_{20}^{40}(x-10)^{2}f_X\\,dx=500\\bigl[Q(1)-Q(2)\\bigr]-400\\,\\varphi(2)=67.953-21.596=46.36$$ In the outer region $(20u-30)^{2}=400u^{2}-1200u+900$, and at $b=\\infty$ both $Q(b)$ and $b\\,\\varphi(b)$ vanish. $$\\int_{40}^{\\infty}(x-30)^{2}f_X\\,dx=1300\\,Q(2)-400\\,\\varphi(2)=29.575-21.596=7.98$$ Add the five regions and take the ratio. $$\\begin{aligned}P_Q&=79.499+2(46.356)+2(7.979)=188.17\\\\\\mathrm{SQNR}&=10\\log_{10}\\frac{400}{188.17}=3.28\\ \\text{dB}\\end{aligned}$$'],
+ ['Method','The signal power is the area under the power spectral density. The quantizer is coarse and its outer cells are unbounded, so the noise power is integrated cell by cell. Each cell has a closed form in $Q$ and the unit Gaussian density.'],
+ ['Solution','The signal power is the area under $S_X$, not its height. $$P_X=\\int_{-100}^{100}2\\,df=2(200)=400$$ The mean is zero, so $400$ is also the variance, and $f_X(x)$ is Gaussian with $\\sigma=20$. In each cell the error is $x$ minus that cell\'s level. The density $f_X(x)$ is even, so each side cell has a twin. $$P_Q=\\int_{-20}^{20}x^{2}f_X(x)\\,dx+2\\int_{20}^{40}(x-10)^{2}f_X(x)\\,dx+2\\int_{40}^{\\infty}(x-30)^{2}f_X(x)\\,dx$$ Rescale to the unit Gaussian with $u=x/20$, so that $f_X(x)\\,dx=\\varphi(u)\\,du$ with $\\varphi(u)=e^{-u^{2}/2}/\\sqrt{2\\pi}$. Each cell then needs three integrals of $\\varphi$. The first is the definition $Q(z)=\\int_{z}^{\\infty}\\varphi(u)\\,du$. The second follows from $\\varphi\'(u)=-u\\,\\varphi(u)$. The third is integration by parts, $\\int_{a}^{b}u^{2}\\varphi\\,du=\\bigl[-u\\,\\varphi(u)\\bigr]_{a}^{b}+\\int_{a}^{b}\\varphi\\,du$. $$\\begin{aligned}\\int_{a}^{b}\\varphi(u)\\,du&=Q(a)-Q(b)\\\\\\int_{a}^{b}u\\,\\varphi(u)\\,du&=\\varphi(a)-\\varphi(b)\\\\\\int_{a}^{b}u^{2}\\varphi(u)\\,du&=Q(a)-Q(b)+a\\,\\varphi(a)-b\\,\\varphi(b)\\end{aligned}$$ Use $Q(1)=0.15866$, $Q(2)=0.02275$, $\\varphi(1)=0.24197$ and $\\varphi(2)=0.05399$. In the inner cell $x^{2}=400u^{2}$, and $Q(-1)=1-Q(1)$. $$\\int_{-20}^{20}x^{2}f_X\\,dx=400\\bigl[1-2Q(1)-2\\varphi(1)\\bigr]=400\\,(0.68269-0.48394)=79.50$$ In the middle cell $(20u-10)^{2}=400u^{2}-400u+100$. Collect the terms. $$\\int_{20}^{40}(x-10)^{2}f_X\\,dx=500\\bigl[Q(1)-Q(2)\\bigr]-400\\,\\varphi(2)=67.953-21.596=46.36$$ In the outer cell $(20u-30)^{2}=400u^{2}-1200u+900$, and at $b=\\infty$ both $Q(b)$ and $b\\,\\varphi(b)$ vanish. $$\\int_{40}^{\\infty}(x-30)^{2}f_X\\,dx=1300\\,Q(2)-400\\,\\varphi(2)=29.575-21.596=7.98$$ Add the five cells and take the ratio. $$\\begin{aligned}P_Q&=79.499+2(46.356)+2(7.979)=188.17\\\\\\mathrm{SQNR}&=10\\log_{10}\\frac{400}{188.17}=3.28\\ \\text{dB}\\end{aligned}$$'],
  ['Check','The five areas of the error integrand add to $79.50+92.72+15.96=188.18$, which is $188.17$ before rounding. The ratio $400/188.17=2.126$, and $10\\log_{10}2.126=3.28$ dB.']
 ]},
 {t:'fig', svg:()=>narrow(figGaussPsd(),60), cap:'The power spectral density $S_X(f)=2$ for $|f|<100$ Hz. Its area, $2(200)=400$, is the signal power $P_X$.', short:'Example 1.4: the power spectral density of the source.'},
 {t:'fig', svg:()=>narrow(figGaussQ(),60), cap:'The five-level quantizer: outputs $0,\\pm10,\\pm30$ and boundaries $\\pm20,\\pm40$. The dashed line is $y=x$.', short:'Example 1.4: the quantizer input-output staircase.'},
-{t:'fig', svg:()=>narrow(figGaussErr(),60), cap:'The error integrand $(x-\\mathbb{Q}(x))^{2}f_X(x)$, region by region. The five areas add to the noise power $P_Q=188.17$.', short:'Example 1.4: the error integrand region by region.'},
+{t:'fig', svg:()=>narrow(figGaussErr(),60), cap:'The error integrand $(x-\\mathbb{Q}(x))^{2}f_X(x)$, cell by cell. The five areas add to the noise power $P_Q=188.17$.', short:'Example 1.4: the error integrand cell by cell.'},
 {t:'box', kind:'err', hd:'Common error', html:'Using $\\Delta^{2}/12=33.3$ gives $10.8$ dB, $7.5$ dB too high. That model holds only for a small $\\Delta$ and an input inside the range.'},
 
 {t:'h3', text:'One rule, three sources'},
@@ -1466,8 +1466,8 @@ window.C1 = [
 {t:'ex', hd:'Example 1.5 — PCM encoding of a sinc pulse', rows:[
  ['Given','$m(t)=8\\,|\\operatorname{sinc}(t-2)|$, with $\\operatorname{sinc}(x)=\\sin(\\pi x)/(\\pi x)$. It is sampled every $T_s=0.6$ s and quantized by an eight-level uniform quantizer over $[0,8]$.'],
  ['Find','The step size, the code words for $t=0,0.6,\\dots,3.6$, and the bit rate.'],
- ['Method','Take $\\Delta$ from the range and $L$. Evaluate each sample. Find the region of each sample, then its level and code word. The bit rate is $R_b=R\\,f_s$.'],
- ['Solution','The step and the levels come from the range $[0,8]$ and $L=8$. $$\\begin{aligned}\\Delta&=\\frac{8-0}{8}=1\\ \\text{V}\\\\v_k&=\\bigl(k+\\tfrac12\\bigr)\\Delta,\\quad k=0,\\dots,7\\\\&=0.5,\\,1.5,\\,\\dots,\\,7.5\\ \\text{V}\\end{aligned}$$ Evaluate the samples. For instance, $m(0.6)=8\\,|\\sin(1.4\\pi)|/(1.4\\pi)=8(0.951)/4.398=1.73$. $$\\begin{array}{c|ccccccc}t&0&0.6&1.2&1.8&2.4&3.0&3.6\\\\t-2&-2&-1.4&-0.8&-0.2&0.4&1&1.6\\\\\\hline m(t)&0&1.73&1.87&7.48&6.05&0&1.51\\end{array}$$ A sample in $(k\\Delta,(k+1)\\Delta]$ falls in region $k$ and takes the level $v_k$, and $0$ joins region $0$. For instance, $1.73$ lies in $(1,2]$, so $k=1$ and $v=1.5$. Each index is written in three bits. $$\\begin{array}{c|ccccccc}v&0.5&1.5&1.5&7.5&6.5&0.5&1.5\\\\k&0&1&1&7&6&0&1\\\\\\hline\\text{code}&000&001&001&111&110&000&001\\end{array}$$ Three bits a sample give the bit rate and the bit duration. $$\\begin{aligned}f_s&=\\frac{1}{T_s}=\\frac{1}{0.6}=1.667\\ \\text{samples/s}\\\\R_b&=R\\,f_s=\\frac{3}{0.6}=5\\ \\text{b/s}\\\\T_b&=\\frac{1}{R_b}=0.2\\ \\text{s}\\end{aligned}$$'],
+ ['Method','Take $\\Delta$ from the range and $L$. Evaluate each sample. Find the cell of each sample, then its level and code word. The bit rate is $R_b=R\\,f_s$.'],
+ ['Solution','The step and the levels come from the range $[0,8]$ and $L=8$. $$\\begin{aligned}\\Delta&=\\frac{8-0}{8}=1\\ \\text{V}\\\\v_k&=\\bigl(k+\\tfrac12\\bigr)\\Delta,\\quad k=0,\\dots,7\\\\&=0.5,\\,1.5,\\,\\dots,\\,7.5\\ \\text{V}\\end{aligned}$$ Evaluate the samples. For instance, $m(0.6)=8\\,|\\sin(1.4\\pi)|/(1.4\\pi)=8(0.951)/4.398=1.73$. $$\\begin{array}{c|ccccccc}t&0&0.6&1.2&1.8&2.4&3.0&3.6\\\\t-2&-2&-1.4&-0.8&-0.2&0.4&1&1.6\\\\\\hline m(t)&0&1.73&1.87&7.48&6.05&0&1.51\\end{array}$$ A sample in $(k\\Delta,(k+1)\\Delta]$ falls in cell $k$ and takes the level $v_k$, and $0$ joins cell $0$. For instance, $1.73$ lies in $(1,2]$, so $k=1$ and $v=1.5$. Each index is written in three bits. $$\\begin{array}{c|ccccccc}v&0.5&1.5&1.5&7.5&6.5&0.5&1.5\\\\k&0&1&1&7&6&0&1\\\\\\hline\\text{code}&000&001&001&111&110&000&001\\end{array}$$ Three bits a sample give the bit rate and the bit duration. $$\\begin{aligned}f_s&=\\frac{1}{T_s}=\\frac{1}{0.6}=1.667\\ \\text{samples/s}\\\\R_b&=R\\,f_s=\\frac{3}{0.6}=5\\ \\text{b/s}\\\\T_b&=\\frac{1}{R_b}=0.2\\ \\text{s}\\end{aligned}$$'],
  ['Check','At $t=3$ the sample is $8|\\operatorname{sinc}(1)|=0$ exactly, because $\\operatorname{sinc}$ vanishes at every non-zero integer.']
 ]},
 {t:'figrow', n:2, items:[

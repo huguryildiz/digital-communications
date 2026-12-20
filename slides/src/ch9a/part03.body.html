@@ -138,7 +138,7 @@
  <div class="stage" style="">
 
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:50px">
-   <div class="card " style=""><h3>Correlation metric</h3><div class="M" style="font-size:40px;margin:0;">\bar r\cdot\bar s_i=\int_0^T r(t)\,s_i(t)\,dt</div><p class="ann" style="">key property: <span class="m">r(t)=\sum_k r_kψ_k(t)+n_0(t)</span>, and <span class="m">n_0(t)</span> is orthogonal to <span class="m">s_i(t)</span>, so <span class="m">\int r(t)s_i(t)\,dt=\sum_k r_ks_{ik}</span></p></div>
+   <div class="card " style=""><h3>Correlation metric</h3><div class="M" style="font-size:40px;margin:0;">\bar r\cdot\bar s_i=\int_0^T r(t)\,s_i(t)\,dt</div><p class="ann" style="">key property: <span class="m">r(t)=\sum_k r_kψ_k(t)+n^{\prime}(t)</span>, and <span class="m">n^{\prime}(t)</span> is orthogonal to <span class="m">s_i(t)</span>, so <span class="m">\int r(t)s_i(t)\,dt=\sum_k r_ks_{ik}</span></p></div>
    <div class="card " style=""><h3>Bias</h3><div class="M" style="font-size:40px;margin:0;">a_i=\frac{N_0}{2}\ln P(s_i)-\frac{E_i}{2}</div><p class="ann" style="">energy penalty and prior reward</p></div>
   </div>
   <div class="f" style="margin-top:30px"><ul class="b"><li class="" style="font-size:38px;margin:0 0 14px">Select the largest correlation metric plus bias.</li><li class="" style="font-size:38px;margin:0 0 14px">Equal energies: <span class="m">E_i/2</span> is common, so it can be ignored.</li><li class="" style="font-size:38px;margin:0 0 14px">Equal priors <b>and</b> equal energies: <span class="m">a_i</span> is common, so the receiver picks the largest correlation.</li></ul></div>
@@ -295,7 +295,7 @@
     <div class="nstep f" style="margin-top:26px"><span class="n">13</span><div><div class="M" style="font-size:34px;margin:0;">P(e\mid s_2)=P\Big(n&gt;\frac{A^2T}{6}\Big)=Q\Big(\sqrt{\frac{A^2T}{6N_0}}\Big)</div><p class="ann" style="margin-top:6px">symmetry of the zero-mean Gaussian</p></div></div>
    </div>
   </div>
-  <div class="f" style="margin-top:22px"><div class="M result" style="font-size:46px;margin:0;display:inline-block">P_e=\tfrac12P(e\mid s_1)+\tfrac12P(e\mid s_2)=\R{Q\Big(\sqrt{\frac{A^2T}{6N_0}}\Big)}</div><p class="ann" style="">total probability with equal priors 1/2</p></div>
+  <div class="f" style="margin-top:22px"><div class="M result" style="font-size:46px;margin:0;display:inline-block">P_b=\tfrac12P(e\mid s_1)+\tfrac12P(e\mid s_2)=\R{Q\Big(\sqrt{\frac{A^2T}{6N_0}}\Big)}</div><p class="ann" style="">total probability with equal priors 1/2</p></div>
  </div>
  <aside>Example 5: conditional and average error probabilities. The case s2 is completed here.</aside>
 </section>
@@ -303,7 +303,7 @@
 <section class="slide dark" data-p="">
  <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 9A &nbsp;|&nbsp; Signal Space and Optimum Receivers</p><p class="eb">Receiver Structures</p></div><h2>Summary</h2><p class="st">Receiver structures</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
-  <div class="card" style="padding:30px 40px"><h3>Key results</h3><div class="M" style="font-size:36px;margin:0;">\begin{aligned}\text{MAP, correlation form}\quad &amp; \hat s=\arg\max\{\bar r\cdot\bar s_i+a_i\}\\[4pt] \text{Bias}\quad &amp; a_i=\tfrac{N_0}{2}\ln P(s_i)-\tfrac{E_i}{2}\\[4pt] \text{Correlation}\quad &amp; \bar r\cdot\bar s_i=\int_0^T r(t)s_i(t)\,dt\\[4pt] \text{Example 5}\quad &amp; P_e=Q\big(\sqrt{A^2T/6N_0}\big)\end{aligned}</div></div>
+  <div class="card" style="padding:30px 40px"><h3>Key results</h3><div class="M" style="font-size:36px;margin:0;">\begin{aligned}\text{MAP, correlation form}\quad &amp; \hat s=\arg\max\{\bar r\cdot\bar s_i+a_i\}\\[4pt] \text{Bias}\quad &amp; a_i=\tfrac{N_0}{2}\ln P(s_i)-\tfrac{E_i}{2}\\[4pt] \text{Correlation}\quad &amp; \bar r\cdot\bar s_i=\int_0^T r(t)s_i(t)\,dt\\[4pt] \text{Example 5}\quad &amp; P_b=Q\big(\sqrt{A^2T/6N_0}\big)\end{aligned}</div></div>
   <div class="tbox" style="margin-top:18px"><p class="tab">Common error</p><div class="tbody"><p style="font-size:30px">drop <span class="m">E_i/2</span> when the energies differ; the largest correlation alone then favours the high-energy signal.</p></div></div>
  </div>
  <aside>Summary of section 7.</aside>

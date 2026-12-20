@@ -331,7 +331,7 @@ function figRegions(){
   a.poly([[-X,-X],[X,X]], {color:C.muted, width:1.2, dash:'4 4'});
   for(let k=1;k<4;k++){ a.vline(b[k], {color:C.muted, dash:'4 4'});
     /* the boundary names sit at the foot, clear of the level names */
-    a.note(b[k], -1.85, `m_{${k}}`, {tex:true, fs:14, color:C.muted, dx:5}); }
+    a.note(b[k], -1.85, `m_{${k+1}}`, {tex:true, fs:14, color:C.muted, dx:5}); }
   const pts = [[-X, v[0]]];
   for(let k=1;k<4;k++) pts.push([b[k], v[k-1]], [b[k], v[k]]);
   pts.push([X, v[3]]);
@@ -430,8 +430,8 @@ function figErrBound(v){
   a.poly([[-2.3,-2.3],[2.3,2.3]], {color:C.in, width:1.4, dash:'4 4'});
   for(let k=-2;k<2;k++) a.poly([[k,Q(k+0.5)],[k+1,Q(k+0.5)]], {color:C.mid, width:2.4});
   const yb = k0===-2 ? 1.75 : -2.05;
-  a.note(k0, yb, 'm_{k-1}', {tex:true, fs:14, color:C.muted, anchor:'end', dx:-4});
-  a.note(k0+1, yb, 'm_k', {tex:true, fs:14, color:C.muted, dx:4});
+  a.note(k0, yb, 'm_k', {tex:true, fs:14, color:C.muted, anchor:'end', dx:-4});
+  a.note(k0+1, yb, 'm_{k+1}', {tex:true, fs:14, color:C.muted, dx:4});
   a.note(k0, vk-0.08, 'v_k', {tex:true, fs:15, color:C.mid, anchor:'end', dx:-8});
   a.span(k0, k0+1, 2.2, '\\Delta', {tex:true, fs:15, color:C.muted});
   a.vline(p, {color:C.muted});
@@ -532,7 +532,7 @@ function figNoiseBits(v){
   a.span(X(bx0), X(bx0+D), Y(barY-11), '\\Delta', {tex:true, fs:15, color:C.in});
   a.note(X(bx0), Y(barY+12+16*LS), '-m_{\\max}', {tex:true, fs:14, color:C.muted, anchor:'middle'});
   a.note(X(bx1), Y(barY+12+16*LS), 'm_{\\max}', {tex:true, fs:14, color:C.muted, anchor:'middle'});
-  a.note(X(bx1), Y(barY-22), 'L='+2**Rs+'\\ \\text{regions}', {tex:true, fs:14, color:C.muted, anchor:'end'});
+  a.note(X(bx1), Y(barY-22), 'L='+2**Rs+'\\ \\text{cells}', {tex:true, fs:14, color:C.muted, anchor:'end'});
   /* squares, nested at the lower-left corner */
   const sq = (s, o) => a.raw(`<rect x="${fx(bx0)}" y="${fx(a.y0-s)}" width="${fx(s)}" height="${fx(s)}" ${o}/>`);
   for(let r=1;r<R;r++) sq(S/2**(r-1), `fill="none" stroke="${C.muted}" stroke-width="1.1" stroke-dasharray="4 4"`);
@@ -2181,9 +2181,9 @@ REAL_RECONSTRUCT,
       svg:figQuantWalk,
       caption:'Step through the samples. Each sample $m(nT_s)$ enters the mid-tread quantizer with $\\Delta=1$ and leaves as the level $v[n]$.'}
   ], right:[
-    {t:'note', kind:'def', head:'Sample and quantize', html:'<ol class="steps"><li>Sample: read $m(nT_s)$ off the signal.</li><li>Find the region: the sample lies between two boundaries of the staircase.</li><li>Output: the level of that region, $v[n]=\\mathbb{Q}\\bigl(m(nT_s)\\bigr)$.</li></ol>'},
+    {t:'note', kind:'def', head:'Sample and quantize', html:'<ol class="steps"><li>Sample: read $m(nT_s)$ off the signal.</li><li>Find the cell: the sample lies between two boundaries of the staircase.</li><li>Output: the level of that cell, $v[n]=\\mathbb{Q}\\bigl(m(nT_s)\\bigr)$.</li></ol>'},
     {t:'reveal', at:1, items:[
-      {t:'note', kind:'warn', head:'Many inputs, one level', html:'Every input between $1.5$ and $2.5$ leaves as $2$. The output keeps the region and loses the exact value.'}]},
+      {t:'note', kind:'warn', head:'Many inputs, one level', html:'Every input between $1.5$ and $2.5$ leaves as $2$. The output keeps the cell and loses the exact value.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Given', html:'The same quantizer receives the sample $m(nT_s)=1.62$.<div class="nsep"></div>What is $v[n]$?',
         ask:{key:'m1-quant-walk', choices:['$1$','$1.5$','$2$'], answer:2,
@@ -2193,7 +2193,7 @@ REAL_RECONSTRUCT,
 
 { id:'m1-lloydmax', module:'M1', nav:'Levels and boundaries', title:'The quantizer as a function',
   objective:'State the quantizer function and the two optimality conditions.',
-  keywords:'quantizer function regions boundaries lloyd max midpoint centroid gaussian',
+  keywords:'quantizer function cells boundaries lloyd max midpoint centroid gaussian',
   src:'CH7 s.17', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 1 · Quantization'},
   {t:'title', text:'The quantizer as a function'},
@@ -2201,10 +2201,10 @@ REAL_RECONSTRUCT,
     {t:'fig', frame:true, grow:true, svg:figRegions,
       caption:'The best four-level quantizer for a Gaussian input. The steps widen in the tails, where the input is rare. Each boundary $m_k$ lies midway between two levels.'}
   ], right:[
-    {t:'eq', label:'Quantizer function', tex:'\\mathbb{Q}(m)=v_k\\quad\\text{for}\\quad m_{k-1}<m\\le m_k',
-      note:'The boundaries $m_k$ cut the range into $L$ regions.'},
+    {t:'eq', label:'Quantizer function', tex:'\\mathbb{Q}(m)=v_k\\quad\\text{for}\\quad m_k<m\\le m_{k+1}',
+      note:'The boundaries $m_k$ cut the range into $L$ cells.'},
     {t:'reveal', at:1, items:[
-      {t:'note', kind:'def', head:'Two conditions', html:'<ol class="steps"><li>Each boundary is the midpoint of its two levels: $m_k=\\tfrac12(v_k+v_{k+1})$.</li><li>Each level is the centroid of its region: $v_k=E[M\\mid M\\in\\text{region }k]$.</li></ol>A quantizer that meets both is the Lloyd–Max quantizer.'}]},
+      {t:'note', kind:'def', head:'Two conditions', html:'<ol class="steps"><li>Each boundary is the midpoint of its two levels: $m_k=\\tfrac12(v_{k-1}+v_k)$.</li><li>Each level is the centroid of its cell: $v_k=E[M\\mid M\\in\\text{cell }k]$.</li></ol>A quantizer that meets both is the Lloyd–Max quantizer.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'ok', head:'Uniform input', html:'A uniform quantizer always meets the midpoint condition. For a uniform input it meets the centroid condition too, so it is optimal.'}]},
     {t:'reveal', at:3, items:[
@@ -2275,10 +2275,10 @@ REAL_QUANT,
   ], right:[
     {t:'eq', label:'Quantization error', tex:'q=m-\\mathbb{Q}(m)'},
     {t:'reveal', at:1, items:[
-      {t:'eq', side:true, label:'Bound', tex:'\\begin{aligned}|q|&=|m-v_k|\\\\&\\le\\tfrac12(m_k-m_{k-1})\\\\&=\\frac{\\Delta}{2}\\end{aligned}',
-        note:'Inside the range, $v_k$ is the midpoint of a region $\\Delta$ wide.'}]},
+      {t:'eq', side:true, label:'Bound', tex:'\\begin{aligned}|q|&=|m-v_k|\\\\&\\le\\tfrac12(m_{k+1}-m_k)\\\\&=\\frac{\\Delta}{2}\\end{aligned}',
+        note:'Inside the range, $v_k$ is the midpoint of a cell $\\Delta$ wide.'}]},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'def', head:'Uniform model', html:'For a small $\\Delta$ the input density is nearly flat across one region. The error is then modelled as $Q\\sim U(-\\Delta/2,\\Delta/2)$.'}]},
+      {t:'note', kind:'def', head:'Uniform model', html:'For a small $\\Delta$ the input density is nearly flat across one cell. The error is then modelled as $Q\\sim U(-\\Delta/2,\\Delta/2)$.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'A quantizer has $\\Delta=1.25$ and the input stays inside its range.<div class="nsep"></div>What is the largest error magnitude?',
         ask:{key:'m1-qnoise', choices:['$0.3125$','$0.625$','$1.25$'], answer:1,
@@ -2315,10 +2315,10 @@ REAL_QUANT,
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$R=1$','$R=2$','$R=3$','$R=4$','$R=5$','$R=6$']},
       svg:figNoiseBits,
-      caption:'Step through the bits. Each added bit doubles the regions and halves $\\Delta$. The square has side $\\Delta$, so its area, like $E[Q^{2}]=\\Delta^{2}/12$, falls to a quarter.'}
+      caption:'Step through the bits. Each added bit doubles the cells and halves $\\Delta$. The square has side $\\Delta$, so its area, like $E[Q^{2}]=\\Delta^{2}/12$, falls to a quarter.'}
   ], right:[
     {t:'eq', label:'In bits', tex:'\\begin{aligned}E[Q^{2}]&=\\frac{\\Delta^{2}}{12}\\\\&=\\frac{1}{12}\\left(\\frac{2m_{\\max}}{2^{R}}\\right)^{2}\\\\&=\\frac{1}{12}\\cdot\\frac{4m_{\\max}^{2}}{2^{2R}}\\\\&=\\frac{m_{\\max}^{2}}{3\\cdot 2^{2R}}\\end{aligned}',
-      note:'Substitute $\\Delta=2m_{\\max}/L$ and $L=2^{R}$.'},
+      note:'An $R$-bit word names $2^{R}$ levels, so $2^{R}\\ge L$ and $R=\\lceil\\log_2 L\\rceil$. Here $L=2^{R}$: substitute $\\Delta=2m_{\\max}/L$.'},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'ok', head:'One bit, a quarter', html:'Each extra bit halves $\\Delta$ and divides the noise power by four.'}]},
     {t:'reveal', at:2, items:[
@@ -2467,13 +2467,13 @@ REAL_QUANT,
       {t:'eq', label:'Step 4 · The ratio in decibels', tex:'\\begin{aligned}\\frac{P_M}{E[Q^{2}]}&=\\tfrac13(196\\,608)=65\\,536=2^{16}\\\\\\mathrm{SQNR}&=10\\log_{10}2^{16}=16(3.0103)=48.16\\ \\text{dB}\\end{aligned}',
         note:'Dividing by $1/196\\,608$ is multiplying by $196\\,608$. Each factor of $2$ adds $10\\log_{10}2=3.0103$ dB.'}]},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'ok', head:'Check', html:'Each region holds a flat piece of the input density, so the error is exactly $U(-\\Delta/2,\\Delta/2)$. The result is $6.02(8)$ dB, so $\\alpha=0$ for this source.'}]}
+      {t:'note', kind:'ok', head:'Check', html:'Each cell holds a flat piece of the input density, so the error is exactly $U(-\\Delta/2,\\Delta/2)$. The result is $6.02(8)$ dB, so $\\alpha=0$ for this source.'}]}
   ]}
 ]},
 
 { id:'m1-ex-gauss', module:'M1', nav:'Worked example · a Gaussian source (1/3)', title:'Worked example: SQNR of a Gaussian source (1/3)',
-  objective:'Find the power of a Gaussian source from its spectrum and write the noise power of a coarse quantizer region by region.',
-  keywords:'worked example gaussian source psd five level quantizer signal power 400 sigma 20 error integral regions symmetry',
+  objective:'Find the power of a Gaussian source from its spectrum and write the noise power of a coarse quantizer cell by cell.',
+  keywords:'worked example gaussian source psd five level quantizer signal power 400 sigma 20 error integral cells symmetry',
   src:'CH7 s.27–28', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 1 · Worked example'},
   {t:'title', text:'Worked example: SQNR of a Gaussian source (1/3)'},
@@ -2490,20 +2490,20 @@ REAL_QUANT,
       {t:'eq', label:'Step 1 · Signal power', tex:'P_X=\\int_{-\\infty}^{\\infty}S_X(f)\\,df=\\int_{-100}^{100}2\\,df=2(200)=400',
         note:'The power is the area under $S_X(f)$. The mean is zero, so $P_X=\\sigma^{2}=400$ and $f_X(x)$ is Gaussian with $\\sigma=20$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Step 2 · Noise power, region by region', tex:'\\begin{aligned}P_Q&=E\\bigl[(X-\\mathbb{Q}(X))^{2}\\bigr]\\\\&=\\int_{-20}^{20}x^{2}f_X(x)\\,dx+2\\int_{20}^{40}(x-10)^{2}f_X(x)\\,dx+2\\int_{40}^{\\infty}(x-30)^{2}f_X(x)\\,dx\\end{aligned}',
-        note:'In each region the error is $x$ minus that region\'s level. $f_X(x)$ is even, so each region on the left has a twin on the right with the same integral.'}]}
+      {t:'eq', label:'Step 2 · Noise power, cell by cell', tex:'\\begin{aligned}P_Q&=E\\bigl[(X-\\mathbb{Q}(X))^{2}\\bigr]\\\\&=\\int_{-20}^{20}x^{2}f_X(x)\\,dx+2\\int_{20}^{40}(x-10)^{2}f_X(x)\\,dx+2\\int_{40}^{\\infty}(x-30)^{2}f_X(x)\\,dx\\end{aligned}',
+        note:'In each cell the error is $x$ minus that cell\'s level. $f_X(x)$ is even, so each cell on the left has a twin on the right with the same integral.'}]}
   ]}
 ]},
 
 { id:'m1-ex-gauss-b', module:'M1', nav:'Worked example · a Gaussian source (2/3)', title:'Worked example: SQNR of a Gaussian source (2/3)',
-  objective:'Rescale the error integrals to the unit Gaussian, derive the three integrals they need, and evaluate the inner region.',
-  keywords:'worked example gaussian source unit gaussian density phi q function substitution u equals x over sigma integration by parts inner region 79.50',
+  objective:'Rescale the error integrals to the unit Gaussian, derive the three integrals they need, and evaluate the inner cell.',
+  keywords:'worked example gaussian source unit gaussian density phi q function substitution u equals x over sigma integration by parts inner cell 79.50',
   src:'CH7 s.27–28', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 1 · Worked example'},
   {t:'title', text:'Worked example: SQNR of a Gaussian source (2/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figGaussErr,
-      caption:'The error integrand $(x-\\mathbb{Q}(x))^{2}f_X(x)$. The inner region, from $-20$ to $20$, holds the largest area.'}
+      caption:'The error integrand $(x-\\mathbb{Q}(x))^{2}f_X(x)$. The inner cell, from $-20$ to $20$, holds the largest area.'}
   ], right:[
     {t:'eq', label:'Step 3 · Rescale to the unit Gaussian', tex:'u=\\frac{x}{\\sigma}=\\frac{x}{20},\\qquad f_X(x)\\,dx=\\varphi(u)\\,du,\\qquad \\varphi(u)=\\frac{1}{\\sqrt{2\\pi}}\\,e^{-u^{2}/2}',
       note:'The boundaries $\\pm20$ and $\\pm40$ become $u=\\pm1$ and $u=\\pm2$. $\\varphi$ is the Gaussian density with mean $0$ and variance $1$.'},
@@ -2511,14 +2511,14 @@ REAL_QUANT,
       {t:'eq', label:'Step 4 · Three integrals of $\\varphi$', tex:'\\begin{aligned}\\int_{a}^{b}\\varphi(u)\\,du&=Q(a)-Q(b)\\\\\\int_{a}^{b}u\\,\\varphi(u)\\,du&=\\varphi(a)-\\varphi(b)\\\\\\int_{a}^{b}u^{2}\\varphi(u)\\,du&=\\bigl[-u\\,\\varphi(u)\\bigr]_{a}^{b}+\\int_{a}^{b}\\varphi(u)\\,du\\\\&=Q(a)-Q(b)+a\\,\\varphi(a)-b\\,\\varphi(b)\\end{aligned}',
         note:'$Q(z)=\\int_{z}^{\\infty}\\varphi(u)\\,du$ gives the first. $\\varphi\'(u)=-u\\,\\varphi(u)$ gives the second. The third is integration by parts with $u$ and $u\\,\\varphi(u)\\,du$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Step 5 · The inner region', tex:'\\begin{aligned}\\int_{-20}^{20}x^{2}f_X(x)\\,dx&=400\\int_{-1}^{1}u^{2}\\varphi(u)\\,du\\\\&=400\\bigl[1-2Q(1)-2\\varphi(1)\\bigr]\\\\&=400\\,(0.68269-0.48394)=79.50\\end{aligned}',
+      {t:'eq', label:'Step 5 · The inner cell', tex:'\\begin{aligned}\\int_{-20}^{20}x^{2}f_X(x)\\,dx&=400\\int_{-1}^{1}u^{2}\\varphi(u)\\,du\\\\&=400\\bigl[1-2Q(1)-2\\varphi(1)\\bigr]\\\\&=400\\,(0.68269-0.48394)=79.50\\end{aligned}',
         note:'$x^{2}=400u^{2}$. Use $Q(-1)=1-Q(1)$ and $\\varphi(-1)=\\varphi(1)$, with $Q(1)=0.15866$ and $\\varphi(1)=0.24197$.'}]}
   ]}
 ]},
 
 { id:'m1-ex-gauss-c', module:'M1', nav:'Worked example · a Gaussian source (3/3)', title:'Worked example: SQNR of a Gaussian source (3/3)',
-  objective:'Evaluate the two outer regions with the same three integrals, add the five areas and compare the SQNR with the uniform model.',
-  keywords:'worked example gaussian source middle region 46.36 outer region 7.98 noise power 188.17 sqnr 3.28 db model limit 10.8 db',
+  objective:'Evaluate the two outer cells with the same three integrals, add the five areas and compare the SQNR with the uniform model.',
+  keywords:'worked example gaussian source middle cell 46.36 outer cell 7.98 noise power 188.17 sqnr 3.28 db model limit 10.8 db',
   src:'CH7 s.27–28', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 1 · Worked example'},
   {t:'title', text:'Worked example: SQNR of a Gaussian source (3/3)'},
@@ -2526,13 +2526,13 @@ REAL_QUANT,
     {t:'fig', frame:true, grow:true, svg:figGaussErr,
       caption:'The error integrand $(x-\\mathbb{Q}(x))^{2}f_X(x)$. The five areas add to the noise power $P_Q=188.17$.'}
   ], right:[
-    {t:'eq', label:'Step 6 · The middle region', tex:'\\begin{aligned}\\int_{20}^{40}(x-10)^{2}f_X\\,dx&=\\int_{1}^{2}\\bigl(400u^{2}-400u+100\\bigr)\\varphi\\,du\\\\&=500\\bigl[Q(1)-Q(2)\\bigr]-400\\,\\varphi(2)\\\\&=67.953-21.596=46.36\\end{aligned}',
+    {t:'eq', label:'Step 6 · The middle cell', tex:'\\begin{aligned}\\int_{20}^{40}(x-10)^{2}f_X\\,dx&=\\int_{1}^{2}\\bigl(400u^{2}-400u+100\\bigr)\\varphi\\,du\\\\&=500\\bigl[Q(1)-Q(2)\\bigr]-400\\,\\varphi(2)\\\\&=67.953-21.596=46.36\\end{aligned}',
       note:'Apply the three integrals of Step 4. $Q(2)=0.02275$, $\\varphi(2)=0.05399$.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 7 · The outer region', tex:'\\begin{aligned}\\int_{40}^{\\infty}(x-30)^{2}f_X\\,dx&=\\int_{2}^{\\infty}\\bigl(400u^{2}-1200u+900\\bigr)\\varphi\\,du\\\\&=1300\\,Q(2)-400\\,\\varphi(2)\\\\&=29.575-21.596=7.98\\end{aligned}',
+      {t:'eq', label:'Step 7 · The outer cell', tex:'\\begin{aligned}\\int_{40}^{\\infty}(x-30)^{2}f_X\\,dx&=\\int_{2}^{\\infty}\\bigl(400u^{2}-1200u+900\\bigr)\\varphi\\,du\\\\&=1300\\,Q(2)-400\\,\\varphi(2)\\\\&=29.575-21.596=7.98\\end{aligned}',
         note:'At $b=\\infty$, both $Q(b)$ and $b\\,\\varphi(b)$ are $0$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Step 8 · Add the regions', tex:'P_Q=79.499+2(46.356)+2(7.979)=188.17,\\qquad 10\\log_{10}\\frac{400}{188.17}=3.28\\ \\text{dB}',
+      {t:'eq', label:'Step 8 · Add the cells', tex:'P_Q=79.499+2(46.356)+2(7.979)=188.17,\\qquad 10\\log_{10}\\frac{400}{188.17}=3.28\\ \\text{dB}',
         note:'Carry three decimals in the sum, so the rounding does not show.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'err', head:'Common error', html:'Using $\\Delta^{2}/12=33.3$ gives $10.8$ dB, $7.5$ dB too high. That model holds only for a small $\\Delta$ and an input inside the range.'}]}
@@ -2776,14 +2776,14 @@ REAL_COMPANDING,
   {t:'title', text:'Worked example: PCM encoding of a sinc pulse (2/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figPcmExample,
-      caption:'Each sample falls in one region and takes that region\'s level (violet). Each error is under half a step.'},
+      caption:'Each sample falls in one cell and takes that cell\'s level (violet). Each error is under half a step.'},
     {t:'legend', items:[['in','$m(t)$'],['in','samples','dot'],['mid','levels','dot']], at:'tl-axis-low'}
   ], right:[
     {t:'eq', label:'Step 3 · Evaluate the samples', tex:'\\begin{array}{c|ccccccc}t&0&0.6&1.2&1.8&2.4&3.0&3.6\\\\t-2&-2&-1.4&-0.8&-0.2&0.4&1&1.6\\\\\\hline m(t)&0&1.73&1.87&7.48&6.05&0&1.51\\end{array}',
         note:'With $\\operatorname{sinc}(x)=\\sin(\\pi x)/(\\pi x)$: $m(0.6)=8\\,|\\sin(1.4\\pi)|/(1.4\\pi)=8(0.951)/4.398=1.73$.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 4 · Regions, levels and code words', tex:'\\begin{array}{c|ccccccc}v&0.5&1.5&1.5&7.5&6.5&0.5&1.5\\\\k&0&1&1&7&6&0&1\\\\\\hline\\text{code}&000&001&001&111&110&000&001\\end{array}',
-        note:'A sample in $(k\\Delta,(k+1)\\Delta]$ takes region $k$, and $0$ joins region $0$: $1.73$ lies in $(1,2]$, so $k=1$ and $v=1.5$. Write $k$ in three bits.'}]}
+      {t:'eq', label:'Step 4 · Cells, levels and code words', tex:'\\begin{array}{c|ccccccc}v&0.5&1.5&1.5&7.5&6.5&0.5&1.5\\\\k&0&1&1&7&6&0&1\\\\\\hline\\text{code}&000&001&001&111&110&000&001\\end{array}',
+        note:'A sample in $(k\\Delta,(k+1)\\Delta]$ takes cell $k$, and $0$ joins cell $0$: $1.73$ lies in $(1,2]$, so $k=1$ and $v=1.5$. Write $k$ in three bits.'}]}
   ]}
 ]},
 
@@ -3091,11 +3091,11 @@ REAL_PCM,
   {t:'lab', id:'M'}
 ]},
 { id:'m1-lab-n', module:'M1', nav:'Laboratory {lab} · The quantizer', title:'Laboratory {lab} · The quantizer',
-  objective:'Read the region, the level and the error of one input on a uniform quantizer.',
+  objective:'Read the cell, the level and the error of one input on a uniform quantizer.',
   keywords:'laboratory quantizer staircase midrise midtread levels boundaries step error interactive', slide:true, steps:0, blocks:[
   {t:'eyebrow', text:'Module 1 · Quantization'},
   {t:'title', text:'Laboratory {lab} · The quantizer'},
-  {t:'lede', text:'Choose the level count and the quantizer type. Move the input and read its region, level and error.'},
+  {t:'lede', text:'Choose the level count and the quantizer type. Move the input and read its cell, level and error.'},
   {t:'lab', id:'N'}
 ]},
 { id:'m1-lab-o', module:'M1', nav:'Laboratory {lab} · Companding', title:'Laboratory {lab} · Companding',

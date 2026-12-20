@@ -346,7 +346,7 @@ Object.assign(LABS, (function(){
 
       root.querySelector('.ro').innerHTML = M(`
         <div><dt>Step $\\Delta$</dt><dd>${N(d,4)}</dd></div>
-        <div><dt>Region $k$</dt><dd>${overload?'—':reg.k}</dd></div>
+        <div><dt>Cell index $k$</dt><dd>${overload?'—':reg.k}</dd></div>
         <div><dt>Cell</dt><dd>${overload?'—':`${reg.lo <= -reg.edge+1e-9 ? '[' : '('}${N(snap(reg.lo),3)}, ${N(snap(reg.hi),3)}]`}</dd></div>
         <div><dt>Level $v_k$</dt><dd>${N(v,4)}</dd></div>
         <div><dt>Error $q$</dt><dd class="${overload?'warnv':''}">${N(err,4)}</dd></div>`);

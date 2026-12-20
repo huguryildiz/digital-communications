@@ -37,13 +37,13 @@ def fig_lnx(w=700, h=470):
 def fig_hb(w=720, h=480, pts=True):
     a = Axes(110, 30, w - 150, h - 140, (0, 1), (0, 1.1))
     o = a.frame([(v / 5, f'{v/5:.1f}') for v in range(6)], [(v / 5, f'{v/5:.1f}') for v in range(6)],
-                it('p'), it('H') + '(' + it('p') + ') [bits]')
+                it('p'), it('H') + sub('b') + '(' + it('p') + ') [bits]')
     o += a.curve(Hb, 0, 1, 300)
     if pts:
         o += a.dot(0.5, 1) + T(a.X(0.5), a.Y(0.6), 'maximum 1 bit at ' + it('p') + ' = 0.5', 26, 'middle', RED)
         o += a.dot(0, 0) + a.dot(1, 0)
         o += a.dot(0.1, Hb(0.1), NAVY, 7) + T(a.X(0.1) + 14, a.Y(Hb(0.1)) + 8, '0.469', 24, 'start', NAVY)
-    return svg(w, h, o, 'Binary entropy H(p): zero at p=0 and p=1, peak of 1 bit at p=0.5')
+    return svg(w, h, o, 'Binary entropy H_b(p): zero at p=0 and p=1, peak of 1 bit at p=0.5')
 
 
 def fig_chain(w=1664, h=230):
@@ -290,7 +290,7 @@ def fig_bsc_cap(w=720, h=470):
     o += a.curve(lambda p: 1 - Hb(p), 0, 1, 300)
     o += a.dot(0.5, 0) + T(a.X(0.5), a.Y(0.15), 'useless channel', 26, 'middle', RED)
     o += a.dot(0, 1) + a.dot(1, 1) + a.dot(0.1, 1 - Hb(0.1), NAVY, 7) + T(a.X(0.1) + 14, a.Y(1 - Hb(0.1)) + 6, '0.531', 24, 'start', NAVY)
-    return svg(w, h, o, 'BSC capacity 1-H(p): 1 bit at p=0 and p=1, zero at p=0.5')
+    return svg(w, h, o, 'BSC capacity 1-H_b(p): 1 bit at p=0 and p=1, zero at p=0.5')
 
 
 def fig_bsc_q(w=760, h=470):
@@ -313,7 +313,7 @@ def fig_bsc_p(w=760, h=470):
         o += a.curve(lambda p, q=q: Hb(q * (1 - p) + (1 - q) * p) - Hb(p), 0, 1, 200, c, 4)
         o += T(a.X(1) + 16, a.Y(Hb(q)) + dy, it('q') + f' = {q:g}', 26, 'start', c)
     return svg(w, h, o, 'Mutual information of the BSC against the crossover probability p for q=0.5, 0.8, 0.95; '
-               'each curve is 0 at p=0.5 and highest at p=0 and p=1; the q=0.5 curve lies on top and is the capacity 1-H(p)')
+               'each curve is 0 at p=0.5 and highest at p=0 and p=1; the q=0.5 curve lies on top and is the capacity 1-H_b(p)')
 
 
 def fig_z_cap(w=720, h=470):
@@ -367,7 +367,7 @@ def fig_bwe(w=1000, h=640, pts=None):
     pts = pts or mod_points()
     a = Axes(130, 30, w - 180, h - 140, (-4, 32), (0.1, 10), logy=True)
     o = a.frame([(v, str(v)) for v in (-1.59, 6, 12, 18, 24, 30)] , [(0.1, '0.1'), (0.5, '0.5'), (1, '1'), (2, '2'), (5, '5'), (10, '10')],
-                it('E') + sub('b') + '/' + it('N') + sub('0') + ' [dB]', it('R') + sub('b') + '/' + it('B') + ' [bits/s/Hz]', size=24)
+                it('E') + sub('b') + '/' + it('N') + sub('0') + ' [dB]', it('r') + ' = ' + it('R') + sub('b') + '/' + it('W') + ' [bits/s/Hz]', size=24)
     # shade the region beyond capacity
     curve = []
     for i in range(0, 301):

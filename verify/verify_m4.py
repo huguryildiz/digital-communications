@@ -215,9 +215,9 @@ pe_tau = lambda tau: p1 * Q((1 - tau) / sg) + (1 - p1) * Q((tau + 1) / sg)
 tau_star = N0 / 4 * math.log((1 - p1) / p1)
 check("m4-optimal/m4-ex-map tau* = (N0/4) ln 3", tau_star, 0.137, 0.0005)
 grid = np.linspace(-1.5, 1.5, 30001)
-check("m4-optimal argmin of P_e(tau) is tau*", float(grid[np.argmin([pe_tau(x) for x in grid])]), tau_star, 2e-4)
-check("m4-optimal/m4-ex-map P_e(tau*)", pe_tau(tau_star), 0.0192, 0.00005)
-check("m4-optimal/m4-ex-map P_e(0) = Q(2)", pe_tau(0), 0.0228, 0.00005)
+check("m4-optimal argmin of P_b(tau) is tau*", float(grid[np.argmin([pe_tau(x) for x in grid])]), tau_star, 2e-4)
+check("m4-optimal/m4-ex-map P_b(tau*)", pe_tau(tau_star), 0.0192, 0.00005)
+check("m4-optimal/m4-ex-map P_b(0) = Q(2)", pe_tau(0), 0.0228, 0.00005)
 check("m4-ex-map Q argument (1 - tau)/0.5", (1 - tau_star) / sg, 1.73, 0.005)
 check("m4-ex-map Q argument (1 + tau)/0.5", (1 + tau_star) / sg, 2.27, 0.005)
 check("m4-ex-map MAP saves 16%", (pe_tau(0) - pe_tau(tau_star)) / pe_tau(0), 0.16, 0.005)
@@ -238,7 +238,7 @@ check("m4-ex-receiver |r-s2|^2", float(np.sum((rv - RX[1]) ** 2)), 0.53, 1e-9)
 
 # gallery 4.2
 check("m4-real-rule smoke threshold 25 + (36/30) ln 99", 25 + 36 / 30 * math.log(99), 30.5, 0.05)
-check("m4-real-rule optical P_e = Q(10/3)", Q(10 / 3), 4.3e-4, 0.05e-4)
+check("m4-real-rule optical P_b = Q(10/3)", Q(10 / 3), 4.3e-4, 0.05e-4)
 check("m4-real-rule caller ID T = 1/1200 s in ms", 1000 / 1200, 0.833, 0.0005)
 
 # ---- 4.3 decision regions ---------------------------------------------
@@ -249,8 +249,8 @@ check("m4-binary Q(2), d=2 N0=0.5", Q(math.sqrt(4 / (2 * 0.5))), 0.0228, 0.00005
 mu = 1 + 0.5 / 4 * math.log(0.9 / 0.1)
 check("m4-binary-priors mu = 1 + (N0/2d) ln 9", mu, 1.27, 0.005)
 pe_bp = 0.1 * Q((2 - mu) / 0.5) + 0.9 * Q(mu / 0.5)
-check("m4-binary-priors MAP P_e", pe_bp, 0.0122, 0.00005)
-check("m4-binary-priors ML P_e = Q(2)", 0.1 * Q(2) + 0.9 * Q(2), 0.0228, 0.00005)
+check("m4-binary-priors MAP P_b", pe_bp, 0.0122, 0.00005)
+check("m4-binary-priors ML P_b = Q(2)", 0.1 * Q(2) + 0.9 * Q(2), 0.0228, 0.00005)
 check("m4-real-regions 16-QAM d_min = 2/sqrt10", 2 / math.sqrt(10), 0.632, 0.0005)
 check("m4-real-regions 8PSK sector angle", 360 / 8, 45, 0)
 check("m4-real-regions 16-QAM outer regions", 16 - 4, 12, 0)
@@ -296,7 +296,7 @@ check("m4-ex-union exact", 1 - (1 - Q(3)) ** 2, 2.70e-3, 0.005e-3)
 check("m4-ex-union diagonal share", Q(xd) / (2 * Q(3)), 0.004, 0.0005)
 check("notes 4.5 common error: 3Q/2Q is 50% too high", 3 * Q(3) / (2 * Q(3)) - 1, 0.5, 1e-12)
 check("m4-ex-pam4 common error: N0 as variance is sqrt2 too wide", math.sqrt(0.1) / math.sqrt(0.05), math.sqrt(2), 1e-12)
-check("notes binary figure P_e = Q(sqrt2) at d=2, N0=1", Q(math.sqrt(4 / 2)), Q(math.sqrt(2)), 1e-15)
+check("notes binary figure P_b = Q(sqrt2) at d=2, N0=1", Q(math.sqrt(4 / 2)), Q(math.sqrt(2)), 1e-15)
 
 # ex-union-b: rectangle (+-1.5,+-1), N0 = 0.4
 N0 = 0.4
@@ -367,7 +367,7 @@ check("m4-ex-map-b Q(1.73) at the unrounded argument", Q((1 - tau_ex) / 0.5), 0.
 check("m4-ex-map-b Q(2.27) at the unrounded argument", Q((1 + tau_ex) / 0.5), 0.0115, 0.00005)
 check("m4-ex-map-b 0.25 Q(1.73)", 0.25 * Q((1 - tau_ex) / 0.5), 0.0106, 0.00005)
 check("m4-ex-map-b 0.75 Q(2.27)", 0.75 * Q((1 + tau_ex) / 0.5), 0.0086, 0.00005)
-check("m4-ex-map-b P_e", 0.25 * Q((1 - tau_ex) / 0.5) + 0.75 * Q((1 + tau_ex) / 0.5), 0.0192, 0.00005)
+check("m4-ex-map-b P_b", 0.25 * Q((1 - tau_ex) / 0.5) + 0.75 * Q((1 + tau_ex) / 0.5), 0.0192, 0.00005)
 check("m4-ex-map-b ML Q(2)", Q(2), 0.0228, 0.00005)
 check("m4-ex-pam4 peak 1/sqrt(0.1 pi)", 1 / math.sqrt(0.1 * math.pi), 1.78, 0.005)
 rr = np.array([1.2, 0.3]); pts = [np.array(p_) for p_ in [(2, 0), (1, 1), (-1, 1), (-1, -1)]]

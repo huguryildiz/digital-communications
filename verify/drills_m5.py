@@ -798,8 +798,8 @@ CHECKS = [
     {"name": "D5-27 angle", "stated": 102.3, "derive": _d27_angle, "tol": 1e-3},
     {"name": "D5-27 d^2", "stated": 4.849, "derive": lambda: S27.dmin() ** 2, "tol": 1e-3},
     {"name": "D5-27 d", "stated": 2.202, "derive": S27.dmin, "tol": 1e-3},
-    {"name": "D5-27 P_e at 7.5", "stated": 1.26e-3, "derive": lambda: nn_pe(S27, 7.5), "tol": 0.03},
-    {"name": "D5-27 orthogonal P_e at 7.5", "stated": 3.07e-3, "derive": lambda: nn_pe(S27o, 7.5), "tol": T2},
+    {"name": "D5-27 P_b at 7.5", "stated": 1.26e-3, "derive": lambda: nn_pe(S27, 7.5), "tol": 0.03},
+    {"name": "D5-27 orthogonal P_b at 7.5", "stated": 3.07e-3, "derive": lambda: nn_pe(S27o, 7.5), "tol": T2},
     {"name": "D5-27 gain dB", "stated": 0.84, "derive": lambda: db(S27.coef() / S27o.coef())},
     # D5-28
     {"name": "D5-28 best R", "stated": 2.414, "derive": _d28_best_R, "tol": 1e-3},

@@ -392,14 +392,14 @@ Object.assign(LABS, (function(){
       ax.vline(lam,{color:P.COL.ink,dash:'5 4',width:1.8});
       ax.vline(lamOpt,{color:P.COL.h,dash:'2 4',width:1.6});
 
-      /* P_e against E_b/N_0 in dB over the slider's range: the threshold set
+      /* P_b against E_b/N_0 in dB over the slider's range: the threshold set
          (the same fraction of 2 sqrt(E_b) at every dB) and lambda_opt, which
          moves with N_0. Values below 1e-9 leave the frame. */
       const peAt = (d, opt) => { const n0 = Eb/Math.pow(10, d/10), s = Math.sqrt(n0/2),
           l = opt ? (n0/(4*A))*Math.log(p0/p1) : lam, p = p0*Qf((l+A)/s)+p1*Qf((A-l)/s);
         return p > 1e-9 ? Math.log10(p) : NaN; };
       const bx = P.Axes({w:ph?300:680,h:ph?220:gh(220),xr:[0,12],yr:[-9,-0.3],
-        xlabel:'E_b/N_0\\;(\\mathrm{dB})',ylabel:'P_e',
+        xlabel:'E_b/N_0\\;(\\mathrm{dB})',ylabel:'P_b',
         ytickfmt:P.decade, yticksOverride:[-8,-6,-4,-2], zeroAxes:false,
         xticksOverride:[1e-9,2,4,6,8,10,12], xtickfmt:v=>String(Math.round(v)),
         pad:{l:ph?44:60,r:ph?16:24,t:22,b:44}, ytarget:3});
@@ -420,12 +420,12 @@ Object.assign(LABS, (function(){
         <div><dt>Threshold set</dt><dd>${N(lam,4)}</dd></div>
         <div><dt>P(error | s₀)</dt><dd>${N(e0,5)}</dd></div>
         <div><dt>P(error | s₁)</dt><dd>${N(e1,5)}</dd></div>
-        <div><dt>Average P_e</dt><dd class="${pe>peOpt*1.02?'warnv':'okv'}">${N(pe,5)}</dd></div>`;
+        <div><dt>Average P_b</dt><dd class="${pe>peOpt*1.02?'warnv':'okv'}">${N(pe,5)}</dd></div>`;
 
       const near = Math.abs(lam-lamOpt) < 0.02*A;
       root.querySelector('.derive').innerHTML = M(`
         <div class="eq"><span class="eq-label">Optimal threshold</span>${
-          T(`\\lambda_{\\mathrm{opt}}=${N(lamOpt,4)},\\quad P_e(\\lambda_{\\mathrm{opt}})=${N(peOpt,5)}`,true)}</div>
+          T(`\\lambda_{\\mathrm{opt}}=${N(lamOpt,4)},\\quad P_b(\\lambda_{\\mathrm{opt}})=${N(peOpt,5)}`,true)}</div>
         <div class="note ${near?'ok':'warn'}"><span class="note-h">${near?'At the optimum':'Off the optimum'}</span>${
           near
           ? `The two weighted densities cross exactly at the threshold, as the derivation requires.`
@@ -538,20 +538,20 @@ Object.assign(LABS, (function(){
       root.querySelector('.ro').innerHTML = `
         <div><dt>τ/T_b</dt><dd>${N(tau,4)}</dd></div>
         <div><dt>Wanted, r(t_s)</dt><dd>${N(wanted,4)}</dd></div>
-        <div><dt>Eye half-opening</dt><dd class="${opening<0.2?'warnv':'okv'}">${N(opening,4)}</dd></div>
+        <div><dt>Eye opening</dt><dd class="${opening<0.2?'warnv':'okv'}">${N(2*opening,4)}</dd></div>
         <div><dt>Margin</dt><dd class="${margin<3?'warnv':'okv'}">${N(margin,3)} σ</dd></div>`;
 
       const atTB = Math.abs(st.ts-100)<1e-9;
       const q = Math.exp(-2*Math.PI*st.bt/100);
-      const tbNote = atTB ? ` At $t_s=T_b$, $q=e^{-2\\pi BT_b}=${N(q,3)}$ and the half-opening is $1-2q$. It closes at $BT_b\\approx0.110$.` : '';
+      const tbNote = atTB ? ` At $t_s=T_b$, $q=e^{-2\\pi BT_b}=${N(q,3)}$ and the eye opening is $2(1-2q)$. It closes at $BT_b\\approx0.110$.` : '';
       const verdict = margin < 1
         ? `<div class="note err"><span class="note-h">The eye is closed</span>
-             The half-opening is ${T(fmt(margin,2),false)}σ. A decision at $t_s$ is unreliable for many patterns.</div>`
+             The margin, half the opening, is ${T(fmt(margin,2),false)}σ. A decision at $t_s$ is unreliable for many patterns.</div>`
         : margin < 3
         ? `<div class="note warn"><span class="note-h">Narrow eye</span>
-             The half-opening is only ${T(fmt(margin,2),false)}σ. Widen $BT_b$ or move $t_s$ later.</div>`
+             The margin, half the opening, is only ${T(fmt(margin,2),false)}σ. Widen $BT_b$ or move $t_s$ later.</div>`
         : `<div class="note ok"><span class="note-h">Eye open</span>
-             The half-opening is ${T(fmt(margin,2),false)}σ, above the noise.${tbNote}</div>`;
+             The margin, half the opening, is ${T(fmt(margin,2),false)}σ, above the noise.${tbNote}</div>`;
       root.querySelector('.derive').innerHTML = M(`
         <div class="eq"><span class="eq-label">Interference</span>${
           T(`\\sum_{m\\ge1}r(t_s+mT_b)=${N(interference,4)}`,true)}</div>
@@ -681,7 +681,7 @@ Object.assign(LABS, (function(){
       root.querySelector('.derive').innerHTML = M(`
         <div class="note ${opening/2<3*nz?'err':'ok'}"><span class="note-h">${opening/2<3*nz?'The eye is closing':'Open'}</span>${
           opening/2<3*nz
-          ? `The half-opening is ${T(fmt(opening/2/Math.max(1e-6,nz),2),false)}σ. Reduce the offset or raise the roll-off.`
+          ? `The margin, half the opening, is ${T(fmt(opening/2/Math.max(1e-6,nz),2),false)}σ. Reduce the offset or raise the roll-off.`
           : `Every pattern passes close to ${T('\\pm1',false)}.`}</div>`);
 
       root.querySelectorAll('[data-out]').forEach(o=>{ o.textContent = String(st[o.dataset.out]); });

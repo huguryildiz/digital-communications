@@ -1132,7 +1132,7 @@ function figWhyCap(v){
 const repPe = (n, p) => { let s = 0; for(let k=Math.floor(n/2)+1;k<=n;k++) s += Math.exp(LF[n]-LF[k]-LF[n-k])*Math.pow(p,k)*Math.pow(1-p,n-k); return s; };
 function figRepetition(v){
   const n = v ? v.n : 3, C1 = 1-hb(0.1);
-  const a = logAx(SZ({xr:[0,1.08], yr:[-5.5,0], xlabel:'R\\;(\\text{bits per use})', ylabel:'P_e', xt:[0,0.25,0.5,0.75], yticksOverride:P.decades(-5,-1)}));
+  const a = logAx(SZ({xr:[0,1.08], yr:[-5.5,0], xlabel:'R\\;(\\text{bits per use})', ylabel:'P_b', xt:[0,0.25,0.5,0.75], yticksOverride:P.decades(-5,-1)}));
   box(a, 0, -5.5, C1, 0, rgba(C.out, 0.1));
   a.vline(C1, {color:C.out, dash:'1 0', width:2.2, opacity:1});
   lbl(a, C1+0.02, -0.4, 'C=0.531', C.out, 'start', 16);
@@ -1141,7 +1141,7 @@ function figRepetition(v){
   pts.forEach(([x,y])=>dot(a, x, y, {color:C.mid, r:5.5}));
   ring(a, 1/n, Math.log10(repPe(n,0.1)), {color:C.mid, r:11, width:2.2});
   lbl(a, 1.05, -4.0, 'n='+n+',\\ R=1/'+n, C.mid, 'end', 16);
-  lbl(a, 1.05, -4.7, 'P_e='+sci(repPe(n,0.1),2), C.mid, 'end', 16);
+  lbl(a, 1.05, -4.7, 'P_b='+sci(repPe(n,0.1),2), C.mid, 'end', 16);
   return a.svg();
 }
 
@@ -2292,8 +2292,8 @@ codeScene('m6-code-channel', 'Channels', 'Channels in code',
     {t:'fig', frame:true, grow:true, svg:figZ,
       caption:'Bottom: $I(X;Y)$ against $q$. Its peak is at $q=0.6$, above the value at $q=\\tfrac12$ (grey).'}
   ], right:[
-    {t:'eq', label:'Step 3 · Set the derivative to zero', tex:'\\begin{aligned}\\frac{dI}{dq}&=\\log_2\\frac{1-p}{p}\\cdot\\Bigl(-\\frac12\\Bigr)+1=0,\\qquad p=\\frac{1-q}{2}\\\\\\log_2\\frac{1-p}{p}&=2\\ \\Rightarrow\\ \\frac{1-p}{p}=4\\ \\Rightarrow\\ p=\\frac15\\ \\Rightarrow\\ q^{*}=1-2p=0.6\\end{aligned}',
-      note:'Use $\\frac{d}{dp}H_b(p)=\\log_2\\frac{1-p}{p}$ and the chain rule with $dp/dq=-\\tfrac12$. The second derivative $-1/[(1-q^2)\\ln2]$ is negative, so this is the maximum.'},
+    {t:'eq', label:'Step 3 · Set the derivative to zero', tex:'\\begin{aligned}\\frac{dI}{dq}&=\\log_2\\frac{1-u}{u}\\cdot\\Bigl(-\\frac12\\Bigr)+1=0,\\qquad u=\\frac{1-q}{2}\\\\\\log_2\\frac{1-u}{u}&=2\\ \\Rightarrow\\ \\frac{1-u}{u}=4\\ \\Rightarrow\\ u=\\frac15\\ \\Rightarrow\\ q^{*}=1-2u=0.6\\end{aligned}',
+      note:'Write $u=(1-q)/2$ for the probability of receiving a $1$. Use $\\frac{d}{du}H_b(u)=\\log_2\\frac{1-u}{u}$ and the chain rule with $du/dq=-\\tfrac12$. The second derivative $-1/[(1-q^2)\\ln2]$ is negative, so this is the maximum.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 4 · The capacity', tex:'C=I(0.6)=H_b(0.2)-0.4=0.7219-0.4=0.3219=\\log_2\\tfrac54',
         note:'$H_b(0.2)=0.2\\log_25+0.8\\log_2\\tfrac54=0.464+0.258$.'}]},
@@ -2361,12 +2361,12 @@ codeScene('m6-code-channel', 'Channels', 'Channels in code',
   ], right:[
     {t:'note', kind:'def', head:'Repeat and vote', html:'Send each bit $n$ times, $n$ odd, and decide by majority. The vote fails when more than half the copies flip.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Error', tex:'P_e=\\sum_{k>n/2}\\binom{n}{k}p^{k}(1-p)^{n-k}',
+      {t:'eq', label:'Error', tex:'P_b=\\sum_{k>n/2}\\binom{n}{k}p^{k}(1-p)^{n-k}',
         note:'$0.1$, $0.028$, $0.0086$ for $n=1,3,5$, and $3.36\\times10^{-5}$ at $n=15$.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'warn', head:'Rate falls too', html:'The error goes to zero only as the rate $1/n$ does. The theorem promises far better: any rate below $C=0.531$.'}]},
     {t:'reveal', at:3, items:[
-      given('m6-repetition', 'Three copies over a BSC with $p=0.1$.<div class="nsep"></div>What is $P_e$?',
+      given('m6-repetition', 'Three copies over a BSC with $p=0.1$.<div class="nsep"></div>What is $P_b$?',
         ['$0.001$','$0.028$','$0.1$'], 1, '$3p^{2}(1-p)+p^{3}=0.027+0.001=0.028$.')]}
   ]}
 ]},

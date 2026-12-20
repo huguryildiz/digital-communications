@@ -9,20 +9,20 @@
  <div class="stage" style="justify-content:flex-start">
   <p class="lead">M-ASK keeps one carrier and gives it one of <span class="m">M</span> amplitudes, equally spaced and symmetric about zero. Its baseband version is <span class="term">M-PAM</span> (pulse-amplitude modulation).</p>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:20px">
-   <div class="result M f" style="font-size:38px;margin:0">s_i(t)=A_i\,\psi(t),\quad \psi(t)=\sqrt{\tfrac{2}{T_s}}\cos(2\pi f_ct)</div>
-   <div class="result M f" style="font-size:38px;margin:0">A_i=(2i-1-M)\,A,\quad i=1,\dots,M</div>
+   <div class="result M f" style="font-size:34px;margin:0">s_m(t)=s_m\,\psi(t),\quad \psi(t)=\sqrt{\tfrac{2}{T_s}}\cos(2\pi f_ct)</div>
+   <div class="result M f" style="font-size:34px;margin:0">s_m=(2m-1-M)\,\frac d2,\quad m=1,\dots,M</div>
   </div>
-  <p class="ann f" style="margin-top:10px"><span class="m">0\le t\le T_s</span>, <span class="m">f_cT_s</span> an integer; one basis function, so the point of symbol <span class="m">i</span> is the number <span class="m">A_i</span> and its energy is <span class="m">E_i=A_i^2</span>; the waveform below is drawn in units of <span class="m">\sqrt{2/T_s}</span></p>
-  <svg class="f" data-fig="askWave" width="1640" height="350" viewBox="0 0 1640 350" style="width:1380px;height:295px;margin-top:4px" aria-label="4-ASK waveform: four symbol intervals with amplitudes minus 3A, minus A, A and 3A"></svg>
+  <p class="ann f" style="margin-top:10px"><span class="m">0\le t\le T_s</span>, <span class="m">f_cT_s</span> an integer; one basis function, so the point of symbol <span class="m">m</span> is the number <span class="m">s_m</span>, neighbours are <span class="m">d</span> apart, and the energy is <span class="m">E_m=s_m^2</span>; the waveform below is drawn in units of <span class="m">\sqrt{2/T_s}</span></p>
+  <svg class="f" data-fig="askWave" width="1640" height="350" viewBox="0 0 1640 350" style="width:1380px;height:295px;margin-top:4px" aria-label="4-ASK waveform: four symbol intervals with amplitudes minus 3d/2, minus d/2, d/2 and 3d/2"></svg>
  </div>
- <aside>M-ASK signal set and a 4-ASK waveform. Amplitudes for M = 4: −3A, −A, A, 3A; a negative amplitude is a phase of π.</aside>
+ <aside>M-ASK signal set and a 4-ASK waveform. Amplitudes for M = 4: −3d/2, −d/2, d/2, 3d/2; a negative amplitude is a phase of π.</aside>
 </section>
 
 <section class="slide" data-p="">
  <div class="hd" data-s="M-ASK" data-t="M-ASK constellations"></div>
  <div class="stage" style="align-items:center">
-  <svg data-fig="askConst" width="1640" height="470" viewBox="0 0 1640 470" aria-label="2-ASK, 4-ASK and 8-ASK constellations on one axis, points at odd multiples of A, Gray labels above, decision thresholds halfway between neighbours"></svg>
-  <p class="ann f" style="margin-top:14px;font-size:32px">Neighbours are <span class="m">2A</span> apart; each green decision threshold sits halfway between two neighbours. Gray labels change one bit per step.</p>
+  <svg data-fig="askConst" width="1640" height="470" viewBox="0 0 1640 470" aria-label="2-ASK, 4-ASK and 8-ASK constellations on one axis, points at odd multiples of d/2, Gray labels above, decision thresholds halfway between neighbours"></svg>
+  <p class="ann f" style="margin-top:14px;font-size:32px">Neighbours are <span class="m">d</span> apart; each green decision threshold sits halfway between two neighbours. Gray labels change one bit per step.</p>
  </div>
  <aside>Constellations of 2-, 4- and 8-ASK with Gray labels and decision lines.</aside>
 </section>
@@ -30,10 +30,10 @@
 <section class="slide" data-p="">
  <div class="hd" data-s="M-ASK" data-t="Average energy of M-ASK (1/2)" data-st="Derivation"></div>
  <div class="stage">
-  <p class="lead" style="font-size:34px">The symbols have different energies, so we average over equally likely symbols.</p>
-  <div class="nstep f" style="margin-top:18px"><span class="n">1</span><div><div class="M" style="font-size:38px;margin:0">E_{s,\mathrm{av}}=\frac1M\sum_{i=1}^{M}E_i=\frac{A^2}{M}\sum_{i=1}^{M}(2i-1-M)^2</div><p class="ann" style="margin-top:4px"><span class="m">E_i=A_i^2</span> with <span class="m">A_i=(2i-1-M)A</span></p></div></div>
-  <div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><div class="M" style="font-size:38px;margin:0">\sum_{i=1}^{M}\big(2i-(1+M)\big)^2=4\sum_{i=1}^{M}i^2-4(1+M)\sum_{i=1}^{M}i+(1+M)^2\sum_{i=1}^{M}1</div><p class="ann" style="margin-top:4px">expand the square <span class="m">(a-b)^2=a^2-2ab+b^2</span> and split the sum</p></div></div>
-  <div class="nstep f" style="margin-top:18px"><span class="n">3</span><div><div class="M" style="font-size:38px;margin:0">\sum_{i=1}^{M}i^2=\frac{M(M+1)(2M+1)}{6},\qquad \sum_{i=1}^{M}i=\frac{M(M+1)}{2},\qquad \sum_{i=1}^{M}1=M</div><p class="ann" style="margin-top:4px">standard sums of squares, of integers, and of ones</p></div></div>
+  <p class="lead" style="font-size:34px">The symbols have different energies, so <span class="m">E_s</span> here is the <b>average</b> energy per symbol, over equally likely symbols.</p>
+  <div class="nstep f" style="margin-top:18px"><span class="n">1</span><div><div class="M" style="font-size:38px;margin:0">E_s=\frac1M\sum_{m=1}^{M}E_m=\frac{d^2}{4M}\sum_{m=1}^{M}(2m-1-M)^2</div><p class="ann" style="margin-top:4px"><span class="m">E_m=s_m^2</span> with <span class="m">s_m=(2m-1-M)d/2</span></p></div></div>
+  <div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><div class="M" style="font-size:38px;margin:0">\sum_{m=1}^{M}\big(2m-(1+M)\big)^2=4\sum_{m=1}^{M}m^2-4(1+M)\sum_{m=1}^{M}m+(1+M)^2\sum_{m=1}^{M}1</div><p class="ann" style="margin-top:4px">expand the square <span class="m">(a-b)^2=a^2-2ab+b^2</span> and split the sum</p></div></div>
+  <div class="nstep f" style="margin-top:18px"><span class="n">3</span><div><div class="M" style="font-size:38px;margin:0">\sum_{m=1}^{M}m^2=\frac{M(M+1)(2M+1)}{6},\qquad \sum_{m=1}^{M}m=\frac{M(M+1)}{2},\qquad \sum_{m=1}^{M}1=M</div><p class="ann" style="margin-top:4px">standard sums of squares, of integers, and of ones</p></div></div>
  </div>
  <aside>Average energy of M-ASK, first half of the derivation.</aside>
 </section>
@@ -41,10 +41,10 @@
 <section class="slide" data-p="">
  <div class="hd" data-s="M-ASK" data-t="Average energy of M-ASK (2/2)" data-st="Derivation"></div>
  <div class="stage">
-  <div class="nstep f"><span class="n">4</span><div><div class="M" style="font-size:34px;margin:0">\sum_{i=1}^{M}(2i-1-M)^2=\frac{4M(M+1)(2M+1)}{6}-\frac{4M(M+1)^2}{2}+M(M+1)^2</div><p class="ann" style="margin-top:4px">insert the three sums from step 3</p></div></div>
+  <div class="nstep f"><span class="n">4</span><div><div class="M" style="font-size:34px;margin:0">\sum_{m=1}^{M}(2m-1-M)^2=\frac{4M(M+1)(2M+1)}{6}-\frac{4M(M+1)^2}{2}+M(M+1)^2</div><p class="ann" style="margin-top:4px">insert the three sums from step 3</p></div></div>
   <div class="nstep f" style="margin-top:16px"><span class="n">5</span><div><div class="M" style="font-size:38px;margin:0">=\frac{2M(M+1)(2M+1)}{3}-M(M+1)^2=\frac{M(M+1)\big[2(2M+1)-3(M+1)\big]}{3}</div><p class="ann" style="margin-top:4px"><span class="m">-2M(M+1)^2+M(M+1)^2=-M(M+1)^2</span>; take <span class="m">M(M+1)/3</span> out</p></div></div>
   <div class="nstep f" style="margin-top:16px"><span class="n">6</span><div><div class="M" style="font-size:38px;margin:0">=\frac{M(M+1)(M-1)}{3}=\frac{M(M^2-1)}{3}</div><p class="ann" style="margin-top:4px"><span class="m">4M+2-3M-3=M-1</span></p></div></div>
-  <div class="nstep f" style="margin-top:16px"><span class="n">7</span><div><div class="M" style="font-size:38px;margin:0">E_{s,\mathrm{av}}=\frac{A^2}{M}\cdot\frac{M(M^2-1)}{3}=\R{\frac{A^2(M^2-1)}{3}}</div><p class="ann" style="margin-top:4px">back into step 1; check <span class="m">M=4</span>: <span class="m">(9+1+1+9)A^2/4=5A^2=15A^2/3</span></p></div></div>
+  <div class="nstep f" style="margin-top:16px"><span class="n">7</span><div><div class="M" style="font-size:38px;margin:0">E_s=\frac{d^2}{4M}\cdot\frac{M(M^2-1)}{3}=\R{\frac{(M^2-1)\,d^2}{12}}</div><p class="ann" style="margin-top:4px">back into step 1; check <span class="m">M=4</span>: <span class="m">(9+1+1+9)d^2/16=5d^2/4=15d^2/12</span></p></div></div>
  </div>
  <aside>Average energy of M-ASK, second half of the derivation.</aside>
 </section>
@@ -52,9 +52,9 @@
 <section class="slide" data-p="">
  <div class="hd" data-s="M-ASK" data-t="Minimum distance in terms of energy" data-st="Derivation"></div>
  <div class="stage">
-  <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:42px;margin:0">d_{\min}=(2i+1-M)A-(2i-1-M)A=2A</div><p class="ann" style="margin-top:4px">neighbouring amplitudes differ by <span class="m">2A</span></p></div></div>
-  <div class="nstep f" style="margin-top:22px"><span class="n">2</span><div><div class="M" style="font-size:42px;margin:0">E_{s,\mathrm{av}}=\frac{A^2(M^2-1)}{3}=\frac{(d_{\min}/2)^2(M^2-1)}{3}=\frac{d_{\min}^2(M^2-1)}{12}</div><p class="ann" style="margin-top:4px">substitute <span class="m">A=d_{\min}/2</span></p></div></div>
-  <div class="nstep f" style="margin-top:22px"><span class="n">3</span><div><div class="M" style="font-size:42px;margin:0">\R{d_{\min}^2=\frac{12\,E_{s,\mathrm{av}}}{M^2-1}}</div><p class="ann" style="margin-top:4px">solve for <span class="m">d_{\min}^2</span>: at a fixed average energy the points move closer as <span class="m">M</span> grows</p></div></div>
+  <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:42px;margin:0">d_{\min}=(2m+1-M)\tfrac d2-(2m-1-M)\tfrac d2=d</div><p class="ann" style="margin-top:4px">neighbouring amplitudes differ by <span class="m">d</span></p></div></div>
+  <div class="nstep f" style="margin-top:22px"><span class="n">2</span><div><div class="M" style="font-size:42px;margin:0">E_s=\frac{(M^2-1)\,d^2}{12}=\frac{d_{\min}^2(M^2-1)}{12}</div><p class="ann" style="margin-top:4px">substitute <span class="m">d=d_{\min}</span></p></div></div>
+  <div class="nstep f" style="margin-top:22px"><span class="n">3</span><div><div class="M" style="font-size:42px;margin:0">\R{d_{\min}^2=\frac{12\,E_s}{M^2-1}}</div><p class="ann" style="margin-top:4px">solve for <span class="m">d_{\min}^2</span>: at a fixed average energy the points move closer as <span class="m">M</span> grows</p></div></div>
  </div>
  <aside>Minimum distance of M-ASK and its link to the average energy.</aside>
 </section>
@@ -62,7 +62,7 @@
 <section class="slide" data-p="">
  <div class="hd" data-s="M-ASK" data-t="Outer and inner points" data-st="Derivation"></div>
  <div class="stage">
-  <svg data-fig="ask4" width="960" height="190" viewBox="0 0 960 190" style="align-self:center" aria-label="4-ASK points at minus 3A, minus A, A and 3A with thresholds at minus 2A, 0 and 2A"></svg>
+  <svg data-fig="ask4" width="960" height="190" viewBox="0 0 960 190" style="align-self:center" aria-label="4-ASK points at minus 3d/2, minus d/2, d/2 and 3d/2 with thresholds at minus d, 0 and d"></svg>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:10px">
    <div class="card f"><h3>2 outer points (<span class="m">s_1</span> and <span class="m">s_M</span>)</h3><div class="M" style="font-size:38px;margin:0">P_o=Q\!\left(\sqrt{\frac{d_{\min}^2}{2N_0}}\right)</div><p class="ann" style="margin-top:6px">one threshold, <span class="m">d_{\min}/2</span> away, on one side only; the other side extends to infinity</p></div>
    <div class="card f"><h3><span class="m">M-2</span> inner points</h3><div class="M" style="font-size:38px;margin:0">P_i=2\,Q\!\left(\sqrt{\frac{d_{\min}^2}{2N_0}}\right)</div><p class="ann" style="margin-top:6px">two thresholds, each <span class="m">d_{\min}/2</span> away: the noise can push the point out on either side</p></div>
@@ -77,8 +77,8 @@
  <div class="stage">
   <div class="nstep f"><span class="n">1</span><div><div class="M" style="font-size:38px;margin:0">P_e=\frac1M\big[2P_o+(M-2)P_i\big]=\frac1M\big[2+2(M-2)\big]Q\Big(\sqrt{\tfrac{d_{\min}^2}{2N_0}}\Big)</div><p class="ann" style="margin-top:4px">average over equally likely symbols</p></div></div>
   <div class="nstep f" style="margin-top:16px"><span class="n">2</span><div><div class="M" style="font-size:38px;margin:0">=\frac{2(M-1)}{M}\,Q\Big(\sqrt{\tfrac{d_{\min}^2}{2N_0}}\Big)</div><p class="ann" style="margin-top:4px"><span class="m">2+2M-4=2(M-1)</span></p></div></div>
-  <div class="nstep f" style="margin-top:16px"><span class="n">3</span><div><div class="M" style="font-size:38px;margin:0">P_e=\R{\frac{2(M-1)}{M}\,Q\!\left(\sqrt{\frac{6E_{s,\mathrm{av}}}{(M^2-1)N_0}}\right)}</div><p class="ann" style="margin-top:4px"><span class="m">d_{\min}^2/(2N_0)=12E_{s,\mathrm{av}}/(2(M^2-1)N_0)</span></p></div></div>
-  <div class="nstep f" style="margin-top:16px"><span class="n">4</span><div><div class="M" style="font-size:38px;margin:0">E_{s,\mathrm{av}}=\log_2M\,E_{b,\mathrm{av}}\Rightarrow P_e=\frac{2(M-1)}{M}Q\!\left(\sqrt{\frac{6\log_2M\,E_{b,\mathrm{av}}}{(M^2-1)N_0}}\right)</div><p class="ann" style="margin-top:4px">SNR per bit form; <span class="m">E_{b,\mathrm{av}}</span> is the average energy per bit</p></div></div>
+  <div class="nstep f" style="margin-top:16px"><span class="n">3</span><div><div class="M" style="font-size:38px;margin:0">P_e=\R{\frac{2(M-1)}{M}\,Q\!\left(\sqrt{\frac{6E_s}{(M^2-1)N_0}}\right)}</div><p class="ann" style="margin-top:4px"><span class="m">d_{\min}^2/(2N_0)=12E_s/(2(M^2-1)N_0)</span></p></div></div>
+  <div class="nstep f" style="margin-top:16px"><span class="n">4</span><div><div class="M" style="font-size:38px;margin:0">E_s=\log_2M\,E_b\Rightarrow P_e=\frac{2(M-1)}{M}Q\!\left(\sqrt{\frac{6\log_2M\,E_b}{(M^2-1)N_0}}\right)</div><p class="ann" style="margin-top:4px">SNR per bit form; <span class="m">E_b</span> is the average energy per bit</p></div></div>
  </div>
  <aside>Derivation of the M-ASK symbol error probability.</aside>
 </section>
@@ -88,7 +88,7 @@
  <div class="stage">
   <div style="display:grid;grid-template-columns:560px 1fr;gap:36px;align-items:start">
    <div>
-    <div class="panel" style="padding:22px 30px"><div class="ph"><p class="gt">EXAMPLE</p></div><p class="gx">Equally likely 4-ASK symbols at <span class="m">-3A,-A,A,3A</span>. Find each conditional error probability, then <span class="m">P_e</span> in terms of <span class="m">E_{s,\mathrm{av}}/N_0</span>.</p></div>
+    <div class="panel" style="padding:22px 30px"><div class="ph"><p class="gt">EXAMPLE</p></div><p class="gx">Equally likely 4-ASK symbols at <span class="m">-3A,-A,A,3A</span>. Find each conditional error probability, then <span class="m">P_e</span> in terms of <span class="m">E_s/N_0</span>.</p></div>
     <svg data-fig="ask4s" width="560" height="170" viewBox="0 0 560 170" style="margin-top:14px" aria-label="4-ASK points with thresholds at minus 2A, 0 and 2A"></svg>
     <p class="ann"><span class="m">n\sim N(0,N_0/2)</span>; <span class="m">d=2A</span>, so <span class="m">A=d/2</span></p>
    </div>
@@ -110,13 +110,13 @@
    <div>
     <div class="srow"><p>AVERAGE</p></div>
     <div class="nstep f"><span class="n">4</span><div><div class="M" style="font-size:34px;margin:0">P_e=\tfrac14\big(2q+2\cdot2q\big)=\tfrac32\,q,\quad q=Q\Big(\sqrt{\tfrac{4A^2}{2N_0}}\Big)</div><p class="ann" style="margin-top:2px">two outer and two inner points; <span class="m">d^2=4A^2</span></p></div></div>
-    <div class="nstep f" style="margin-top:14px"><span class="n">5</span><div><div class="M" style="font-size:34px;margin:0">E_{s,\mathrm{av}}=\tfrac{9A^2+A^2+A^2+9A^2}{4}=5A^2</div><p class="ann" style="margin-top:2px">mean of the four energies</p></div></div>
-    <div class="nstep f" style="margin-top:14px"><span class="n">6</span><div><div class="M" style="font-size:34px;margin:0">P_e=\tfrac32\,Q\Big(\sqrt{\tfrac{2A^2}{N_0}}\Big)=\R{\tfrac32\,Q\Big(\sqrt{\tfrac25\tfrac{E_{s,\mathrm{av}}}{N_0}}\Big)}</div><p class="ann" style="margin-top:2px"><span class="m">A^2=E_{s,\mathrm{av}}/5</span></p></div></div>
+    <div class="nstep f" style="margin-top:14px"><span class="n">5</span><div><div class="M" style="font-size:34px;margin:0">E_s=\tfrac{9A^2+A^2+A^2+9A^2}{4}=5A^2</div><p class="ann" style="margin-top:2px">mean of the four energies</p></div></div>
+    <div class="nstep f" style="margin-top:14px"><span class="n">6</span><div><div class="M" style="font-size:34px;margin:0">P_e=\tfrac32\,Q\Big(\sqrt{\tfrac{2A^2}{N_0}}\Big)=\R{\tfrac32\,Q\Big(\sqrt{\tfrac25\tfrac{E_s}{N_0}}\Big)}</div><p class="ann" style="margin-top:2px"><span class="m">A^2=E_s/5</span></p></div></div>
    </div>
    <div>
     <div class="srow"><p>TWO CHECKS</p></div>
-    <div class="nstep f"><span class="n">7</span><div><div class="M" style="font-size:34px;margin:0">\bar N_{d_{\min}}=\tfrac{1+2+2+1}{4}=\tfrac32\Rightarrow P_e=\tfrac32Q\Big(\sqrt{\tfrac{4A^2}{2N_0}}\Big)</div><p class="ann" style="margin-top:2px">nearest-neighbour count: <span class="m">s_1</span> and <span class="m">s_4</span> have one neighbour, <span class="m">s_2</span> and <span class="m">s_3</span> two; exact here, because on one axis the two error tails never overlap</p></div></div>
-    <div class="nstep f" style="margin-top:14px"><span class="n">8</span><div><div class="M" style="font-size:34px;margin:0">\tfrac{2(4-1)}{4}\,Q\Big(\sqrt{\tfrac{6E_{s,\mathrm{av}}}{15N_0}}\Big)=\tfrac32\,Q\Big(\sqrt{\tfrac25\tfrac{E_{s,\mathrm{av}}}{N_0}}\Big)</div><p class="ann" style="margin-top:2px">general formula with <span class="m">M=4</span>; all three agree</p></div></div>
+    <div class="nstep f"><span class="n">7</span><div><div class="M" style="font-size:34px;margin:0">\bar N_{\min}=\tfrac{1+2+2+1}{4}=\tfrac32\Rightarrow P_e=\tfrac32Q\Big(\sqrt{\tfrac{4A^2}{2N_0}}\Big)</div><p class="ann" style="margin-top:2px">nearest-neighbour count: <span class="m">s_1</span> and <span class="m">s_4</span> have one neighbour, <span class="m">s_2</span> and <span class="m">s_3</span> two; exact here, because on one axis the two error tails never overlap</p></div></div>
+    <div class="nstep f" style="margin-top:14px"><span class="n">8</span><div><div class="M" style="font-size:34px;margin:0">\tfrac{2(4-1)}{4}\,Q\Big(\sqrt{\tfrac{6E_s}{15N_0}}\Big)=\tfrac32\,Q\Big(\sqrt{\tfrac25\tfrac{E_s}{N_0}}\Big)</div><p class="ann" style="margin-top:2px">general formula with <span class="m">M=4</span>; all three agree</p></div></div>
    </div>
   </div>
  </div>
@@ -129,8 +129,8 @@
   <div style="display:grid;grid-template-columns:980px 1fr;gap:40px;align-items:center">
    <svg data-fig="askPe" width="980" height="540" viewBox="0 0 980 540" aria-label="Symbol error probability of M-ASK against Eb/N0 for M = 2, 4, 8 and 16; each doubling of M moves the curve right by about 4 to 5 dB"></svg>
    <div>
-    <p class="lead f" style="font-size:31px">At a fixed <span class="m">E_{b,\mathrm{av}}/N_0</span>, a larger <span class="m">M</span> gives a larger <span class="m">P_e</span>.</p>
-    <p class="lead f" style="font-size:31px;margin-top:16px"><span class="m">E_{b,\mathrm{av}}/N_0</span> for <span class="m">P_e=10^{-5}</span>: 9.6, 13.7, 18.3, 23.1 dB for <span class="m">M=2,4,8,16</span>.</p>
+    <p class="lead f" style="font-size:31px">At a fixed <span class="m">E_b/N_0</span>, a larger <span class="m">M</span> gives a larger <span class="m">P_e</span>.</p>
+    <p class="lead f" style="font-size:31px;margin-top:16px"><span class="m">E_b/N_0</span> for <span class="m">P_e=10^{-5}</span>: 9.6, 13.7, 18.3, 23.1 dB for <span class="m">M=2,4,8,16</span>.</p>
     <p class="ann f" style="margin-top:16px">each doubling of <span class="m">M</span> adds 4.2 to 4.9 dB here; the step tends to 6 dB for large <span class="m">M</span>, because <span class="m">(M^2-1)/\log_2M</span> grows about 4 times per doubling</p>
    </div>
   </div>
@@ -143,10 +143,10 @@
  <div class="hd" data-s="M-ASK" data-t="Summary" data-st="M-ary amplitude-shift keying"></div>
  <div class="stage">
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">
-   <div class="card"><h3>Points</h3><div class="M" style="font-size:36px;margin:0">A_i=(2i-1-M)A,\quad d_{\min}=2A</div></div>
-   <div class="card"><h3>Average energy</h3><div class="M" style="font-size:36px;margin:0">E_{s,\mathrm{av}}=A^2(M^2-1)/3</div></div>
+   <div class="card"><h3>Points</h3><div class="M" style="font-size:36px;margin:0">s_m=(2m-1-M)\tfrac d2,\quad d_{\min}=d</div></div>
+   <div class="card"><h3>Average energy</h3><div class="M" style="font-size:36px;margin:0">E_s=(M^2-1)d^2/12</div></div>
    <div class="card"><h3>Outer and inner points</h3><div class="M" style="font-size:36px;margin:0">P_o=Q(\cdot),\quad P_i=2Q(\cdot)</div></div>
-   <div class="card"><h3>Symbol error probability</h3><div class="M" style="font-size:36px;margin:0">P_e=\tfrac{2(M-1)}{M}Q\big(\sqrt{\tfrac{6E_{s,\mathrm{av}}}{(M^2-1)N_0}}\big)</div></div>
+   <div class="card"><h3>Symbol error probability</h3><div class="M" style="font-size:36px;margin:0">P_e=\tfrac{2(M-1)}{M}Q\big(\sqrt{\tfrac{6E_s}{(M^2-1)N_0}}\big)</div></div>
   </div>
   <p class="ann" style="margin-top:22px;font-size:32px;color:#C8102E">Common error: giving every point two neighbours. The two outer points have one, which turns <span class="m">2Q</span> into <span class="m">2(M-1)/M\cdot Q</span>.</p>
  </div>

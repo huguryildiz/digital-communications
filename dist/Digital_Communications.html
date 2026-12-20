@@ -2976,7 +2976,7 @@ const CONTENT = {
     Q:{ s:'Q(x)', d:'The Gaussian tail: the probability that a standard normal variable exceeds $x$.' },
     M:{ s:'M,\\;N', d:'The number of signals in the set, and the number of basis functions they need. $M$ signals carry $\\log_2 M$ bits a symbol.' },
     Nmin:{ s:'N_{\\min}', d:'The average number of signal points at the minimum distance. An average, so not usually a whole number.' },
-    Pb:{ s:'P_b,\\;P_e,\\;P_s', d:'Bit error probability, error probability in general, and symbol error probability.' },
+    Pb:{ s:'P_b,\\;P_e', d:'Bit error probability and symbol error probability. A binary scheme has one bit a symbol, and its result is written $P_b$.' },
 
     /* Chapter 5 */
     Eb:{ s:'E_b,\\;E_s', d:'Energy per information bit and energy per transmitted symbol, with $E_s=(\\log_2 M)E_b$.' },
@@ -6087,7 +6087,7 @@ Object.assign(LABS, (function(){
 
       root.querySelector('.ro').innerHTML = M(`
         <div><dt>Step $\\Delta$</dt><dd>${N(d,4)}</dd></div>
-        <div><dt>Region $k$</dt><dd>${overload?'—':reg.k}</dd></div>
+        <div><dt>Cell index $k$</dt><dd>${overload?'—':reg.k}</dd></div>
         <div><dt>Cell</dt><dd>${overload?'—':`${reg.lo <= -reg.edge+1e-9 ? '[' : '('}${N(snap(reg.lo),3)}, ${N(snap(reg.hi),3)}]`}</dd></div>
         <div><dt>Level $v_k$</dt><dd>${N(v,4)}</dd></div>
         <div><dt>Error $q$</dt><dd class="${overload?'warnv':''}">${N(err,4)}</dd></div>`);
@@ -6905,14 +6905,14 @@ Object.assign(LABS, (function(){
       ax.vline(lam,{color:P.COL.ink,dash:'5 4',width:1.8});
       ax.vline(lamOpt,{color:P.COL.h,dash:'2 4',width:1.6});
 
-      /* P_e against E_b/N_0 in dB over the slider's range: the threshold set
+      /* P_b against E_b/N_0 in dB over the slider's range: the threshold set
          (the same fraction of 2 sqrt(E_b) at every dB) and lambda_opt, which
          moves with N_0. Values below 1e-9 leave the frame. */
       const peAt = (d, opt) => { const n0 = Eb/Math.pow(10, d/10), s = Math.sqrt(n0/2),
           l = opt ? (n0/(4*A))*Math.log(p0/p1) : lam, p = p0*Qf((l+A)/s)+p1*Qf((A-l)/s);
         return p > 1e-9 ? Math.log10(p) : NaN; };
       const bx = P.Axes({w:ph?300:680,h:ph?220:gh(220),xr:[0,12],yr:[-9,-0.3],
-        xlabel:'E_b/N_0\\;(\\mathrm{dB})',ylabel:'P_e',
+        xlabel:'E_b/N_0\\;(\\mathrm{dB})',ylabel:'P_b',
         ytickfmt:P.decade, yticksOverride:[-8,-6,-4,-2], zeroAxes:false,
         xticksOverride:[1e-9,2,4,6,8,10,12], xtickfmt:v=>String(Math.round(v)),
         pad:{l:ph?44:60,r:ph?16:24,t:22,b:44}, ytarget:3});
@@ -6933,12 +6933,12 @@ Object.assign(LABS, (function(){
         <div><dt>Threshold set</dt><dd>${N(lam,4)}</dd></div>
         <div><dt>P(error | s₀)</dt><dd>${N(e0,5)}</dd></div>
         <div><dt>P(error | s₁)</dt><dd>${N(e1,5)}</dd></div>
-        <div><dt>Average P_e</dt><dd class="${pe>peOpt*1.02?'warnv':'okv'}">${N(pe,5)}</dd></div>`;
+        <div><dt>Average P_b</dt><dd class="${pe>peOpt*1.02?'warnv':'okv'}">${N(pe,5)}</dd></div>`;
 
       const near = Math.abs(lam-lamOpt) < 0.02*A;
       root.querySelector('.derive').innerHTML = M(`
         <div class="eq"><span class="eq-label">Optimal threshold</span>${
-          T(`\\lambda_{\\mathrm{opt}}=${N(lamOpt,4)},\\quad P_e(\\lambda_{\\mathrm{opt}})=${N(peOpt,5)}`,true)}</div>
+          T(`\\lambda_{\\mathrm{opt}}=${N(lamOpt,4)},\\quad P_b(\\lambda_{\\mathrm{opt}})=${N(peOpt,5)}`,true)}</div>
         <div class="note ${near?'ok':'warn'}"><span class="note-h">${near?'At the optimum':'Off the optimum'}</span>${
           near
           ? `The two weighted densities cross exactly at the threshold, as the derivation requires.`
@@ -7051,20 +7051,20 @@ Object.assign(LABS, (function(){
       root.querySelector('.ro').innerHTML = `
         <div><dt>τ/T_b</dt><dd>${N(tau,4)}</dd></div>
         <div><dt>Wanted, r(t_s)</dt><dd>${N(wanted,4)}</dd></div>
-        <div><dt>Eye half-opening</dt><dd class="${opening<0.2?'warnv':'okv'}">${N(opening,4)}</dd></div>
+        <div><dt>Eye opening</dt><dd class="${opening<0.2?'warnv':'okv'}">${N(2*opening,4)}</dd></div>
         <div><dt>Margin</dt><dd class="${margin<3?'warnv':'okv'}">${N(margin,3)} σ</dd></div>`;
 
       const atTB = Math.abs(st.ts-100)<1e-9;
       const q = Math.exp(-2*Math.PI*st.bt/100);
-      const tbNote = atTB ? ` At $t_s=T_b$, $q=e^{-2\\pi BT_b}=${N(q,3)}$ and the half-opening is $1-2q$. It closes at $BT_b\\approx0.110$.` : '';
+      const tbNote = atTB ? ` At $t_s=T_b$, $q=e^{-2\\pi BT_b}=${N(q,3)}$ and the eye opening is $2(1-2q)$. It closes at $BT_b\\approx0.110$.` : '';
       const verdict = margin < 1
         ? `<div class="note err"><span class="note-h">The eye is closed</span>
-             The half-opening is ${T(fmt(margin,2),false)}σ. A decision at $t_s$ is unreliable for many patterns.</div>`
+             The margin, half the opening, is ${T(fmt(margin,2),false)}σ. A decision at $t_s$ is unreliable for many patterns.</div>`
         : margin < 3
         ? `<div class="note warn"><span class="note-h">Narrow eye</span>
-             The half-opening is only ${T(fmt(margin,2),false)}σ. Widen $BT_b$ or move $t_s$ later.</div>`
+             The margin, half the opening, is only ${T(fmt(margin,2),false)}σ. Widen $BT_b$ or move $t_s$ later.</div>`
         : `<div class="note ok"><span class="note-h">Eye open</span>
-             The half-opening is ${T(fmt(margin,2),false)}σ, above the noise.${tbNote}</div>`;
+             The margin, half the opening, is ${T(fmt(margin,2),false)}σ, above the noise.${tbNote}</div>`;
       root.querySelector('.derive').innerHTML = M(`
         <div class="eq"><span class="eq-label">Interference</span>${
           T(`\\sum_{m\\ge1}r(t_s+mT_b)=${N(interference,4)}`,true)}</div>
@@ -7194,7 +7194,7 @@ Object.assign(LABS, (function(){
       root.querySelector('.derive').innerHTML = M(`
         <div class="note ${opening/2<3*nz?'err':'ok'}"><span class="note-h">${opening/2<3*nz?'The eye is closing':'Open'}</span>${
           opening/2<3*nz
-          ? `The half-opening is ${T(fmt(opening/2/Math.max(1e-6,nz),2),false)}σ. Reduce the offset or raise the roll-off.`
+          ? `The margin, half the opening, is ${T(fmt(opening/2/Math.max(1e-6,nz),2),false)}σ. Reduce the offset or raise the roll-off.`
           : `Every pattern passes close to ${T('\\pm1',false)}.`}</div>`);
 
       root.querySelectorAll('[data-out]').forEach(o=>{ o.textContent = String(st[o.dataset.out]); });
@@ -8740,7 +8740,7 @@ Object.assign(LABS, (function(){
 
       /* Two panels on one horizontal axis, r and tau both in units of
          sqrt(Eb): the threshold line in the upper panel stands directly over
-         the point it gives on the P_e(tau) curve below. */
+         the point it gives on the P_b(tau) curve below. */
       const WV = ph ? 300 : 820, hA = ph ? 230 : gh(205), hB = ph ? 220 : gh(235);
       const a = P.Axes({w:WV,h:hA,xr:[-X,X],yr:[-0.04*top,1.22*top],
         xlabel:ph?'r/\\sqrt{E_b}':'',ylabel:'P(\\mathbf{s}_i)\\,f(r\\mid \\mathbf{s}_i)',
@@ -8760,15 +8760,15 @@ Object.assign(LABS, (function(){
       /* the label goes on the side away from r = 0, where the vertical axis is */
       a.note(tc, 1.13*top, '\\tau', {tex:true, fs:16, color:P.COL.ink, dx:tc > 0 ? 10 : -10, anchor:tc > 0 ? 'start' : 'end'});
 
-      /* P_e against the threshold: the MAP threshold sits at the minimum. The
+      /* P_b against the threshold: the MAP threshold sits at the minimum. The
          axis is drawn over tau + OFF, so zero is outside its range and the
          decades are numbered at the left edge, not on the line tau = 0. */
       const OFF = 4;
       const lo = Math.min(Math.log10(Math.max(1e-9, peMap)) - 0.25, Math.floor(Math.log10(Math.max(1e-9, peMap))) - 0.05);
-      /* kept below P_e = 1, so zero stays outside the range here too */
+      /* kept below P_b = 1, so zero stays outside the range here too */
       const hi = Math.min(-0.01, Math.max(lo + 1.2, Math.log10(Math.max(q.p1, q.p2)) + 0.12));
       const b = P.Axes({w:WV,h:hB,xr:[-X+OFF,X+OFF],yr:[lo,hi],
-        xlabel:ph?'\\tau/\\sqrt{E_b}':'r/\\sqrt{E_b},\\ \\tau/\\sqrt{E_b}',ylabel:'P_e(\\tau)',ytickfmt:P.decade,yticksOverride:P.decades(lo,hi),zeroAxes:false,
+        xlabel:ph?'\\tau/\\sqrt{E_b}':'r/\\sqrt{E_b},\\ \\tau/\\sqrt{E_b}',ylabel:'P_b(\\tau)',ytickfmt:P.decade,yticksOverride:P.decades(lo,hi),zeroAxes:false,
         xticksOverride:[-3,-2,-1,0,1,2,3].map(v=>v+OFF), xtickfmt:v=>fmt(v-OFF,2),
         pad:{l:ph?46:66,r:ph?16:24,t:22,b:40},ytarget:3});
       b.curve(u=>Math.log10(Math.max(1e-12, core.pe(u-OFF, q.p1, q.N0))),{color:P.COL.err,width:2.3});
@@ -8789,8 +8789,8 @@ Object.assign(LABS, (function(){
       const rn = run && run.n ? run : null;
       root.querySelector('.ro').innerHTML = M(`
         <div><dt>Threshold $\\tau$</dt><dd>${N(q.tau,3)}</dd></div>
-        <div><dt>$P_e$, formula</dt><dd class="${pe > peMap*1.001 ? 'warnv' : 'okv'}">${pH(pe)}</dd></div>
-        <div><dt>$P_e$ at MAP</dt><dd>${pH(peMap)}</dd></div>
+        <div><dt>$P_b$, formula</dt><dd class="${pe > peMap*1.001 ? 'warnv' : 'okv'}">${pH(pe)}</dd></div>
+        <div><dt>$P_b$ at MAP</dt><dd>${pH(peMap)}</dd></div>
         <div><dt>Stream</dt><dd>${rn ? `${rn.k} of ${rn.n} = ${N(rn.k/rn.n,4)}` : '0 of 0'}</dd></div>`);
       const dots = (rn ? rn.recent : []).map(o=>`<i style="display:block;width:9px;height:9px;border-radius:50%;background:var(${o.ok?'--sig-out':'--sig-err'})"></i>`).join('');
       root.querySelector('.strip').innerHTML = dots || '';
@@ -8799,10 +8799,10 @@ Object.assign(LABS, (function(){
       const verdict = st.mode === 'map'
         ? `<div class="note ok"><span class="note-h">Smallest error</span>The two weighted curves cross at $\\tau$. Any other threshold adds red area.</div>`
         : st.mode === 'ml' && Math.abs(q.p1-0.5) > 1e-9
-        ? `<div class="note warn"><span class="note-h">ML threshold</span>The midpoint ignores the priors. It gives $P_e$ ${T(fmt(ratio,3),false)} times the MAP value.</div>`
+        ? `<div class="note warn"><span class="note-h">ML threshold</span>The midpoint ignores the priors. It gives $P_b$ ${T(fmt(ratio,3),false)} times the MAP value.</div>`
         : st.mode === 'ml'
         ? `<div class="note ok"><span class="note-h">Equal priors</span>With $P(\\mathbf{s}_1)=P(\\mathbf{s}_2)$ the ML and MAP thresholds are the same point.</div>`
-        : `<div class="note ${ratio > 1.001 ? 'err' : 'ok'}"><span class="note-h">Threshold by hand</span>This $\\tau$ gives $P_e$ ${T(fmt(ratio,3),false)} times the MAP value.</div>`;
+        : `<div class="note ${ratio > 1.001 ? 'err' : 'ok'}"><span class="note-h">Threshold by hand</span>This $\\tau$ gives $P_b$ ${T(fmt(ratio,3),false)} times the MAP value.</div>`;
       root.querySelector('.derive:not(.verdict)').innerHTML = M(`
         <div class="eq"><span class="eq-label">MAP threshold</span>${T(
           `\\tau_{\\mathrm{MAP}}=\\frac{N_0}{4\\sqrt{E_b}}\\ln\\frac{P(\\mathbf{s}_2)}{P(\\mathbf{s}_1)}=${N(q.tMap,3)}\\sqrt{E_b}`, true)}</div>`);
@@ -9513,7 +9513,7 @@ Object.assign(LABS, (function(){
       const ticks = Array.from({length:ns+1}, (_,j)=>j*Ts);
       const a1 = P.Axes({w:W1,h:hA,xr:[0,len],yr:[-1.75,1.75],ylabel:'I(t),\\;Q(t)',
         pad:{l:PAD.l,r:PAD.r,t:24,b:12},ytarget:3,xticksOverride:ticks,xtickfmt:()=>''});
-      const a2 = P.Axes({w:W1,h:hB,xr:[0,len],yr:[-1.75,1.75],xlabel:st.rate === 'bit' ? 't/T_b' : 't/T',ylabel:'s(t)',
+      const a2 = P.Axes({w:W1,h:hB,xr:[0,len],yr:[-1.75,1.75],xlabel:st.rate === 'bit' ? 't/T_b' : 't/T_s',ylabel:'s(t)',
         pad:{l:PAD.l,r:PAD.r,t:24,b:40},ytarget:3,xticksOverride:ticks,xtickfmt:()=>''});
       const step = Math.max(1, Math.round(ns/6));
       footTicks(a2, ticks, -1.75, v => (Math.round(v/Ts) % step === 0) ? fmt(v,2) : '');
@@ -9616,7 +9616,7 @@ Object.assign(LABS, (function(){
       const has = !!pos;
       root.querySelector('.ro').innerHTML = M(`
         <div><dt>Bits a symbol</dt><dd>${k}</dd></div>
-        <div><dt>${st.rate === 'bit' ? 'Symbol time' : 'Bit time'}</dt><dd>${st.rate === 'bit' ? `$${k === 1 ? '' : k}T_b$` : (k === 1 ? '$T$' : `$T/${k}$`)}</dd></div>
+        <div><dt>${st.rate === 'bit' ? 'Symbol time' : 'Bit time'}</dt><dd>${st.rate === 'bit' ? `$${k === 1 ? '' : k}T_b$` : (k === 1 ? '$T_s$' : `$T_s/${k}$`)}</dd></div>
         <div><dt>Symbols</dt><dd>${ns}</dd></div>
         <div><dt>Amplitude $A$</dt><dd>${has ? N(A,3) : '…'}</dd></div>
         <div><dt>Phase $\\theta$</dt><dd>${has ? (A > 0.02 ? N(th,1) + '°' : 'none') : '…'}</dd></div>
@@ -9641,7 +9641,7 @@ Object.assign(LABS, (function(){
       root.querySelector('.verdict').innerHTML = M(`<div class="note warn"><span class="note-h">${hd}</span>${tx}${rate}</div>`);
 
       root.querySelector('[data-out=fc]').textContent = String(st.fc);
-      root.querySelector('[data-fc-name]').innerHTML = M(st.rate === 'bit' ? 'Carrier cycles a bit, $f_cT_b$' : 'Carrier cycles a symbol, $f_cT$');
+      root.querySelector('[data-fc-name]').innerHTML = M(st.rate === 'bit' ? 'Carrier cycles a bit, $f_cT_b$' : 'Carrier cycles a symbol, $f_cT_s$');
       const sl = root.querySelector('[data-v=phase]'); sl.max = String(ns); sl.value = String(st.phase);
       root.querySelector('[data-out=phase]').textContent = String(st.phase);
       root.querySelectorAll('[data-seg]').forEach(b=>
@@ -9998,7 +9998,7 @@ Object.assign(LABS, (function(){
       const cl = v => Math.log10(Math.max(1e-12, v));
       const Wp = ph ? 300 : 560, hP = ph ? 300 : gh(390);
       const a = P.Axes({w:Wp,h:hP,xr:[0,20],yr:[-5.4,-0.02],
-        xlabel:'E_s/N_0\\;(\\mathrm{dB})', ylabel:'P_s', ytickfmt:P.decade, yticksOverride:P.decades(-5,-1), zeroAxes:false,
+        xlabel:'E_s/N_0\\;(\\mathrm{dB})', ylabel:S.M===2 ? 'P_b' : 'P_e', ytickfmt:P.decade, yticksOverride:P.decades(-5,-1), zeroAxes:false,
         pad:{l:ph?48:60,r:ph?12:22,t:26,b:46}, xtarget:5, ytarget:6});
       a.curve(d=>cl(closed(st.set, d)), {color:P.COL.in, width:2.3, dash:showEx ? '8 5' : null});
       if(showEx) a.curve(d=>cl(exact(st.set, d)), {color:P.COL.in, width:2.3});
@@ -10029,14 +10029,14 @@ Object.assign(LABS, (function(){
       root.querySelector('.ro').innerHTML = M(`
         <div><dt>Points $M$</dt><dd>${S.M}, ${S.k} bits</dd></div>
         <div><dt>$d_{\\min}$</dt><dd>${N(g.dmin,4)}</dd></div>
-        <div><dt>$N_{\\min}$</dt><dd>${N(g.Nmin,3)}</dd></div>
+        <div><dt>$\\bar N_{\\min}$</dt><dd>${N(g.Nmin,3)}</dd></div>
         <div><dt>Measured</dt><dd class="okv">${w} of ${n}${n ? ' = ' + N(w/n,5) : ''}</dd></div>
         <div><dt>Closed form</dt><dd>${pH(here)}</dd></div>
         <div><dt>${hx !== null ? 'Exact' : '$E_b/N_0$ at the mark'}</dt><dd>${hx !== null ? pH(hx) : N(st.esn0 - dB(S.k),3) + ' dB'}</dd></div>`);
       const arg = g.dmin/Math.sqrt(2/lin(st.esn0));
       root.querySelector('.derive:not(.verdict)').innerHTML = M(st.curve === 'exact' && S.kind === 'qam'
-        ? `<div class="eq"><span class="eq-label">Exact, axis by axis</span>${T(`\\begin{aligned}P_{\\sqrt M}&=2\\Big(1-\\tfrac{1}{\\sqrt M}\\Big)Q\\Big(\\sqrt{\\tfrac{3E_s}{(M-1)N_0}}\\Big)\\\\ P_s&=1-\\big(1-P_{\\sqrt M}\\big)^{2}=${pTeX(hx)}\\end{aligned}`, true)}</div>`
-        : `<div class="eq"><span class="eq-label">Closed form at the mark</span>${T(`P_s\\approx N_{\\min}\\,Q\\Big(\\frac{d_{\\min}}{\\sqrt{2N_0}}\\Big)=${N(g.Nmin,3)}\\,Q(${N(arg,3)})=${pTeX(here)}`, true)}</div>`);
+        ? `<div class="eq"><span class="eq-label">Exact, axis by axis</span>${T(`\\begin{aligned}P_{\\sqrt M}&=2\\Big(1-\\tfrac{1}{\\sqrt M}\\Big)Q\\Big(\\sqrt{\\tfrac{3E_s}{(M-1)N_0}}\\Big)\\\\ P_e&=1-\\big(1-P_{\\sqrt M}\\big)^{2}=${pTeX(hx)}\\end{aligned}`, true)}</div>`
+        : `<div class="eq"><span class="eq-label">Closed form at the mark</span>${T(`${S.M===2 ? 'P_b' : 'P_e'}\\approx \\bar N_{\\min}\\,Q\\Big(\\frac{d_{\\min}}{\\sqrt{2N_0}}\\Big)=${N(g.Nmin,3)}\\,Q(${N(arg,3)})=${pTeX(here)}`, true)}</div>`);
 
       const sd = Math.sqrt(Math.max(here,1e-9)*(1-here)*Math.max(n,1));
       const off = (w - here*n)/Math.max(sd, 1e-9);
@@ -10250,7 +10250,7 @@ Object.assign(LABS, (function(){
       root.querySelector('.verdict').innerHTML = M(st.ebn0 < LIMIT
         ? `<div class="note err"><span class="note-h">Below the limit</span>At $E_b/N_0<-1.6$ dB no orthogonal set gives a small error rate, however large $M$ is. Module 6 shows why.</div>`
         : nc
-        ? `<div class="note warn"><span class="note-h">Without the phase</span>The envelope ignores the carrier phase. It needs tones $1/T$ apart, twice the band, and costs ${N(cost,2)} dB at $10^{-5}$.</div>`
+        ? `<div class="note warn"><span class="note-h">Without the phase</span>The envelope ignores the carrier phase. It needs tones $1/T_s$ apart, twice the band, and costs ${N(cost,2)} dB at $10^{-5}$.</div>`
         : `<div class="note ok"><span class="note-h">More tones</span>Each doubling of $M$ adds a bit a symbol and lowers the $E_b/N_0$ needed. It also doubles the number of tones and widens the band.</div>`);
 
       root.querySelectorAll('[data-out]').forEach(o=>{ o.textContent = String(st[o.dataset.out]); });
@@ -10802,7 +10802,7 @@ plt.show()`},
 /* -------------------------------------------------------------- 1.3 ---- */
 'quant-midrise': {
   title:'A uniform mid-rise quantizer',
-  what:'Builds an $L=8$ mid-rise quantizer with levels $\\pm\\Delta/2,\\pm3\\Delta/2,\\dots$ and prints the region, level, and error for four samples.',
+  what:'Builds an $L=8$ mid-rise quantizer with levels $\\pm\\Delta/2,\\pm3\\Delta/2,\\dots$ and prints the cell, level, and error for four samples.',
   try:'Move the third sample to $m=4.2$, outside the range. Predict what the quantizer returns.',
   out:'m =  0.30   level =  0.50   error = -0.20\nm = -1.20   level = -1.50   error =  0.30\nm =  2.70   level =  2.50   error =  0.20\nm = -3.90   level = -3.50   error = -0.40',
   m:`% Mid-rise quantizer: L = 8 levels, step D = 1, so levels are D/2, 3D/2, ...
@@ -10882,7 +10882,7 @@ plt.show()`},
 
 'quant-signal': {
   title:'Quantizing samples of a signal',
-  what:'Samples $m(t)=5\\cos t$ and passes each sample through a mid-rise quantizer with $L=8$, printing the region, level and error at four times.',
+  what:'Samples $m(t)=5\\cos t$ and passes each sample through a mid-rise quantizer with $L=8$, printing the cell, level and error at four times.',
   try:'Change $L$ to 16. Predict whether the printed errors grow or shrink.',
   out:'t = 0.00   m =  5.00   level =  4.38   error =  0.62\nt = 1.00   m =  2.70   level =  3.12   error = -0.42\nt = 2.00   m = -2.08   level = -1.88   error = -0.21\nt = 3.00   m = -4.95   level = -4.38   error = -0.57',
   m:`% m(t) = 5 cos(t), quantized by a mid-rise quantizer with L = 8 over [-5, 5]
@@ -10966,7 +10966,7 @@ plt.show()`},
 
 'sqnr-uniform': {
   title:'SQNR of a uniform source',
-  what:'Quantizes $M\\sim U(-1,1)$ with $L=256$ levels and computes $E[Q^2]$ by integrating over each region, then the SQNR.',
+  what:'Quantizes $M\\sim U(-1,1)$ with $L=256$ levels and computes $E[Q^2]$ by integrating over each cell, then the SQNR.',
   try:'Predict the SQNR from $R=\\log_2 256=8$ bits and $6.02$ dB a bit before you run it.',
   out:'E[Q^2] = 5.086e-06\nSQNR = 48.16 dB',
   m:`% M ~ U(-1,1), L = 256 levels: integrate the error over the density
@@ -11005,9 +11005,9 @@ plt.show()`},
 
 'sqnr-gauss': {
   title:'A five-level quantizer on a Gaussian source',
-  what:'Integrates the noise power of a five-level quantizer region by region against a Gaussian density with variance 400, and computes the SQNR.',
-  try:'Predict which region contributes the most noise power before you run it: the centre region or an outer one.',
-  out:'region powers = 7.98 46.36 79.50 46.36 7.98\nP_Q = 188.17\nSQNR = 3.28 dB',
+  what:'Integrates the noise power of a five-level quantizer cell by cell against a Gaussian density with variance 400, and computes the SQNR.',
+  try:'Predict which cell contributes the most noise power before you run it: the centre cell or an outer one.',
+  out:'cell powers = 7.98 46.36 79.50 46.36 7.98\nP_Q = 188.17\nSQNR = 3.28 dB',
   m:`% Zero-mean Gaussian, var = 400; five levels -30,-10,0,10,30; edges +/-40,+/-20
 var = 400; sd = sqrt(var);
 edges  = [-8*sd -40 -20 20 40 8*sd];         % +/- 8 sd stands in for +/- inf
@@ -11019,7 +11019,7 @@ for k = 1:5
     x = linspace(edges(k), edges(k+1), 400001);
     P(k) = trapz(x, (x - levels(k)).^2 .* dens(x));
 end
-fprintf('region powers =%s\\n', sprintf(' %.2f', P))
+fprintf('cell powers =%s\\n', sprintf(' %.2f', P))
 PQ = sum(P);
 fprintf('P_Q = %.2f\\n', PQ)
 fprintf('SQNR = %.2f dB\\n', 10*log10(400/PQ))
@@ -11040,7 +11040,7 @@ P = []
 for k in range(5):
     x = np.linspace(edges[k], edges[k+1], 400001)
     P.append(np.trapezoid((x - levels[k])**2 * dens(x), x))
-print('region powers =', ' '.join(f'{p:.2f}' for p in P))
+print('cell powers =', ' '.join(f'{p:.2f}' for p in P))
 PQ = sum(P)
 print(f'P_Q = {PQ:.2f}')
 print(f'SQNR = {10*np.log10(400/PQ):.2f} dB')
@@ -13028,9 +13028,9 @@ plt.show()`},
 /* -------------------------------------------------------------- 2.4 ---- */
 'dec-example': {
   title:'The optimal threshold with unequal priors',
-  what:'Finds $\\lambda_{\\mathrm{opt}}=\\tfrac{N_0}{4\\sqrt{E_b}}\\ln\\tfrac{P(s_0)}{P(s_1)}$ and prints both error terms and $P_e$, against $P_e$ at $\\lambda=0$.',
+  what:'Finds $\\lambda_{\\mathrm{opt}}=\\tfrac{N_0}{4\\sqrt{E_b}}\\ln\\tfrac{P(s_0)}{P(s_1)}$ and prints both error terms and $P_b$, against $P_b$ at $\\lambda=0$.',
   try:'Set $P(s_1)=0.5$. Predict whether $\\lambda_{\\mathrm{opt}}$ moves toward zero.',
-  out:'lambda_opt = 0.0212\nP(err|s0) = 2.475e-06\nP(err|s1) = 6.005e-06\nPe = 3.534e-06\nPe at lambda=0 = 3.872e-06',
+  out:'lambda_opt = 0.0212\nP(err|s0) = 2.475e-06\nP(err|s1) = 6.005e-06\nPb = 3.534e-06\nPb at lambda=0 = 3.872e-06',
   m:`% Q(x) = 0.5 erfc(x/sqrt(2)); MAP threshold for unequal priors P(s0), P(s1)
 Eb = 1; N0 = 0.1; P0 = 0.7; P1 = 0.3;
 Q = @(x) 0.5*erfc(x/sqrt(2));
@@ -13039,13 +13039,13 @@ sigma = sqrt(N0/2);
 lam = N0/(4*sqrt(Eb)) * log(P0/P1);
 pe0 = Q((lam + sqrt(Eb))/sigma);
 pe1 = Q((sqrt(Eb) - lam)/sigma);
-Pe  = P0*pe0 + P1*pe1;
-Pe0 = P0*Q(sqrt(Eb)/sigma) + P1*Q(sqrt(Eb)/sigma);
+Pb  = P0*pe0 + P1*pe1;
+Pb0 = P0*Q(sqrt(Eb)/sigma) + P1*Q(sqrt(Eb)/sigma);
 fprintf('lambda_opt = %.4f\\n', lam)
 fprintf('P(err|s0) = %.3e\\n', pe0)
 fprintf('P(err|s1) = %.3e\\n', pe1)
-fprintf('Pe = %.3e\\n', Pe)
-fprintf('Pe at lambda=0 = %.3e\\n', Pe0)
+fprintf('Pb = %.3e\\n', Pb)
+fprintf('Pb at lambda=0 = %.3e\\n', Pb0)
 
 y = linspace(-2, 2, 900);
 f0 = P0 * exp(-(y+sqrt(Eb)).^2/(2*sigma^2)) / sqrt(2*pi*sigma^2);
@@ -13065,8 +13065,8 @@ pe0, pe1 = Qf((lam+sqrt(Eb))/sigma), Qf((sqrt(Eb)-lam)/sigma)
 print(f'lambda_opt = {lam:.4f}')
 print(f'P(err|s0) = {pe0:.3e}')
 print(f'P(err|s1) = {pe1:.3e}')
-print(f'Pe = {P0*pe0 + P1*pe1:.3e}')
-print(f'Pe at lambda=0 = {Qf(sqrt(Eb)/sigma):.3e}')
+print(f'Pb = {P0*pe0 + P1*pe1:.3e}')
+print(f'Pb at lambda=0 = {Qf(sqrt(Eb)/sigma):.3e}')
 y = np.linspace(-2, 2, 900)
 f0 = P0 * np.exp(-(y+sqrt(Eb))**2/(2*sigma**2)) / np.sqrt(2*np.pi*sigma**2)
 f1 = P1 * np.exp(-(y-sqrt(Eb))**2/(2*sigma**2)) / np.sqrt(2*np.pi*sigma**2)
@@ -13111,43 +13111,43 @@ plt.show()`},
 
 'dec-scan': {
   title:'Scanning the threshold for the minimum error',
-  what:'Scans $\\lambda$ from $-0.2$ to $0.2$ and prints the $\\lambda$ that minimizes $P_e(\\lambda)$, next to $P_e$ at $\\lambda=0$.',
+  what:'Scans $\\lambda$ from $-0.2$ to $0.2$ and prints the $\\lambda$ that minimizes $P_b(\\lambda)$, next to $P_b$ at $\\lambda=0$.',
   try:'Predict, before you run it, whether the scanned minimum lands close to the formula value from the worked example.',
-  out:'lambda at minimum = 0.0212\nminimum Pe = 3.534e-06\nPe(0)/Pe(lambda_opt) = 1.096',
-  m:`% Scan lambda in steps of 1e-4 and find where Pe(lambda) is smallest
+  out:'lambda at minimum = 0.0212\nminimum Pb = 3.534e-06\nPb(0)/Pb(lambda_opt) = 1.096',
+  m:`% Scan lambda in steps of 1e-4 and find where Pb(lambda) is smallest
 Eb = 1; N0 = 0.1; P0 = 0.7; P1 = 0.3;
 Q = @(x) 0.5*erfc(x/sqrt(2));
 sigma = sqrt(N0/2);
-Pe_fn = @(lam) P0*Q((lam+sqrt(Eb))/sigma) + P1*Q((sqrt(Eb)-lam)/sigma);
+Pb_fn = @(lam) P0*Q((lam+sqrt(Eb))/sigma) + P1*Q((sqrt(Eb)-lam)/sigma);
 
 lam = -0.2:1e-4:0.2;
-Pe = arrayfun(Pe_fn, lam);
-[Pemin, k] = min(Pe);
+Pb = arrayfun(Pb_fn, lam);
+[Pbmin, k] = min(Pb);
 fprintf('lambda at minimum = %.4f\\n', lam(k))
-fprintf('minimum Pe = %.3e\\n', Pemin)
-fprintf('Pe(0)/Pe(lambda_opt) = %.3f\\n', Pe_fn(0)/Pemin)
+fprintf('minimum Pb = %.3e\\n', Pbmin)
+fprintf('Pb(0)/Pb(lambda_opt) = %.3f\\n', Pb_fn(0)/Pbmin)
 
-plot(lam, log10(Pe), 'LineWidth', 1.5), grid on
-xlabel('\\lambda'), ylabel('log_{10} P_e')`,
+plot(lam, log10(Pb), 'LineWidth', 1.5), grid on
+xlabel('\\lambda'), ylabel('log_{10} P_b')`,
   py:`import numpy as np
 import matplotlib.pyplot as plt
 from math import erfc, sqrt
 
-# Scan lambda in steps of 1e-4 and find where Pe(lambda) is smallest
+# Scan lambda in steps of 1e-4 and find where Pb(lambda) is smallest
 Eb, N0, P0, P1 = 1, 0.1, 0.7, 0.3
 def Qf(x): return 0.5*erfc(x/sqrt(2))
 sigma = sqrt(N0/2)
-def Pe_fn(lam): return P0*Qf((lam+sqrt(Eb))/sigma) + P1*Qf((sqrt(Eb)-lam)/sigma)
+def Pb_fn(lam): return P0*Qf((lam+sqrt(Eb))/sigma) + P1*Qf((sqrt(Eb)-lam)/sigma)
 
 lam = np.arange(-0.2, 0.2+1e-9, 1e-4)
-Pe = np.array([Pe_fn(l) for l in lam])
-k = np.argmin(Pe)
+Pb = np.array([Pb_fn(l) for l in lam])
+k = np.argmin(Pb)
 print(f'lambda at minimum = {lam[k]:.4f}')
-print(f'minimum Pe = {Pe[k]:.3e}')
-print(f'Pe(0)/Pe(lambda_opt) = {Pe_fn(0)/Pe[k]:.3f}')
+print(f'minimum Pb = {Pb[k]:.3e}')
+print(f'Pb(0)/Pb(lambda_opt) = {Pb_fn(0)/Pb[k]:.3f}')
 
-plt.plot(lam, np.log10(Pe), linewidth=1.5)
-plt.xlabel(r'$\\lambda$'); plt.ylabel(r'$\\log_{10}P_e$'); plt.grid(True)
+plt.plot(lam, np.log10(Pb), linewidth=1.5)
+plt.xlabel(r'$\\lambda$'); plt.ylabel(r'$\\log_{10}P_b$'); plt.grid(True)
 plt.show()`},
 
 /* -------------------------------------------------------------- 2.5 ---- */
@@ -13235,33 +13235,33 @@ plt.show()`},
 
 'isi-bandwidth': {
   title:'Eye opening against channel bandwidth',
-  what:'Prints the eye half-opening $1-2e^{-2\\pi BT_b}$ over five values of $BT_b$ and the value where the eye closes.',
+  what:'Prints the eye opening $2\\bigl(1-2e^{-2\\pi BT_b}\\bigr)$ over five values of $BT_b$ and the value where the eye closes.',
   try:'Predict the sign of the opening at $BT_b=0.1$ before you run it.',
-  out:'BTb = 0.1   opening = -0.0670\nBTb = 0.2   opening =  0.4308\nBTb = 0.3   opening =  0.6963\nBTb = 0.5   opening =  0.9136\nBTb = 1.0   opening =  0.9963\nBTb at closure = 0.1103',
-  m:`% Eye half-opening for polar NRZ through an RC channel: 1 - 2*exp(-2*pi*BTb)
+  out:'BTb = 0.1   opening = -0.1340\nBTb = 0.2   opening =  0.8616\nBTb = 0.3   opening =  1.3927\nBTb = 0.5   opening =  1.8271\nBTb = 1.0   opening =  1.9925\nBTb at closure = 0.1103',
+  m:`% Eye opening for polar NRZ through an RC channel: 2*(1 - 2*exp(-2*pi*BTb))
 BTb_list = [0.1 0.2 0.3 0.5 1.0];
 for BTb = BTb_list
-    opening = 1 - 2*exp(-2*pi*BTb);
+    opening = 2*(1 - 2*exp(-2*pi*BTb));
     fprintf('BTb = %.1f   opening = %7.4f\\n', BTb, opening)
 end
 fprintf('BTb at closure = %.4f\\n', log(2)/(2*pi))
 
 BTb = linspace(0.05, 1.2, 300);
-plot(BTb, 1 - 2*exp(-2*pi*BTb), 'LineWidth', 1.5), grid on
-xlabel('BT_b'), ylabel('eye half-opening')`,
+plot(BTb, 2*(1 - 2*exp(-2*pi*BTb)), 'LineWidth', 1.5), grid on
+xlabel('BT_b'), ylabel('eye opening')`,
   py:`import numpy as np
 import matplotlib.pyplot as plt
 
-# Eye half-opening for polar NRZ through an RC channel: 1 - 2*exp(-2*pi*BTb)
+# Eye opening for polar NRZ through an RC channel: 2*(1 - 2*exp(-2*pi*BTb))
 BTb_list = [0.1, 0.2, 0.3, 0.5, 1.0]
 for BTb in BTb_list:
-    opening = 1 - 2*np.exp(-2*np.pi*BTb)
+    opening = 2*(1 - 2*np.exp(-2*np.pi*BTb))
     print(f'BTb = {BTb:.1f}   opening = {opening:7.4f}')
 print(f'BTb at closure = {np.log(2)/(2*np.pi):.4f}')
 
 BTb = np.linspace(0.05, 1.2, 300)
-plt.plot(BTb, 1 - 2*np.exp(-2*np.pi*BTb), linewidth=1.5)
-plt.xlabel(r'$BT_b$'); plt.ylabel(r'eye half-opening'); plt.grid(True)
+plt.plot(BTb, 2*(1 - 2*np.exp(-2*np.pi*BTb)), linewidth=1.5)
+plt.xlabel(r'$BT_b$'); plt.ylabel(r'eye opening'); plt.grid(True)
 plt.show()`},
 
 /* -------------------------------------------------------------- 2.6 ---- */
@@ -13947,20 +13947,20 @@ plt.show()`},
 /* -------------------------------------------------------------- 4.2 ---- */
 'rule-map': {
   title:'MAP and ML thresholds for binary antipodal signals',
-  what:'Takes $s_1=+\\sqrt{E_b}$, $s_2=-\\sqrt{E_b}$ with $E_b=1$, $N_0=0.5$, $P(s_1)=0.25$, computes $\\tau=\\frac{N_0}{4\\sqrt{E_b}}\\ln\\frac{P(s_2)}{P(s_1)}$, and prints $P_e$ at $\\tau$ and at the ML threshold $0$.',
+  what:'Takes $s_1=+\\sqrt{E_b}$, $s_2=-\\sqrt{E_b}$ with $E_b=1$, $N_0=0.5$, $P(s_1)=0.25$, computes $\\tau=\\frac{N_0}{4\\sqrt{E_b}}\\ln\\frac{P(s_2)}{P(s_1)}$, and prints $P_b$ at $\\tau$ and at the ML threshold $0$.',
   try:'Set $P(s_1)=0.5$. Predict $\\tau$ and the two error probabilities before you run it.',
-  out:'MAP threshold tau = 0.1373\nat tau: P(s1)f(r|s1) = 0.0450   P(s2)f(r|s2) = 0.0450\nPe at tau (MAP) = 0.0192\nPe at 0   (ML)  = 0.0228',
+  out:'MAP threshold tau = 0.1373\nat tau: P(s1)f(r|s1) = 0.0450   P(s2)f(r|s2) = 0.0450\nPb at tau (MAP) = 0.0192\nPb at 0   (ML)  = 0.0228',
   m:`% Binary antipodal: s1 = +sqrt(Eb), s2 = -sqrt(Eb); Eb = 1, N0 = 0.5, P(s1) = 0.25
 Eb = 1; N0 = 0.5; P1 = 0.25; P2 = 0.75; sigma = sqrt(N0/2);
 Q = @(x) 0.5*erfc(x/sqrt(2));
 tau = N0/(4*sqrt(Eb)) * log(P2/P1);                   % MAP: decide s1 when r > tau
-Pe = @(th) P1*Q((sqrt(Eb) - th)/sigma) + P2*Q((sqrt(Eb) + th)/sigma);
+Pb = @(th) P1*Q((sqrt(Eb) - th)/sigma) + P2*Q((sqrt(Eb) + th)/sigma);
 g1 = @(r) P1*exp(-(r - sqrt(Eb)).^2/N0)/sqrt(pi*N0);  % P(s1) f(r|s1)
 g2 = @(r) P2*exp(-(r + sqrt(Eb)).^2/N0)/sqrt(pi*N0);  % P(s2) f(r|s2)
 fprintf('MAP threshold tau = %.4f\\n', tau)
 fprintf('at tau: P(s1)f(r|s1) = %.4f   P(s2)f(r|s2) = %.4f\\n', g1(tau), g2(tau))
-fprintf('Pe at tau (MAP) = %.4f\\n', Pe(tau))
-fprintf('Pe at 0   (ML)  = %.4f\\n', Pe(0))
+fprintf('Pb at tau (MAP) = %.4f\\n', Pb(tau))
+fprintf('Pb at 0   (ML)  = %.4f\\n', Pb(0))
 r = linspace(-3, 3, 601);
 plot(r, g1(r), r, g2(r), 'LineWidth', 1.5), xline(tau, '--'), grid on
 xlabel('r'), legend('P(s_1) f(r|s_1)', 'P(s_2) f(r|s_2)')`,
@@ -13971,13 +13971,13 @@ Eb, N0, P1, P2 = 1, 0.5, 0.25, 0.75
 sigma = sqrt(N0/2)
 def Q(x): return 0.5*erfc(x/sqrt(2))
 tau = N0/(4*sqrt(Eb)) * log(P2/P1)  # MAP: decide s1 when r > tau
-def Pe(th): return P1*Q((sqrt(Eb) - th)/sigma) + P2*Q((sqrt(Eb) + th)/sigma)
+def Pb(th): return P1*Q((sqrt(Eb) - th)/sigma) + P2*Q((sqrt(Eb) + th)/sigma)
 def g1(r): return P1*np.exp(-(r - sqrt(Eb))**2/N0)/np.sqrt(np.pi*N0)  # P(s1) f(r|s1)
 def g2(r): return P2*np.exp(-(r + sqrt(Eb))**2/N0)/np.sqrt(np.pi*N0)  # P(s2) f(r|s2)
 print(f'MAP threshold tau = {tau:.4f}')
 print(f'at tau: P(s1)f(r|s1) = {g1(tau):.4f}   P(s2)f(r|s2) = {g2(tau):.4f}')
-print(f'Pe at tau (MAP) = {Pe(tau):.4f}')
-print(f'Pe at 0   (ML)  = {Pe(0):.4f}')
+print(f'Pb at tau (MAP) = {Pb(tau):.4f}')
+print(f'Pb at 0   (ML)  = {Pb(0):.4f}')
 r = np.linspace(-3, 3, 601)
 plt.plot(r, g1(r), r, g2(r), linewidth=1.5); plt.axvline(tau, linestyle='--')
 plt.xlabel(r'$r$'); plt.grid(True)
@@ -13994,33 +13994,33 @@ Eb = 1; N0 = 0.5; P1 = 0.25; P2 = 0.75;
 dr = 1e-3; r = ((0:7999) + 0.5)*dr - 4;          % midpoint grid on [-4, 4]
 g1 = P1*exp(-(r - sqrt(Eb)).^2/N0)/sqrt(pi*N0);  % P(s1) f(r|s1)
 g2 = P2*exp(-(r + sqrt(Eb)).^2/N0)/sqrt(pi*N0);  % P(s2) f(r|s2)
-th = (-500:500)*1e-3; Pe = zeros(size(th));
+th = (-500:500)*1e-3; Pb = zeros(size(th));
 for k = 1:length(th)
     % s1 is lost below the threshold, s2 above it
-    Pe(k) = sum(g1(r < th(k)))*dr + sum(g2(r > th(k)))*dr;
+    Pb(k) = sum(g1(r < th(k)))*dr + sum(g2(r > th(k)))*dr;
 end
-[Pmin, k] = min(Pe);
+[Pmin, k] = min(Pb);
 fprintf('smallest error area at threshold = %.3f\\n', th(k))
 fprintf('smallest error area = %.4f\\n', Pmin)
-fprintf('error area at threshold 0 = %.4f\\n', Pe(th == 0))
-plot(th, Pe, 'LineWidth', 1.5), grid on
-xlabel('threshold'), ylabel('P_e')`,
+fprintf('error area at threshold 0 = %.4f\\n', Pb(th == 0))
+plot(th, Pb, 'LineWidth', 1.5), grid on
+xlabel('threshold'), ylabel('P_b')`,
   py:`import numpy as np, matplotlib.pyplot as plt
 # Error area against the threshold: Eb = 1, N0 = 0.5, P(s1) = 0.25
 Eb, N0, P1, P2 = 1, 0.5, 0.25, 0.75
 dr = 1e-3; r = (np.arange(8000) + 0.5)*dr - 4               # midpoint grid on [-4, 4]
 g1 = P1*np.exp(-(r - np.sqrt(Eb))**2/N0)/np.sqrt(np.pi*N0)  # P(s1) f(r|s1)
 g2 = P2*np.exp(-(r + np.sqrt(Eb))**2/N0)/np.sqrt(np.pi*N0)  # P(s2) f(r|s2)
-th = np.arange(-500, 501)*1e-3; Pe = np.zeros(len(th))
+th = np.arange(-500, 501)*1e-3; Pb = np.zeros(len(th))
 for k in range(len(th)):
     # s1 is lost below the threshold, s2 above it
-    Pe[k] = np.sum(g1[r < th[k]])*dr + np.sum(g2[r > th[k]])*dr
-k = np.argmin(Pe)
+    Pb[k] = np.sum(g1[r < th[k]])*dr + np.sum(g2[r > th[k]])*dr
+k = np.argmin(Pb)
 print(f'smallest error area at threshold = {th[k]:.3f}')
-print(f'smallest error area = {Pe[k]:.4f}')
-print(f'error area at threshold 0 = {Pe[th == 0][0]:.4f}')
-plt.plot(th, Pe, linewidth=1.5)
-plt.xlabel('threshold'); plt.ylabel(r'$P_e$'); plt.grid(True)
+print(f'smallest error area = {Pb[k]:.4f}')
+print(f'error area at threshold 0 = {Pb[th == 0][0]:.4f}')
+plt.plot(th, Pb, linewidth=1.5)
+plt.xlabel('threshold'); plt.ylabel(r'$P_b$'); plt.grid(True)
 plt.show()`},
 
 'rule-mindist': {
@@ -14135,16 +14135,16 @@ plt.show()`},
 
 'reg-binary': {
   title:'Binary error probability from the distance',
-  what:'For two points $d=2$ apart with $N_0=0.5$, prints $P_e=Q\\big(\\sqrt{d^2/2N_0}\\big)$ next to the area of the noise tail beyond $d/2$. Then compares antipodal, $d^2=4E_b$, with on-off, $d^2=2E_b$, at $E_b/N_0=6$ dB.',
+  what:'For two points $d=2$ apart with $N_0=0.5$, prints $P_b=Q\\big(\\sqrt{d^2/2N_0}\\big)$ next to the area of the noise tail beyond $d/2$. Then compares antipodal, $d^2=4E_b$, with on-off, $d^2=2E_b$, at $E_b/N_0=6$ dB.',
   try:'Predict, before you run it, how many dB more $E_b/N_0$ the on-off curve needs to reach the antipodal $P_b$.',
-  out:'Pe = Q(sqrt(d^2/(2 N0))) = 0.0228\nPe = area of the tail    = 0.0228\nEb/N0 = 6 dB: antipodal Pb = 2.388e-03\nEb/N0 = 6 dB: on-off    Pb = 2.301e-02',
+  out:'Pb = Q(sqrt(d^2/(2 N0))) = 0.0228\nPb = area of the tail    = 0.0228\nEb/N0 = 6 dB: antipodal Pb = 2.388e-03\nEb/N0 = 6 dB: on-off    Pb = 2.301e-02',
   m:`% Two equally likely points d apart; the boundary is at d/2 from each
 Q = @(x) 0.5*erfc(x/sqrt(2));
 d = 2; N0 = 0.5;
 dx = 1e-4; x = d/2 + ((0:59999) + 0.5)*dx;  % from the boundary outwards
 tail = sum(exp(-x.^2/N0)/sqrt(pi*N0))*dx;   % noise along the line beyond d/2
-fprintf('Pe = Q(sqrt(d^2/(2 N0))) = %.4f\\n', Q(sqrt(d^2/(2*N0))))
-fprintf('Pe = area of the tail    = %.4f\\n', tail)
+fprintf('Pb = Q(sqrt(d^2/(2 N0))) = %.4f\\n', Q(sqrt(d^2/(2*N0))))
+fprintf('Pb = area of the tail    = %.4f\\n', tail)
 g = 10^(6/10);                              % Eb/N0 = 6 dB
 fprintf('Eb/N0 = 6 dB: antipodal Pb = %.3e\\n', Q(sqrt(4*g/2)))
 fprintf('Eb/N0 = 6 dB: on-off    Pb = %.3e\\n', Q(sqrt(2*g/2)))
@@ -14158,8 +14158,8 @@ def Q(x): return 0.5*erfc(x/sqrt(2))
 d, N0 = 2, 0.5
 dx = 1e-4; x = d/2 + (np.arange(60000) + 0.5)*dx      # from the boundary outwards
 tail = np.sum(np.exp(-x**2/N0)/np.sqrt(np.pi*N0))*dx  # the tail beyond d/2
-print(f'Pe = Q(sqrt(d^2/(2 N0))) = {Q(sqrt(d**2/(2*N0))):.4f}')
-print(f'Pe = area of the tail    = {tail:.4f}')
+print(f'Pb = Q(sqrt(d^2/(2 N0))) = {Q(sqrt(d**2/(2*N0))):.4f}')
+print(f'Pb = area of the tail    = {tail:.4f}')
 g = 10**(6/10)                                        # Eb/N0 = 6 dB
 print(f'Eb/N0 = 6 dB: antipodal Pb = {Q(sqrt(4*g/2)):.3e}')
 print(f'Eb/N0 = 6 dB: on-off    Pb = {Q(sqrt(2*g/2)):.3e}')
@@ -14171,21 +14171,21 @@ plt.show()`},
 
 'reg-priors': {
   title:'Binary error probability with unequal priors',
-  what:'Two points $d=2$ apart, $N_0=0.5$, $P(\\mathbf s_1)=0.9$. Places the boundary at $\\mu=\\frac d2+\\frac{N_0}{2d}\\ln\\frac{P(\\mathbf s_1)}{P(\\mathbf s_0)}$ from $\\mathbf s_1$ and prints $P_e$ from the formula, at the midpoint, and from $200\\,000$ simulated symbols.',
+  what:'Two points $d=2$ apart, $N_0=0.5$, $P(\\mathbf s_1)=0.9$. Places the boundary at $\\mu=\\frac d2+\\frac{N_0}{2d}\\ln\\frac{P(\\mathbf s_1)}{P(\\mathbf s_0)}$ from $\\mathbf s_1$ and prints $P_b$ from the formula, at the midpoint, and from $200\\,000$ simulated symbols.',
   try:'Set $P(\\mathbf s_1)=0.5$. Predict $\\mu$ and whether the two formula values become equal, before you run it.',
-  out:'boundary mu = 1.275 (midpoint 1.000)\nPe with mu       = 0.0122\nPe with midpoint = 0.0228\nPe simulated     = 0.0123',
+  out:'boundary mu = 1.275 (midpoint 1.000)\nPb with mu       = 0.0122\nPb with midpoint = 0.0228\nPb simulated     = 0.0123',
   m:`% Two points d apart, P(s1) = 0.9, P(s0) = 0.1; positions measured from s1
 Q = @(x) 0.5*erfc(x/sqrt(2));
 d = 2; N0 = 0.5; P1 = 0.9; P0 = 0.1; sigma = sqrt(N0/2);
 mu = d/2 + N0/(2*d)*log(P1/P0);                   % the boundary, measured from s1
 fprintf('boundary mu = %.3f (midpoint %.3f)\\n', mu, d/2)
-fprintf('Pe with mu       = %.4f\\n', P0*Q((d - mu)/sigma) + P1*Q(mu/sigma))
-fprintf('Pe with midpoint = %.4f\\n', Q(d/2/sigma))
+fprintf('Pb with mu       = %.4f\\n', P0*Q((d - mu)/sigma) + P1*Q(mu/sigma))
+fprintf('Pb with midpoint = %.4f\\n', Q(d/2/sigma))
 L = 200000; rng(1, 'twister'); u = rand(1, 3*L);  % the same numbers as NumPy seed 1
 x = d*(u(1:L) > P1);                              % s1 at 0 (probability P1), s0 at d
 n = sigma*sqrt(-2*log(u(L+1:2*L))) .* cos(2*pi*u(2*L+1:end));
 dec = d*((x + n) > mu);                           % s0 is chosen beyond the boundary
-fprintf('Pe simulated     = %.4f\\n', mean(dec ~= x))
+fprintf('Pb simulated     = %.4f\\n', mean(dec ~= x))
 r = linspace(-2, 4, 601); k = 1/sqrt(pi*N0);
 plot(r, P1*k*exp(-r.^2/N0), r, P0*k*exp(-(r - d).^2/N0), 'LineWidth', 1.5)
 xline(mu, '--'), grid on
@@ -14199,13 +14199,13 @@ d, N0, P1, P0 = 2, 0.5, 0.9, 0.1
 sigma = sqrt(N0/2)
 mu = d/2 + N0/(2*d)*log(P1/P0)  # the boundary, measured from s1
 print(f'boundary mu = {mu:.3f} (midpoint {d/2:.3f})')
-print(f'Pe with mu       = {P0*Q((d - mu)/sigma) + P1*Q(mu/sigma):.4f}')
-print(f'Pe with midpoint = {Q(d/2/sigma):.4f}')
+print(f'Pb with mu       = {P0*Q((d - mu)/sigma) + P1*Q(mu/sigma):.4f}')
+print(f'Pb with midpoint = {Q(d/2/sigma):.4f}')
 L = 200000; np.random.seed(1); u = np.random.rand(3*L)  # same as MATLAB rng(1)
 x = d*(u[:L] > P1)  # s1 at 0 (probability P1), s0 at d
 n = sigma*np.sqrt(-2*np.log(u[L:2*L])) * np.cos(2*np.pi*u[2*L:])
 dec = d*((x + n) > mu)  # s0 is chosen beyond the boundary
-print(f'Pe simulated     = {np.mean(dec != x):.4f}')
+print(f'Pb simulated     = {np.mean(dec != x):.4f}')
 r = np.linspace(-2, 4, 601); k = 1/sqrt(np.pi*N0)
 plt.plot(r, P1*k*np.exp(-r**2/N0), r, P0*k*np.exp(-(r - d)**2/N0))
 plt.axvline(mu, linestyle='--'); plt.grid(True)
@@ -14870,9 +14870,9 @@ plt.show()`},
 /* -------------------------------------------------------------- 5.4 ---- */
 'm5-fsk-rho': {
   title:'Orthogonal tone spacing',
-  what:'Correlates a $50$ Hz tone with a second tone $\\Delta f$ higher over one bit, $T=1$ s, for $\\Delta f\\,T$ from $0$ to $2$. The correlation $\\rho$ first reaches zero at $\\Delta f=1/(2T)$, the closest orthogonal spacing.',
-  try:'Shorten the bit to $T=0.5$ s. Predict the smallest orthogonal spacing in hertz before you run it.',
-  out:'df T = 0.25   rho = 0.638\ndf T = 0.50   rho = 0.000\ndf T = 1.00   rho = 0.000',
+  what:'Correlates a $50$ Hz tone with a second tone $\\Delta f$ higher over one bit, $T_b=1$ s, for $\\Delta f\\,T_b$ from $0$ to $2$. The correlation $\\rho$ first reaches zero at $\\Delta f=1/(2T_b)$, the closest orthogonal spacing.',
+  try:'Shorten the bit to $T_b=0.5$ s. Predict the smallest orthogonal spacing in hertz before you run it.',
+  out:'df Tb = 0.25   rho = 0.638\ndf Tb = 0.50   rho = 0.000\ndf Tb = 1.00   rho = 0.000',
   m:`% Two tones over one bit, T = 1: f1 = 50 Hz and f1 + df
 K = 2000; dt = 1/K; t = ((1:K) - 0.5)*dt; f1 = 50;
 df = (0:400)/200;                                % df T from 0 to 2
@@ -14882,11 +14882,11 @@ for k = 1:length(df)
 end
 rho(abs(rho) < 1e-9) = 0;                        % rounding error counts as zero
 for x = [0.25 0.5 1]
-    fprintf('df T = %.2f   rho = %.3f\\n', x, rho(200*x + 1))
+    fprintf('df Tb = %.2f   rho = %.3f\\n', x, rho(200*x + 1))
 end
 plot(df, rho, 'LineWidth', 1.5), hold on
 plot([0.5 1 1.5 2], [0 0 0 0], 'o'), hold off, grid on
-xlabel('df T'), ylabel('correlation rho')`,
+xlabel('df T_b'), ylabel('correlation rho')`,
   py:`import numpy as np, matplotlib.pyplot as plt
 # Two tones over one bit, T = 1: f1 = 50 Hz and f1 + df
 K = 2000; dt = 1/K; t = (np.arange(1, K+1) - 0.5)*dt; f1 = 50
@@ -14896,15 +14896,15 @@ for k in range(len(df)):
     rho[k] = 2*np.sum(np.cos(2*np.pi*f1*t)*np.cos(2*np.pi*(f1 + df[k])*t))*dt
 rho[np.abs(rho) < 1e-9] = 0                      # rounding error counts as zero
 for x in [0.25, 0.5, 1]:
-    print(f'df T = {x:.2f}   rho = {rho[round(200*x)]:.3f}')
+    print(f'df Tb = {x:.2f}   rho = {rho[round(200*x)]:.3f}')
 plt.plot(df, rho, linewidth=1.5)
 plt.plot([0.5, 1, 1.5, 2], [0, 0, 0, 0], 'o'); plt.grid(True)
-plt.xlabel(r'$\\Delta f\\,T$'); plt.ylabel(r'correlation $\\rho$')
+plt.xlabel(r'$\\Delta f\\,T_b$'); plt.ylabel(r'correlation $\\rho$')
 plt.show()`},
 
 'm5-fsk-bank': {
   title:'4-FSK: the tones and the correlator bank',
-  what:'Four tones $4,4.5,5,5.5$ Hz, spaced $1/(2T)$ with $T=1$ s, carry two bits a symbol. The third tone is sent in white noise with $N_0=0.05$. A bank of four correlators, one a tone, measures each tone. The largest output names the tone.',
+  what:'Four tones $4,4.5,5,5.5$ Hz, spaced $1/(2T_s)$ with $T_s=1$ s, carry two bits a symbol. The third tone is sent in white noise with $N_0=0.05$. A bank of four correlators, one a tone, measures each tone. The largest output names the tone.',
   try:'Set $N_0=0.5$. Predict whether the third output is still the largest before you run it.',
   out:'without noise:    0.000   0.000   1.000   0.000\nwith noise:      -0.166   0.188   0.637   0.142\ndecision: tone 3 (5.0 Hz)',
   m:`% 4-FSK, T = 1: tones 4, 4.5, 5, 5.5 Hz; tone 3 is sent, white noise N0 = 0.05
@@ -15945,37 +15945,37 @@ plt.show()`},
 'm6-cap-rep': {
   title:'Repetition codes on a BSC',
   what:'Sends each bit $n$ times through a BSC with $p=0.1$ and decides by majority. The error probability falls with $n$, but the rate $1/n$ falls with it. The channel coding theorem allows any rate below $C=0.531$ with the error probability going to zero.',
-  try:'Set $p=0.2$. Predict whether $P_e$ at $n=15$ is above or below $10^{-3}$ before you run it.',
-  out:' n    rate 1/n    P_e (majority wrong)\n 1    1.0000      1.00e-01\n 3    0.3333      2.80e-02\n 5    0.2000      8.56e-03\n 7    0.1429      2.73e-03\n 9    0.1111      8.91e-04\n11    0.0909      2.96e-04\n13    0.0769      9.93e-05\n15    0.0667      3.36e-05\ncapacity C = 0.5310 bits a use',
+  try:'Set $p=0.2$. Predict whether $P_b$ at $n=15$ is above or below $10^{-3}$ before you run it.',
+  out:' n    rate 1/n    P_b (majority wrong)\n 1    1.0000      1.00e-01\n 3    0.3333      2.80e-02\n 5    0.2000      8.56e-03\n 7    0.1429      2.73e-03\n 9    0.1111      8.91e-04\n11    0.0909      2.96e-04\n13    0.0769      9.93e-05\n15    0.0667      3.36e-05\ncapacity C = 0.5310 bits a use',
   m:`% Repetition code on a BSC with p = 0.1: send each bit n times, vote
 p = 0.1; C = 1 + p*log2(p) + (1-p)*log2(1-p);    % capacity, 1 - H(p)
-fprintf(' n    rate 1/n    P_e (majority wrong)\\n')
-N = 1:2:15; Pe = zeros(size(N));
+fprintf(' n    rate 1/n    P_b (majority wrong)\\n')
+N = 1:2:15; Pb = zeros(size(N));
 for i = 1:length(N)
     n = N(i); k = (n+1)/2:n;                     % more than half the copies flipped
     nk = factorial(n)./(factorial(k).*factorial(n-k));   % n choose k
-    Pe(i) = sum(nk.*p.^k.*(1-p).^(n-k));
-    fprintf('%2d    %.4f      %.2e\\n', n, 1/n, Pe(i))
+    Pb(i) = sum(nk.*p.^k.*(1-p).^(n-k));
+    fprintf('%2d    %.4f      %.2e\\n', n, 1/n, Pb(i))
 end
 fprintf('capacity C = %.4f bits a use\\n', C)
-semilogy(1./N, Pe, 'o-', 'LineWidth', 1.5), hold on
+semilogy(1./N, Pb, 'o-', 'LineWidth', 1.5), hold on
 xline(C, '--'), hold off, grid on, xlim([0 1])
-xlabel('rate R = 1/n (bits a use)'), ylabel('P_e')`,
+xlabel('rate R = 1/n (bits a use)'), ylabel('P_b')`,
   py:`import numpy as np, matplotlib.pyplot as plt
 from math import comb
 # Repetition code on a BSC with p = 0.1: send each bit n times, vote
 p = 0.1; C = 1 + p*np.log2(p) + (1-p)*np.log2(1-p)   # capacity, 1 - H(p)
-print(' n    rate 1/n    P_e (majority wrong)')
-N = np.arange(1, 16, 2); Pe = np.zeros(len(N))
+print(' n    rate 1/n    P_b (majority wrong)')
+N = np.arange(1, 16, 2); Pb = np.zeros(len(N))
 for i, n in enumerate(N):
     k = np.arange((n+1)//2, n + 1)               # more than half the copies flipped
     nk = np.array([comb(int(n), int(j)) for j in k])     # n choose k
-    Pe[i] = np.sum(nk*p**k*(1-p)**(n-k))
-    print(f'{n:2d}    {1/n:.4f}      {Pe[i]:.2e}')
+    Pb[i] = np.sum(nk*p**k*(1-p)**(n-k))
+    print(f'{n:2d}    {1/n:.4f}      {Pb[i]:.2e}')
 print(f'capacity C = {C:.4f} bits a use')
-plt.semilogy(1/N, Pe, 'o-', linewidth=1.5); plt.axvline(C, linestyle='--')
+plt.semilogy(1/N, Pb, 'o-', linewidth=1.5); plt.axvline(C, linestyle='--')
 plt.grid(True); plt.xlim(0, 1)
-plt.xlabel(r'rate $R = 1/n$ (bits a use)'); plt.ylabel(r'$P_e$')
+plt.xlabel(r'rate $R = 1/n$ (bits a use)'); plt.ylabel(r'$P_b$')
 plt.show()`},
 
 'm6-cap-sym': {
@@ -17053,7 +17053,7 @@ function figRegions(){
   a.poly([[-X,-X],[X,X]], {color:C.muted, width:1.2, dash:'4 4'});
   for(let k=1;k<4;k++){ a.vline(b[k], {color:C.muted, dash:'4 4'});
     /* the boundary names sit at the foot, clear of the level names */
-    a.note(b[k], -1.85, `m_{${k}}`, {tex:true, fs:14, color:C.muted, dx:5}); }
+    a.note(b[k], -1.85, `m_{${k+1}}`, {tex:true, fs:14, color:C.muted, dx:5}); }
   const pts = [[-X, v[0]]];
   for(let k=1;k<4;k++) pts.push([b[k], v[k-1]], [b[k], v[k]]);
   pts.push([X, v[3]]);
@@ -17152,8 +17152,8 @@ function figErrBound(v){
   a.poly([[-2.3,-2.3],[2.3,2.3]], {color:C.in, width:1.4, dash:'4 4'});
   for(let k=-2;k<2;k++) a.poly([[k,Q(k+0.5)],[k+1,Q(k+0.5)]], {color:C.mid, width:2.4});
   const yb = k0===-2 ? 1.75 : -2.05;
-  a.note(k0, yb, 'm_{k-1}', {tex:true, fs:14, color:C.muted, anchor:'end', dx:-4});
-  a.note(k0+1, yb, 'm_k', {tex:true, fs:14, color:C.muted, dx:4});
+  a.note(k0, yb, 'm_k', {tex:true, fs:14, color:C.muted, anchor:'end', dx:-4});
+  a.note(k0+1, yb, 'm_{k+1}', {tex:true, fs:14, color:C.muted, dx:4});
   a.note(k0, vk-0.08, 'v_k', {tex:true, fs:15, color:C.mid, anchor:'end', dx:-8});
   a.span(k0, k0+1, 2.2, '\\Delta', {tex:true, fs:15, color:C.muted});
   a.vline(p, {color:C.muted});
@@ -17254,7 +17254,7 @@ function figNoiseBits(v){
   a.span(X(bx0), X(bx0+D), Y(barY-11), '\\Delta', {tex:true, fs:15, color:C.in});
   a.note(X(bx0), Y(barY+12+16*LS), '-m_{\\max}', {tex:true, fs:14, color:C.muted, anchor:'middle'});
   a.note(X(bx1), Y(barY+12+16*LS), 'm_{\\max}', {tex:true, fs:14, color:C.muted, anchor:'middle'});
-  a.note(X(bx1), Y(barY-22), 'L='+2**Rs+'\\ \\text{regions}', {tex:true, fs:14, color:C.muted, anchor:'end'});
+  a.note(X(bx1), Y(barY-22), 'L='+2**Rs+'\\ \\text{cells}', {tex:true, fs:14, color:C.muted, anchor:'end'});
   /* squares, nested at the lower-left corner */
   const sq = (s, o) => a.raw(`<rect x="${fx(bx0)}" y="${fx(a.y0-s)}" width="${fx(s)}" height="${fx(s)}" ${o}/>`);
   for(let r=1;r<R;r++) sq(S/2**(r-1), `fill="none" stroke="${C.muted}" stroke-width="1.1" stroke-dasharray="4 4"`);
@@ -18903,9 +18903,9 @@ REAL_RECONSTRUCT,
       svg:figQuantWalk,
       caption:'Step through the samples. Each sample $m(nT_s)$ enters the mid-tread quantizer with $\\Delta=1$ and leaves as the level $v[n]$.'}
   ], right:[
-    {t:'note', kind:'def', head:'Sample and quantize', html:'<ol class="steps"><li>Sample: read $m(nT_s)$ off the signal.</li><li>Find the region: the sample lies between two boundaries of the staircase.</li><li>Output: the level of that region, $v[n]=\\mathbb{Q}\\bigl(m(nT_s)\\bigr)$.</li></ol>'},
+    {t:'note', kind:'def', head:'Sample and quantize', html:'<ol class="steps"><li>Sample: read $m(nT_s)$ off the signal.</li><li>Find the cell: the sample lies between two boundaries of the staircase.</li><li>Output: the level of that cell, $v[n]=\\mathbb{Q}\\bigl(m(nT_s)\\bigr)$.</li></ol>'},
     {t:'reveal', at:1, items:[
-      {t:'note', kind:'warn', head:'Many inputs, one level', html:'Every input between $1.5$ and $2.5$ leaves as $2$. The output keeps the region and loses the exact value.'}]},
+      {t:'note', kind:'warn', head:'Many inputs, one level', html:'Every input between $1.5$ and $2.5$ leaves as $2$. The output keeps the cell and loses the exact value.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Given', html:'The same quantizer receives the sample $m(nT_s)=1.62$.<div class="nsep"></div>What is $v[n]$?',
         ask:{key:'m1-quant-walk', choices:['$1$','$1.5$','$2$'], answer:2,
@@ -18915,7 +18915,7 @@ REAL_RECONSTRUCT,
 
 { id:'m1-lloydmax', module:'M1', nav:'Levels and boundaries', title:'The quantizer as a function',
   objective:'State the quantizer function and the two optimality conditions.',
-  keywords:'quantizer function regions boundaries lloyd max midpoint centroid gaussian',
+  keywords:'quantizer function cells boundaries lloyd max midpoint centroid gaussian',
   src:'CH7 s.17', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 1 · Quantization'},
   {t:'title', text:'The quantizer as a function'},
@@ -18923,10 +18923,10 @@ REAL_RECONSTRUCT,
     {t:'fig', frame:true, grow:true, svg:figRegions,
       caption:'The best four-level quantizer for a Gaussian input. The steps widen in the tails, where the input is rare. Each boundary $m_k$ lies midway between two levels.'}
   ], right:[
-    {t:'eq', label:'Quantizer function', tex:'\\mathbb{Q}(m)=v_k\\quad\\text{for}\\quad m_{k-1}<m\\le m_k',
-      note:'The boundaries $m_k$ cut the range into $L$ regions.'},
+    {t:'eq', label:'Quantizer function', tex:'\\mathbb{Q}(m)=v_k\\quad\\text{for}\\quad m_k<m\\le m_{k+1}',
+      note:'The boundaries $m_k$ cut the range into $L$ cells.'},
     {t:'reveal', at:1, items:[
-      {t:'note', kind:'def', head:'Two conditions', html:'<ol class="steps"><li>Each boundary is the midpoint of its two levels: $m_k=\\tfrac12(v_k+v_{k+1})$.</li><li>Each level is the centroid of its region: $v_k=E[M\\mid M\\in\\text{region }k]$.</li></ol>A quantizer that meets both is the Lloyd–Max quantizer.'}]},
+      {t:'note', kind:'def', head:'Two conditions', html:'<ol class="steps"><li>Each boundary is the midpoint of its two levels: $m_k=\\tfrac12(v_{k-1}+v_k)$.</li><li>Each level is the centroid of its cell: $v_k=E[M\\mid M\\in\\text{cell }k]$.</li></ol>A quantizer that meets both is the Lloyd–Max quantizer.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'ok', head:'Uniform input', html:'A uniform quantizer always meets the midpoint condition. For a uniform input it meets the centroid condition too, so it is optimal.'}]},
     {t:'reveal', at:3, items:[
@@ -18997,10 +18997,10 @@ REAL_QUANT,
   ], right:[
     {t:'eq', label:'Quantization error', tex:'q=m-\\mathbb{Q}(m)'},
     {t:'reveal', at:1, items:[
-      {t:'eq', side:true, label:'Bound', tex:'\\begin{aligned}|q|&=|m-v_k|\\\\&\\le\\tfrac12(m_k-m_{k-1})\\\\&=\\frac{\\Delta}{2}\\end{aligned}',
-        note:'Inside the range, $v_k$ is the midpoint of a region $\\Delta$ wide.'}]},
+      {t:'eq', side:true, label:'Bound', tex:'\\begin{aligned}|q|&=|m-v_k|\\\\&\\le\\tfrac12(m_{k+1}-m_k)\\\\&=\\frac{\\Delta}{2}\\end{aligned}',
+        note:'Inside the range, $v_k$ is the midpoint of a cell $\\Delta$ wide.'}]},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'def', head:'Uniform model', html:'For a small $\\Delta$ the input density is nearly flat across one region. The error is then modelled as $Q\\sim U(-\\Delta/2,\\Delta/2)$.'}]},
+      {t:'note', kind:'def', head:'Uniform model', html:'For a small $\\Delta$ the input density is nearly flat across one cell. The error is then modelled as $Q\\sim U(-\\Delta/2,\\Delta/2)$.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'A quantizer has $\\Delta=1.25$ and the input stays inside its range.<div class="nsep"></div>What is the largest error magnitude?',
         ask:{key:'m1-qnoise', choices:['$0.3125$','$0.625$','$1.25$'], answer:1,
@@ -19037,10 +19037,10 @@ REAL_QUANT,
     {t:'fig', frame:true, grow:true,
       frames:{labels:['$R=1$','$R=2$','$R=3$','$R=4$','$R=5$','$R=6$']},
       svg:figNoiseBits,
-      caption:'Step through the bits. Each added bit doubles the regions and halves $\\Delta$. The square has side $\\Delta$, so its area, like $E[Q^{2}]=\\Delta^{2}/12$, falls to a quarter.'}
+      caption:'Step through the bits. Each added bit doubles the cells and halves $\\Delta$. The square has side $\\Delta$, so its area, like $E[Q^{2}]=\\Delta^{2}/12$, falls to a quarter.'}
   ], right:[
     {t:'eq', label:'In bits', tex:'\\begin{aligned}E[Q^{2}]&=\\frac{\\Delta^{2}}{12}\\\\&=\\frac{1}{12}\\left(\\frac{2m_{\\max}}{2^{R}}\\right)^{2}\\\\&=\\frac{1}{12}\\cdot\\frac{4m_{\\max}^{2}}{2^{2R}}\\\\&=\\frac{m_{\\max}^{2}}{3\\cdot 2^{2R}}\\end{aligned}',
-      note:'Substitute $\\Delta=2m_{\\max}/L$ and $L=2^{R}$.'},
+      note:'An $R$-bit word names $2^{R}$ levels, so $2^{R}\\ge L$ and $R=\\lceil\\log_2 L\\rceil$. Here $L=2^{R}$: substitute $\\Delta=2m_{\\max}/L$.'},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'ok', head:'One bit, a quarter', html:'Each extra bit halves $\\Delta$ and divides the noise power by four.'}]},
     {t:'reveal', at:2, items:[
@@ -19189,13 +19189,13 @@ REAL_QUANT,
       {t:'eq', label:'Step 4 · The ratio in decibels', tex:'\\begin{aligned}\\frac{P_M}{E[Q^{2}]}&=\\tfrac13(196\\,608)=65\\,536=2^{16}\\\\\\mathrm{SQNR}&=10\\log_{10}2^{16}=16(3.0103)=48.16\\ \\text{dB}\\end{aligned}',
         note:'Dividing by $1/196\\,608$ is multiplying by $196\\,608$. Each factor of $2$ adds $10\\log_{10}2=3.0103$ dB.'}]},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'ok', head:'Check', html:'Each region holds a flat piece of the input density, so the error is exactly $U(-\\Delta/2,\\Delta/2)$. The result is $6.02(8)$ dB, so $\\alpha=0$ for this source.'}]}
+      {t:'note', kind:'ok', head:'Check', html:'Each cell holds a flat piece of the input density, so the error is exactly $U(-\\Delta/2,\\Delta/2)$. The result is $6.02(8)$ dB, so $\\alpha=0$ for this source.'}]}
   ]}
 ]},
 
 { id:'m1-ex-gauss', module:'M1', nav:'Worked example · a Gaussian source (1/3)', title:'Worked example: SQNR of a Gaussian source (1/3)',
-  objective:'Find the power of a Gaussian source from its spectrum and write the noise power of a coarse quantizer region by region.',
-  keywords:'worked example gaussian source psd five level quantizer signal power 400 sigma 20 error integral regions symmetry',
+  objective:'Find the power of a Gaussian source from its spectrum and write the noise power of a coarse quantizer cell by cell.',
+  keywords:'worked example gaussian source psd five level quantizer signal power 400 sigma 20 error integral cells symmetry',
   src:'CH7 s.27–28', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 1 · Worked example'},
   {t:'title', text:'Worked example: SQNR of a Gaussian source (1/3)'},
@@ -19212,20 +19212,20 @@ REAL_QUANT,
       {t:'eq', label:'Step 1 · Signal power', tex:'P_X=\\int_{-\\infty}^{\\infty}S_X(f)\\,df=\\int_{-100}^{100}2\\,df=2(200)=400',
         note:'The power is the area under $S_X(f)$. The mean is zero, so $P_X=\\sigma^{2}=400$ and $f_X(x)$ is Gaussian with $\\sigma=20$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Step 2 · Noise power, region by region', tex:'\\begin{aligned}P_Q&=E\\bigl[(X-\\mathbb{Q}(X))^{2}\\bigr]\\\\&=\\int_{-20}^{20}x^{2}f_X(x)\\,dx+2\\int_{20}^{40}(x-10)^{2}f_X(x)\\,dx+2\\int_{40}^{\\infty}(x-30)^{2}f_X(x)\\,dx\\end{aligned}',
-        note:'In each region the error is $x$ minus that region\'s level. $f_X(x)$ is even, so each region on the left has a twin on the right with the same integral.'}]}
+      {t:'eq', label:'Step 2 · Noise power, cell by cell', tex:'\\begin{aligned}P_Q&=E\\bigl[(X-\\mathbb{Q}(X))^{2}\\bigr]\\\\&=\\int_{-20}^{20}x^{2}f_X(x)\\,dx+2\\int_{20}^{40}(x-10)^{2}f_X(x)\\,dx+2\\int_{40}^{\\infty}(x-30)^{2}f_X(x)\\,dx\\end{aligned}',
+        note:'In each cell the error is $x$ minus that cell\'s level. $f_X(x)$ is even, so each cell on the left has a twin on the right with the same integral.'}]}
   ]}
 ]},
 
 { id:'m1-ex-gauss-b', module:'M1', nav:'Worked example · a Gaussian source (2/3)', title:'Worked example: SQNR of a Gaussian source (2/3)',
-  objective:'Rescale the error integrals to the unit Gaussian, derive the three integrals they need, and evaluate the inner region.',
-  keywords:'worked example gaussian source unit gaussian density phi q function substitution u equals x over sigma integration by parts inner region 79.50',
+  objective:'Rescale the error integrals to the unit Gaussian, derive the three integrals they need, and evaluate the inner cell.',
+  keywords:'worked example gaussian source unit gaussian density phi q function substitution u equals x over sigma integration by parts inner cell 79.50',
   src:'CH7 s.27–28', slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 1 · Worked example'},
   {t:'title', text:'Worked example: SQNR of a Gaussian source (2/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figGaussErr,
-      caption:'The error integrand $(x-\\mathbb{Q}(x))^{2}f_X(x)$. The inner region, from $-20$ to $20$, holds the largest area.'}
+      caption:'The error integrand $(x-\\mathbb{Q}(x))^{2}f_X(x)$. The inner cell, from $-20$ to $20$, holds the largest area.'}
   ], right:[
     {t:'eq', label:'Step 3 · Rescale to the unit Gaussian', tex:'u=\\frac{x}{\\sigma}=\\frac{x}{20},\\qquad f_X(x)\\,dx=\\varphi(u)\\,du,\\qquad \\varphi(u)=\\frac{1}{\\sqrt{2\\pi}}\\,e^{-u^{2}/2}',
       note:'The boundaries $\\pm20$ and $\\pm40$ become $u=\\pm1$ and $u=\\pm2$. $\\varphi$ is the Gaussian density with mean $0$ and variance $1$.'},
@@ -19233,14 +19233,14 @@ REAL_QUANT,
       {t:'eq', label:'Step 4 · Three integrals of $\\varphi$', tex:'\\begin{aligned}\\int_{a}^{b}\\varphi(u)\\,du&=Q(a)-Q(b)\\\\\\int_{a}^{b}u\\,\\varphi(u)\\,du&=\\varphi(a)-\\varphi(b)\\\\\\int_{a}^{b}u^{2}\\varphi(u)\\,du&=\\bigl[-u\\,\\varphi(u)\\bigr]_{a}^{b}+\\int_{a}^{b}\\varphi(u)\\,du\\\\&=Q(a)-Q(b)+a\\,\\varphi(a)-b\\,\\varphi(b)\\end{aligned}',
         note:'$Q(z)=\\int_{z}^{\\infty}\\varphi(u)\\,du$ gives the first. $\\varphi\'(u)=-u\\,\\varphi(u)$ gives the second. The third is integration by parts with $u$ and $u\\,\\varphi(u)\\,du$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Step 5 · The inner region', tex:'\\begin{aligned}\\int_{-20}^{20}x^{2}f_X(x)\\,dx&=400\\int_{-1}^{1}u^{2}\\varphi(u)\\,du\\\\&=400\\bigl[1-2Q(1)-2\\varphi(1)\\bigr]\\\\&=400\\,(0.68269-0.48394)=79.50\\end{aligned}',
+      {t:'eq', label:'Step 5 · The inner cell', tex:'\\begin{aligned}\\int_{-20}^{20}x^{2}f_X(x)\\,dx&=400\\int_{-1}^{1}u^{2}\\varphi(u)\\,du\\\\&=400\\bigl[1-2Q(1)-2\\varphi(1)\\bigr]\\\\&=400\\,(0.68269-0.48394)=79.50\\end{aligned}',
         note:'$x^{2}=400u^{2}$. Use $Q(-1)=1-Q(1)$ and $\\varphi(-1)=\\varphi(1)$, with $Q(1)=0.15866$ and $\\varphi(1)=0.24197$.'}]}
   ]}
 ]},
 
 { id:'m1-ex-gauss-c', module:'M1', nav:'Worked example · a Gaussian source (3/3)', title:'Worked example: SQNR of a Gaussian source (3/3)',
-  objective:'Evaluate the two outer regions with the same three integrals, add the five areas and compare the SQNR with the uniform model.',
-  keywords:'worked example gaussian source middle region 46.36 outer region 7.98 noise power 188.17 sqnr 3.28 db model limit 10.8 db',
+  objective:'Evaluate the two outer cells with the same three integrals, add the five areas and compare the SQNR with the uniform model.',
+  keywords:'worked example gaussian source middle cell 46.36 outer cell 7.98 noise power 188.17 sqnr 3.28 db model limit 10.8 db',
   src:'CH7 s.27–28', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 1 · Worked example'},
   {t:'title', text:'Worked example: SQNR of a Gaussian source (3/3)'},
@@ -19248,13 +19248,13 @@ REAL_QUANT,
     {t:'fig', frame:true, grow:true, svg:figGaussErr,
       caption:'The error integrand $(x-\\mathbb{Q}(x))^{2}f_X(x)$. The five areas add to the noise power $P_Q=188.17$.'}
   ], right:[
-    {t:'eq', label:'Step 6 · The middle region', tex:'\\begin{aligned}\\int_{20}^{40}(x-10)^{2}f_X\\,dx&=\\int_{1}^{2}\\bigl(400u^{2}-400u+100\\bigr)\\varphi\\,du\\\\&=500\\bigl[Q(1)-Q(2)\\bigr]-400\\,\\varphi(2)\\\\&=67.953-21.596=46.36\\end{aligned}',
+    {t:'eq', label:'Step 6 · The middle cell', tex:'\\begin{aligned}\\int_{20}^{40}(x-10)^{2}f_X\\,dx&=\\int_{1}^{2}\\bigl(400u^{2}-400u+100\\bigr)\\varphi\\,du\\\\&=500\\bigl[Q(1)-Q(2)\\bigr]-400\\,\\varphi(2)\\\\&=67.953-21.596=46.36\\end{aligned}',
       note:'Apply the three integrals of Step 4. $Q(2)=0.02275$, $\\varphi(2)=0.05399$.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 7 · The outer region', tex:'\\begin{aligned}\\int_{40}^{\\infty}(x-30)^{2}f_X\\,dx&=\\int_{2}^{\\infty}\\bigl(400u^{2}-1200u+900\\bigr)\\varphi\\,du\\\\&=1300\\,Q(2)-400\\,\\varphi(2)\\\\&=29.575-21.596=7.98\\end{aligned}',
+      {t:'eq', label:'Step 7 · The outer cell', tex:'\\begin{aligned}\\int_{40}^{\\infty}(x-30)^{2}f_X\\,dx&=\\int_{2}^{\\infty}\\bigl(400u^{2}-1200u+900\\bigr)\\varphi\\,du\\\\&=1300\\,Q(2)-400\\,\\varphi(2)\\\\&=29.575-21.596=7.98\\end{aligned}',
         note:'At $b=\\infty$, both $Q(b)$ and $b\\,\\varphi(b)$ are $0$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Step 8 · Add the regions', tex:'P_Q=79.499+2(46.356)+2(7.979)=188.17,\\qquad 10\\log_{10}\\frac{400}{188.17}=3.28\\ \\text{dB}',
+      {t:'eq', label:'Step 8 · Add the cells', tex:'P_Q=79.499+2(46.356)+2(7.979)=188.17,\\qquad 10\\log_{10}\\frac{400}{188.17}=3.28\\ \\text{dB}',
         note:'Carry three decimals in the sum, so the rounding does not show.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'err', head:'Common error', html:'Using $\\Delta^{2}/12=33.3$ gives $10.8$ dB, $7.5$ dB too high. That model holds only for a small $\\Delta$ and an input inside the range.'}]}
@@ -19498,14 +19498,14 @@ REAL_COMPANDING,
   {t:'title', text:'Worked example: PCM encoding of a sinc pulse (2/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figPcmExample,
-      caption:'Each sample falls in one region and takes that region\'s level (violet). Each error is under half a step.'},
+      caption:'Each sample falls in one cell and takes that cell\'s level (violet). Each error is under half a step.'},
     {t:'legend', items:[['in','$m(t)$'],['in','samples','dot'],['mid','levels','dot']], at:'tl-axis-low'}
   ], right:[
     {t:'eq', label:'Step 3 · Evaluate the samples', tex:'\\begin{array}{c|ccccccc}t&0&0.6&1.2&1.8&2.4&3.0&3.6\\\\t-2&-2&-1.4&-0.8&-0.2&0.4&1&1.6\\\\\\hline m(t)&0&1.73&1.87&7.48&6.05&0&1.51\\end{array}',
         note:'With $\\operatorname{sinc}(x)=\\sin(\\pi x)/(\\pi x)$: $m(0.6)=8\\,|\\sin(1.4\\pi)|/(1.4\\pi)=8(0.951)/4.398=1.73$.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 4 · Regions, levels and code words', tex:'\\begin{array}{c|ccccccc}v&0.5&1.5&1.5&7.5&6.5&0.5&1.5\\\\k&0&1&1&7&6&0&1\\\\\\hline\\text{code}&000&001&001&111&110&000&001\\end{array}',
-        note:'A sample in $(k\\Delta,(k+1)\\Delta]$ takes region $k$, and $0$ joins region $0$: $1.73$ lies in $(1,2]$, so $k=1$ and $v=1.5$. Write $k$ in three bits.'}]}
+      {t:'eq', label:'Step 4 · Cells, levels and code words', tex:'\\begin{array}{c|ccccccc}v&0.5&1.5&1.5&7.5&6.5&0.5&1.5\\\\k&0&1&1&7&6&0&1\\\\\\hline\\text{code}&000&001&001&111&110&000&001\\end{array}',
+        note:'A sample in $(k\\Delta,(k+1)\\Delta]$ takes cell $k$, and $0$ joins cell $0$: $1.73$ lies in $(1,2]$, so $k=1$ and $v=1.5$. Write $k$ in three bits.'}]}
   ]}
 ]},
 
@@ -19813,11 +19813,11 @@ REAL_PCM,
   {t:'lab', id:'M'}
 ]},
 { id:'m1-lab-n', module:'M1', nav:'Laboratory {lab} · The quantizer', title:'Laboratory {lab} · The quantizer',
-  objective:'Read the region, the level and the error of one input on a uniform quantizer.',
+  objective:'Read the cell, the level and the error of one input on a uniform quantizer.',
   keywords:'laboratory quantizer staircase midrise midtread levels boundaries step error interactive', slide:true, steps:0, blocks:[
   {t:'eyebrow', text:'Module 1 · Quantization'},
   {t:'title', text:'Laboratory {lab} · The quantizer'},
-  {t:'lede', text:'Choose the level count and the quantizer type. Move the input and read its region, level and error.'},
+  {t:'lede', text:'Choose the level count and the quantizer type. Move the input and read its cell, level and error.'},
   {t:'lab', id:'N'}
 ]},
 { id:'m1-lab-o', module:'M1', nav:'Laboratory {lab} · Companding', title:'Laboratory {lab} · Companding',
@@ -21340,14 +21340,14 @@ function figQ(v){
 const pbDb = d => Qf(Math.sqrt(2*Math.pow(10, d/10)));
 function figPe(v){
   const dB = v && v.dB!=null ? v.dB : null;
-  const a = P.Axes(SZ({xr:[0,12], yr:[-8,-0.02], xlabel:'E_b/N_0\\;(\\mathrm{dB})', ylabel:'P_e',
+  const a = P.Axes(SZ({xr:[0,12], yr:[-8,-0.02], xlabel:'E_b/N_0\\;(\\mathrm{dB})', ylabel:'P_b',
     ytickfmt:P.decade, yticksOverride:P.decades(-8,-1), zeroAxes:false, pad:{l:64,r:26,t:24,b:46}, xtarget:6}));
   a.curve(d=>{ const p = pbDb(d); return p > 3e-8 ? Math.log10(p) : NaN; }, {color:C.in, width:2.4});
   if(dB!=null){ const p = pbDb(dB);
     a.vline(dB, {color:C.muted});
     a.point(dB, Math.log10(p), {color:C.in, r:5.5});
     const hi = dB >= 9, L = P.labelScale(), dn = L>1 ? 28*L/(a.sy(0)-a.sy(1)) : 0.7;
-    a.note(hi ? dB-0.35 : dB+0.35, Math.log10(p)+(hi ? -dn : 0.5), `P_e=${sci(p)}`, {tex:true, fs:16, color:C.in, anchor:hi ? 'end' : 'start'}); }
+    a.note(hi ? dB-0.35 : dB+0.35, Math.log10(p)+(hi ? -dn : 0.5), `P_b=${sci(p)}`, {tex:true, fs:16, color:C.in, anchor:hi ? 'end' : 'start'}); }
   return a.svg();
 }
 
@@ -21376,7 +21376,7 @@ function figExLog(){
    Its minimum sits at lambda_opt; the value at zero is about 10 per cent higher. */
 function figExPe(){
   const {lam} = EX, lg = l => Math.log10(EX.pe(l));
-  const a = P.Axes(SZ({xr:[-0.12,0.16], yr:[-5.75,-4.45], xlabel:'\\lambda', ylabel:'P_e',
+  const a = P.Axes(SZ({xr:[-0.12,0.16], yr:[-5.75,-4.45], xlabel:'\\lambda', ylabel:'P_b',
     ytickfmt:()=>'', yticksOverride:[Math.log10(4e-6),Math.log10(1e-5),Math.log10(2e-5)],
     xticksOverride:[-0.1,-0.05,0,0.05,0.1,0.15], zeroAxes:false, pad:{l:88,r:26,t:24,b:44}}));
   leftTicks(a, [Math.log10(4e-6),Math.log10(1e-5),Math.log10(2e-5)], mdec);
@@ -21748,7 +21748,7 @@ function figEyeRead(v){
     a.poly([[x-0.03,ya],[x+0.03,ya]], {color:c, width:3.4}); a.poly([[x-0.03,yb],[x+0.03,yb]], {color:c, width:3.4}); };
   fade(a, u(0), ()=>{ a.vline(0, {color:C.ink, dash:'6 4', width:2.2, opacity:1});
     a.note(0.04, 1.66, '\\text{best sampling time}', {tex:true, fs:14, color:C.ink}); });
-  fade(a, u(1), ()=>{ cap(0.11, -h, h, C.mid); lead(0.14, 0.55, 0.55, C.mid); lab(0.55, '\\text{margin over noise}', C.mid); });
+  fade(a, u(1), ()=>{ cap(0.11, -h, h, C.mid); lead(0.14, 0.55, 0.55, C.mid); lab(0.55, '\\text{eye opening}', C.mid); });
   fade(a, u(2), ()=>{ cap(0.05, h, 1, C.err); lead(0.08, 0.95, 1.25, C.err); lab(1.25, '\\text{distortion at }t=0', C.err); });
   const [c0, c1] = eyeCross(tr);
   fade(a, u(3), ()=>{ [[c0,c1],[-c1,-c0]].forEach(([p,r])=>a.rect(p, -0.045, r, 0.045, {fill:C.err}));
@@ -23256,14 +23256,14 @@ REAL_DEMOD,
   {t:'title', text:'The optimal threshold'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figThreshold,
-      caption:'The two densities weighted by their priors, for $P(s_0)=0.7$, $E_b=1$ and $N_0=0.5$. They cross at $\\lambda_{\\mathrm{opt}}$, right of zero. The shaded area is $P_e$.'},
-    {t:'legend', items:[['mid','$0.7\\,f_Y(y\\mid s_0)$'],['in','$0.3\\,f_Y(y\\mid s_1)$'],['err','$P_e$']], at:'tr'}
+      caption:'The two densities weighted by their priors, for $P(s_0)=0.7$, $E_b=1$ and $N_0=0.5$. They cross at $\\lambda_{\\mathrm{opt}}$, right of zero. The shaded area is $P_b$.'},
+    {t:'legend', items:[['mid','$0.7\\,f_Y(y\\mid s_0)$'],['in','$0.3\\,f_Y(y\\mid s_1)$'],['err','$P_b$']], at:'tr'}
   ], right:[
-    {t:'eq', label:'Minimise the average error', tex:'P_e(\\lambda)=p_0\\int_{\\lambda}^{\\infty}f_Y(y\\mid s_0)\\,dy+p_1\\int_{-\\infty}^{\\lambda}f_Y(y\\mid s_1)\\,dy',
+    {t:'eq', label:'Minimise the average error', tex:'P_b(\\lambda)=p_0\\int_{\\lambda}^{\\infty}f_Y(y\\mid s_0)\\,dy+p_1\\int_{-\\infty}^{\\lambda}f_Y(y\\mid s_1)\\,dy',
       note:'$p_0$ and $p_1$ are the priors.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Leibniz rule', tex:'\\frac{d}{db}\\int_{a}^{b}f(x)\\,dx=f(b),\\qquad\\frac{d}{da}\\int_{a}^{b}f(x)\\,dx=-f(a)'},
-      {t:'eq', label:'Set the derivative to zero', tex:'\\frac{dP_e}{d\\lambda}=-p_0\\,f_Y(\\lambda\\mid s_0)+p_1\\,f_Y(\\lambda\\mid s_1)=0',
+      {t:'eq', label:'Set the derivative to zero', tex:'\\frac{dP_b}{d\\lambda}=-p_0\\,f_Y(\\lambda\\mid s_0)+p_1\\,f_Y(\\lambda\\mid s_1)=0',
         note:'$\\lambda$ is the lower limit of the first integral, hence the minus sign. The derivative is negative left of the crossing and positive right of it, so the zero is a minimum.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Solve for $\\lambda$', key:true, result:true, tex:'\\begin{aligned}p_0\\,e^{-(\\lambda+\\sqrt{E_b})^{2}/N_0}&=p_1\\,e^{-(\\lambda-\\sqrt{E_b})^{2}/N_0}\\\\(\\lambda+\\sqrt{E_b})^{2}-(\\lambda-\\sqrt{E_b})^{2}&=N_0\\ln\\frac{p_0}{p_1}\\\\4\\lambda\\sqrt{E_b}&=N_0\\ln\\frac{p_0}{p_1}\\\\\\lambda_{\\mathrm{opt}}&=\\frac{N_0}{4\\sqrt{E_b}}\\ln\\frac{p_0}{p_1}\\end{aligned}',
@@ -23334,10 +23334,10 @@ REAL_DEMOD,
   ], right:[
     {t:'eq', label:'Put $\\lambda=0$ in both conditional errors', tex:'\\begin{aligned}P(\\text{err}\\mid s_0)&=Q\\!\\left(\\frac{0+\\sqrt{E_b}}{\\sigma}\\right)=Q\\!\\left(\\frac{\\sqrt{E_b}}{\\sigma}\\right)\\\\P(\\text{err}\\mid s_1)&=1-Q\\!\\left(\\frac{0-\\sqrt{E_b}}{\\sigma}\\right)=1-Q\\!\\left(-\\frac{\\sqrt{E_b}}{\\sigma}\\right)\\\\&=1-\\left[1-Q\\!\\left(\\frac{\\sqrt{E_b}}{\\sigma}\\right)\\right]=Q\\!\\left(\\frac{\\sqrt{E_b}}{\\sigma}\\right)\\end{aligned}',
       note:'The last step uses $Q(-x)=1-Q(x)$. The two conditional errors are equal.'},
-    {t:'eq', label:'Equal priors', tex:'\\begin{aligned}P_e&=\\underbrace{p_0}_{=1/2}\\underbrace{\\int_{0}^{\\infty}f_Y(y\\mid s_0)\\,dy}_{=Q(\\sqrt{E_b}/\\sigma)}+\\underbrace{p_1}_{=1/2}\\underbrace{\\int_{-\\infty}^{0}f_Y(y\\mid s_1)\\,dy}_{=Q(\\sqrt{E_b}/\\sigma)}=Q\\!\\left(\\frac{\\sqrt{E_b}}{\\sigma}\\right)\\\\\\frac{\\sqrt{E_b}}{\\sigma}&=\\frac{\\sqrt{E_b}}{\\sqrt{N_0/2}}=\\sqrt{\\frac{2E_b}{N_0}}\\end{aligned}'},
+    {t:'eq', label:'Equal priors', tex:'\\begin{aligned}P_b&=\\underbrace{p_0}_{=1/2}\\underbrace{\\int_{0}^{\\infty}f_Y(y\\mid s_0)\\,dy}_{=Q(\\sqrt{E_b}/\\sigma)}+\\underbrace{p_1}_{=1/2}\\underbrace{\\int_{-\\infty}^{0}f_Y(y\\mid s_1)\\,dy}_{=Q(\\sqrt{E_b}/\\sigma)}=Q\\!\\left(\\frac{\\sqrt{E_b}}{\\sigma}\\right)\\\\\\frac{\\sqrt{E_b}}{\\sigma}&=\\frac{\\sqrt{E_b}}{\\sqrt{N_0/2}}=\\sqrt{\\frac{2E_b}{N_0}}\\end{aligned}'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Polar signalling', key:true, result:true, tex:'P_e=Q\\!\\left(\\sqrt{\\frac{2E_b}{N_0}}\\right)',
-        note:'$2E_b/N_0$ is the peak SNR of the matched filter, so $P_e=Q\\bigl(\\sqrt{\\eta_{\\max}}\\bigr)$.'}]}
+      {t:'eq', label:'Polar signalling', key:true, result:true, tex:'P_b=Q\\!\\left(\\sqrt{\\frac{2E_b}{N_0}}\\right)',
+        note:'$2E_b/N_0$ is the peak SNR of the matched filter, so $P_b=Q\\bigl(\\sqrt{\\eta_{\\max}}\\bigr)$.'}]}
   ]}
 ]},
 
@@ -23374,11 +23374,11 @@ REAL_DEMOD,
   {t:'title', text:'Worked example: unequal priors (2/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figExPe,
-      caption:'$P_e$ against the threshold for the same link. The minimum sits at $\\lambda_{\\mathrm{opt}}=0.0212$. At $\\lambda=0$ it is about $10$ per cent higher.'}
+      caption:'$P_b$ against the threshold for the same link. The minimum sits at $\\lambda_{\\mathrm{opt}}=0.0212$. At $\\lambda=0$ it is about $10$ per cent higher.'}
   ], right:[
-    {t:'note', kind:'def', head:'Given', html:'$E_b=1$, $N_0=0.1$, $p_0=0.7$, $\\lambda_{\\mathrm{opt}}=0.0212$.<div class="nsep"></div>Find (b) $P_e$ at $\\lambda_{\\mathrm{opt}}$, against $P_e$ at $\\lambda=0$.',
+    {t:'note', kind:'def', head:'Given', html:'$E_b=1$, $N_0=0.1$, $p_0=0.7$, $\\lambda_{\\mathrm{opt}}=0.0212$.<div class="nsep"></div>Find (b) $P_b$ at $\\lambda_{\\mathrm{opt}}$, against $P_b$ at $\\lambda=0$.',
       ask:{key:'m2-ex-pe-b', choices:['about $10$ per cent lower','half as large','the same'], answer:0,
-        why:'$P_e(\\lambda_{\\mathrm{opt}})=3.53\\times10^{-6}$ and $P_e(0)=3.87\\times10^{-6}$, a ratio of $1.10$.'}},
+        why:'$P_b(\\lambda_{\\mathrm{opt}})=3.53\\times10^{-6}$ and $P_b(0)=3.87\\times10^{-6}$, a ratio of $1.10$.'}},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 3 · The noise spread', tex:'\\sigma=\\sqrt{N_0/2}=\\sqrt{0.05}=0.2236',
         note:'The decision value is $y=\\pm\\sqrt{E_b}+n$, with $n$ Gaussian of variance $N_0/2$.'}]},
@@ -23396,15 +23396,15 @@ REAL_DEMOD,
   {t:'title', text:'Worked example: unequal priors (3/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figExPe,
-      caption:'$P_e$ against the threshold for the same link. The minimum sits at $\\lambda_{\\mathrm{opt}}=0.0212$. At $\\lambda=0$ it is about $10$ per cent higher.'}
+      caption:'$P_b$ against the threshold for the same link. The minimum sits at $\\lambda_{\\mathrm{opt}}=0.0212$. At $\\lambda=0$ it is about $10$ per cent higher.'}
   ], right:[
-    {t:'eq', label:'Step 5 · Weight by the priors', tex:'\\begin{aligned}P_e&=p_0\\,P(\\text{err}\\mid s_0)+p_1\\,P(\\text{err}\\mid s_1)\\\\&=\\bigl[0.7(2.475)+0.3(6.005)\\bigr]\\times10^{-6}\\\\&=(1.733+1.802)\\times10^{-6}\\approx3.53\\times10^{-6}\\end{aligned}',
+    {t:'eq', label:'Step 5 · Weight by the priors', tex:'\\begin{aligned}P_b&=p_0\\,P(\\text{err}\\mid s_0)+p_1\\,P(\\text{err}\\mid s_1)\\\\&=\\bigl[0.7(2.475)+0.3(6.005)\\bigr]\\times10^{-6}\\\\&=(1.733+1.802)\\times10^{-6}\\approx3.53\\times10^{-6}\\end{aligned}',
       note:'The total probability rule: each error counts as often as its symbol is sent.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 6 · Against $\\lambda=0$', tex:'P_e(0)=Q\\!\\left(\\frac{1}{0.2236}\\right)=Q(4.472)=3.87\\times10^{-6},\\qquad \\frac{3.87}{3.53}=1.10',
+      {t:'eq', label:'Step 6 · Against $\\lambda=0$', tex:'P_b(0)=Q\\!\\left(\\frac{1}{0.2236}\\right)=Q(4.472)=3.87\\times10^{-6},\\qquad \\frac{3.87}{3.53}=1.10',
         note:'At $\\lambda=0$ both conditional errors equal $Q(\\sqrt{E_b}/\\sigma)$, so the priors drop out.'}]},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'err', head:'Common error', html:'Use $\\sigma=\\sqrt{N_0/2}$, not $\\sqrt{N_0}$. The wrong $\\sigma$ raises $P_e$ over a hundred times.'}]}
+      {t:'note', kind:'err', head:'Common error', html:'Use $\\sigma=\\sqrt{N_0/2}$, not $\\sqrt{N_0}$. The wrong $\\sigma$ raises $P_b$ over a hundred times.'}]}
   ]}
 ]},
 
@@ -23585,18 +23585,18 @@ REAL_DECISION,
 ]},
 
 { id:'m2-eye-read', module:'M2', nav:'Reading the eye', title:'Reading the eye',
-  objective:'Read the sampling time, the noise margin, the distortion and the timing sensitivity off an eye diagram.',
+  objective:'Read the sampling time, the eye opening, the distortion and the timing sensitivity off an eye diagram.',
   keywords:'eye diagram interpretation best sampling time margin over noise distortion zero crossing jitter slope timing error opening',
   src:'CH8 s.39', slide:true, steps:1, blocks:[
   {t:'eyebrow', text:'Module 2 · Intersymbol interference'},
   {t:'title', text:'Reading the eye'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true,
-      frames:{labels:['the eye','best sampling time','margin over noise','distortion at $t=0$','zero crossings','timing sensitivity'], ms:1100},
+      frames:{labels:['the eye','best sampling time','eye opening','distortion at $t=0$','zero crossings','timing sensitivity'], ms:1100},
       svg:figEyeRead,
       caption:'Step through the frames. Each frame adds one reading to the eye of the Gaussian channel with $BT_b=0.5$, built from $128$ bit patterns.'}
   ], right:[
-    {t:'note', kind:'def', head:'Readings', html:'<b>Best sampling time</b>: the instant where the eye is most open.<div class="nsep"></div><b>Margin over noise</b>: the vertical gap at that instant. Noise smaller than half of it cannot cause an error.<div class="nsep"></div><b>Distortion at $t=0$</b>: the thickness of the band of traces at that instant. Interference from the other bits causes it.<div class="nsep"></div><b>Zero-crossing spread</b>: the range of times at which the traces cross zero. <b>Sampling window</b>: the time between the inner crossings, where a sample still decides correctly.<div class="nsep"></div><b>Timing sensitivity</b>: the slope of the sides of the eye.'},
+    {t:'note', kind:'def', head:'Readings', html:'<b>Best sampling time</b>: the instant where the eye is most open.<div class="nsep"></div><b>Eye opening</b>: the whole vertical gap at that instant. Half of it is the margin over noise: smaller noise cannot cause an error.<div class="nsep"></div><b>Distortion at $t=0$</b>: the thickness of the band of traces at that instant. Interference from the other bits causes it.<div class="nsep"></div><b>Zero-crossing spread</b>: the range of times at which the traces cross zero. <b>Sampling window</b>: the time between the inner crossings, where a sample still decides correctly.<div class="nsep"></div><b>Timing sensitivity</b>: the slope of the sides of the eye.'},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'def', head:'Given', html:'The Gaussian channel has $BT_b=0.5$.<div class="nsep"></div>What is the eye opening at the sampling instant?',
         ask:{key:'m2-eye-read', choices:['$0.94$','$1.76$','$1.88$'], answer:1,
@@ -23616,13 +23616,13 @@ REAL_DECISION,
       svg:figEyeLive,
       caption:'Drag $BT_b$. A narrower Gaussian channel closes the eye. Below $BT_b=0.179$ some patterns cross zero at the sampling instant.'}
   ], right:[
-    {t:'note', kind:'def', head:'Closure', html:'The eye closes when the opening $1-4q$ falls to zero, which needs $q=\\tfrac14$. A $Q$ table gives $Q(x)=\\tfrac14$ at $x=0.674$, so $BT_b=0.674\\sqrt{\\ln 2}/\\pi=0.179$.<div class="nsep"></div>Above this bandwidth the margin against noise is $1-4q$. A half-closed eye halves it, which costs $6$ dB of SNR.'},
+    {t:'note', kind:'def', head:'Closure', html:'The eye closes when the opening $2(1-4q)$ falls to zero, which needs $q=\\tfrac14$. A $Q$ table gives $Q(x)=\\tfrac14$ at $x=0.674$, so $BT_b=0.674\\sqrt{\\ln 2}/\\pi=0.179$.<div class="nsep"></div>Above this bandwidth the margin against noise is $1-4q$, half the opening. A half-closed eye halves it, which costs $6$ dB of SNR.'},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'err', head:'Common error', html:'Use the worst pattern, not a typical one. A random stream may run for a long time before it shows the pattern that closes the eye.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Given', html:'The Gaussian channel has $BT_b=0.15$.<div class="nsep"></div>Is the eye open or closed?',
         ask:{key:'m2-eye-close', choices:['open','closed'], answer:1,
-          why:'$BT_b=0.15$ is below $0.179$. $q=Q(0.566)=0.286>0.25$, so $1-4q=-0.14<0$: the eye is closed.'}}]}
+          why:'$BT_b=0.15$ is below $0.179$. $q=Q(0.566)=0.286>0.25$, so $1-4q=-0.14<0$ and the opening $2(1-4q)$ is negative: the eye is closed.'}}]}
   ]}
 ]},
 
@@ -26479,12 +26479,12 @@ function figOptimal(v){
   a.curve(w1, {color:C.mid, width:2.6});
   a.vline(tau, {color:C.ink, dash:'6 4', width:1.6});
   lbl(a, tau+0.08, 0.62, '\\tau', C.ink);
-  const b = P.Axes({w:560, h:hb, xr:[-2.6,2.6], yr:[0,0.85], xlabel:'r,\\;\\tau', ylabel:'P_e(\\tau)',
+  const b = P.Axes({w:560, h:hb, xr:[-2.6,2.6], yr:[0,0.85], xlabel:'r,\\;\\tau', ylabel:'P_b(\\tau)',
     pad:{l:56,r:26,t:24,b:42}, xticksOverride:[-2,-1,1,2], yticksOverride:[0.25,0.5,0.75]});
   b.vline(OPT.ts, {color:C.muted, dash:'2 4', width:1.3});
   b.curve(peTau, {color:C.err, width:2.4});
   dot(b, tau, peTau(tau), {color:C.err, r:6});
-  lbl(b, 2.5, 0.62, 'P_e='+num(peTau(tau),4), C.err, 'end');
+  lbl(b, 2.5, 0.62, 'P_b='+num(peTau(tau),4), C.err, 'end');
   lbl(b, OPT.ts+0.08, 0.72, '\\tau^{\\ast}', C.muted);
   return stack(560, [[a.svg(),H-hb],[b.svg(),hb]]);
 }
@@ -26548,7 +26548,7 @@ const REAL_RULE = realGallery({ id:'m4-real-rule', nav:'Decision rules around us
       a.curve(r=>gpdf(r,0,9), {color:C.out, width:2.2}); a.curve(r=>gpdf(r,20,9), {color:C.out, width:2.2, dash:'7 5'});
       wash(a, r=>gpdf(r,0,9), 10, 32, C.err, 0.3);
       a.vline(10, {color:C.ink, dash:'6 4', width:1.6});
-      return a.svg(); }, 'An optical receiver sees $0$ or $20\\ \\mu$A. The energy term puts the threshold at $10\\ \\mu$A. With $\\sigma=3\\ \\mu$A, $P_e=Q(10/3)=4.3\\times10^{-4}$.'],
+      return a.svg(); }, 'An optical receiver sees $0$ or $20\\ \\mu$A. The energy term puts the threshold at $10\\ \\mu$A. With $\\sigma=3\\ \\mu$A, $P_b=Q(10/3)=4.3\\times10^{-4}$.'],
     [()=>{ const T = 1/1.2, a = TAx(EXO({xt:[0,0.2,0.4,0.6], xr:[-0.03,0.9], yr:[-1.45,1.45], xlabel:'t\\;(\\text{ms})', ylabel:'s_0(t),\\;s_1(t)', yticksOverride:[-1,0,1]}));
       a.curve(t=>t>=0&&t<=T?Math.cos(2*Math.PI*1.2*t):NaN, {color:C.in, width:2.2, n:700});
       a.curve(t=>t>=0&&t<=T?Math.cos(2*Math.PI*2.2*t):NaN, {color:C.in, width:1.8, n:700, dash:'6 4'});
@@ -26595,7 +26595,7 @@ function figRegionsPriors(v){
 
 /* Two equally likely points a distance d apart, N0 = 1: the two densities
    along the line joining them, and the tail of the left one beyond the
-   midpoint, which is P_e. */
+   midpoint, which is P_b. */
 function figBinary(v){
   const d = v ? v.d : 2, h = d/2;
   const a = P.Axes(SZ({xr:[-3.6,3.6], yr:[0,0.8], xlabel:'\\text{position along the line from }\\mathbf{s}_0\\text{ to }\\mathbf{s}_1',
@@ -26607,12 +26607,12 @@ function figBinary(v){
   a.vline(0, {color:C.ink, dash:'6 4', width:1.5});
   a.point(-h, 0, {color:C.in, r:6}); a.point(h, 0, {color:C.in, r:6});
   a.span(-h, h, 0.64, 'd', {tex:true, color:C.mid});
-  lbl(a, 3.5, 0.73, 'P_e='+sci(Qf(d/Math.SQRT2)), C.err, 'end');
+  lbl(a, 3.5, 0.73, 'P_b='+sci(Qf(d/Math.SQRT2)), C.err, 'end');
   return a.svg();
 }
 
 /* Unequal priors, d = 2 and N0 = 0.5: s0 at -1 and s1 at +1, the boundary
-   a distance mu from s1, and both weighted tails, whose sum is P_e. */
+   a distance mu from s1, and both weighted tails, whose sum is P_b. */
 function figBinaryPriors(v){
   const p = v ? v.p : 0.9, d = 2, N0 = 0.5, sg = Math.sqrt(N0/2);
   const mu = d/2 + N0/(2*d)*Math.log(p/(1-p)), xb = d/2 - mu;
@@ -26626,7 +26626,7 @@ function figBinaryPriors(v){
   a.vline(xb, {color:C.ink, dash:'6 4', width:1.6});
   a.point(-1, 0, {color:C.in, r:6}); a.point(1, 0, {color:C.in, r:6});
   a.span(xb, 1, 0.84, '\\mu', {tex:true, color:C.ink});
-  lbl(a, -2.7, 0.84, 'P_e='+num(pe,4), C.err);
+  lbl(a, -2.7, 0.84, 'P_b='+num(pe,4), C.err);
   return a.svg();
 }
 
@@ -27002,8 +27002,8 @@ const SC = [
     {t:'fig', frame:true, grow:true, frames:{labels:['$\\psi_k(t)$','Weights','$s_1(t)$','$+\\,n(t)$']}, svg:figModel,
       caption:'Top: two basis functions build $s_1(t)$, and noise turns it into $r(t)$. Bottom: the four signal points. A larger point is a more likely symbol, and $p_i$ is its prior. Here $T=1$.'}
   ], right:[
-    {t:'note', kind:'def', head:'Symbols and waveforms', html:'The transmitter sends one of $M$ symbols $\\mathbf s_i$, with prior $p_i=P(\\mathbf s_i)$. Each is a waveform $s_i(t)$ on $0<t<T$ with $\\int s_i^{2}(t)\\,dt<\\infty$.'},
-    {t:'eq', label:'Signal-space representation', tex:'\\begin{aligned}s_i(t)&=\\sum_{k=1}^{N}s_{ik}\\,\\psi_k(t),\\qquad 0<t<T\\\\s_{ik}&=\\int_0^{T}s_i(t)\\,\\psi_k(t)\\,dt,\\qquad k\\in\\{1,\\ldots,N\\}\\end{aligned}',
+    {t:'note', kind:'def', head:'Symbols and waveforms', html:'The transmitter sends one of $M$ symbols $\\mathbf s_i$, with prior $p_i=P(\\mathbf s_i)$. Each is a waveform $s_i(t)$ on $0\\le t\\le T$ with $\\int s_i^{2}(t)\\,dt<\\infty$.'},
+    {t:'eq', label:'Signal-space representation', tex:'\\begin{aligned}s_i(t)&=\\sum_{k=1}^{N}s_{ik}\\,\\psi_k(t),\\qquad 0\\le t\\le T\\\\s_{ik}&=\\int_0^{T}s_i(t)\\,\\psi_k(t)\\,dt,\\qquad k\\in\\{1,\\ldots,N\\}\\end{aligned}',
       note:'Each transmitted waveform is a weighted sum of $N$ basis functions. The weights $s_{ik}$ are its coordinates.'},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'warn', head:'The AWGN channel', html:'Zero-mean additive white Gaussian noise corrupts $s_i(t)$, so $r(t)=s_i(t)+n(t)$. The noise $n(t)$ is white, with $S_N(f)=N_0/2$ for every $f$.'}]},
@@ -27337,18 +27337,18 @@ REAL_OBSERVE,
     {t:'fig', frame:true, grow:true,
       live:{controls:[{k:'tau', label:'$\\tau$', min:-1.5, max:1.5, step:0.05, v:0.6, show:v=>'$'+num(v)+'$'}]},
       svg:figOptimal,
-      caption:'$\\pm1$ with $P(s_1)=0.25$ at $+1$, $N_0=0.5$. Drag $\\tau$. The red areas add up to $P_e$, drawn below.'}
+      caption:'$\\pm1$ with $P(s_1)=0.25$ at $+1$, $N_0=0.5$. Drag $\\tau$. The red areas add up to $P_b$, drawn below.'}
   ], right:[
-    {t:'eq', label:'Error as an area', tex:'P_e(\\tau)=P(s_1)\\int_{-\\infty}^{\\tau}f(r\\mid s_1)\\,dr+P(s_2)\\int_{\\tau}^{\\infty}f(r\\mid s_2)\\,dr',
+    {t:'eq', label:'Error as an area', tex:'P_b(\\tau)=P(s_1)\\int_{-\\infty}^{\\tau}f(r\\mid s_1)\\,dr+P(s_2)\\int_{\\tau}^{\\infty}f(r\\mid s_2)\\,dr',
       note:'Each red area is a weighted density on the wrong side of $\\tau$.'},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'def', head:'The best threshold', html:'Move $\\tau$ right by $\\Delta$. The first area gains $P(s_1)f(\\tau\\mid s_1)\\Delta$ and the second loses $P(s_2)f(\\tau\\mid s_2)\\Delta$. No move helps where the two are equal.'}]},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'ok', head:'In any dimension', html:'Give each $\\mathbf r$ to the largest weighted density. Any other choice adds area, so MAP has the smallest $P_e$.'}]},
+      {t:'note', kind:'ok', head:'In any dimension', html:'Give each $\\mathbf r$ to the largest weighted density. Any other choice adds area, so MAP has the smallest $P_b$.'}]},
     {t:'reveal', at:3, items:[
-      {t:'note', kind:'def', head:'Given', html:'The link as drawn.<div class="nsep"></div>Where is $P_e(\\tau)$ smallest?',
+      {t:'note', kind:'def', head:'Given', html:'The link as drawn.<div class="nsep"></div>Where is $P_b(\\tau)$ smallest?',
         ask:{key:'m4-optimal', choices:['at $\\tau=0$','at $\\tau^{\\ast}=0.137$','at $\\tau=1$'], answer:1,
-          why:'The weighted densities cross at $\\tau^{\\ast}=0.137$, where $P_e=0.0192$. At $\\tau=0$ it is $0.0228$.'}}]}
+          why:'The weighted densities cross at $\\tau^{\\ast}=0.137$, where $P_b=0.0192$. At $\\tau=0$ it is $0.0228$.'}}]}
   ]}
 ]},
 
@@ -27362,7 +27362,7 @@ REAL_OBSERVE,
     {t:'fig', frame:true, grow:true, sketch:{label:'Mark the threshold, then check it.'}, svg:figExMap,
       caption:'Solid: $0.25\\,f(r\\mid s_1)$ at $+1$. Dashed: $0.75\\,f(r\\mid s_2)$ at $-1$. The answer marks $\\tau$ and the two error areas.'}
   ], right:[
-    {t:'note', kind:'def', head:'Given', html:'$\\pm1$, so $E_b=1$, with $P(s_1)=0.25$ at $+1$, $P(s_2)=0.75$ at $-1$ and $N_0=0.5$.<div class="nsep"></div>Find $\\tau$ and $P_e$. Which way does $\\tau$ move?',
+    {t:'note', kind:'def', head:'Given', html:'$\\pm1$, so $E_b=1$, with $P(s_1)=0.25$ at $+1$, $P(s_2)=0.75$ at $-1$ and $N_0=0.5$.<div class="nsep"></div>Find $\\tau$ and $P_b$. Which way does $\\tau$ move?',
       ask:{key:'m4-ex-map', choices:['toward $+1$','toward $-1$','it stays at $0$'], answer:0,
         why:'$s_1$ is the less likely signal, so its region shrinks. The threshold moves toward $+1$.'}},
     {t:'reveal', at:1, items:[
@@ -27389,7 +27389,7 @@ REAL_OBSERVE,
     {t:'eq', label:'Step 3 · The two conditional errors', tex:'\\begin{aligned}P(\\text{err}\\mid s_1)&=P(r<\\tau\\mid s_1)=Q\\!\\left(\\frac{1-\\tau}{\\sigma}\\right)=Q\\!\\left(\\frac{0.8627}{0.5}\\right)=Q(1.725)=0.0422\\\\P(\\text{err}\\mid s_2)&=P(r>\\tau\\mid s_2)=Q\\!\\left(\\frac{\\tau+1}{\\sigma}\\right)=Q\\!\\left(\\frac{1.1373}{0.5}\\right)=Q(2.275)=0.0115\\end{aligned}',
       note:'$\\sigma=\\sqrt{N_0/2}=\\sqrt{0.25}=0.5$. Each argument is the distance from the point to $\\tau$, in units of $\\sigma$.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 4 · Weight by the priors', tex:'P_e=0.25(0.0422)+0.75(0.0115)=0.0106+0.0086=0.0192',
+      {t:'eq', label:'Step 4 · Weight by the priors', tex:'P_b=0.25(0.0422)+0.75(0.0115)=0.0106+0.0086=0.0192',
         note:'Each conditional error counts as often as its signal is sent.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'ok', head:'Check', html:'ML keeps $\\tau=0$, so both errors are $Q(1/0.5)=Q(2)=0.0228$. MAP is about $16\\%$ better.'}]}
@@ -27517,16 +27517,16 @@ REAL_RULE,
     {t:'fig', frame:true, grow:true,
       live:{controls:[{k:'d', label:'$d$', min:0.5, max:4, step:0.1, v:2, show:v=>'$'+num(v,1)+'$'}]},
       svg:figBinary,
-      caption:'Two equally likely points a distance $d$ apart, $N_0=1$. Drag $d$. The red tail past the midpoint is $P_e$.'}
+      caption:'Two equally likely points a distance $d$ apart, $N_0=1$. Drag $d$. The red tail past the midpoint is $P_b$.'}
   ], right:[
-    {t:'eq', label:'Along the line', tex:'P_e=P\\Bigl(n>\\frac d2\\Bigr)=Q\\!\\left(\\frac{d/2}{\\sqrt{N_0/2}}\\right)=Q\\!\\left(\\sqrt{\\frac{d^{2}}{2N_0}}\\right)',
+    {t:'eq', label:'Along the line', tex:'P_b=P\\Bigl(n>\\frac d2\\Bigr)=Q\\!\\left(\\frac{d/2}{\\sqrt{N_0/2}}\\right)=Q\\!\\left(\\sqrt{\\frac{d^{2}}{2N_0}}\\right)',
       note:'Only the noise along the line through the two points matters. It has variance $N_0/2$, and an error needs more than $d/2$.'},
     {t:'reveal', at:1, items:[
-      {t:'note', kind:'def', head:'Two special cases', html:'<div class="cmp"><div><b>Antipodal</b>, $d=2\\sqrt{E_b}$: $P_e=Q\\bigl(\\sqrt{2E_b/N_0}\\bigr)$.</div><div><b>Orthogonal or on-off</b>, $d=\\sqrt{2E_b}$: $P_e=Q\\bigl(\\sqrt{E_b/N_0}\\bigr)$.</div></div>'}]},
+      {t:'note', kind:'def', head:'Two special cases', html:'<div class="cmp"><div><b>Antipodal</b>, $d=2\\sqrt{E_b}$: $P_b=Q\\bigl(\\sqrt{2E_b/N_0}\\bigr)$.</div><div><b>Orthogonal or on-off</b>, $d=\\sqrt{2E_b}$: $P_b=Q\\bigl(\\sqrt{E_b/N_0}\\bigr)$.</div></div>'}]},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'def', head:'Given', html:'$d=2$ and $N_0=0.5$.<div class="nsep"></div>What is $P_e$?',
+      {t:'note', kind:'def', head:'Given', html:'$d=2$ and $N_0=0.5$.<div class="nsep"></div>What is $P_b$?',
         ask:{key:'m4-binary', choices:['$Q(1)$','$Q(2)$','$Q(4)$'], answer:1,
-          why:'$d^{2}/2N_0=4/1=4$, so $P_e=Q(2)=0.0228$.'}}]}
+          why:'$d^{2}/2N_0=4/1=4$, so $P_b=Q(2)=0.0228$.'}}]}
   ]}
 ]},
 
@@ -27540,15 +27540,15 @@ REAL_RULE,
     {t:'fig', frame:true, grow:true,
       live:{controls:[{k:'p', label:'$P(s_1)$', min:0.1, max:0.95, step:0.05, v:0.9, show:v=>'$'+num(v)+'$'}]},
       svg:figBinaryPriors,
-      caption:'$s_0=-1$ and $s_1=+1$, so $d=2$, with $N_0=0.5$. Drag $P(s_1)$. The boundary sits $\\mu$ from $s_1$, and the red tails add up to $P_e$.'}
+      caption:'$s_0=-1$ and $s_1=+1$, so $d=2$, with $N_0=0.5$. Drag $P(s_1)$. The boundary sits $\\mu$ from $s_1$, and the red tails add up to $P_b$.'}
   ], right:[
-    {t:'eq', label:'Two tails', tex:'P_e=P(s_0)\\,Q\\!\\left(\\frac{d-\\mu}{\\sqrt{N_0/2}}\\right)+P(s_1)\\,Q\\!\\left(\\frac{\\mu}{\\sqrt{N_0/2}}\\right)',
+    {t:'eq', label:'Two tails', tex:'P_b=P(s_0)\\,Q\\!\\left(\\frac{d-\\mu}{\\sqrt{N_0/2}}\\right)+P(s_1)\\,Q\\!\\left(\\frac{\\mu}{\\sqrt{N_0/2}}\\right)',
       note:'If $s_0$ is sent, an error needs noise past $d-\\mu$. If $s_1$ is sent, past $\\mu$. Weight each by its prior.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'The boundary', tex:'\\mu=\\frac d2+\\frac{N_0}{2d}\\ln\\frac{P(s_1)}{P(s_0)}',
         note:'Equal priors give $\\mu=d/2$ and the formula of the last slide.'}]},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'def', head:'Given', html:'$P(s_1)=0.9$ as drawn, $d=2$, $N_0=0.5$.<div class="nsep"></div>Which receiver has the smaller $P_e$?',
+      {t:'note', kind:'def', head:'Given', html:'$P(s_1)=0.9$ as drawn, $d=2$, $N_0=0.5$.<div class="nsep"></div>Which receiver has the smaller $P_b$?',
         ask:{key:'m4-binary-priors', choices:['MAP, $0.0122$','ML, $0.0228$','both the same'], answer:0,
           why:'MAP uses $\\mu=1.27$ and gets $0.0122$. ML keeps the midpoint and gets $Q(2)=0.0228$.'}}]}
   ]}
@@ -27880,7 +27880,7 @@ REAL_UNION,
     [{t:'note', kind:'def', head:'Priors', html:'$P(\\mathbf s_1)$ rises. The boundary between $\\mathbf s_1$ and $\\mathbf s_2$ moves',
       ask:{key:'m4-qc3', choices:['toward $\\mathbf s_1$','away from $\\mathbf s_1$','nowhere'], answer:1,
         why:'A likely point gets a larger region, so the line moves toward $\\mathbf s_2$.'}}],
-    [{t:'note', kind:'def', head:'Binary error', html:'Two equally likely points, $d=2$ and $N_0=2$. $P_e$ is',
+    [{t:'note', kind:'def', head:'Binary error', html:'Two equally likely points, $d=2$ and $N_0=2$. $P_b$ is',
       ask:{key:'m4-qc4', choices:['$Q(1)$','$Q(\\sqrt2)$','$Q(2)$'], answer:0,
         why:'$d^{2}/2N_0=4/4=1$, so $Q(1)$.'}}],
     [{t:'note', kind:'def', head:'Union bound', html:'A set of $M=8$ points. For one sent point, the general bound has',
@@ -28417,7 +28417,7 @@ function figIQ(v){
     seg(b, stair(1), {color:C.mid, width:2.4, dash:'7 5'});
   }
   for(let n=0;n<4;n++){ const o = clamp01(f-n); if(o > 0.5) lbl(b, n+0.5, 1.72, QLAB[n], C.ink, 'middle', 16); }
-  const c = TAx(Object.assign({w:W, h:H-hA-hB, xr:[-0.05,4.05], yr:[-1.9,1.9], xlabel:'t/T', ylabel:'s(t)',
+  const c = TAx(Object.assign({w:W, h:H-hA-hB, xr:[-0.05,4.05], yr:[-1.9,1.9], xlabel:'t/T_s', ylabel:'s(t)',
     pad:{l:56,r:26,t:20,b:36}, xt:[0,1,2,3], yticksOverride:[-1,1]}, drop));
   [Math.SQRT2, -Math.SQRT2].forEach(y=>seg(c, [[0,y],[4,y]], {color:C.muted, width:1.1, dash:'4 5'}));
   if(f > 0.01) trace(c, iqBurst, 0, f, {color:C.in, width:2.2, n:Math.max(20, Math.round(500*f))});
@@ -28590,7 +28590,7 @@ function figMPSK(v){
 function figQPSK(v){
   const H = takeH(430), hp = Math.round(0.31*H), f = frameOf(v, 3), op = k => clamp01(f-k+1);
   const panel = (h, ylabel, fn, o, last) => {
-    const a = TAx({w:560, h, xr:[-0.05,4.05], yr:[-1.9,2.3], xlabel:last ? 't/T' : '', ylabel,
+    const a = TAx({w:560, h, xr:[-0.05,4.05], yr:[-1.9,2.3], xlabel:last ? 't/T_s' : '', ylabel,
       pad:{l:56,r:26,t:20,b:last ? 36 : 8}, xt:last ? [0,1,2,3] : null, yticksOverride:[-1,1]});
     for(let n=1;n<4;n++) a.vline(n, {color:C.muted, dash:'2 4', width:1});
     if(o > 0.02) trace(a, fn, 0, 4, {color:C.in, width:2.2, n:900, opacity:o});
@@ -29336,7 +29336,7 @@ const REAL_CHOICE = realGallery({ id:'m5-real-choice', nav:'Choosing a scheme ar
         a.rect(x, 0, x+0.75, r, {fill:rgba(C.in, 0.3)}); lbl(a, x+0.375, r+0.15, n, C.in, 'middle', 13); });
       return a.svg(); },
       'Bluetooth Classic sends $1$ million symbols a second. GFSK carries $1$ bit a symbol, $\\pi/4$-DQPSK carries $2$ and 8DPSK $3$, for $1$, $2$ and $3$ Mb/s.'],
-    [()=>{ const a = TAx(EXO({xt:[0,4,8,12], xr:[0,14], yr:[0,1.55], xlabel:'t/T', ylabel:'|s(t)|', yticksOverride:[0,1]}));
+    [()=>{ const a = TAx(EXO({xt:[0,4,8,12], xr:[0,14], yr:[0,1.55], xlabel:'t/T_s', ylabel:'|s(t)|', yticksOverride:[0,1]}));
       a.poly(outline(Q16E.map((y,n)=>[n, n+1, y]), 0, 14).slice(1, -1), {color:C.in, width:2.2, dash:'6 4'});
       seg(a, [[0,1],[14,1]], {color:C.in, width:2.6});
       return a.svg(); },
@@ -29383,7 +29383,7 @@ function figChain(v){
   const b = TAx({w:W, h:hb, xr:[0,1], yr:[-3.6,3.6], xlabel:'', ylabel:'s(t),\\;r(t)', pad:{l:56,r:26,t:20,b:10}, yticksOverride:[-2,0,2]});
   if(op(2) > 0.02) seg(b, CH.t.map((x,i)=>[x, CH.s[i]]), {color:C.in, width:2.2, opacity:op(2)*(1-0.6*op(3))});
   if(op(3) > 0.02) seg(b, CH.t.map((x,i)=>[x, CH.r[i]]), {color:C.out, width:1.3, opacity:op(3)});
-  const c = TAx(Object.assign({w:W, h:H-ha-hb, xr:[0,1.12], yr:[-1.6,1.3], xlabel:'t/T', ylabel:'c_1,\\;c_2', pad:{l:56,r:26,t:20,b:36}, xt:[0,0.5,1], yticksOverride:[-1,1]}, drop));
+  const c = TAx(Object.assign({w:W, h:H-ha-hb, xr:[0,1.12], yr:[-1.6,1.3], xlabel:'t/T_s', ylabel:'c_1,\\;c_2', pad:{l:56,r:26,t:20,b:36}, xt:[0,0.5,1], yticksOverride:[-1,1]}, drop));
   const m = Math.round(CH_N*op(4));
   if(m > 1){ seg(c, CH.t.slice(0,m).map((x,i)=>[x, CH.c1[i+1]]), {color:C.mid, width:2.4});
     seg(c, CH.t.slice(0,m).map((x,i)=>[x, CH.c2[i+1]]), {color:C.mid, width:2.4, dash:'7 5'}); }
@@ -29494,7 +29494,7 @@ const SC = [
       caption:'Four QPSK symbols at $(\\pm1,\\pm1)$, one a press. Each point sets $I$ (solid) and $Q$ (dashed) for one symbol. The carrier burst below follows them.'}
   ], right:[
     {t:'eq', label:'The IQ modulator', tex:'s(t)=I\\cos(2\\pi f_ct)-Q\\sin(2\\pi f_ct)',
-      note:'Two baseband numbers ride two carriers $90^{\\circ}$ apart. One point of the plane is one symbol.'},
+      note:'Two baseband numbers ride two carriers $90^{\\circ}$ apart. One point of the plane is one symbol, sent for the symbol time $T_s$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Amplitude and phase', tex:'s(t)=A\\cos(2\\pi f_ct+\\theta),\\qquad A=\\sqrt{I^{2}+Q^{2}},\\quad \\theta=\\operatorname{atan2}(Q,I)',
         note:'The same point in polar form. PSK moves only $\\theta$ and ASK moves only $A$.'}]},
@@ -29533,7 +29533,7 @@ const SC = [
 
 { id:'m5-bfsk', module:'M5', nav:'Binary frequency-shift keying', title:'Binary frequency-shift keying',
   objective:'Send a bit as one of two tones and find the spacing that makes them orthogonal.',
-  keywords:'bfsk binary frequency shift keying two tones correlation rho sinc spacing 1/2T orthogonal listen 1200 2200 hz slider',
+  keywords:'bfsk binary frequency shift keying two tones correlation rho sinc spacing 1/2Tb orthogonal listen 1200 2200 hz slider',
   src:'CH9 s.68–69', slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 5 · Putting bits on a carrier'},
   {t:'title', text:'Binary frequency-shift keying'},
@@ -29659,7 +29659,7 @@ codeScene('m5-code-binary', 'Binary keying', 'Binary keying in code',
       svg:figMPSK,
       caption:'$M$ points on a circle of radius $\\sqrt{E_s}$, here $E_s=1$. Drag $M$. The red chord is $d_{\\min}$.'}
   ], right:[
-    {t:'eq', label:'M-PSK', tex:'s_m(t)=\\sqrt{\\frac{2E_s}{T}}\\cos\\!\\left(2\\pi f_ct+\\frac{2\\pi m}{M}\\right),\\quad m=0,\\ldots,M-1',
+    {t:'eq', label:'M-PSK', tex:'s_m(t)=\\sqrt{\\frac{2E_s}{T_s}}\\cos\\!\\left(2\\pi f_ct+\\frac{2\\pi m}{M}\\right),\\quad m=0,\\ldots,M-1',
       note:'Equal energy, $M$ phases. Each symbol carries $k=\\log_2M$ bits.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Neighbour distance', tex:'\\begin{aligned}d_{\\min}^{2}&=E_s+E_s-2E_s\\cos\\frac{2\\pi}{M}\\\\&=4E_s\\sin^{2}\\frac{\\pi}{M}\\end{aligned}',
@@ -29705,8 +29705,8 @@ codeScene('m5-code-binary', 'Binary keying', 'Binary keying in code',
     {t:'fig', frame:true, grow:true, frames:{labels:['points','$50^{\\circ}$','$160^{\\circ}$','$-100^{\\circ}$']}, svg:figPSKDetect,
       caption:'8-PSK and its wedges. Step through three received points. The receiver keeps the angle $\\theta$ and picks the nearest phase.'}
   ], right:[
-    {t:'eq', label:'Two correlators', tex:'y_1=\\int_0^{T}r(t)\\,\\psi_1(t)\\,dt,\\qquad y_2=\\int_0^{T}r(t)\\,\\psi_2(t)\\,dt',
-      note:'$\\psi_1=\\sqrt{2/T}\\cos(2\\pi f_ct)$ and $\\psi_2=-\\sqrt{2/T}\\sin(2\\pi f_ct)$, the basis of the IQ modulator.'},
+    {t:'eq', label:'Two correlators', tex:'y_1=\\int_0^{T_s}r(t)\\,\\psi_1(t)\\,dt,\\qquad y_2=\\int_0^{T_s}r(t)\\,\\psi_2(t)\\,dt',
+      note:'$\\psi_1=\\sqrt{2/T_s}\\cos(2\\pi f_ct)$ and $\\psi_2=-\\sqrt{2/T_s}\\sin(2\\pi f_ct)$, the basis of the IQ modulator.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Phase decision', tex:'\\theta=\\operatorname{atan2}(y_2,y_1),\\qquad \\hat m=\\text{the }m\\text{ with }\\tfrac{2\\pi m}{M}\\text{ nearest }\\theta',
         note:'All points have equal energy, so the nearest point has the nearest phase. The length of $\\mathbf y$ plays no part.'}]},
@@ -29758,7 +29758,7 @@ codeScene('m5-code-binary', 'Binary keying', 'Binary keying in code',
         note:'The pairwise error of Module 4. Substitute Step 1: $d_{\\min}^{2}/2N_0=4E_s\\sin^{2}(\\pi/M)/2N_0$.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Step 3 · Two neighbours', tex:'P_e\\le2Q\\!\\left(\\sqrt{\\frac{2E_s}{N_0}}\\,\\sin\\frac{\\pi}{M}\\right)',
-        note:'The two wrong half-planes overlap only far from $\\mathbf s_0$, so at high SNR the bound is close and is used as $P_e$. For $M=2$ the two neighbours are one point, and $P_e=Q(\\sqrt{2E_s/N_0})$.'}]}
+        note:'The two wrong half-planes overlap only far from $\\mathbf s_0$, so at high SNR the bound is close and is used as $P_e$. For $M=2$ the two neighbours are one point, and $P_e=P_b=Q(\\sqrt{2E_s/N_0})$.'}]}
   ]}
 ]},
 { id:'m5-gray', module:'M5', nav:'Gray labels', title:'Gray labels',
@@ -29821,7 +29821,7 @@ codeScene('m5-code-binary', 'Binary keying', 'Binary keying in code',
       svg:figPhaseOffset,
       caption:'QPSK with $200$ noisy symbols, decided in the fixed quadrants. The green rings are the points turned by a carrier phase error $\\varphi$. Drag $\\varphi$.'}
   ], right:[
-    {t:'eq', label:'A phase error', tex:'r(t)=\\sqrt{\\tfrac{2E_s}{T}}\\cos(2\\pi f_ct+\\theta_m+\\varphi)+n(t)',
+    {t:'eq', label:'A phase error', tex:'r(t)=\\sqrt{\\tfrac{2E_s}{T_s}}\\cos(2\\pi f_ct+\\theta_m+\\varphi)+n(t)',
       note:'A receiver whose carrier is off by $\\varphi$ sees every point turned by $\\varphi$.'},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'warn', head:'Ambiguity', html:'M-PSK looks the same after a turn of $2\\pi/M$. A receiver can lock its carrier to any of these $M$ phases.'}]},
@@ -30133,7 +30133,7 @@ codeScene('m5-code-qam', 'Amplitude and quadrature', 'QAM in code',
     {t:'fig', frame:true, grow:true, frames:{labels:['axes','distances','decide']}, svg:figMFSK,
       caption:'Three orthogonal signals, one on each axis at $\\sqrt{E_s}$ from the origin. Every pair is $\\sqrt{2E_s}$ apart. The receiver picks the largest correlator output.'}
   ], right:[
-    {t:'eq', label:'M-FSK', tex:'s_m(t)=\\sqrt{\\frac{2E_s}{T}}\\cos\\bigl(2\\pi(f_c+m\\,\\Delta f)\\,t\\bigr),\\qquad \\Delta f=\\frac{1}{2T}',
+    {t:'eq', label:'M-FSK', tex:'s_m(t)=\\sqrt{\\frac{2E_s}{T_s}}\\cos\\bigl(2\\pi(f_c+m\\,\\Delta f)\\,t\\bigr),\\qquad \\Delta f=\\frac{1}{2T_s}',
       note:'$M$ tones, each orthogonal to the others. Each is one axis of an $M$-dimensional space.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Distances', tex:'\\|\\mathbf s_i-\\mathbf s_j\\|^{2}=2E_s,\\qquad i\\ne j',
@@ -30173,7 +30173,7 @@ codeScene('m5-code-qam', 'Amplitude and quadrature', 'QAM in code',
 
 { id:'m5-noncoh', module:'M5', nav:'Noncoherent FSK', title:'Noncoherent FSK',
   objective:'Detect FSK without the carrier phase and read what it costs.',
-  keywords:'noncoherent fsk envelope detector unknown phase cosine sine correlators spacing 1/T error probability 1/2 exp(-Eb/2N0) slider',
+  keywords:'noncoherent fsk envelope detector unknown phase cosine sine correlators spacing 1/Tb error probability 1/2 exp(-Eb/2N0) slider',
   slide:true, steps:3, blocks:[
   {t:'eyebrow', text:'Module 5 · Frequency-shift keying'},
   {t:'title', text:'Noncoherent FSK'},
@@ -30186,15 +30186,15 @@ codeScene('m5-code-qam', 'Amplitude and quadrature', 'QAM in code',
     {t:'eq', label:'Envelope detector', tex:'\\ell_i=\\sqrt{y_{c,i}^{2}+y_{s,i}^{2}}',
       note:'A cosine and a sine correlator for each tone. The length of $(y_c,y_s)$ does not depend on $\\varphi$. Pick the larger $\\ell_i$.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Spacing', tex:'\\Delta f=\\frac1T',
+      {t:'eq', label:'Spacing', tex:'\\Delta f=\\frac{1}{T_b}',
         note:'Without the phase the tones must stay orthogonal for every $\\varphi$. That takes twice the coherent spacing.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', result:true, label:'Key result · noncoherent BFSK', tex:'P_b=\\frac12e^{-E_b/2N_0}',
         note:'At $10^{-5}$: $13.4$ dB against $12.6$ dB coherent. It needs twice the energy of binary DPSK.'}]},
     {t:'reveal', at:3, items:[
-      {t:'note', kind:'def', head:'Given', html:'A noncoherent BFSK receiver with symbol time $T$.<div class="nsep"></div>What spacing keeps the tones orthogonal for every phase?',
-        ask:{key:'m5-noncoh', choices:['$1/(4T)$','$1/(2T)$','$1/T$'], answer:2,
-          why:'Both the cosine and the sine correlations must vanish. That first happens at $\\Delta f=1/T$.'}}]}
+      {t:'note', kind:'def', head:'Given', html:'A noncoherent BFSK receiver with bit time $T_b$.<div class="nsep"></div>What spacing keeps the tones orthogonal for every phase?',
+        ask:{key:'m5-noncoh', choices:['$1/(4T_b)$','$1/(2T_b)$','$1/T_b$'], answer:2,
+          why:'Both the cosine and the sine correlations must vanish. That first happens at $\\Delta f=1/T_b$.'}}]}
   ]}
 ]},
 
@@ -30222,7 +30222,7 @@ codeScene('m5-code-fsk', 'Frequency-shift keying', 'FSK in code',
       svg:figSpectrum,
       caption:'Top: PSK or QAM with a rectangular pulse at a fixed bit rate. Dashed: $k=1$. Drag $k$: the main lobe narrows to $2R_b/k$. Bottom: the band each family needs.'}
   ], right:[
-    {t:'eq', label:'Spectrum', tex:'S(f)\\propto T\\operatorname{sinc}^{2}(fT),\\qquad T=kT_b',
+    {t:'eq', label:'Spectrum', tex:'S(f)\\propto T_s\\operatorname{sinc}^{2}(fT_s),\\qquad T_s=kT_b',
       note:'Here $\\operatorname{sinc}x=\\sin(\\pi x)/(\\pi x)$. Longer symbols give a narrower spectrum, and the passband copy sits at $\\pm f_c$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Band of each family', tex:'\\text{PAM (SSB): }\\frac{R_b}{2\\log_2M},\\qquad\\text{PSK, QAM: }\\frac{R_b}{\\log_2M},\\qquad\\text{orthogonal: }\\frac{MR_b}{2\\log_2M}',
@@ -30517,7 +30517,7 @@ codeScene('m5-code-compare', 'Comparing schemes', 'Comparing schemes in code',
     {q:'What do M orthogonal signals give?', glyph:G.fsk,
      a:'$M-1$ neighbours at $\\sqrt{2E_s}$. The $E_b/N_0$ needed falls as $M$ grows, toward $-1.6$ dB.'},
     {q:'What does noncoherent BFSK need?', glyph:G.noncoh,
-     a:'Tones $1/T$ apart and an envelope detector. $P_b=\\tfrac12e^{-E_b/2N_0}$.'},
+     a:'Tones $1/T_b$ apart and an envelope detector. $P_b=\\tfrac12e^{-E_b/2N_0}$.'},
     {q:'What is MSK?', glyph:G.msk,
      a:'BFSK at $\\Delta f=1/(2T_b)$ with a continuous phase. Its envelope is constant.'},
     {q:'How wide is each family?', glyph:G.spectrum,
@@ -31725,7 +31725,7 @@ function figWhyCap(v){
 const repPe = (n, p) => { let s = 0; for(let k=Math.floor(n/2)+1;k<=n;k++) s += Math.exp(LF[n]-LF[k]-LF[n-k])*Math.pow(p,k)*Math.pow(1-p,n-k); return s; };
 function figRepetition(v){
   const n = v ? v.n : 3, C1 = 1-hb(0.1);
-  const a = logAx(SZ({xr:[0,1.08], yr:[-5.5,0], xlabel:'R\\;(\\text{bits per use})', ylabel:'P_e', xt:[0,0.25,0.5,0.75], yticksOverride:P.decades(-5,-1)}));
+  const a = logAx(SZ({xr:[0,1.08], yr:[-5.5,0], xlabel:'R\\;(\\text{bits per use})', ylabel:'P_b', xt:[0,0.25,0.5,0.75], yticksOverride:P.decades(-5,-1)}));
   box(a, 0, -5.5, C1, 0, rgba(C.out, 0.1));
   a.vline(C1, {color:C.out, dash:'1 0', width:2.2, opacity:1});
   lbl(a, C1+0.02, -0.4, 'C=0.531', C.out, 'start', 16);
@@ -31734,7 +31734,7 @@ function figRepetition(v){
   pts.forEach(([x,y])=>dot(a, x, y, {color:C.mid, r:5.5}));
   ring(a, 1/n, Math.log10(repPe(n,0.1)), {color:C.mid, r:11, width:2.2});
   lbl(a, 1.05, -4.0, 'n='+n+',\\ R=1/'+n, C.mid, 'end', 16);
-  lbl(a, 1.05, -4.7, 'P_e='+sci(repPe(n,0.1),2), C.mid, 'end', 16);
+  lbl(a, 1.05, -4.7, 'P_b='+sci(repPe(n,0.1),2), C.mid, 'end', 16);
   return a.svg();
 }
 
@@ -32885,8 +32885,8 @@ codeScene('m6-code-channel', 'Channels', 'Channels in code',
     {t:'fig', frame:true, grow:true, svg:figZ,
       caption:'Bottom: $I(X;Y)$ against $q$. Its peak is at $q=0.6$, above the value at $q=\\tfrac12$ (grey).'}
   ], right:[
-    {t:'eq', label:'Step 3 · Set the derivative to zero', tex:'\\begin{aligned}\\frac{dI}{dq}&=\\log_2\\frac{1-p}{p}\\cdot\\Bigl(-\\frac12\\Bigr)+1=0,\\qquad p=\\frac{1-q}{2}\\\\\\log_2\\frac{1-p}{p}&=2\\ \\Rightarrow\\ \\frac{1-p}{p}=4\\ \\Rightarrow\\ p=\\frac15\\ \\Rightarrow\\ q^{*}=1-2p=0.6\\end{aligned}',
-      note:'Use $\\frac{d}{dp}H_b(p)=\\log_2\\frac{1-p}{p}$ and the chain rule with $dp/dq=-\\tfrac12$. The second derivative $-1/[(1-q^2)\\ln2]$ is negative, so this is the maximum.'},
+    {t:'eq', label:'Step 3 · Set the derivative to zero', tex:'\\begin{aligned}\\frac{dI}{dq}&=\\log_2\\frac{1-u}{u}\\cdot\\Bigl(-\\frac12\\Bigr)+1=0,\\qquad u=\\frac{1-q}{2}\\\\\\log_2\\frac{1-u}{u}&=2\\ \\Rightarrow\\ \\frac{1-u}{u}=4\\ \\Rightarrow\\ u=\\frac15\\ \\Rightarrow\\ q^{*}=1-2u=0.6\\end{aligned}',
+      note:'Write $u=(1-q)/2$ for the probability of receiving a $1$. Use $\\frac{d}{du}H_b(u)=\\log_2\\frac{1-u}{u}$ and the chain rule with $du/dq=-\\tfrac12$. The second derivative $-1/[(1-q^2)\\ln2]$ is negative, so this is the maximum.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 4 · The capacity', tex:'C=I(0.6)=H_b(0.2)-0.4=0.7219-0.4=0.3219=\\log_2\\tfrac54',
         note:'$H_b(0.2)=0.2\\log_25+0.8\\log_2\\tfrac54=0.464+0.258$.'}]},
@@ -32954,12 +32954,12 @@ codeScene('m6-code-channel', 'Channels', 'Channels in code',
   ], right:[
     {t:'note', kind:'def', head:'Repeat and vote', html:'Send each bit $n$ times, $n$ odd, and decide by majority. The vote fails when more than half the copies flip.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Error', tex:'P_e=\\sum_{k>n/2}\\binom{n}{k}p^{k}(1-p)^{n-k}',
+      {t:'eq', label:'Error', tex:'P_b=\\sum_{k>n/2}\\binom{n}{k}p^{k}(1-p)^{n-k}',
         note:'$0.1$, $0.028$, $0.0086$ for $n=1,3,5$, and $3.36\\times10^{-5}$ at $n=15$.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'warn', head:'Rate falls too', html:'The error goes to zero only as the rate $1/n$ does. The theorem promises far better: any rate below $C=0.531$.'}]},
     {t:'reveal', at:3, items:[
-      given('m6-repetition', 'Three copies over a BSC with $p=0.1$.<div class="nsep"></div>What is $P_e$?',
+      given('m6-repetition', 'Three copies over a BSC with $p=0.1$.<div class="nsep"></div>What is $P_b$?',
         ['$0.001$','$0.028$','$0.1$'], 1, '$3p^{2}(1-p)+p^{3}=0.027+0.001=0.028$.')]}
   ]}
 ]},
@@ -36339,7 +36339,7 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
      +'$$\\begin{aligned}P_Q&=2\\int_{0}^{6}(x-3)^{2}\\cdot\\tfrac16\\left(1-\\frac{x}{6}\\right)dx\\\\&=\\tfrac13\\int_{-3}^{3}u^{2}\\left(\\tfrac12-\\frac{u}{6}\\right)du\\\\&=\\tfrac13\\left[\\frac{u^{3}}{6}-\\frac{u^{4}}{24}\\right]_{-3}^{3}\\\\&=\\tfrac13\\left[(4.5-3.375)-(-4.5-3.375)\\right]\\\\&=\\tfrac13\\,(9)=3\\end{aligned}$$'
      +'The $u^{4}$ terms cancel between the two limits, because $u^{3}/6$ is odd and $u^{4}/24$ is even.<br>'
      +'<b>Solution — (d).</b> $\\mathrm{SQNR}=6/3=2$, which is $10\\log_{10}2=3.01$ dB.<br>'
-     +'<b>Check.</b> Each region is one cell of width $\\Delta=6$, the density is a straight line inside it, and the output sits at its midpoint. The odd part of the error integral vanishes, so $P_Q=\\Delta^{2}/12=36/12=3$.',
+     +'<b>Check.</b> Each cell has width $\\Delta=6$, the density is a straight line inside it, and the output sits at its midpoint. The odd part of the error integral vanishes, so $P_Q=\\Delta^{2}/12=36/12=3$.',
   err:'Leaving out the factor $\\tfrac16$ of the density after the substitution. Change the variable in the whole integrand, not only in the square.',
   teach:'Close variant of the triangular examination shape. With the outputs at the cell midpoints the result equals $\\Delta^{2}/12$, which the check explains.',
   figSol:()=>figCoarse({f:x=>{const g=Math.abs(x); return g<=6 ? (1-g/6)/6 : 0;},
@@ -36361,7 +36361,7 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
      +'$$\\begin{aligned}P_Q&=2\\left[\\int_{0}^{1}\\frac{x^{2}}{6}dx+\\int_{1}^{2}\\frac{(x-2)^{2}}{6}dx+\\int_{0}^{2}\\frac{u^{2}(2-u)}{12}du\\right]\\\\&=2\\left[\\tfrac{1}{18}+\\tfrac{1}{18}+\\tfrac{1}{12}\\left(\\tfrac{16}{3}-4\\right)\\right]\\\\&=2\\left[\\tfrac19+\\tfrac19\\right]=\\tfrac49=0.444\\end{aligned}$$<br>'
      +'<b>Solution — (d).</b> $$\\begin{aligned}\\mathrm{SQNR}&=\\frac{10/3}{4/9}=7.5\\\\&=10\\log_{10}7.5=8.75~\\text{dB}\\end{aligned}$$<br>'
      +'<b>Check.</b> On $[0,1]$, $X$ is uniform with probability $\\tfrac16$ and $E[X^{2}]=\\tfrac13$ there. That gives $\\tfrac16\\cdot\\tfrac13=\\tfrac{1}{18}$, the first term of part (c).',
-  err:'Giving the middle region the output of its neighbours. On $[-1,1]$ the quantizer returns $0$, so the error there is $x$ itself.',
+  err:'Giving the middle cell the output of its neighbours. On $[-1,1]$ the quantizer returns $0$, so the error there is $x$ itself.',
   teach:'Close variant with a mid-tread quantizer whose outputs cover the whole support. It is the one coarse case with no unbounded tail, so the SQNR is higher.',
   figSol:()=>figCoarse({f:x=>{const g=Math.abs(x); return g<=2 ? 1/6 : g<=4 ? (4-g)/12 : 0;},
     q:[[-5,-1,-2],[-1,1,0],[1,5,2]], xr:[-5,5], qr:3.4, xticks:[-4,-2,-1,1,2,4], cuts:[-4,-2,-1,1,2,4], emax:0.3}) },
@@ -36394,7 +36394,7 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
     levels:[[1,'c',-1],[0.5,'c/2',-3]]}),
   parts:['Determine the value of $c$.',
          'Calculate the power of the samples.',
-         'Calculate the power of the quantization noise, region by region.',
+         'Calculate the power of the quantization noise, cell by cell.',
          'Obtain the SQNR in dB, and compare the noise power with $\\Delta^{2}/12$.'],
   sol:'<b>Given.</b> A density of height $c$ on $|x|<1$ and $c/2$ on $1<|x|<3$. A uniform quantizer with $\\Delta=1.5$ and outputs at the cell midpoints.<br>'
      +'<b>Find.</b> $c$, $P_X$, $P_Q$, the SQNR, and a comparison with $\\Delta^{2}/12$.<br>'
@@ -36471,7 +36471,7 @@ window.DRILL_M1 = [
   steps:0, blocks:[
   {t:'eyebrow', text:'Module 1 · Practice D1-01 … D1-30'},
   {t:'title', text:'Practice questions'},
-  {t:'small', html:'Work each question before opening its solution. The bit rate is the resolution times the sampling rate. A required level count rounds up to a power of two. A coarse quantizer needs its noise integrated region by region.'},
+  {t:'small', html:'Work each question before opening its solution. The bit rate is the resolution times the sampling rate. A required level count rounds up to a power of two. A coarse quantizer needs its noise integrated cell by cell.'},
   {t:'rule', short:true},
   {t:'drill', module:'M1'}
 ]}
@@ -40200,7 +40200,7 @@ function figCorr(){
   const env = f => { const x = Math.PI*f*T; return f<1e-9 ? 1 : Math.abs(Math.sin(x)/x); };
   const a = P.Axes({w:720, h:310, xr:[0,1650], yr:[-0.32,1.12], xlabel:'\\Delta f\\;(\\mathrm{Hz})', ylabel:'\\rho',
     pad:{l:52,r:30,t:22,b:44}, xticksOverride:[250,500,750,1000,1250,1500], yticksOverride:[-0.2,0.5,1]});
-  [[250,'\\tfrac{1}{2T}'],[500,'\\tfrac{1}{T}']].forEach(([f,t])=>{
+  [[250,'\\tfrac{1}{2T_s}'],[500,'\\tfrac{1}{T_s}']].forEach(([f,t])=>{
     a.poly([[f,-0.32],[f,0.9]], {color:C.muted, width:1.1, dash:'3 4'});
     a.note(f, 0.97, t, {tex:true, fs:14, color:C.ink, anchor:'middle'}); });
   a.curve(env, {color:C.mid, width:2.2, dash:'7 5'});
@@ -40345,28 +40345,28 @@ const gfig = pts => {
 CONTENT.DRILLTYPES.M5 = [
   { k:'psk', name:'Equal-energy phase sets',
     asks:'Waveforms $A\\cos(2\\pi f_ct+\\theta_k)$ with one amplitude and $M$ phases, often with an offset or an odd $M$. Draw the constellation and regions, then give $P_e$.',
-    method:['Expand each waveform on $\\psi_1=\\sqrt{2/T}\\cos(2\\pi f_ct)$ and $\\psi_2=-\\sqrt{2/T}\\sin(2\\pi f_ct)$. A phase $\\theta_k$ becomes the angle $\\theta_k$ on a circle of radius $A\\sqrt{T/2}$.',
+    method:['Expand each waveform on $\\psi_1=\\sqrt{2/T_s}\\cos(2\\pi f_ct)$ and $\\psi_2=-\\sqrt{2/T_s}\\sin(2\\pi f_ct)$. A phase $\\theta_k$ becomes the angle $\\theta_k$ on a circle of radius $A\\sqrt{T_s/2}$.',
             'The regions are wedges centred on the points. Their boundaries bisect the angles between neighbouring points, so an offset only rotates the picture.',
             '$d_{\\min}=2\\sqrt{E_s}\\sin(\\pi/M)$ and $N_{\\min}=2$ for $M\\ge3$. Write $d_{\\min}^{2}$ as a multiple of $E_{s,\\text{avg}}$ before substituting into $N_{\\min}Q\\big(\\sqrt{d_{\\min}^{2}/2N_0}\\big)$.'],
     go:'m5-mpsk-pe' },
 
   { k:'pam', name:'Amplitude sets on one carrier',
     asks:'Waveforms $c_k\\cos(2\\pi f_ct)$ with one phase and several amplitudes, possibly with a zero or an asymmetric level. Draw the line constellation and thresholds, then give $P_e$.',
-    method:['One basis function carries every waveform. The coordinate of $c_k\\cos(2\\pi f_ct)$ on $\\psi_1$ is $c_k\\sqrt{T/2}$, and a negative amplitude is a negative coordinate.',
+    method:['One basis function carries every waveform. The coordinate of $c_k\\cos(2\\pi f_ct)$ on $\\psi_1$ is $c_k\\sqrt{T_s/2}$, and a negative amplitude is a negative coordinate.',
             'The thresholds are the midpoints between neighbouring points. The two end regions run to infinity.',
             'Count neighbours at $d_{\\min}$ point by point. An end point has one, an inner point has two, and a point further than $d_{\\min}$ from everything has none. Average over the $M$ points.'],
     go:'m5-mask' },
 
   { k:'qam', name:'Amplitude-and-phase sets',
     asks:'A square or rectangular grid, two rings, a set with a zero signal, or a constellation drawn on a grid. Draw it with its regions and give $P_e$ with the neighbour count averaged.',
-    method:['Write each waveform as $a_k\\sqrt{2/T}\\cos-b_k\\sqrt{2/T}\\sin$ and read $(a_k,b_k)$ off it, or convert amplitude and phase with $\\cos(x+\\theta)=\\cos\\theta\\cos x-\\sin\\theta\\sin x$.',
+    method:['Write each waveform as $a_k\\sqrt{2/T_s}\\cos-b_k\\sqrt{2/T_s}\\sin$ and read $(a_k,b_k)$ off it, or convert amplitude and phase with $\\cos(x+\\theta)=\\cos\\theta\\cos x-\\sin\\theta\\sin x$.',
             'Draw the perpendicular bisector of every close pair. Each region is the part of the plane nearer its own point than any other.',
             'Find $d_{\\min}$ from the distance table, then count for each point how many others sit at exactly $d_{\\min}$. $N_{\\min}$ is the average, and it need not be a whole number.'],
     go:'m5-qam' },
 
   { k:'fsk', name:'Sets built from two frequencies',
     asks:'Waveforms on two carrier frequencies, possibly with the zero signal or with both signs. Check orthogonality, choose the two axes, draw the set and give $P_e$.',
-    method:['Two cosines on $0\\le t\\le T$ are orthogonal when their frequencies differ by a multiple of $1/(2T)$. Then each frequency is its own axis.',
+    method:['Two cosines on $0\\le t\\le T_s$ are orthogonal when their frequencies differ by a multiple of $1/(2T_s)$. Then each frequency is its own axis.',
             'If they are not orthogonal, compute $\\rho=\\langle s_1,s_2\\rangle/E$ and use Gram–Schmidt. The distance is $d^{2}=2E(1-\\rho)$.',
             'Orthogonal points of energy $E$ are $\\sqrt{2E}$ apart, antipodal ones $2\\sqrt{E}$. Everything else follows from the distance table.'],
     go:'m5-bfsk' },
@@ -40400,10 +40400,10 @@ CONTENT.DRILLTYPES.M5 = [
     go:'m5-phase-offset' },
 
   { k:'spacing', name:'Tone spacing for FSK',
-    asks:'Two tones on $0\\le t\\le T$. Find their inner product, the least spacing for orthogonality with equal phases and with any phases, and the band of $M$-FSK.',
+    asks:'Two tones on $0\\le t\\le T_s$. Find their inner product, the least spacing for orthogonality with equal phases and with any phases, and the band of $M$-FSK.',
     method:['Write the product of two cosines as half a difference-frequency cosine plus half a sum-frequency cosine. Drop the sum-frequency term and integrate.',
-            'With equal phases $\\rho=\\sin(2\\pi\\Delta fT)/(2\\pi\\Delta fT)$, which is zero first at $\\Delta f=1/(2T)$.',
-            'For every phase the difference term must run whole periods, so $\\Delta f=1/T$. $M$ tones take a band of about $M\\Delta f$.'],
+            'With equal phases $\\rho=\\sin(2\\pi\\Delta fT_s)/(2\\pi\\Delta fT_s)$, which is zero first at $\\Delta f=1/(2T_s)$.',
+            'For every phase the difference term must run whole periods, so $\\Delta f=1/T_s$. $M$ tones take a band of about $M\\Delta f$.'],
     go:'m5-noncoh' },
 
   { k:'sens', name:'Sensitivity of several schemes',
@@ -40520,7 +40520,7 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
      +'$$\\begin{aligned}P_e&\\approx1.5\\,Q\\Big(\\sqrt{\\frac{0.8E_{s,\\text{avg}}}{2N_0}}\\Big)\\\\&=1.5\\,Q\\Big(\\sqrt{0.4\\frac{E_{s,\\text{avg}}}{N_0}}\\Big).\\end{aligned}$$<br>'
      +'<b>Solution — (c).</b> The argument is $\\sqrt{0.4\\times22.5}=\\sqrt9=3.00$. With $Q(3.00)=0.001350$, $P_e\\approx1.5(0.001350)=2.03\\times10^{-3}$.<br>'
      +'<b>Check.</b> Integrate one waveform directly: $\\int_0^1 36\\cos^2(5000\\pi t)\\,dt=18\\big[t+\\frac{\\sin(10000\\pi t)}{10000\\pi}\\big]_0^1=18$. This equals $(3\\sqrt2)^{2}$. The family formula $d_{\\min}^{2}=12E_{s,\\text{avg}}/(M^{2}-1)=120/15=8$ also agrees.',
-  err:'Placing the points at $\\pm2,\\pm6$. Those are amplitudes. The coordinate is the amplitude times $\\sqrt{T/2}$, and with $T=1$ that divides by $\\sqrt2$.',
+  err:'Placing the points at $\\pm2,\\pm6$. Those are amplitudes. The coordinate is the amplitude times $\\sqrt{T_s/2}$, and with $T_s=1$ that divides by $\\sqrt2$.',
   teach:'The examination shape on four amplitude levels. The fractional $N_{\\min}=1.5$ is the point to press.',
   figSol:()=>cfig([-3,-1,1,3].map(c=>[c*R2,0]), {oneD:true, dTex:'2\\sqrt{2}', margin:2.4, xticks:[-3,-1,1,3].map(c=>+(c*R2).toFixed(3))}) },
 
@@ -40774,41 +40774,41 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
   figSol:()=>cfig(grid([-2,0,2],[2,0,-2]), {dTex:'2', tick:1, margin:1.3}) },
 
 { id:'D5-14', module:'M5', type:'spacing', src:'Madhow P4.18',
-  stem:'Two tones are sent on $0\\le t\\le T$ with $T=2$ ms: $$s_0(t)=A\\cos(2\\pi f_0t+\\varphi_0),\\qquad s_1(t)=A\\cos(2\\pi f_1t+\\varphi_1),$$ with $f_0=20$ kHz and $f_1=f_0+\\Delta f$, $\\Delta f>0$. Both tones have energy $E=A^{2}T/2$. Neglect every term at the sum frequency $f_0+f_1$. The correlation coefficient is $\\rho=\\langle s_0,s_1\\rangle/E$.',
+  stem:'Two tones are sent on $0\\le t\\le T_s$ with $T_s=2$ ms: $$s_0(t)=A\\cos(2\\pi f_0t+\\varphi_0),\\qquad s_1(t)=A\\cos(2\\pi f_1t+\\varphi_1),$$ with $f_0=20$ kHz and $f_1=f_0+\\Delta f$, $\\Delta f>0$. Both tones have energy $E=A^{2}T_s/2$. Neglect every term at the sum frequency $f_0+f_1$. The correlation coefficient is $\\rho=\\langle s_0,s_1\\rangle/E$.',
   parts:['Find $\\langle s_0,s_1\\rangle$ as a function of $\\Delta f$ and $\\Delta\\varphi=\\varphi_1-\\varphi_0$. Evaluate $\\rho$ for $\\Delta f=125$ Hz and equal phases.',
          'With equal phases, find the smallest $\\Delta f$ that makes the two tones orthogonal.',
          'Find the smallest $\\Delta f$ that makes the tones orthogonal for every $\\Delta\\varphi$. Show that the spacing of part (b) fails for $\\Delta\\varphi=90^{\\circ}$.',
-         'An 8-FSK set uses tones of this kind with the same $T$. Find its bit rate, and its band with the spacing of part (b) and with that of part (c).'],
+         'An 8-FSK set uses tones of this kind with the same $T_s$. Find its bit rate, and its band with the spacing of part (b) and with that of part (c).'],
   sol:'<b>Given.</b> Two tones of amplitude $A$ on $0\\le t\\le2$ ms, at $f_0=20$ kHz and $f_0+\\Delta f$, with phases $\\varphi_0$ and $\\varphi_1$. Terms at the sum frequency are neglected.<br>'
      +'<b>Find.</b> $\\langle s_0,s_1\\rangle$ and $\\rho$ at $125$ Hz, the least orthogonal spacing with equal phases and with any phases, and the band of 8-FSK with each.<br>'
      +'<b>Method.</b> Turn the product of two cosines into a sum with $\\cos a\\cos b=\\tfrac12[\\cos(a-b)+\\cos(a+b)]$. Drop the sum-frequency term and integrate the difference term. Two tones are orthogonal when $\\rho=0$.<br>'
      +'<b>Solution — (a).</b> Apply the identity with $a=2\\pi f_1t+\\varphi_1$ and $b=2\\pi f_0t+\\varphi_0$. Then $a-b=2\\pi\\Delta f\\,t+\\Delta\\varphi$, and'
-     +'$$\\begin{aligned}\\langle s_0,s_1\\rangle&=\\frac{A^{2}}{2}\\int_0^T\\cos(2\\pi\\Delta f\\,t+\\Delta\\varphi)\\,dt\\\\&=\\frac{A^{2}}{2}\\Big[\\frac{\\sin(2\\pi\\Delta f\\,t+\\Delta\\varphi)}{2\\pi\\Delta f}\\Big]_0^T\\\\&=\\frac{A^{2}\\big[\\sin(2\\pi\\Delta fT+\\Delta\\varphi)-\\sin\\Delta\\varphi\\big]}{4\\pi\\Delta f}.\\end{aligned}$$'
-     +'Divide by $E=A^{2}T/2$:'
-     +'$$\\rho=\\frac{\\sin(2\\pi\\Delta fT+\\Delta\\varphi)-\\sin\\Delta\\varphi}{2\\pi\\Delta fT}.$$'
-     +'For $\\Delta f=125$ Hz, $2\\pi\\Delta fT=2\\pi(125)(0.002)=\\pi/2$. With $\\Delta\\varphi=0$,'
+     +'$$\\begin{aligned}\\langle s_0,s_1\\rangle&=\\frac{A^{2}}{2}\\int_0^{T_s}\\cos(2\\pi\\Delta f\\,t+\\Delta\\varphi)\\,dt\\\\&=\\frac{A^{2}}{2}\\Big[\\frac{\\sin(2\\pi\\Delta f\\,t+\\Delta\\varphi)}{2\\pi\\Delta f}\\Big]_0^{T_s}\\\\&=\\frac{A^{2}\\big[\\sin(2\\pi\\Delta fT_s+\\Delta\\varphi)-\\sin\\Delta\\varphi\\big]}{4\\pi\\Delta f}.\\end{aligned}$$'
+     +'Divide by $E=A^{2}T_s/2$:'
+     +'$$\\rho=\\frac{\\sin(2\\pi\\Delta fT_s+\\Delta\\varphi)-\\sin\\Delta\\varphi}{2\\pi\\Delta fT_s}.$$'
+     +'For $\\Delta f=125$ Hz, $2\\pi\\Delta fT_s=2\\pi(125)(0.002)=\\pi/2$. With $\\Delta\\varphi=0$,'
      +'$$\\rho=\\frac{\\sin(\\pi/2)-0}{\\pi/2}=\\frac{2}{\\pi}=0.637.$$<br>'
      +'<b>Solution — (b).</b> With $\\Delta\\varphi=0$ the result of part (a) becomes'
-     +'$$\\rho=\\frac{\\sin(2\\pi\\Delta fT)}{2\\pi\\Delta fT}.$$'
-     +'It is zero when $2\\pi\\Delta fT=n\\pi$ for a whole number $n\\ge1$. The smallest spacing takes $n=1$:'
-     +'$$\\Delta f=\\frac{1}{2T}=\\frac{1}{2(0.002)}=250\\ \\text{Hz}.$$<br>'
-     +'<b>Solution — (c).</b> For every $\\Delta\\varphi$ we need $\\sin(2\\pi\\Delta fT+\\Delta\\varphi)=\\sin\\Delta\\varphi$. Take $\\Delta\\varphi=0$: this asks $\\sin(2\\pi\\Delta fT)=0$. Take $\\Delta\\varphi=90^{\\circ}$: this asks $\\cos(2\\pi\\Delta fT)=1$. '
-     +'Both hold only when $2\\pi\\Delta fT$ is a whole multiple of $2\\pi$. Then the sine has run whole periods, and every phase works. The smallest spacing is'
-     +'$$\\Delta f=\\frac{1}{T}=\\frac{1}{0.002}=500\\ \\text{Hz}.$$'
-     +'At $250$ Hz with $\\Delta\\varphi=90^{\\circ}$, $2\\pi\\Delta fT=\\pi$ and'
+     +'$$\\rho=\\frac{\\sin(2\\pi\\Delta fT_s)}{2\\pi\\Delta fT_s}.$$'
+     +'It is zero when $2\\pi\\Delta fT_s=n\\pi$ for a whole number $n\\ge1$. The smallest spacing takes $n=1$:'
+     +'$$\\Delta f=\\frac{1}{2T_s}=\\frac{1}{2(0.002)}=250\\ \\text{Hz}.$$<br>'
+     +'<b>Solution — (c).</b> For every $\\Delta\\varphi$ we need $\\sin(2\\pi\\Delta fT_s+\\Delta\\varphi)=\\sin\\Delta\\varphi$. Take $\\Delta\\varphi=0$: this asks $\\sin(2\\pi\\Delta fT_s)=0$. Take $\\Delta\\varphi=90^{\\circ}$: this asks $\\cos(2\\pi\\Delta fT_s)=1$. '
+     +'Both hold only when $2\\pi\\Delta fT_s$ is a whole multiple of $2\\pi$. Then the sine has run whole periods, and every phase works. The smallest spacing is'
+     +'$$\\Delta f=\\frac{1}{T_s}=\\frac{1}{0.002}=500\\ \\text{Hz}.$$'
+     +'At $250$ Hz with $\\Delta\\varphi=90^{\\circ}$, $2\\pi\\Delta fT_s=\\pi$ and'
      +'$$\\rho=\\frac{\\sin(\\pi+\\pi/2)-\\sin(\\pi/2)}{\\pi}=\\frac{-1-1}{\\pi}=-0.637.$$'
-     +'The tones are far from orthogonal. A noncoherent receiver does not know the phases, so it needs the spacing $1/T$.<br>'
+     +'The tones are far from orthogonal. A noncoherent receiver does not know the phases, so it needs the spacing $1/T_s$.<br>'
      +'<b>Solution — (d).</b> Eight tones carry $\\log_28=3$ bits a symbol:'
-     +'$$R_b=\\frac{3}{T}=\\frac{3}{0.002}=1500\\ \\text{b/s}.$$'
+     +'$$R_b=\\frac{3}{T_s}=\\frac{3}{0.002}=1500\\ \\text{b/s}.$$'
      +'$M$ tones spaced $\\Delta f$ apart take a band of about $M\\Delta f$:'
      +'$$\\begin{aligned}\\text{coherent:}\\quad W&=8(250)=2000\\ \\text{Hz},\\\\\\text{noncoherent:}\\quad W&=8(500)=4000\\ \\text{Hz}.\\end{aligned}$$'
      +'The coherent value is the band of orthogonal signals, $MR_b/(2\\log_2M)=8(1500)/6=2000$ Hz. Not knowing the phase doubles the band.<br>'
-     +'<b>Check.</b> Put $\\Delta f=500$ Hz and $\\Delta\\varphi=90^{\\circ}$ into $\\rho$. Then $2\\pi\\Delta fT=2\\pi$ and $\\rho=[\\sin(5\\pi/2)-\\sin(\\pi/2)]/(2\\pi)=(1-1)/(2\\pi)=0$. '
-     +'For the largest $|\\rho|$ over all phases, write the difference of sines as a product, with $x=2\\pi\\Delta fT$:'
+     +'<b>Check.</b> Put $\\Delta f=500$ Hz and $\\Delta\\varphi=90^{\\circ}$ into $\\rho$. Then $2\\pi\\Delta fT_s=2\\pi$ and $\\rho=[\\sin(5\\pi/2)-\\sin(\\pi/2)]/(2\\pi)=(1-1)/(2\\pi)=0$. '
+     +'For the largest $|\\rho|$ over all phases, write the difference of sines as a product, with $x=2\\pi\\Delta fT_s$:'
      +'$$\\sin(x+\\Delta\\varphi)-\\sin\\Delta\\varphi=2\\cos\\Big(\\Delta\\varphi+\\frac x2\\Big)\\sin\\frac x2.$$'
      +'The cosine reaches $\\pm1$, so the largest $|\\rho|$ is $2|\\sin(x/2)|/x$. At $250$ Hz, $x=\\pi$ and this is $2/\\pi=0.637$, the value found in part (c). The figure shows it against $\\Delta f$.',
-  err:'Taking $1/T$ as the coherent spacing. With known, equal phases the tones are already orthogonal at $1/(2T)$. The spacing $1/T$ is the price of an unknown phase.',
-  teach:'Tone spacing from one integral. The equal-phase zeros sit at every multiple of $1/(2T)$, but only every second one survives an arbitrary phase. That is why noncoherent FSK needs twice the band.',
+  err:'Taking $1/T_s$ as the coherent spacing. With known, equal phases the tones are already orthogonal at $1/(2T_s)$. The spacing $1/T_s$ is the price of an unknown phase.',
+  teach:'Tone spacing from one integral. The equal-phase zeros sit at every multiple of $1/(2T_s)$, but only every second one survives an arbitrary phase. That is why noncoherent FSK needs twice the band.',
   figSol:()=>figCorr() },
 
 { id:'D5-15', module:'M5', type:'link', src:'Madhow P6.38',
@@ -40913,8 +40913,8 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
          + cfig(Cp, {oneD:true, names:G, dTex:'1.309', margin:1.9, xticks:[-4.582, 4.582], title:'\\text{C}'}); } },
 
 { id:'D5-17', module:'M5', type:'phase', src:'Madhow P6.29',
-  stem:'A BPSK link sends $s_{1,2}(t)=\\pm\\sqrt{2E_b/T}\\cos(2\\pi f_ct)$ on $0\\le t\\le T$ over an AWGN channel with $\\mathcal{N}(0,N_0/2)$. The carrier reaches the receiver with an extra phase $\\varphi$ that the receiver does not know. '
-      +'The receiver correlates with $\\psi_1(t)=\\sqrt{2/T}\\cos(2\\pi f_ct)$ and $\\psi_2(t)=-\\sqrt{2/T}\\sin(2\\pi f_ct)$. It decides from the sign of the $\\psi_1$ output alone. Take $E_b/N_0=8$.',
+  stem:'A BPSK link sends $s_{1,2}(t)=\\pm\\sqrt{2E_b/T_b}\\cos(2\\pi f_ct)$ on $0\\le t\\le T_b$ over an AWGN channel with $\\mathcal{N}(0,N_0/2)$. The carrier reaches the receiver with an extra phase $\\varphi$ that the receiver does not know. '
+      +'The receiver correlates with $\\psi_1(t)=\\sqrt{2/T_b}\\cos(2\\pi f_ct)$ and $\\psi_2(t)=-\\sqrt{2/T_b}\\sin(2\\pi f_ct)$. It decides from the sign of the $\\psi_1$ output alone. Take $E_b/N_0=8$.',
   parts:['For $\\varphi=25^{\\circ}$, find the noiseless outputs on $\\psi_1$ and $\\psi_2$ in units of $\\sqrt{E_b}$. Sketch the two points against the decision boundary.',
          'Find the bit error probability as a function of $\\varphi$ and $E_b/N_0$ for $0\\le\\varphi<90^{\\circ}$. Evaluate it at $\\varphi=0$, $25^{\\circ}$ and $60^{\\circ}$.',
          'Find the loss in decibels at $\\varphi=25^{\\circ}$ and at $\\varphi=60^{\\circ}$.',
@@ -40922,8 +40922,8 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
   sol:'<b>Given.</b> BPSK with energy $E_b$ a bit, a carrier phase error $\\varphi$, a decision from the sign of the $\\psi_1$ output, and $E_b/N_0=8$.<br>'
      +'<b>Find.</b> The noiseless outputs at $25^{\\circ}$, and $P_b$ as a function of $\\varphi$ at three angles. The loss in decibels, and the result at $155^{\\circ}$.<br>'
      +'<b>Method.</b> Project the received waveform on each basis function. A phase error turns the constellation by $\\varphi$, while the boundary stays where the receiver put it. The distance from a point to the boundary sets $P_b$. The noise on the $\\psi_1$ output has variance $N_0/2$.<br>'
-     +'<b>Solution — (a).</b> The noiseless received waveform is $\\pm\\sqrt{2E_b/T}\\cos(2\\pi f_ct+\\varphi)$. Expand the cosine of a sum:'
-     +'$$\\begin{aligned}\\sqrt{\\tfrac{2E_b}{T}}\\cos(2\\pi f_ct+\\varphi)&=\\sqrt{\\tfrac{2E_b}{T}}\\big[\\cos\\varphi\\cos(2\\pi f_ct)-\\sin\\varphi\\sin(2\\pi f_ct)\\big]\\\\&=\\sqrt{E_b}\\cos\\varphi\\,\\psi_1(t)+\\sqrt{E_b}\\sin\\varphi\\,\\psi_2(t).\\end{aligned}$$'
+     +'<b>Solution — (a).</b> The noiseless received waveform is $\\pm\\sqrt{2E_b/T_b}\\cos(2\\pi f_ct+\\varphi)$. Expand the cosine of a sum:'
+     +'$$\\begin{aligned}\\sqrt{\\tfrac{2E_b}{T_b}}\\cos(2\\pi f_ct+\\varphi)&=\\sqrt{\\tfrac{2E_b}{T_b}}\\big[\\cos\\varphi\\cos(2\\pi f_ct)-\\sin\\varphi\\sin(2\\pi f_ct)\\big]\\\\&=\\sqrt{E_b}\\cos\\varphi\\,\\psi_1(t)+\\sqrt{E_b}\\sin\\varphi\\,\\psi_2(t).\\end{aligned}$$'
      +'So the two points sit at $\\pm\\sqrt{E_b}\\,(\\cos\\varphi,\\sin\\varphi)$. With $\\varphi=25^{\\circ}$ they are'
      +'$$\\pm\\sqrt{E_b}\\,(\\cos25^{\\circ},\\sin25^{\\circ})=\\pm\\sqrt{E_b}\\,(0.906,\\;0.423).$$'
      +'The boundary is still the $\\psi_2$ axis, $\\psi_1=0$, because the receiver uses only the sign of the $\\psi_1$ output. The points have turned by $25^{\\circ}$ about the origin. '
@@ -41192,8 +41192,8 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
          'Use Gram–Schmidt to find the signal points, and draw the constellation with its optimal decision boundary.',
          'Find the error probability as a function of $E_{s,\\text{avg}}/N_0$. Compare it with the orthogonal choice $f_2=1000.5$ Hz at $E_{s,\\text{avg}}/N_0=7.5$.'],
   sol:'<b>Given.</b> Two cosines of amplitude $2$ on $0\\le t\\le1$, at $1000$ Hz and $1000.75$ Hz.<br>'
-     +'<b>Find.</b> $E$, $\\rho$, the two points, the boundary, and $P_e$ against the orthogonal choice.<br>'
-     +'<b>Method.</b> A frequency gap of $0.75$ Hz is not a multiple of $1/(2T)=0.5$ Hz, so the two waveforms are not orthogonal. The distance is $d^{2}=2E(1-\\rho)$.<br>'
+     +'<b>Find.</b> $E$, $\\rho$, the two points, the boundary, and $P_b$ against the orthogonal choice.<br>'
+     +'<b>Method.</b> A frequency gap of $0.75$ Hz is not a multiple of $1/(2T_b)=0.5$ Hz, so the two waveforms are not orthogonal. The distance is $d^{2}=2E(1-\\rho)$.<br>'
      +'<b>Solution — (a).</b> The energy of $s_1$ is $\\int_0^1 4\\cos^{2}(2000\\pi t)\\,dt=2\\big[t+\\frac{\\sin(4000\\pi t)}{4000\\pi}\\big]_0^1=2$. The same step gives $2$ for $s_2$, since $\\sin(4003\\pi)=0$. Now the inner product:'
      +'$$\\begin{aligned}\\langle s_1,s_2\\rangle&=\\int_0^1 4\\cos(2000\\pi t)\\cos(2001.5\\pi t)\\,dt\\\\&\\approx2\\int_0^1\\cos(1.5\\pi t)\\,dt\\\\&=2\\Big[\\frac{\\sin(1.5\\pi t)}{1.5\\pi}\\Big]_0^1\\\\&=2\\cdot\\frac{-1}{1.5\\pi}=-0.4244.\\end{aligned}$$'
      +'So $\\rho=-0.4244/2=-0.2122$.<br>'
@@ -41202,11 +41202,11 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
      +'So $\\mathbf{s}_2=(-0.300,\\,1.382)$. The angle between the points is $\\arccos(-0.2122)=102.3^{\\circ}$. The boundary is their perpendicular bisector, a line through the origin.<br>'
      +'<b>Solution — (c).</b> The distance is'
      +'$$\\begin{aligned}d^{2}&=2E(1-\\rho)\\\\&=2(2)(1.2122)=4.849,\\end{aligned}$$'
-     +'so $d=2.202$. With two points, $P_e=Q\\big(\\sqrt{d^{2}/2N_0}\\big)=Q\\big(\\sqrt{1.2122E_{s,\\text{avg}}/N_0}\\big)$. '
+     +'so $d=2.202$. With two points, $P_b=Q\\big(\\sqrt{d^{2}/2N_0}\\big)=Q\\big(\\sqrt{1.2122E_{s,\\text{avg}}/N_0}\\big)$. '
      +'At $7.5$ the argument is $\\sqrt{9.092}=3.015$, and $Q(3.02)=1.26\\times10^{-3}$. The orthogonal choice has $\\rho=0$ and $Q(\\sqrt{7.5})=Q(2.74)=3.07\\times10^{-3}$. '
      +'The negative correlation gains $10\\log_{10}1.2122=0.84$ dB.<br>'
      +'<b>Check.</b> The coordinates give $d^{2}=(1.414+0.300)^{2}+1.382^{2}=2.938+1.910=4.848$. This agrees with $2E(1-\\rho)$.',
-  err:'Assuming any two frequencies give orthogonal waveforms. The correlation is zero only when the gap is a multiple of $1/(2T)$. Here it is negative, which helps.',
+  err:'Assuming any two frequencies give orthogonal waveforms. The correlation is zero only when the gap is a multiple of $1/(2T_b)$. Here it is negative, which helps.',
   teach:'A frequency pair that is not orthogonal, worked through Gram–Schmidt. The negative correlation beats the orthogonal spacing, which surprises most students.',
   figSol:()=>cfig([[R2,0],[R2*(-2/(3*Math.PI)), R2*Math.sqrt(1-(2/(3*Math.PI))**2)]], {dTex:'2.202', tick:0.5, margin:1.1}) },
 
@@ -41263,7 +41263,7 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
          'Compare this set with $8$-PSK at the same $E_{s,\\text{avg}}$, both in decibels and in bits per symbol.'],
   sol:'<b>Given.</b> The zero signal and eight waveforms of amplitude $3$ at $1500$ Hz, $45^{\\circ}$ apart, on $0\\le t\\le2$.<br>'
      +'<b>Find.</b> The constellation and regions, $P_e$ against $E_{s,\\text{avg}}/N_0$, and the comparison with $8$-PSK.<br>'
-     +'<b>Method.</b> With $T=2$ the orthonormal pair is $\\psi_1(t)=\\cos(3000\\pi t)$ and $\\psi_2(t)=-\\sin(3000\\pi t)$. The radius is $3\\sqrt{T/2}=3$.<br>'
+     +'<b>Method.</b> With $T_s=2$ the orthonormal pair is $\\psi_1(t)=\\cos(3000\\pi t)$ and $\\psi_2(t)=-\\sin(3000\\pi t)$. The radius is $3\\sqrt{T_s/2}=3$.<br>'
      +'<b>Solution — (a).</b> $\\mathbf{s}_0$ is the origin and $\\mathbf{s}_1,\\ldots,\\mathbf{s}_8$ lie on a circle of radius $3$ at $45^{\\circ},90^{\\circ},\\ldots,360^{\\circ}$. '
      +'The bisectors between the centre and the ring form a regular octagon at distance $1.5$ from the origin, which is $D_0$. The ring regions are wedges outside it, split by the rays at $22.5^{\\circ},67.5^{\\circ},\\ldots$.<br>'
      +'<b>Solution — (b).</b> Average the energies:'

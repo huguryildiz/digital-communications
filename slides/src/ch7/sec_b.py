@@ -363,7 +363,7 @@ def build():
     st.reset()
     sol = (solhead('SOLUTION (b) · one cell, the noise') + st('I=\\int_a^b(x-v)^2f_X\\,dx=\\int_a^b x^2f_X\\,dx-2v\\!\\int_a^b x f_X\\,dx+v^2P', 'expand $(x-v)^2=x^2-2vx+v^2$', gap=0, size=36)
            + st('I=(\\sigma^2+v^2)P+\\sigma^2\\big[(a-2v)f_X(a)-(b-2v)f_X(b)\\big]', 'insert the two integrals and collect terms', size=36)
-           + st('P=\\Phi(b/20)-\\Phi(a/20)', '$\\Phi$: standard Gaussian distribution function; $\\sigma=20$', size=36)
+           + st('P=Q(a/20)-Q(b/20)', '$Q(u)=\\Pr\\{Z>u\\}$: Gaussian tail, $Z$ standard normal; $\\sigma=20$', size=36)
            + st('f_X(20)=0.0120985,\\quad f_X(40)=0.0026995', 'density at $1\\sigma$ and $2\\sigma$', size=36))
     out.append(example(EB4, 'SQNR of a Gaussian source', 'Example 4 · part (b), one cell', 'EXAMPLE', stmt, qb, sol, cols=560, long=True))
 

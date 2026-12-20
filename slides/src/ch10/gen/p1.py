@@ -140,12 +140,12 @@ def build():
     slide('The binary entropy function',
           '<div style="display:grid;grid-template-columns:740px 1fr;gap:50px;align-items:center">' + fig_hb() + '<div>' +
           lead('A binary source $S=\\{0,1\\}$ with $P(0)=p$, $P(1)=1-p$ has', 36) +
-          M(r'H(p)=-p\log_2p-(1-p)\log_2(1-p)', 40, 'margin:18px 0 24px') +
+          M(r'H_b(p)=-p\log_2p-(1-p)\log_2(1-p)', 40, 'margin:18px 0 24px') +
           li('$p=0$ or $p=1$: no uncertainty, $H=0$.', 34, True) +
           li('$p=0.5$: maximum uncertainty, $H=\\log_22=1$ bit.', 34, True) +
           li('The curve is symmetric about $p=0.5$.', 34, True) +
-          li('Marked point: $H(0.1)=0.469$ bit.', 34, True) + '</div></div>',
-          note='H(p) reappears in the capacity of the binary symmetric channel.')
+          li('Marked point: $H_b(0.1)=0.469$ bit.', 34, True) + '</div></div>',
+          note='H_b(p) reappears in the capacity of the binary symmetric channel.')
     example('Entropy of a three-symbol source', 'Example', 'EXAMPLE',
             ['A memoryless source has alphabet $S=\\{s_1,s_2,s_3\\}$ with probabilities $\\{0.7,\\,0.2,\\,0.1\\}$.'],
             [('a', 'Find the entropy of the source.'), ('b', 'Compare it with a fixed-length binary code.')], {'a', 'b'}, 'SOLUTION',
@@ -175,7 +175,7 @@ def build():
                    (r'=\R{2.3136\ \text{bits/block}}=2\times1.1568\ \checkmark', 'equals $2H(S)$, as derived: still 1.1568 bits per source symbol')], size=38, top=16))
     summary('Entropy',
             [('Definition', r'H(S)=-\sum_kp_k\log_2p_k'), ('Bounds', r'0\le H(S)\le\log_2K'),
-             ('Binary source', r'H(p)=-p\log_2p-(1-p)\log_2(1-p)'), ('Extension', r'H(S^n)=nH(S)')],
+             ('Binary source', r'H_b(p)=-p\log_2p-(1-p)\log_2(1-p)'), ('Extension', r'H(S^n)=nH(S)')],
             'the maximum $\\log_2K$ needs <b>equal</b> probabilities; any other distribution gives less.')
 
     # ---------------- Section 4 ----------------

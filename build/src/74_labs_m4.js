@@ -575,7 +575,7 @@ Object.assign(LABS, (function(){
 
       /* Two panels on one horizontal axis, r and tau both in units of
          sqrt(Eb): the threshold line in the upper panel stands directly over
-         the point it gives on the P_e(tau) curve below. */
+         the point it gives on the P_b(tau) curve below. */
       const WV = ph ? 300 : 820, hA = ph ? 230 : gh(205), hB = ph ? 220 : gh(235);
       const a = P.Axes({w:WV,h:hA,xr:[-X,X],yr:[-0.04*top,1.22*top],
         xlabel:ph?'r/\\sqrt{E_b}':'',ylabel:'P(\\mathbf{s}_i)\\,f(r\\mid \\mathbf{s}_i)',
@@ -595,15 +595,15 @@ Object.assign(LABS, (function(){
       /* the label goes on the side away from r = 0, where the vertical axis is */
       a.note(tc, 1.13*top, '\\tau', {tex:true, fs:16, color:P.COL.ink, dx:tc > 0 ? 10 : -10, anchor:tc > 0 ? 'start' : 'end'});
 
-      /* P_e against the threshold: the MAP threshold sits at the minimum. The
+      /* P_b against the threshold: the MAP threshold sits at the minimum. The
          axis is drawn over tau + OFF, so zero is outside its range and the
          decades are numbered at the left edge, not on the line tau = 0. */
       const OFF = 4;
       const lo = Math.min(Math.log10(Math.max(1e-9, peMap)) - 0.25, Math.floor(Math.log10(Math.max(1e-9, peMap))) - 0.05);
-      /* kept below P_e = 1, so zero stays outside the range here too */
+      /* kept below P_b = 1, so zero stays outside the range here too */
       const hi = Math.min(-0.01, Math.max(lo + 1.2, Math.log10(Math.max(q.p1, q.p2)) + 0.12));
       const b = P.Axes({w:WV,h:hB,xr:[-X+OFF,X+OFF],yr:[lo,hi],
-        xlabel:ph?'\\tau/\\sqrt{E_b}':'r/\\sqrt{E_b},\\ \\tau/\\sqrt{E_b}',ylabel:'P_e(\\tau)',ytickfmt:P.decade,yticksOverride:P.decades(lo,hi),zeroAxes:false,
+        xlabel:ph?'\\tau/\\sqrt{E_b}':'r/\\sqrt{E_b},\\ \\tau/\\sqrt{E_b}',ylabel:'P_b(\\tau)',ytickfmt:P.decade,yticksOverride:P.decades(lo,hi),zeroAxes:false,
         xticksOverride:[-3,-2,-1,0,1,2,3].map(v=>v+OFF), xtickfmt:v=>fmt(v-OFF,2),
         pad:{l:ph?46:66,r:ph?16:24,t:22,b:40},ytarget:3});
       b.curve(u=>Math.log10(Math.max(1e-12, core.pe(u-OFF, q.p1, q.N0))),{color:P.COL.err,width:2.3});
@@ -624,8 +624,8 @@ Object.assign(LABS, (function(){
       const rn = run && run.n ? run : null;
       root.querySelector('.ro').innerHTML = M(`
         <div><dt>Threshold $\\tau$</dt><dd>${N(q.tau,3)}</dd></div>
-        <div><dt>$P_e$, formula</dt><dd class="${pe > peMap*1.001 ? 'warnv' : 'okv'}">${pH(pe)}</dd></div>
-        <div><dt>$P_e$ at MAP</dt><dd>${pH(peMap)}</dd></div>
+        <div><dt>$P_b$, formula</dt><dd class="${pe > peMap*1.001 ? 'warnv' : 'okv'}">${pH(pe)}</dd></div>
+        <div><dt>$P_b$ at MAP</dt><dd>${pH(peMap)}</dd></div>
         <div><dt>Stream</dt><dd>${rn ? `${rn.k} of ${rn.n} = ${N(rn.k/rn.n,4)}` : '0 of 0'}</dd></div>`);
       const dots = (rn ? rn.recent : []).map(o=>`<i style="display:block;width:9px;height:9px;border-radius:50%;background:var(${o.ok?'--sig-out':'--sig-err'})"></i>`).join('');
       root.querySelector('.strip').innerHTML = dots || '';
@@ -634,10 +634,10 @@ Object.assign(LABS, (function(){
       const verdict = st.mode === 'map'
         ? `<div class="note ok"><span class="note-h">Smallest error</span>The two weighted curves cross at $\\tau$. Any other threshold adds red area.</div>`
         : st.mode === 'ml' && Math.abs(q.p1-0.5) > 1e-9
-        ? `<div class="note warn"><span class="note-h">ML threshold</span>The midpoint ignores the priors. It gives $P_e$ ${T(fmt(ratio,3),false)} times the MAP value.</div>`
+        ? `<div class="note warn"><span class="note-h">ML threshold</span>The midpoint ignores the priors. It gives $P_b$ ${T(fmt(ratio,3),false)} times the MAP value.</div>`
         : st.mode === 'ml'
         ? `<div class="note ok"><span class="note-h">Equal priors</span>With $P(\\mathbf{s}_1)=P(\\mathbf{s}_2)$ the ML and MAP thresholds are the same point.</div>`
-        : `<div class="note ${ratio > 1.001 ? 'err' : 'ok'}"><span class="note-h">Threshold by hand</span>This $\\tau$ gives $P_e$ ${T(fmt(ratio,3),false)} times the MAP value.</div>`;
+        : `<div class="note ${ratio > 1.001 ? 'err' : 'ok'}"><span class="note-h">Threshold by hand</span>This $\\tau$ gives $P_b$ ${T(fmt(ratio,3),false)} times the MAP value.</div>`;
       root.querySelector('.derive:not(.verdict)').innerHTML = M(`
         <div class="eq"><span class="eq-label">MAP threshold</span>${T(
           `\\tau_{\\mathrm{MAP}}=\\frac{N_0}{4\\sqrt{E_b}}\\ln\\frac{P(\\mathbf{s}_2)}{P(\\mathbf{s}_1)}=${N(q.tMap,3)}\\sqrt{E_b}`, true)}</div>`);

@@ -214,7 +214,7 @@
   <ul class="b"><li class="" style="font-size:38px;margin:0 0 14px">The transmitter sends one of <span class="m">M</span> symbols <span class="m">s_i</span>, <span class="m">i=1,\dots,M</span>, with prior probability <span class="m">p_i=P(s_i)</span>.</li><li class="" style="font-size:38px;margin:0 0 14px">Each symbol is a finite-energy waveform <span class="m">s_i(t)</span> on <span class="m">0\le t\le T</span>, with coordinates <span class="m">s_{ik}</span>:</li></ul>
   <div class="M result" style="font-size:44px;margin:0;display:inline-block;margin:6px 0 20px 40px">s_i(t)=\sum_{k=1}^N s_{ik}\psi_k(t),\qquad s_{ik}=\int_0^T s_i(t)\psi_k(t)\,dt</div>
   <div class="f"><ul class="b"><li class="" style="font-size:38px;margin:0 0 14px">The channel adds zero-mean white Gaussian noise (AWGN), independent of the symbol sent:</li></ul>
-   <div class="M" style="font-size:44px;margin:0;margin-left:40px">r(t)=s_i(t)+n(t),\qquad S_n(f)=\frac{N_0}{2},\qquad E[n(t)n(u)]=\frac{N_0}{2}\delta(t-u)</div>
+   <div class="M" style="font-size:44px;margin:0;margin-left:40px">r(t)=s_i(t)+n(t),\qquad S_N(f)=\frac{N_0}{2},\qquad E[n(t)n(u)]=\frac{N_0}{2}\delta(t-u)</div>
    <p class="ann" style="margin-left:40px">Chapter 8: a two-sided PSD <span class="m">N_0/2</span> means the autocorrelation is an impulse of weight <span class="m">N_0/2</span></p></div>
  </div>
  <aside>Transmitted symbols, priors and the AWGN channel.</aside>
@@ -253,11 +253,11 @@
  <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 9A &nbsp;|&nbsp; Signal Space and Optimum Receivers</p><p class="eb">Optimum Receiver in AWGN</p></div><h2>The noise outside the signal space</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage" style="">
 
-  <p class="lead" style="font-size:30px">Define <span class="m">n_0(t)</span> as the part of the noise that the correlators cannot see:</p>
-  <div class="M" style="font-size:33px;margin:0;margin:6px 0 8px 40px">n(t)=\sum_{k=1}^N n_k\psi_k(t)+n_0(t)\quad\Rightarrow\quad r(t)=\sum_{k=1}^N r_k\psi_k(t)+n_0(t)</div>
-  <div class="nstep f" style="margin-top:26px"><span class="n">1</span><div><div class="M" style="font-size:31px;margin:0;">E[n_0(t)\,n_j]=E[n(t)n_j]-\sum_k\psi_k(t)E[n_kn_j]</div><p class="ann" style="margin-top:6px">substitute <span class="m">n_0(t)=n(t)-\sum_k n_kψ_k(t)</span></p></div></div>
+  <p class="lead" style="font-size:30px">Define <span class="m">n^{\prime}(t)</span> as the part of the noise that the correlators cannot see:</p>
+  <div class="M" style="font-size:33px;margin:0;margin:6px 0 8px 40px">n(t)=\sum_{k=1}^N n_k\psi_k(t)+n'(t)\quad\Rightarrow\quad r(t)=\sum_{k=1}^N r_k\psi_k(t)+n'(t)</div>
+  <div class="nstep f" style="margin-top:26px"><span class="n">1</span><div><div class="M" style="font-size:31px;margin:0;">E[n'(t)\,n_j]=E[n(t)n_j]-\sum_k\psi_k(t)E[n_kn_j]</div><p class="ann" style="margin-top:6px">substitute <span class="m">n^{\prime}(t)=n(t)-\sum_k n_kψ_k(t)</span></p></div></div>
   <div class="nstep f" style="margin-top:26px"><span class="n">2</span><div><div class="M" style="font-size:31px;margin:0;">=\frac{N_0}{2}\psi_j(t)-\frac{N_0}{2}\psi_j(t)=\R{0}</div><p class="ann" style="margin-top:6px"><span class="m">E[n(t)n_j]=(N_0/2)ψ_j(t)</span> by sifting; <span class="m">E[n_kn_j]</span> from the last slide</p></div></div>
-  <div class="f" style="margin-top:20px"><div class="tbox " style=""><p class="tab">Result</p><div class="tbody"><p class="lead" style="font-size:30px"><span class="m">n_0(t)</span> and the <span class="m">n_j</span> are linear operations on the same Gaussian noise, so they are jointly Gaussian; uncorrelated, they are independent. The noise is independent of the symbol sent. It carries <b>no information</b> about <span class="m">s_i</span>: the decision can use <span class="m"> r̄</span> alone.</p></div></div></div>
+  <div class="f" style="margin-top:20px"><div class="tbox " style=""><p class="tab">Result</p><div class="tbody"><p class="lead" style="font-size:30px"><span class="m">n^{\prime}(t)</span> and the <span class="m">n_j</span> are linear operations on the same Gaussian noise, so they are jointly Gaussian; uncorrelated, they are independent. The noise is independent of the symbol sent. It carries <b>no information</b> about <span class="m">s_i</span>: the decision can use <span class="m"> r̄</span> alone.</p></div></div></div>
  </div>
  <aside>The noise outside the signal space is irrelevant to the decision; derived (both sources state it).</aside>
 </section>
@@ -311,7 +311,7 @@
 <section class="slide dark" data-p="">
  <div class="hd"><div class="crumb"><p>EE 413 &nbsp;|&nbsp; Ch. 9A &nbsp;|&nbsp; Signal Space and Optimum Receivers</p><p class="eb">Optimum Receiver in AWGN</p></div><h2>Summary</h2><p class="st">Optimum receiver in AWGN</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
-  <div class="card" style="padding:30px 40px"><h3>Key results</h3><div class="M" style="font-size:36px;margin:0;">\begin{aligned}\text{Correlator output}\quad &amp; r_k=s_{ik}+n_k,\ \ \bar r=\bar s_i+\bar n\\[4pt] \text{Noise coordinates}\quad &amp; n_k\sim\mathcal N(0,N_0/2)\ \text{independent}\\[4pt] \text{Joint PDF}\quad &amp; f_{\bar n}=(\pi N_0)^{-N/2}e^{-\lVert\bar n\rVert^2/N_0}\\[4pt] \text{Irrelevant part}\quad &amp; n_0(t)\ \text{independent of}\ \bar n,\ s_i\end{aligned}</div></div>
+  <div class="card" style="padding:30px 40px"><h3>Key results</h3><div class="M" style="font-size:36px;margin:0;">\begin{aligned}\text{Correlator output}\quad &amp; r_k=s_{ik}+n_k,\ \ \bar r=\bar s_i+\bar n\\[4pt] \text{Noise coordinates}\quad &amp; n_k\sim\mathcal N(0,N_0/2)\ \text{independent}\\[4pt] \text{Joint PDF}\quad &amp; f_{\bar n}=(\pi N_0)^{-N/2}e^{-\lVert\bar n\rVert^2/N_0}\\[4pt] \text{Irrelevant part}\quad &amp; n'(t)\ \text{independent of}\ \bar n,\ s_i\end{aligned}</div></div>
   <div class="tbox" style="margin-top:18px"><p class="tab">Common error</p><div class="tbody"><p style="font-size:30px">use <span class="m">N_0</span> as the variance of a noise coordinate; with the two-sided PSD <span class="m">N_0/2</span> the variance is <span class="m">N_0/2</span>.</p></div></div>
  </div>
  <aside>Summary of section 5.</aside>

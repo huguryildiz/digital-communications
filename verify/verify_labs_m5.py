@@ -287,7 +287,7 @@ for key, Pref in HS.items():
         else:
             check(f"H {key} at {d} dB: exact form", h["exact"][i], ex, 1e-6, rel=True)
         worst = max(worst, abs(zscore(h["c25"][i], 25 * per, ex)))
-    check(f"H {key}: largest |z| of the 25-batch counts (5000 a mark) against the exact P_s", worst, 0.0, 4.0)
+    check(f"H {key}: largest |z| of the 25-batch counts (5000 a mark) against the exact P_e", worst, 0.0, 4.0)
     truth(f"H {key}: counts grow batch by batch (25 batches are not 25 x batch one)",
           any(h["c25"][i] != 25 * h["c1"][i] for i in range(len(H["MARKS"])) if h["c1"][i] > 0) or not any(h["c1"]))
 i10 = H["MARKS"].index(10)
@@ -351,7 +351,7 @@ B = js["BW"]
 
 
 def need_bw(f, M, pe):
-    """E_b/N0 at which the nearest-neighbour P_s of a unit-energy set equals pe"""
+    """E_b/N0 at which the nearest-neighbour P_e of a unit-energy set equals pe"""
     k = math.log2(M)
     if f == "fsk":
         return optimize.brentq(lambda g: (M - 1) * Qs(math.sqrt(k * g)) - pe, 1e-6, 1e4, xtol=1e-14, rtol=1e-13)
@@ -363,7 +363,7 @@ def need_bw(f, M, pe):
 for f, F in B["FAM"].items():
     for Mn in F["Ms"]:
         for p, v in zip([1e-3, 1e-5, 1e-7], B["need"][f + str(Mn)]):
-            check(f"BW {f.upper()} M={Mn}: E_b/N0 for P_s = {p:g} (dB)", dB(v), dB(need_bw(f, Mn, p)), 1e-4)
+            check(f"BW {f.upper()} M={Mn}: E_b/N0 for P_e = {p:g} (dB)", dB(v), dB(need_bw(f, Mn, p)), 1e-4)
         k = math.log2(Mn)
         want = {"pam": 2 * k, "psk": k, "qam": k, "fsk": 2 * k / Mn}[f]
         check(f"BW {f.upper()} M={Mn}: R/W", B["rw"][f + str(Mn)], want, 1e-12)

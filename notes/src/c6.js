@@ -761,7 +761,7 @@ function figWhyCap(v){
 const repPe = (n, p) => { let s = 0; for(let k=Math.floor(n/2)+1;k<=n;k++) s += Math.exp(LF[n]-LF[k]-LF[n-k])*Math.pow(p,k)*Math.pow(1-p,n-k); return s; };
 function figRepetition(v){
   const n = v ? v.n : 3, C1 = 1-hb(0.1);
-  const a = logAx(SZ({xr:[0,1.08], yr:[-5.5,0], xlabel:'R\\;(\\text{bits per use})', ylabel:'P_e', xt:[0,0.25,0.5,0.75], yticksOverride:P.decades(-5,-1)}));
+  const a = logAx(SZ({xr:[0,1.08], yr:[-5.5,0], xlabel:'R\\;(\\text{bits per use})', ylabel:'P_b', xt:[0,0.25,0.5,0.75], yticksOverride:P.decades(-5,-1)}));
   box(a, 0, -5.5, C1, 0, rgba(C.out, 0.1));
   a.vline(C1, {color:C.out, dash:'1 0', width:2.2, opacity:1});
   lbl(a, C1+0.02, -0.4, 'C=0.531', C.out, 'start', 16);
@@ -770,7 +770,7 @@ function figRepetition(v){
   pts.forEach(([x,y])=>dot(a, x, y, {color:C.mid, r:5.5}));
   ring(a, 1/n, Math.log10(repPe(n,0.1)), {color:C.mid, r:11, width:2.2});
   lbl(a, 1.05, -4.0, 'n='+n+',\\ R=1/'+n, C.mid, 'end', 16);
-  lbl(a, 1.05, -4.7, 'P_e='+sci(repPe(n,0.1),2), C.mid, 'end', 16);
+  lbl(a, 1.05, -4.7, 'P_b='+sci(repPe(n,0.1),2), C.mid, 'end', 16);
   return a.svg();
 }
 function figCodingThm(){
@@ -1389,7 +1389,7 @@ window.C6 = [
  ['Given','A $0$ is always received as $0$. A $1$ is received as $0$ or $1$ with probability $\\tfrac12$ each. Let $q=P(X=0)$.'],
  ['Find','The capacity $C$ and the input distribution that reaches it.'],
  ['Method','The channel is not symmetric, so equal inputs need not be best. Write $I(X;Y)=H(Y)-H(Y\\mid X)$ as a function of $q$, and set its derivative to zero.'],
- ['Solution','Only $X=1$ leaves the output uncertain, with $H_b(\\tfrac12)=1$ bit, so $H(Y\\mid X)=1-q$. The output is $1$ with probability $(1-q)/2$, so $I(q)=H_b\\bigl(\\tfrac{1-q}{2}\\bigr)-(1-q)$. The derivative of $H_b(x)$ is $\\log_2\\frac{1-x}{x}$, and $x=\\tfrac{1-q}{2}$ has $\\mathrm{d}x/\\mathrm{d}q=-\\tfrac12$. So $\\mathrm{d}I/\\mathrm{d}q=1-\\tfrac12\\log_2\\frac{1+q}{1-q}$. Setting it to zero gives $\\frac{1+q}{1-q}=4$, so $q^{*}=0.6$. Then $x=0.2$ and $C=H_b(0.2)-0.4=0.7219-0.4=0.3219$ bit a use.'],
+ ['Solution','Only $X=1$ leaves the output uncertain, with $H_b(\\tfrac12)=1$ bit, so $H(Y\\mid X)=1-q$. The output is $1$ with probability $u=(1-q)/2$, so $I(q)=H_b(u)-(1-q)$. The derivative of $H_b(u)$ is $\\log_2\\frac{1-u}{u}$, and $\\mathrm{d}u/\\mathrm{d}q=-\\tfrac12$. So $\\mathrm{d}I/\\mathrm{d}q=1-\\tfrac12\\log_2\\frac{1+q}{1-q}$. Setting it to zero gives $\\frac{1+q}{1-q}=4$, so $q^{*}=0.6$. Then $u=0.2$ and $C=H_b(0.2)-0.4=0.7219-0.4=0.3219$ bit a use.'],
  ['Check','Write $H_b(0.2)=0.2\\log_25+0.8\\log_2\\tfrac54=\\log_25-1.6$. Then $C=\\log_25-2=\\log_2\\tfrac54=0.3219$, the same value. The best input sends the reliable $0$ three times in five.']
 ]},
 {t:'box', kind:'err', hd:'Common error', html:'Use the maximum over $q$, not equal inputs. At $q=\\tfrac12$, $I=H_b(0.25)-0.5=0.3113$, below $C$. For this Z-channel, equal inputs do not reach capacity.'},
@@ -1416,10 +1416,10 @@ window.C6 = [
 
 {t:'h3', text:'Repetition codes'},
 {t:'p', text:'The simplest channel code sends each bit $n$ times, with $n$ odd, and decides by majority. It is a <b>repetition code</b> of rate $R=1/n$. The vote fails when more than half the copies flip.'},
-{t:'eqbox', cap:'Error of a repetition code', tex:'P_e=\\sum_{k>n/2}\\binom{n}{k}p^{k}(1-p)^{n-k}'},
-{t:'p', text:'On a BSC with $p=0.1$, one copy fails with $P_e=0.1$. Three and five copies need two and three flips to fail.'},
-{t:'eqbox', cap:'Repetition on a BSC with $p=0.1$', tex:'\\begin{aligned}n=3:\\quad P_e&=3p^{2}(1-p)+p^{3}\\\\&=0.027+0.001=0.028\\\\n=5:\\quad P_e&=10p^{3}(1-p)^{2}+5p^{4}(1-p)+p^{5}\\\\&=0.0081+0.00045+0.00001\\approx0.0086\\end{aligned}',
- after:'At $n=15$, $P_e=3.36\\times10^{-5}$, but the rate has fallen to $1/15$.'},
+{t:'eqbox', cap:'Error of a repetition code', tex:'P_b=\\sum_{k>n/2}\\binom{n}{k}p^{k}(1-p)^{n-k}'},
+{t:'p', text:'On a BSC with $p=0.1$, one copy fails with $P_b=0.1$. Three and five copies need two and three flips to fail.'},
+{t:'eqbox', cap:'Repetition on a BSC with $p=0.1$', tex:'\\begin{aligned}n=3:\\quad P_b&=3p^{2}(1-p)+p^{3}\\\\&=0.027+0.001=0.028\\\\n=5:\\quad P_b&=10p^{3}(1-p)^{2}+5p^{4}(1-p)+p^{5}\\\\&=0.0081+0.00045+0.00001\\approx0.0086\\end{aligned}',
+ after:'At $n=15$, $P_b=3.36\\times10^{-5}$, but the rate has fallen to $1/15$.'},
 {t:'fig', svg:fig(figRepetition, {n:3}), cap:'Repetition codes on a BSC with $p=0.1$: the error after a majority vote against the rate $1/n$, for $n=1,3,\\ldots,15$, with $n=3$ ringed. The green band marks the rates below $C$.'},
 {t:'box', kind:'warn', hd:'Rate falls too', html:'Repetition drives the error to zero only as the rate $1/n$ goes to zero. The channel coding theorem promises far better: any rate below $C=0.531$.'},
 

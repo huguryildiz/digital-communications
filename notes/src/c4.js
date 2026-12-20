@@ -590,7 +590,7 @@ function figReceiver(){
 }
 
 /* The error as an area: +-1 with P(s1) = 0.25 at +1, N0 = 0.5, shown at
-   tau = 0.6. The lower panel is P_e(tau). */
+   tau = 0.6. The lower panel is P_b(tau). */
 const OPT = {p:0.25, ts:Math.log(3)/8};
 const peTau = t => OPT.p*Qf((1-t)/0.5) + (1-OPT.p)*Qf((t+1)/0.5);
 function figOptimal(){
@@ -604,12 +604,12 @@ function figOptimal(){
   a.curve(w1, {color:C.mid, width:2.6});
   a.vline(tau, {color:C.ink, dash:'6 4', width:1.6});
   lbl(a, tau+0.08, 0.62, '\\tau', C.ink);
-  const b = LAx({w:W, h:hb, xr:[-2.6,2.6], yr:[0,0.85], xlabel:'r,\\;\\tau', ylabel:'P_e(\\tau)',
+  const b = LAx({w:W, h:hb, xr:[-2.6,2.6], yr:[0,0.85], xlabel:'r,\\;\\tau', ylabel:'P_b(\\tau)',
     pad:{l:56,r:26,t:22,b:42}, xticksOverride:[-2,-1,1,2], yt:[0.25,0.5,0.75]});
   b.vline(OPT.ts, {color:C.muted, dash:'2 4', width:1.3});
   b.curve(peTau, {color:C.err, width:2.4});
   dot(b, tau, peTau(tau), {color:C.err, r:6});
-  lbl(b, 2.5, 0.62, 'P_e='+num(peTau(tau),4), C.err, 'end');
+  lbl(b, 2.5, 0.62, 'P_b='+num(peTau(tau),4), C.err, 'end');
   lbl(b, OPT.ts+0.08, 0.72, '\\tau^{\\ast}', C.muted);
   return stack(W, [[a.svg(),H-hb],[b.svg(),hb]]);
 }
@@ -690,7 +690,7 @@ function figBinary(){
   a.vline(0, {color:C.ink, dash:'6 4', width:1.5});
   a.point(-h, 0, {color:C.in, r:6}); a.point(h, 0, {color:C.in, r:6});
   a.span(-h, h, 0.64, 'd', {tex:true, color:C.mid});
-  lbl(a, 3.5, 0.73, 'P_e='+sci(Qf(d/Math.SQRT2)), C.err, 'end');
+  lbl(a, 3.5, 0.73, 'P_b='+sci(Qf(d/Math.SQRT2)), C.err, 'end');
   return a.svg();
 }
 
@@ -709,7 +709,7 @@ function figBinaryPriors(){
   a.vline(xb, {color:C.ink, dash:'6 4', width:1.6});
   a.point(-1, 0, {color:C.in, r:6}); a.point(1, 0, {color:C.in, r:6});
   a.span(xb, 1, 0.84, '\\mu', {tex:true, color:C.ink});
-  lbl(a, -2.7, 0.84, 'P_e='+num(pe,4), C.err);
+  lbl(a, -2.7, 0.84, 'P_b='+num(pe,4), C.err);
   return a.svg();
 }
 
@@ -933,7 +933,7 @@ const GAL_RULE = [
     a.curve(r=>gpdf(r,0,9), {color:C.out, width:2.2}); a.curve(r=>gpdf(r,20,9), {color:C.out, width:2.2, dash:'7 5'});
     wash(a, r=>gpdf(r,0,9), 10, 32, C.err, 0.3);
     a.vline(10, {color:C.ink, dash:'6 4', width:1.6});
-    return a.svg(); }, 'An optical receiver sees $0$ or $20\\ \\mu$A. The energy term puts the threshold at $10\\ \\mu$A. With $\\sigma=3\\ \\mu$A, $P_e=Q(10/3)=4.3\\times10^{-4}$.'],
+    return a.svg(); }, 'An optical receiver sees $0$ or $20\\ \\mu$A. The energy term puts the threshold at $10\\ \\mu$A. With $\\sigma=3\\ \\mu$A, $P_b=Q(10/3)=4.3\\times10^{-4}$.'],
   [()=>{ const T = 1/1.2, a = TAx(EXO({xt:[0,0.2,0.4,0.6], xr:[-0.03,0.9], yr:[-1.45,1.45], xlabel:'t\\;(\\text{ms})', ylabel:'s_0(t),\\;s_1(t)', yticksOverride:[-1,0,1]}));
     a.curve(t=>t>=0&&t<=T?Math.cos(2*Math.PI*1.2*t):NaN, {color:C.in, width:2.2, n:700});
     a.curve(t=>t>=0&&t<=T?Math.cos(2*Math.PI*2.2*t):NaN, {color:C.in, width:1.8, n:700, dash:'6 4'});
@@ -1257,27 +1257,27 @@ window.C4 = [
 {t:'h3', text:'Optimality of the MAP rule'},
 {t:'p', text:'No other rule has a smaller error probability than MAP. In one dimension the reason is a picture, because the error probability is an area.'},
 {t:'p', text:'Take two signals and a threshold $\\tau$, with $s_1$ decided above $\\tau$. Each way to be wrong is a weighted density on the wrong side of $\\tau$.'},
-{t:'eqbox', cap:'Error as an area', tex:'P_e(\\tau)=P(s_1)\\int_{-\\infty}^{\\tau}f(r\\mid s_1)\\,dr+P(s_2)\\int_{\\tau}^{\\infty}f(r\\mid s_2)\\,dr'},
-{t:'p', text:'Move $\\tau$ right by a small $\\Delta$. The first area gains $P(s_1)f(\\tau\\mid s_1)\\Delta$, and the second loses $P(s_2)f(\\tau\\mid s_2)\\Delta$. So the slope of $P_e$ is the difference.'},
-{t:'eq', tex:'\\frac{dP_e}{d\\tau}=P(s_1)\\,f(\\tau\\mid s_1)-P(s_2)\\,f(\\tau\\mid s_2)'},
+{t:'eqbox', cap:'Error as an area', tex:'P_b(\\tau)=P(s_1)\\int_{-\\infty}^{\\tau}f(r\\mid s_1)\\,dr+P(s_2)\\int_{\\tau}^{\\infty}f(r\\mid s_2)\\,dr'},
+{t:'p', text:'Move $\\tau$ right by a small $\\Delta$. The first area gains $P(s_1)f(\\tau\\mid s_1)\\Delta$, and the second loses $P(s_2)f(\\tau\\mid s_2)\\Delta$. So the slope of $P_b$ is the difference.'},
+{t:'eq', tex:'\\frac{dP_b}{d\\tau}=P(s_1)\\,f(\\tau\\mid s_1)-P(s_2)\\,f(\\tau\\mid s_2)'},
 {t:'p', text:'The slope is zero where the two weighted densities are equal. That point is the MAP threshold, and no move of $\\tau$ helps there.'},
-{t:'box', kind:'ok', hd:'In any dimension', html:'Give each $\\mathbf r$ to the signal whose weighted density $P(\\mathbf s_i)f(\\mathbf r\\mid\\mathbf s_i)$ is largest there. Any other choice adds area, so MAP has the smallest $P_e$.'},
-{t:'p', text:'The figure below uses $\\pm1$ with $P(s_1)=0.25$ at $+1$ and $N_0=0.5$. Its lower panel is $P_e(\\tau)$ as the threshold moves.'},
+{t:'box', kind:'ok', hd:'In any dimension', html:'Give each $\\mathbf r$ to the signal whose weighted density $P(\\mathbf s_i)f(\\mathbf r\\mid\\mathbf s_i)$ is largest there. Any other choice adds area, so MAP has the smallest $P_b$.'},
+{t:'p', text:'The figure below uses $\\pm1$ with $P(s_1)=0.25$ at $+1$ and $N_0=0.5$. Its lower panel is $P_b(\\tau)$ as the threshold moves.'},
 {t:'fig', svg:figOptimal,
- cap:'Drawn for $\\tau=0.6$. Top: the red areas are the weighted densities on the wrong side of $\\tau$. Bottom: their sum $P_e(\\tau)$, smallest at $\\tau^{\\ast}=0.137$, where the weighted densities cross.'},
-{t:'p', text:'The minimum sits at $\\tau^{\\ast}=0.137$, with $P_e=0.0192$. At $\\tau=0$ it is $0.0228$.'},
+ cap:'Drawn for $\\tau=0.6$. Top: the red areas are the weighted densities on the wrong side of $\\tau$. Bottom: their sum $P_b(\\tau)$, smallest at $\\tau^{\\ast}=0.137$, where the weighted densities cross.'},
+{t:'p', text:'The minimum sits at $\\tau^{\\ast}=0.137$, with $P_b=0.0192$. At $\\tau=0$ it is $0.0228$.'},
 
 {t:'ex', hd:'Example 4.3 — a MAP threshold', rows:[
  ['Given','Antipodal signals $\\pm1$, so $E_b=1$, with $P(s_1)=0.25$ at $+1$, $P(s_2)=0.75$ at $-1$, and $N_0=0.5$.'],
  ['Find','The MAP threshold $\\tau$, the direction it moves, and the error probability.'],
  ['Method','The MAP threshold is where the two weighted densities are equal. Set them equal at $r=\\tau$ and take logarithms. The common factor $1/\\sqrt{\\pi N_0}$ cancels. $$\\begin{aligned}\\ln P(s_1)-\\frac{(\\tau-\\sqrt{E_b})^{2}}{N_0}&=\\ln P(s_2)-\\frac{(\\tau+\\sqrt{E_b})^{2}}{N_0}\\\\ \\frac{(\\tau+\\sqrt{E_b})^{2}-(\\tau-\\sqrt{E_b})^{2}}{N_0}&=\\ln\\frac{P(s_2)}{P(s_1)}\\\\ \\frac{4\\sqrt{E_b}\\,\\tau}{N_0}&=\\ln\\frac{P(s_2)}{P(s_1)}\\end{aligned}$$ The squares $\\tau^{2}$ and $E_b$ cancel in the second line. So $\\tau=\\dfrac{N_0}{4\\sqrt{E_b}}\\ln\\dfrac{P(s_2)}{P(s_1)}$.'],
- ['Solution','$\\tau=\\tfrac{0.5}{4}\\ln\\tfrac{0.75}{0.25}=0.125\\ln3=0.137$. It is positive, so it moves toward $+1$, the less likely signal. Each $Q$ argument is the distance from a point to $\\tau$, over $\\sigma=\\sqrt{N_0/2}=0.5$. $$\\begin{aligned}P_e&=0.25\\,Q\\!\\left(\\frac{1-0.1373}{0.5}\\right)+0.75\\,Q\\!\\left(\\frac{1+0.1373}{0.5}\\right)\\\\&=0.25\\,Q(1.725)+0.75\\,Q(2.275)\\\\&=0.25(0.0422)+0.75(0.0115)=0.0192\\end{aligned}$$'],
+ ['Solution','$\\tau=\\tfrac{0.5}{4}\\ln\\tfrac{0.75}{0.25}=0.125\\ln3=0.137$. It is positive, so it moves toward $+1$, the less likely signal. Each $Q$ argument is the distance from a point to $\\tau$, over $\\sigma=\\sqrt{N_0/2}=0.5$. $$\\begin{aligned}P_b&=0.25\\,Q\\!\\left(\\frac{1-0.1373}{0.5}\\right)+0.75\\,Q\\!\\left(\\frac{1+0.1373}{0.5}\\right)\\\\&=0.25\\,Q(1.725)+0.75\\,Q(2.275)\\\\&=0.25(0.0422)+0.75(0.0115)=0.0192\\end{aligned}$$'],
  ['Check','ML keeps $\\tau=0$ and gets $Q(1/0.5)=Q(2)=0.0228$. MAP is about $16\\%$ better.']
 ]},
 {t:'box', kind:'err', hd:'Common error', html:'Use $\\ln\\bigl(P(s_2)/P(s_1)\\bigr)$, not its inverse. The inverse gives $\\tau=-0.137$.'},
 {t:'p', text:'The figure below marks the threshold and the two error areas of Example 4.3.'},
 {t:'fig', svg:figExMap,
- cap:'Example 4.3. Solid: $0.25\\,f(r\\mid s_1)$ at $+1$. Dashed: $0.75\\,f(r\\mid s_2)$ at $-1$. The two red areas are the two ways to be wrong, and their sum is $P_e=0.0192$.'},
+ cap:'Example 4.3. Solid: $0.25\\,f(r\\mid s_1)$ at $+1$. Dashed: $0.75\\,f(r\\mid s_2)$ at $-1$. The two red areas are the two ways to be wrong, and their sum is $P_b=0.0192$.'},
 
 {t:'ex', hd:'Example 4.4 — a receiver for four waveforms', rows:[
  ['Given','Four equally likely waveforms on $[0,2)$. $s_1(t)=2$ on $[0,1)$ and $s_2(t)=1$ on $[0,2)$. $s_3(t)$ is $-1$ on $[0,1)$ and $1$ on $[1,2)$, and $s_4(t)=-1$ on $[0,2)$. $\\mathbf r=(1.2,0.3)$ arrives.'],
@@ -1331,29 +1331,29 @@ window.C4 = [
 {t:'h3', text:'Binary error probability'},
 {t:'p', text:'Two equally likely points a distance $d$ apart give the simplest error probability. The boundary is the midpoint, $d/2$ from each point.'},
 {t:'p', text:'Only the noise along the line through the two points can cause an error. That component has variance $N_0/2$, and an error needs more than $d/2$ of it.'},
-{t:'eqbox', cap:'Along the line', tex:'\\begin{aligned}P_e&=P\\Bigl(n>\\frac d2\\Bigr)=Q\\!\\left(\\frac{d/2}{\\sqrt{N_0/2}}\\right)\\\\&=Q\\!\\left(\\sqrt{\\frac{d^{2}}{2N_0}}\\right)\\end{aligned}',
+{t:'eqbox', cap:'Along the line', tex:'\\begin{aligned}P_b&=P\\Bigl(n>\\frac d2\\Bigr)=Q\\!\\left(\\frac{d/2}{\\sqrt{N_0/2}}\\right)\\\\&=Q\\!\\left(\\sqrt{\\frac{d^{2}}{2N_0}}\\right)\\end{aligned}',
  after:'Here $Q(x)$ is the Gaussian tail. The last step squares the argument: $(d/2)^{2}/(N_0/2)=d^{2}/2N_0$.'},
 {t:'p', text:'Put the distance of each special case into $d^{2}/2N_0$.'},
 {t:'eqbox', cap:'Two special cases', tex:[
-  '\\text{antipodal},\\ d=2\\sqrt{E_b}:\\qquad \\frac{d^{2}}{2N_0}=\\frac{2E_b}{N_0},\\qquad P_e=Q\\bigl(\\sqrt{2E_b/N_0}\\bigr)',
-  '\\text{orthogonal or on-off},\\ d=\\sqrt{2E_b}:\\qquad \\frac{d^{2}}{2N_0}=\\frac{E_b}{N_0},\\qquad P_e=Q\\bigl(\\sqrt{E_b/N_0}\\bigr)']},
-{t:'p', text:'For example, $d=2$ and $N_0=0.5$ give $d^{2}/2N_0=4/1=4$, so $P_e=Q(2)=0.0228$.'},
+  '\\text{antipodal},\\ d=2\\sqrt{E_b}:\\qquad \\frac{d^{2}}{2N_0}=\\frac{2E_b}{N_0},\\qquad P_b=Q\\bigl(\\sqrt{2E_b/N_0}\\bigr)',
+  '\\text{orthogonal or on-off},\\ d=\\sqrt{2E_b}:\\qquad \\frac{d^{2}}{2N_0}=\\frac{E_b}{N_0},\\qquad P_b=Q\\bigl(\\sqrt{E_b/N_0}\\bigr)']},
+{t:'p', text:'For example, $d=2$ and $N_0=0.5$ give $d^{2}/2N_0=4/1=4$, so $P_b=Q(2)=0.0228$.'},
 {t:'p', text:'The figure below draws the two densities along the line for $d=2$ and $N_0=1$.'},
 {t:'fig', svg:figBinary,
- cap:'Two equally likely points $d=2$ apart, with $N_0=1$. The red tail of the left density past the midpoint is $P_e=Q(\\sqrt2)=7.86\\times10^{-2}$.'},
+ cap:'Two equally likely points $d=2$ apart, with $N_0=1$. The red tail of the left density past the midpoint is $P_b=Q(\\sqrt2)=7.86\\times10^{-2}$.'},
 
 {t:'h3', text:'Binary error with unequal priors'},
 {t:'p', text:'With unequal priors the MAP boundary moves off the midpoint. Put $s_0$ and $s_1$ a distance $d$ apart, with the boundary a distance $\\mu$ from $s_1$.'},
 {t:'eqbox', cap:'The boundary', tex:'\\mu=\\frac d2+\\frac{N_0}{2d}\\ln\\frac{P(s_1)}{P(s_0)}',
  after:'This is the shift $\\mu_i$ above, with $s_1$ in the place of $\\mathbf s_i$.'},
 {t:'p', text:'If $s_0$ is sent, an error needs noise past $d-\\mu$. If $s_1$ is sent, it needs noise past $\\mu$. Weight each tail by its prior.'},
-{t:'eqbox', cap:'Two tails', tex:'P_e=P(s_0)\\,Q\\!\\left(\\frac{d-\\mu}{\\sqrt{N_0/2}}\\right)+P(s_1)\\,Q\\!\\left(\\frac{\\mu}{\\sqrt{N_0/2}}\\right)',
+{t:'eqbox', cap:'Two tails', tex:'P_b=P(s_0)\\,Q\\!\\left(\\frac{d-\\mu}{\\sqrt{N_0/2}}\\right)+P(s_1)\\,Q\\!\\left(\\frac{\\mu}{\\sqrt{N_0/2}}\\right)',
  after:'Equal priors give $\\mu=d/2$ and the formula for two equally likely points.'},
 {t:'p', text:'For example, take $d=2$, $N_0=0.5$ and $P(s_1)=0.9$. The boundary and the error follow in two steps.'},
-{t:'eq', tex:'\\begin{aligned}\\mu&=1+\\frac{0.5}{4}\\ln\\frac{0.9}{0.1}=1+0.125(2.197)=1.27\\\\ P_e&=0.1\\,Q\\!\\left(\\frac{2-1.27}{0.5}\\right)+0.9\\,Q\\!\\left(\\frac{1.27}{0.5}\\right)\\\\&=0.1\\,Q(1.45)+0.9\\,Q(2.55)=0.0122\\end{aligned}'},
-{t:'p', text:'The ML receiver keeps the midpoint and gets $Q(2)=0.0228$. So the MAP receiver has the smaller $P_e$.'},
+{t:'eq', tex:'\\begin{aligned}\\mu&=1+\\frac{0.5}{4}\\ln\\frac{0.9}{0.1}=1+0.125(2.197)=1.27\\\\ P_b&=0.1\\,Q\\!\\left(\\frac{2-1.27}{0.5}\\right)+0.9\\,Q\\!\\left(\\frac{1.27}{0.5}\\right)\\\\&=0.1\\,Q(1.45)+0.9\\,Q(2.55)=0.0122\\end{aligned}'},
+{t:'p', text:'The ML receiver keeps the midpoint and gets $Q(2)=0.0228$. So the MAP receiver has the smaller $P_b$.'},
 {t:'fig', svg:figBinaryPriors,
- cap:'$s_0=-1$ and $s_1=+1$, so $d=2$, with $N_0=0.5$, drawn for $P(s_1)=0.9$. The boundary sits $\\mu=1.27$ from $s_1$, and the two red tails add up to $P_e=0.0122$.'},
+ cap:'$s_0=-1$ and $s_1=+1$, so $d=2$, with $N_0=0.5$, drawn for $P(s_1)=0.9$. The boundary sits $\\mu=1.27$ from $s_1$, and the two red tails add up to $P_b=0.0122$.'},
 
 /* ---------------------------------------------------------------- 4.4 ---- */
 
@@ -1497,7 +1497,7 @@ window.C4 = [
 {t:'q', n:2, text:'$N_0=0.4$. What is the noise variance of each correlator output?', ans:'$N_0/2=0.2$.'},
 {t:'q', n:3, text:'$\\mathbf r=(0.2,0.9)$, with $(0,1)$ and $(1,0)$ equally likely. Which point does the receiver pick?', ans:'$(0,1)$. The squared distances are $0.05$ and $1.45$, and the smaller wins.'},
 {t:'q', n:4, text:'$P(\\mathbf s_1)$ rises. Which way does the boundary between $\\mathbf s_1$ and $\\mathbf s_2$ move?', ans:'Away from $\\mathbf s_1$. A likely point gets a larger region, so the line moves toward $\\mathbf s_2$.'},
-{t:'q', n:5, text:'Two equally likely points, $d=2$ and $N_0=2$. What is $P_e$?', ans:'$Q(1)$, since $d^{2}/2N_0=4/4=1$.'},
+{t:'q', n:5, text:'Two equally likely points, $d=2$ and $N_0=2$. What is $P_b$?', ans:'$Q(1)$, since $d^{2}/2N_0=4/4=1$.'},
 {t:'q', n:6, text:'A set of $M=8$ points. For one sent point, how many terms does the general union bound have?', ans:'$7$ terms, one for each other point, $M-1=7$.'},
 
 {t:'h3', text:'Summary of results'},

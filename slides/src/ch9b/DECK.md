@@ -4,7 +4,7 @@
 | --- | --- |
 | Title | EE 413 · Ch. 9B · Digital Modulation Methods |
 | Slug | e7aa9839-3c96-4d6e-a54d-93484b2367f8 |
-| Version | 1797374330-a3e8 |
+| Version | 1797773520-6f7c |
 | URL | https://claude.ai/artifact/VcDTpLGsNMtBpX1SBxzZjV |
 | Slides | 78 |
 | Files | 392 of the 512 allowed (deck.json, deck.css, 78 slides, 312 drawings) |
