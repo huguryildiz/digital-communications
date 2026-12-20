@@ -7008,8 +7008,8 @@ Object.assign(LABS, (function(){
       let ni = 0;
 
       const wanted = r(ts);
-      let interference = 0;
-      for(let m=1; m<=10; m++) interference += r(ts+m*TB);
+      /* every earlier bit's tail, summed in closed form: rTB e^{-ts/tau} over (1 - e^{-TB/tau}) is e^{-ts/tau} */
+      const interference = Math.exp(-ts/tau);
       const opening = wanted - interference;          /* the half-opening */
       const margin = opening/Math.max(1e-6, st.sigma/100);
 
@@ -7168,14 +7168,15 @@ Object.assign(LABS, (function(){
          interference for a pattern is the sum of every OTHER bit's
          contribution at the same offset; the worst case is the maximum of
          |interference| over all 32 patterns. The eye opening is twice the
-         smallest |total sample| over all patterns, at the chosen offset. */
+         smallest a_k times the total sample over all patterns, at the chosen offset;
+         it turns negative once some pattern crosses the threshold. */
       const wanted = p(off);
       let best = Infinity, worstIsi = 0;
       for(let pat=0;pat<32;pat++){
         const b=[]; for(let k=0;k<NBIT;k++) b.push(((pat>>k)&1)?1:-1);
         let s=0; for(let k=0;k<NBIT;k++) s += b[k]*p(off-(k-MID));
         const isiSum = s - b[MID]*p(off);
-        if(Math.abs(s) < best) best = Math.abs(s);
+        if(b[MID]*s < best) best = b[MID]*s;   /* signed: a sample on the wrong side closes the eye */
         worstIsi = Math.max(worstIsi, Math.abs(isiSum));
       }
       const opening = 2*best;
@@ -7192,7 +7193,7 @@ Object.assign(LABS, (function(){
         <div><dt>Margin over noise</dt><dd class="${opening/2<3*nz?'warnv':'okv'}">${N(opening/2/Math.max(1e-6,nz),3)} σ</dd></div>`;
 
       root.querySelector('.derive').innerHTML = M(`
-        <div class="note ${opening/2<3*nz?'err':'ok'}"><span class="note-h">${opening/2<3*nz?'The eye is closing':'Open'}</span>${
+        <div class="note ${opening/2<3*nz?'err':'ok'}"><span class="note-h">${opening<=0?'The eye is closed':opening/2<3*nz?'The eye is closing':'Open'}</span>${
           opening/2<3*nz
           ? `The margin, half the opening, is ${T(fmt(opening/2/Math.max(1e-6,nz),2),false)}σ. Reduce the offset or raise the roll-off.`
           : `Every pattern passes close to ${T('\\pm1',false)}.`}</div>`);
