@@ -2112,10 +2112,10 @@ codeScene('m5-code-psk', 'Phase-shift keying', 'Phase-shift keying in code',
       {t:'eq', label:'Advantage', tex:'R_M=\\frac{d_{\\text{QAM}}^{2}}{d_{\\text{PSK}}^{2}}=\\frac{3}{2(M-1)\\sin^{2}(\\pi/M)}',
         note:'Above $1$, QAM needs less energy for the same $d_{\\min}$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'def', head:'The gap grows', html:'QAM saves $1.65$, $4.20$, $7.02$ and $9.95$ dB over PSK at $M=8$, $16$, $32$ and $64$. PSK uses only a circle, QAM the whole plane.'}]},
+      {t:'note', kind:'def', head:'The gap grows', html:'Square QAM saves $4.20$ dB over PSK at $M=16$ and $9.95$ dB at $M=64$. At $M=4$ the two are the same four points up to a rotation, QPSK. PSK uses only a circle, QAM the whole plane.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'16-QAM against 16-PSK at the same $d_{\\min}$.<div class="nsep"></div>How much energy does QAM save?',
-        ask:{key:'m5-qam-vs-psk', choices:['$1.65$ dB','$4.20$ dB','$9.95$ dB'], answer:1,
+        ask:{key:'m5-qam-vs-psk', choices:['$0$ dB','$4.20$ dB','$9.95$ dB'], answer:1,
           why:'$R_{16}=3/\\bigl(30\\sin^{2}(\\pi/16)\\bigr)=2.63$, or $4.20$ dB.'}}]}
   ]}
 ]},

@@ -460,12 +460,12 @@ plt.show()`},
 
 'm5-qam-vs-psk': {
   title:'QAM against PSK at the same energy',
-  what:'At the same average energy $E_s=1$, prints $d_{\\min}=2\\sin(\\pi/M)$ for M-PSK and $d_{\\min}=\\sqrt{6/(M-1)}$ for M-QAM. The last column is the energy PSK must add to reach the QAM distance.',
-  try:'Predict, before you run it, whether QAM also wins at $M=4$.',
-  out:' M   PSK dmin   QAM dmin   QAM advantage\n 8    0.765      0.926       1.65 dB\n16    0.390      0.632       4.20 dB\n32    0.196      0.440       7.02 dB\n64    0.098      0.309       9.95 dB',
+  what:'At the same average energy $E_s=1$, prints $d_{\\min}=2\\sin(\\pi/M)$ for M-PSK and $d_{\\min}=\\sqrt{6/(M-1)}$ for square M-QAM. The last column is the energy PSK must add to reach the QAM distance.',
+  try:'Add $M=256$ to the list. Predict the advantage before you run it.',
+  out:' M   PSK dmin   QAM dmin   QAM advantage\n 4    1.414      1.414       0.00 dB\n16    0.390      0.632       4.20 dB\n64    0.098      0.309       9.95 dB',
   m:`% Equal average energy Es = 1: dmin of M-PSK against dmin of M-QAM
 fprintf(' M   PSK dmin   QAM dmin   QAM advantage\\n')
-for M = [8 16 32 64]
+for M = [4 16 64]
     dp = 2*sin(pi/M); dq = sqrt(6/(M-1));
     fprintf('%2d    %.3f      %.3f      %5.2f dB\\n', M, dp, dq, 20*log10(dq/dp))
 end
@@ -478,7 +478,7 @@ axis equal, grid on, xlabel('I'), ylabel('Q'), legend('16-PSK', '16-QAM')`,
   py:`import numpy as np, matplotlib.pyplot as plt
 # Equal average energy Es = 1: dmin of M-PSK against dmin of M-QAM
 print(' M   PSK dmin   QAM dmin   QAM advantage')
-for M in [8, 16, 32, 64]:
+for M in [4, 16, 64]:
     dp, dq = 2*np.sin(np.pi/M), np.sqrt(6/(M-1))
     print(f'{M:2d}    {dp:.3f}      {dq:.3f}      {20*np.log10(dq/dp):5.2f} dB')
 th = 2*np.pi*np.arange(16)/16; c = np.linspace(0, 2*np.pi, 200)

@@ -1136,7 +1136,7 @@ window.C5 = [
 {t:'eqbox', cap:'Advantage', tex:'R_M=\\frac{d_{\\text{QAM}}^{2}}{d_{\\text{PSK}}^{2}}=\\frac{6E_s/(M-1)}{4E_s\\sin^{2}(\\pi/M)}=\\frac{3}{2(M-1)\\sin^{2}(\\pi/M)}',
  after:'Above $1$, QAM needs less energy for the same $d_{\\min}$.'},
 {t:'p', text:'For $M=16$, $\\sin^{2}(\\pi/16)=0.0381$. So $R_{16}=3/\\bigl(30\\sin^{2}(\\pi/16)\\bigr)=2.63$, or $10\\log_{10}2.63=4.20$ dB.'},
-{t:'p', text:'The gap grows with $M$. QAM saves $1.65$, $4.20$, $7.02$ and $9.95$ dB over PSK at $M=8$, $16$, $32$ and $64$. PSK uses only a circle, and QAM uses the whole plane.'},
+{t:'p', text:'The gap grows with $M$. Square QAM saves $4.20$ dB over PSK at $M=16$ and $9.95$ dB at $M=64$. At $M=4$ the two are the same four points up to a rotation, QPSK, so there is no gain. The squared minimum distance $6E_s/(M-1)$ holds for square grids only. PSK uses only a circle, and QAM uses the whole plane.'},
 {t:'fig', svg:()=>nar(figQAMvsPSK(),0.55), cap:'16-PSK (rings) and 16-QAM (dots) at the same $E_s=1$. The dashed chord is the PSK $d_{\\min}$ and the solid one the QAM $d_{\\min}$.'},
 
 {t:'h3', text:'QAM around us'},

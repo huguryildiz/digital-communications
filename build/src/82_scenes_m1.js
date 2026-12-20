@@ -253,8 +253,8 @@ function figInterpBuild(v){
 /* A uniform quantizer with eight levels and a unit step, in either family. */
 function figQuantizer(kind){
   const L = 8, D = 1, half = L*D/2;
-  const rise  = m => Math.max(-half+D/2, Math.min(half-D/2, (Math.floor(m/D)+0.5)*D));
-  const tread = m => Math.max(-half+D, Math.min(half-D, Math.round(m/D)*D));
+  const rise  = m => Math.max(-half+D/2, Math.min(half-D/2, (Math.ceil(m/D-1e-9)-0.5)*D));
+  const tread = m => Math.max(-half+D, Math.min(half-D, (Math.ceil(m/D-0.5-1e-9)+0)*D));   /* right-closed: a boundary takes the lower level */
   const q = kind==='midrise' ? rise : tread;
   const a = P.Axes(SZ({xr:[-half,half], yr:[-half,half], xlabel:'m', ylabel:'v=\\mathbb{Q}(m)',
     xtarget:8, ytarget:8}));
@@ -274,7 +274,7 @@ function figQuantizer(kind){
    svg, because a frame redraw replaces a single svg; the redraw's height
    hint is for a one-panel figure, so it is cleared here. */
 const walkM = t => 2.3*Math.sin(2*Math.PI*(t-1)/9+2.2) + 0.6*Math.sin(2*Math.PI*(t-1)/4);
-const walkQ = m => Math.max(-3, Math.min(3, Math.round(m)));
+const walkQ = m => Math.max(-3, Math.min(3, Math.ceil(m-0.5-1e-9)+0));   /* right-closed cells */
 function figQuantWalk(v){
   P.hOverride = null;
   const f = (v ? v.frame : 0) + 1, mp = walkM(f), vp = walkQ(mp);
@@ -344,7 +344,7 @@ function figRegions(){
 function figQuantError(v){
   P.hOverride = null;
   const R = v && v.R!=null ? v.R : 3, L = 2**R, mmax = 5, D = 2*mmax/L;
-  const q = m => Math.max(-mmax+D/2, Math.min(mmax-D/2, (Math.floor(m/D)+0.5)*D));
+  const q = m => Math.max(-mmax+D/2, Math.min(mmax-D/2, (Math.ceil(m/D-1e-9)-0.5)*D));
   const m = t => mmax*Math.cos(t);
   const a = P.Axes({w:600,h:260,xr:[0,2*Math.PI],yr:[-6,6.4],
     xlabel:'t',ylabel:'\\text{amplitude}',pad:{l:54,r:26,t:24,b:40},
@@ -382,7 +382,7 @@ const SQNR_NOISE = (() => {
 function figSqnrWindow(v){
   P.hOverride = null;
   const T = v && v.T!=null ? v.T : 6, R = v && v.R!=null ? v.R : 3, X = 12, mmax = 5, D = 2*mmax/(1<<R);
-  const q = m => Math.max(-mmax+D/2, Math.min(mmax-D/2, (Math.floor(m/D)+0.5)*D));
+  const q = m => Math.max(-mmax+D/2, Math.min(mmax-D/2, (Math.ceil(m/D-1e-9)-0.5)*D));
   const m = t => 3*Math.cos(t) + SQNR_NOISE(t);
   let ps = 0, pq = 0; const N = 6000;
   for(let i=0;i<N;i++){ const t = -T/2+T*(i+0.5)/N, e = m(t)-q(m(t)); ps += m(t)*m(t); pq += e*e; }
@@ -505,7 +505,7 @@ function sqnrMeasured(R){
   const mmax = 5, L = 2**R, D = 2*mmax/L, N = 20000; let pm = 0, pq = 0;
   for(let i=0;i<N;i++){
     const m = mmax*Math.cos(2*Math.PI*i/N);
-    const lv = Math.max(-L/2+0.5, Math.min(L/2-0.5, Math.floor(m/D)+0.5))*D;
+    const lv = Math.max(-L/2+0.5, Math.min(L/2-0.5, Math.ceil(m/D-1e-9)-0.5))*D;
     pm += m*m; pq += (m-lv)*(m-lv);
   }
   return 10*Math.log10(pm/pq);
@@ -799,7 +799,7 @@ function figLineCodes(){
 function figPcmExample(){
   const m = t => 8*Math.abs(sinc(t-2));
   const Ts = 0.6;
-  const q = v => Math.min(7, Math.floor(v)) + 0.5;      /* eight levels, step 1 V */
+  const q = v => Math.max(0, Math.min(7, Math.ceil(v-1e-9)-1)) + 0.5;      /* eight levels, step 1 V */
   const a = P.Axes(SZ({xr:[-0.15,3.75], yr:[-0.5,9.2], xlabel:'t\\;(\\mathrm{s})', ylabel:'m(t)',
     pad:{l:52,r:26,t:24,b:44}, xstep:Ts, ytarget:4}));
   for(let k=0;k<8;k++) a.hline(k+0.5, {color:C.rule, dash:'2 5', opacity:0.9});
@@ -868,7 +868,7 @@ function figPairLattice(L, shade){
 function figBanding(o){
   const a = P.Axes(Object.assign(SZ({xr:[0,1], yr:[-0.06,1.10], xlabel:'\\text{position across the image}',
     ylabel:'\\text{brightness}', pad:{l:62,r:22,t:22,b:46}, xtarget:5, ytarget:5}), o||{}));
-  const q = (v,L) => (Math.min(L-1, Math.floor(v*L)) + 0.5)/L;
+  const q = (v,L) => (Math.max(0, Math.min(L-1, Math.ceil(v*L-1e-9)-1)) + 0.5)/L;
   a.curve(x => q(x, 256), {color:C.in, width:2.0, n:1400});
   a.curve(x => q(x, 8),   {color:C.mid, width:2.4, n:1400});
   a.note(0.06, 0.96, 'L=256', {tex:true, fs:14, color:C.in});
@@ -1049,7 +1049,7 @@ const REAL_QUANT = realGallery({ id:'m1-real-quant', nav:'Quantizers around us',
       return a.svg(); }, 'A clinical thermometer shows $0.1\\ ^\\circ$C steps. The reading jumps only when the temperature crosses a boundary.'],
     [()=>{ const D=3.3/1024*1000;
       const a=P.Axes(EXO({xr:[0,20],yr:[-0.5,7],xlabel:'x\\;(\\text{mV})',ylabel:'\\text{code}',xtarget:5,ytarget:4}));
-      a.curve(x=>Math.floor(x/D),{color:C.mid,width:2.3,n:1600});
+      a.curve(x=>Math.max(0, Math.ceil(x/D-1e-9)-1),{color:C.mid,width:2.3,n:1600});
       return a.svg(); }, 'A 10-bit converter over $3.3$ V has $\\Delta=3.3/1024=3.22$ mV. Inputs inside one step share one code.'],
     [()=>{ const a=P.Axes(EXO({xr:[0,3.2],yr:[-0.3,3.4],xlabel:'\\text{load (g)}',ylabel:'\\text{reading (g)}',xtarget:5,ytarget:4}));
       a.curve(x=>x,{color:C.in,width:1.4,dash:'5 5'});
@@ -1105,7 +1105,7 @@ function sqnrLevel(lvl, compand){
   for(let i=0;i<N;i++){
     const x = A*Math.sin(2*Math.PI*(i+0.37)/N);
     const y = compand ? mulaw(x) : x;
-    const yq = Math.max(-L/2+0.5, Math.min(L/2-0.5, Math.floor(y/D)+0.5))*D;
+    const yq = Math.max(-L/2+0.5, Math.min(L/2-0.5, Math.ceil(y/D-1e-9)-0.5))*D;
     const xq = compand ? muinv(yq) : yq;
     pm += x*x; pq += (x-xq)*(x-xq);
   }
@@ -1133,7 +1133,7 @@ const REAL_COMPANDING = realGallery({ id:'m1-real-companding', nav:'Companding a
     [()=>{ const L=8, D=2/L;
       const a=P.Axes(EXO({xr:[-1,1],yr:[-1.1,1.1],xlabel:'x',ylabel:'\\hat{x}',xtarget:4,ytarget:4}));
       a.curve(x=>x,{color:C.rule,width:1.2,dash:'3 4'});
-      a.curve(x=>muinv(Math.max(-L/2+0.5,Math.min(L/2-0.5,Math.floor(mulaw(x)/D)+0.5))*D),{color:C.mid,width:2.3,n:2400});
+      a.curve(x=>muinv(Math.max(-L/2+0.5,Math.min(L/2-0.5,Math.ceil(mulaw(x)/D-1e-9)-0.5))*D),{color:C.mid,width:2.3,n:2400});
       return a.svg(); }, 'A $3$-bit $\\mu$-law quantizer drawn against its input: narrow steps near zero, wide steps near the peak.']
   ],
   notes:[
@@ -1241,7 +1241,7 @@ const GSIG = (()=>{ const r = seeded(7040), K = 12, c = [];
 /* SQNR of a unit Gaussian through an L-level mid-rise quantizer spanning
    [-V, V], the outer levels taking everything beyond. Simpson's rule. */
 function gaussSqnr(V, L){
-  const D = 2*V/L, q = x => Math.max(-V+D/2, Math.min(V-D/2, (Math.floor(x/D)+0.5)*D));
+  const D = 2*V/L, q = x => Math.max(-V+D/2, Math.min(V-D/2, (Math.ceil(x/D-1e-9)-0.5)*D));
   const n = 6000, a = -9, h = 18/n; let s = 0;
   for(let i=0;i<=n;i++){ const x = a+i*h, w = (i===0||i===n) ? 1 : (i%2 ? 4 : 2); s += w*(x-q(x))**2*phi(x); }
   return -10*Math.log10(s*h/3);
@@ -1249,7 +1249,7 @@ function gaussSqnr(V, L){
 function figOverload(v){
   P.hOverride = null;
   const V = v && v.V!=null ? v.V : 1, L = 8, D = 2*V/L;
-  const q = m => Math.max(-V+D/2, Math.min(V-D/2, (Math.floor(m/D)+0.5)*D));
+  const q = m => Math.max(-V+D/2, Math.min(V-D/2, (Math.ceil(m/D-1e-9)-0.5)*D));
   const a = P.Axes({w:600, h:400, xr:[0,12], yr:[-3.2,4.4], xlabel:'t', ylabel:'m(t)',
     pad:{l:54,r:26,t:24,b:40}, xtarget:6, yticksOverride:[-3,-2,-1,0,1,2,3]});
   a.hline(V, {color:C.err, dash:'5 4', opacity:0.9}); a.hline(-V, {color:C.err, dash:'5 4', opacity:0.9});
@@ -1295,7 +1295,7 @@ function speechQ(R, law, lvl){
     const x = speechRaw('apollo11'); let pk = 0;
     for(let i=0;i<x.length;i++) pk = Math.max(pk, Math.abs(x[i]));
     const A = Math.pow(10, lvl/20)/pk, L = 1<<R, D = 2/L;
-    const uq = y => Math.max(-1+D/2, Math.min(1-D/2, (Math.floor(y/D)+0.5)*D));
+    const uq = y => Math.max(-1+D/2, Math.min(1-D/2, (Math.ceil(y/D-1e-9)-0.5)*D));
     const s = new Float32Array(x.length), q = new Float32Array(x.length), e = new Float32Array(x.length);
     let ps = 0, pe = 0;
     for(let i=0;i<x.length;i++){
@@ -1386,7 +1386,7 @@ function figPcmBw(v){
    2^b steps. Between frames the wrong sample slides to its new value. */
 const BE = { R:4, n0:3, N:24 };
 const beX = n => 0.9*Math.sin(2*Math.PI*n/BE.N + 0.3);
-const beCode = x => Math.max(0, Math.min(15, Math.floor(x/0.125)+8));
+const beCode = x => Math.max(0, Math.min(15, Math.ceil(x/0.125-1e-9)+7));
 const beLevel = k => (k-8+0.5)*0.125;
 function figBitError(v){
   const f = frameOf(v, 4), k0 = beCode(beX(BE.n0));
@@ -1418,7 +1418,7 @@ function speechBitErr(b, p){
     for(let i=0;i<x.length;i++) pk = Math.max(pk, Math.abs(x[i]));
     const y = new Float32Array(x.length);
     for(let i=0;i<x.length;i++){
-      let k = Math.max(0, Math.min(255, Math.floor(x[i]/pk*128)+128));
+      let k = Math.max(0, Math.min(255, Math.ceil(x[i]/pk*128-1e-9)+127));
       if(r() < p) k ^= (1<<b);
       y[i] = (k-128+0.5)/128;
     }
@@ -1431,7 +1431,7 @@ function speechBitErr(b, p){
    quantizer of the difference over [-0.4, 0.4]. The decoder's value
    xhat[n-1] is the prediction, so encoder and decoder stay in step. */
 const DP = (()=>{ const N = 32, x = [], xh = [], pr = [], e = [], L = 8, D = 0.8/L;
-  const q = u => Math.max(-0.4+D/2, Math.min(0.4-D/2, (Math.floor(u/D)+0.5)*D));
+  const q = u => Math.max(-0.4+D/2, Math.min(0.4-D/2, (Math.ceil(u/D-1e-9)-0.5)*D));
   let last = 0;
   for(let n=0;n<N;n++){ const s = 0.78*Math.sin(2*Math.PI*n/N) + 0.26*Math.sin(6*Math.PI*n/N + 0.9);
     x.push(s); pr.push(last); e.push(s-last); last = last + q(s-last); xh.push(last); }
@@ -1644,7 +1644,7 @@ function figJpeg(v){
 /* The whole chain on one message: the lowpass filter takes off a fast
    ripple, the sampler keeps one value every T_s, the quantizer moves each
    value to one of eight levels, and the encoder writes three bits for it. */
-const CH_D = 0.4, chQ = s => Math.max(0, Math.min(7, Math.floor((s+1.6)/CH_D)));
+const CH_D = 0.4, chQ = s => Math.max(0, Math.min(7, Math.ceil((s+1.6)/CH_D-1e-9)-1));
 function figChain(v){
   P.hOverride = null;
   const f = frameOf(v, 4), u = k => clamp01(f-k);
@@ -1706,7 +1706,7 @@ function figOpenStems(){
   const a = P.Axes({w:520,h:178,xr:[0,10],yr:[-1.45,1.45],grid:false,
     xlabel:'n', ylabel:'\\mathbb{Q}(g(nT_s))', chrome:NAVY, pad:{l:46,r:30,t:22,b:34}, xstep:2, ytarget:3,
     xtickfmt:v=>String(2*v)});
-  const q = v => (Math.floor(v/0.25)+0.5)*0.25;
+  const q = v => (Math.ceil(v/0.25-1e-9)-0.5)*0.25;
   for(let k=-5;k<=5;k++) a.hline((k+0.5)*0.25, {color:'rgba(239,231,216,.10)', dash:'2 5'});
   for(let n=0;n<=20;n++){
     const t=0.5*n, X=a.sx(t).toFixed(2), Y0=a.sy(0).toFixed(2), Y=a.sy(q(g(t))).toFixed(2);
@@ -1727,7 +1727,7 @@ function figOpenBits(){
     xtickfmt:()=>'', ytickfmt:()=>''});
   const rh=a.sy(0)-a.sy(1);
   for(let n=0;n<=20;n++){
-    const k = Math.floor(g(0.5*n)/0.25)+8, X=a.sx(0.5*n);
+    const k = Math.ceil(g(0.5*n)/0.25-1e-9)+7, X=a.sx(0.5*n);
     const cells = [3,2,1,0].map((b,r)=>{ const on=(k>>b)&1, y=a.sy(4-r)+rh*0.78;
       return `<text x="${X.toFixed(2)}" y="${y.toFixed(2)}" text-anchor="middle" font-size="15"
         font-family="'JetBrains Mono',ui-monospace,monospace" fill="${on?'#C9BAF0':'rgba(239,231,216,.38)'}">${on}</text>`; }).join('');

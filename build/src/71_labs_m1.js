@@ -74,7 +74,7 @@ Object.assign(LABS, (function(){
      the laboratory is built to show comes from. */
   function quantize(x, mmax, L){
     const d = 2*mmax/L;
-    const k = Math.floor(x/d) + 0.5;
+    const k = Math.ceil(x/d-1e-9) - 0.5;   /* right-closed cells: a boundary takes the lower level */
     return Math.max(-L/2+0.5, Math.min(L/2-0.5, k))*d;
   }
   const meanSq = a => a.reduce((s,v)=>s+v*v,0)/a.length;

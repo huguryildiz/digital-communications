@@ -324,7 +324,7 @@ check("m5-ex-qam16 Q(4)", Q(4), 3.17e-5, 0.005e-5)
 check("m5-ex-qam16 P_e = 3Q(4)", 3 * Q(4), 9.5e-5, 0.05e-5)
 check("m5-ex-qam16 P_b = P_e/4", 3 * Q(4) / 4, 2.4e-5, 0.05e-5)
 adv = lambda M: todB(3 / (2 * (M - 1) * math.sin(math.pi / M) ** 2))
-for M, want in [(8, 1.65), (16, 4.20), (32, 7.02), (64, 9.95)]:
+for M, want in [(16, 4.20), (64, 9.95)]:
     check(f"m5-qam-vs-psk advantage at M={M} (dB)", adv(M), want, 0.005)
 check("m5-qam-vs-psk R_16 ratio", 3 / (30 * math.sin(math.pi / 16) ** 2), 2.63, 0.005)
 check("m5-qam-vs-psk figure d_QAM at M=16", math.sqrt(6 / 15), 0.632, 0.0005)

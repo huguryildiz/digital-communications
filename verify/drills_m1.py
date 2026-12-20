@@ -29,9 +29,9 @@ def db(v):
 def quantize(x, lo, hi, L):
     """A uniform mid-rise quantizer over [lo, hi] with L levels: the index is
     the tread the sample falls in, capped at the ends, and the output is the
-    tread midpoint."""
+    tread midpoint. Cells are right-closed, so a boundary takes the lower tread."""
     d = (hi - lo) / L
-    idx = np.clip(np.floor((x - lo) / d), 0, L - 1)
+    idx = np.clip(np.ceil((x - lo) / d - 1e-9) - 1, 0, L - 1)
     return lo + (idx + 0.5) * d, idx.astype(int)
 
 
