@@ -178,6 +178,10 @@ The content is written from the course's own handwritten lecture notes. A standa
 only to fill a gap and to cross-check results and scale factors; it is never quoted, reproduced or
 redistributed.
 
+**Reference textbook**
+
+- J. G. Proakis and M. Salehi, *Fundamentals of Communication Systems*, 2nd ed. Upper Saddle River, NJ: Pearson, 2014.
+
 ## Citing
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25146767.svg)](https://doi.org/10.5281/zenodo.25146767)
