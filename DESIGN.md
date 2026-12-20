@@ -221,11 +221,11 @@ drawn with a standard deviation of 0.55/√(Eb/N0) of the pulse height: proporti
 scaled for the eye. The figure moves only when the reader scrolls, so it needs no reduced-motion
 branch.
 
-**The backdrop** (`web/backdrop.js`) is Radiant Shaders "Dither Gradient" (MIT; see
-`THIRD_PARTY_NOTICES.md`): a drifting gradient quantized to a few levels and dithered, with a wave of
-bit depth sweeping across it. Each sibling cover has its own backdrop, chosen for its course. It is
-animated, sits behind the left of the stage at 22% opacity and fades out towards the figure; under
-reduced motion it draws one still frame.
+**The backdrop** (`web/backdrop.js`) is Radiant Shaders "Signal Decay" (MIT; see
+`THIRD_PARTY_NOTICES.md`): ten waveform tracks that degrade by clipping, quantisation and noise along
+their length. The communication courses and Signals and Systems share it; the other sibling covers
+have a backdrop of their own. It is animated, sits behind the left of the stage at 22% opacity and
+fades out towards the figure; under reduced motion it draws one still frame.
 
 **The facts row** is written by hand, one `data-fact` attribute per number. `web/sitecheck.js` counts
 the same four things in the published artifact (modules, scenes, scenes whose id matches `-lab-x`,

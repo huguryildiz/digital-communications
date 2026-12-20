@@ -1,42 +1,28 @@
 /* ==========================================================================
    web/backdrop.js — the cover page's backdrop.
 
-   Radiant Shaders, "Dither Gradient".
+   Radiant Shaders #41, "Signal Decay".
 
-     MIT License. Copyright (c) 2025 Paul Bakaus.
-     Permission is hereby granted, free of charge, to any person obtaining a
-     copy of this software and associated documentation files (the "Software"),
-     to deal in the Software without restriction, including without limitation
-     the rights to use, copy, modify, merge, publish, distribute, sublicense,
-     and/or sell copies of the Software, and to permit persons to whom the
-     Software is furnished to do so, subject to the following conditions:
-     The above copyright notice and this permission notice shall be included in
-     all copies or substantial portions of the Software.
-     THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-     IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-     FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
-     THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-     LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-     FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
-     DEALINGS IN THE SOFTWARE.
+       Copyright (c) Paul Bakaus — https://github.com/pbakaus/radiant
+       Released under the MIT licence. This notice travels with the code, which
+       is where the licence asks for it.
 
-   A smooth, slowly drifting gradient is quantized to a few levels and
-   dithered with Bayer, halftone and line patterns, while a wave of bit depth
-   sweeps across it: fine where many levels are kept, coarse where few are.
-   It is sampling and quantization made visible, the first step of the
-   course.
+   Ten tracks of clean waveforms, each degrading along its length — phase
+   distortion, clipping, quantisation, and finally noise. It is the course's
+   own chain seen end to end: a transmitted waveform, a channel that damages
+   it, and a receiver left to decide what was sent.
 
-   Changed from the original: the palette runs from the cover's page colour
-   through slate to the cyan signal tint, with amber at the peaks, and the
-   field is quantized before it is coloured, so every level is a palette
-   colour; the
-   swirl takes whole turns of angle, so it has no seam. Mouse
-   input and the standalone page's postMessage parameter channel are gone.
-   It sits behind the left of the stage, blended by CSS (`#backdrop` in
-   `index.html`). One fragment shader, no dependency. It renders at 0.6 of
-   CSS resolution and 30 frames a second, starts after the page has loaded,
-   pauses when the tab is hidden or the canvas is off screen, and draws one
-   still frame under reduced motion.
+   The code is the Signals and Systems cover's, line for line; only this
+   comment differs. It sits behind the left of the pinned stage, masked out towards the
+   figure and blended into the page by CSS (`#backdrop` in `index.html`).
+
+   Changed from the original: the trace colours are the signal tints (cyan
+   the clean signal, amber the channel at work, slate what is left when it
+   has gone). The standalone page's postMessage parameter channel is gone.
+   One fragment shader, no dependency. It renders at 0.6 of CSS resolution and
+   30 frames a second, starts after the page has loaded, pauses when the tab is
+   hidden or the canvas is off screen, and draws one still frame under reduced
+   motion.
    ========================================================================== */
 (function () {
   var canvas = document.getElementById('backdrop');
@@ -46,311 +32,307 @@
   var gl = canvas.getContext('webgl', { alpha: false, antialias: false, preserveDrawingBuffer: false });
   if (!gl) return;
 
-  // size of a dither cell in canvas pixels, and the scale of the bit-depth wave
-  var DITHER_SCALE = 2.0;
-  var BIT_DEPTH = 0.3;
-
   var vertSrc = [
     'attribute vec2 a_pos;',
     'void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }'
   ].join('\n');
 
   var fragSrc = [
-    '#ifdef GL_FRAGMENT_PRECISION_HIGH',
     'precision highp float;',
-    '#else',
-    'precision mediump float;',
-    '#endif',
     'uniform float u_time;',
     'uniform vec2 u_res;',
-    'uniform float u_ditherScale;',
-    'uniform float u_bitDepth;',
-        '',
-    '#define PI 3.14159265359',
-    '#define TAU 6.28318530718',
+    'uniform float u_signalSpeed;',
+    'uniform float u_decayIntensity;',
+    'uniform vec2 u_mouse;',
     '',
-    '// ══════════════════════════════════════════',
-    '// Hash / noise helpers',
-    '// ══════════════════════════════════════════',
+    '#define PI 3.14159265',
+    '#define TAU 6.28318530',
+    '#define NUM_TRACKS 10',
+    '#define NUM_HARMONICS 6',
+    '',
+    '// ── Hash ──',
     'float hash(vec2 p) {',
     '  vec3 p3 = fract(vec3(p.xyx) * 0.1031);',
     '  p3 += dot(p3, p3.yzx + 33.33);',
     '  return fract((p3.x + p3.y) * p3.z);',
     '}',
     '',
+    '// ── Value noise ──',
     'float vnoise(vec2 p) {',
     '  vec2 i = floor(p);',
     '  vec2 f = fract(p);',
     '  f = f * f * (3.0 - 2.0 * f);',
-    '  return mix(',
-    '    mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),',
-    '    mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x),',
-    '    f.y',
-    '  );',
+    '  float a = hash(i);',
+    '  float b = hash(i + vec2(1.0, 0.0));',
+    '  float c = hash(i + vec2(0.0, 1.0));',
+    '  float d = hash(i + vec2(1.0, 1.0));',
+    '  return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);',
     '}',
     '',
+    '// ── FBM ──',
     'float fbm(vec2 p) {',
-    '  float v = 0.0;',
-    '  float a = 0.5;',
-    '  mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);',
-    '  for (int i = 0; i < 4; i++) {',
-    '    v += a * vnoise(p);',
-    '    p = rot * p * 2.0 + vec2(100.0);',
+    '  float f = 0.0, a = 0.5;',
+    '  for (int i = 0; i < 5; i++) {',
+    '    f += a * vnoise(p);',
+    '    p *= 2.07;',
     '    a *= 0.5;',
     '  }',
-    '  return v;',
+    '  return f;',
     '}',
     '',
-    '// ══════════════════════════════════════════',
-    '// Bayer 8x8 dithering matrix (float-based, WebGL 1.0 safe)',
-    '// ══════════════════════════════════════════',
-    '// Standard Bayer 2x2: [[0,2],[3,1]]',
-    '// Recursive: M_2N(x,y) = 4*M_N(x%N,y%N) + M_2(x/N,y/N)',
-    'float bayer8(vec2 p) {',
-    '  vec2 fp = floor(mod(p, 8.0));',
-    '  // Encode 8x8 Bayer via 3 recursive levels of 2x2',
-    '  // Each level: map (bx, by) -> Bayer2x2 value',
-    '  // Bayer2x2(0,0)=0, (1,0)=2, (0,1)=3, (1,1)=1',
-    '  float val = 0.0;',
-    '',
-    '  // Level 1: coarsest (4x4 blocks)',
-    '  float bx = step(4.0, fp.x);',
-    '  float by = step(4.0, fp.y);',
-    '  // Bayer2x2 via formula: 2*bx + by - 2*bx*by + 2*by*(1-bx)',
-    '  // Simpler: just encode directly',
-    '  // (0,0)->0, (1,0)->2, (0,1)->3, (1,1)->1',
-    '  float b = bx * 2.0 * (1.0 - by) + (1.0 - bx) * 3.0 * by + bx * by * 1.0;',
-    '  val += b;            // the coarsest level is the least significant',
-    '',
-    '  // Level 2: mid (2x2 blocks within each 4x4)',
-    '  float mx = mod(fp.x, 4.0);',
-    '  float my = mod(fp.y, 4.0);',
-    '  bx = step(2.0, mx);',
-    '  by = step(2.0, my);',
-    '  b = bx * 2.0 * (1.0 - by) + (1.0 - bx) * 3.0 * by + bx * by * 1.0;',
-    '  val += b * 4.0;',
-    '',
-    '  // Level 3: finest (pixel pairs)',
-    '  float lx = mod(fp.x, 2.0);',
-    '  float ly = mod(fp.y, 2.0);',
-    '  bx = step(1.0, lx);',
-    '  by = step(1.0, ly);',
-    '  b = bx * 2.0 * (1.0 - by) + (1.0 - bx) * 3.0 * by + bx * by * 1.0;',
-    '  val += b * 16.0;     // the finest level is the most significant',
-    '',
-    '  return val / 64.0;',
+    '// ── Soft clip (polynomial approximation of tanh) ──',
+    'float softClip(float x, float amt) {',
+    '  float k = mix(1.0, 5.0, amt);',
+    '  float kx = k * x;',
+    '  // rational approximation: tanh(x) ≈ x / (1 + |x| + 0.28 * x^2)',
+    '  float ax = abs(kx);',
+    '  return (kx / (1.0 + ax + 0.28 * kx * kx));',
     '}',
     '',
-    '// ══════════════════════════════════════════',
-    '// Halftone dot pattern',
-    '// ══════════════════════════════════════════',
-    'float halftone(vec2 p, float size) {',
-    '  vec2 cell = floor(p / size) * size + size * 0.5;',
-    '  float d = length(p - cell) / (size * 0.5);',
-    '  return clamp(d, 0.0, 1.0);',
+    '// ── Hard clip ──',
+    'float hardClip(float x, float amt) {',
+    '  float th = mix(1.0, 0.2, amt);',
+    '  return clamp(x, -th, th) / max(th, 0.001);',
     '}',
     '',
-    '// ══════════════════════════════════════════',
-    '// Diagonal line dither pattern',
-    '// ══════════════════════════════════════════',
-    'float lineDither(vec2 p, float size) {',
-    '  float d = mod(p.x + p.y, size) / size;',
-    '  return d;',
+    '// ── Bit crush (quantize) ──',
+    'float bitCrush(float x, float amt) {',
+    '  float levels = mix(128.0, 3.0, amt * amt);',
+    '  return floor(x * levels + 0.5) / levels;',
     '}',
     '',
-    '// ══════════════════════════════════════════',
-    '// Cross-hatch dither pattern',
-    '// ══════════════════════════════════════════',
-    'float crossHatch(vec2 p, float size) {',
-    '  float d1 = mod(p.x + p.y, size) / size;',
-    '  float d2 = mod(p.x - p.y, size) / size;',
-    '  return min(d1, d2);',
+    '// ── Compute one degraded harmonic ──',
+    '// freq: base frequency multiplier',
+    '// ph: phase offset',
+    '// amp: amplitude',
+    '// decay: 0=clean, 1=destroyed',
+    'float degradedWave(float x, float t, float freq, float ph, float amp, float decay) {',
+    '  float speed = u_signalSpeed;',
+    '  float phase = x * freq * TAU + ph + t * speed * (1.5 + freq * 0.2);',
+    '',
+    '  // Phase distortion (increases with decay)',
+    '  float pd = decay * decay * 2.0;',
+    '  phase += pd * sin(phase * 1.7 + t * 0.3) + pd * 0.4 * sin(phase * 3.1);',
+    '',
+    '  // FM synthesis — modulator riding on carrier',
+    '  float fm = decay * 1.2;',
+    '  float w = sin(phase + fm * sin(phase * 2.13 + t * 0.5));',
+    '',
+    '  // AM — beating patterns',
+    '  float am = 1.0 - decay * 0.35 * (0.5 + 0.5 * sin(x * 2.5 + t * speed * 1.3 + ph));',
+    '  w *= am;',
+    '',
+    '  // Progressive degradation chain',
+    '  // Soft clip: onset 0.1-0.4',
+    '  float sc = smoothstep(0.08, 0.35, decay);',
+    '  w = mix(w, softClip(w, sc), sc);',
+    '',
+    '  // Hard clip: onset 0.3-0.6',
+    '  float hc = smoothstep(0.25, 0.55, decay);',
+    '  w = mix(w, hardClip(w, hc), hc);',
+    '',
+    '  // Bit crush: onset 0.5-0.8',
+    '  float bc = smoothstep(0.45, 0.8, decay);',
+    '  w = mix(w, bitCrush(w, bc), bc);',
+    '',
+    '  // Noise injection: onset 0.4+',
+    '  float ni = smoothstep(0.35, 0.9, decay);',
+    '  float noise = (hash(vec2(x * 50.0 + ph, t * 7.0 + freq)) - 0.5) * 2.0;',
+    '  w = mix(w, w + noise * 0.4, ni);',
+    '',
+    '  return w * amp;',
     '}',
     '',
-    '// ══════════════════════════════════════════',
-    '// Dithered quantization',
-    '// ══════════════════════════════════════════',
-    'float ditherQuantize(float val, float levels, float threshold) {',
-    '  float stepped = floor(val * levels) / levels;',
-    '  float next = stepped + 1.0 / levels;',
-    '  float frac = fract(val * levels);',
-    '  return frac > threshold ? next : stepped;',
+    '// ── Full composite: 6 harmonics ──',
+    'float compositeWave(float x, float t, float decay) {',
+    '  float w = 0.0;',
+    '  // Harmonic 0: fundamental',
+    '  w += degradedWave(x, t, 1.0,   0.0,   0.32, decay);',
+    '  // Harmonic 1: golden ratio',
+    '  w += degradedWave(x, t, 1.618, 1.047, 0.26, decay);',
+    '  // Harmonic 2',
+    '  w += degradedWave(x, t, 2.414, 2.094, 0.20, decay);',
+    '  // Harmonic 3',
+    '  w += degradedWave(x, t, 3.302, 3.665, 0.16, decay);',
+    '  // Harmonic 4',
+    '  w += degradedWave(x, t, 4.236, 0.524, 0.12, decay);',
+    '  // Harmonic 5',
+    '  w += degradedWave(x, t, 5.879, 4.189, 0.09, decay);',
+    '  return w;',
     '}',
     '',
-    '// ══════════════════════════════════════════',
-    '// Base gradient field — slowly morphing multi-center gradients',
-    '// ══════════════════════════════════════════',
-    'vec3 baseGradient(vec2 uv, float t) {',
-    '  // Slowly rotating coordinate system',
-    '  float angle = t * 0.05;',
-    '  mat2 rot = mat2(cos(angle), sin(angle), -sin(angle), cos(angle));',
-    '  vec2 ruv = rot * uv;',
-    '',
-    '  // Multiple gradient centers drifting slowly',
-    '  vec2 c1 = vec2(0.35 * sin(t * 0.07), 0.25 * cos(t * 0.09));',
-    '  vec2 c2 = vec2(-0.3 * cos(t * 0.06 + 1.0), 0.3 * sin(t * 0.08 + 2.0));',
-    '  vec2 c3 = vec2(0.2 * sin(t * 0.11 + 3.0), -0.35 * cos(t * 0.05 + 1.5));',
-    '',
-    '  // Radial distances from each center',
-    '  float d1 = length(ruv - c1);',
-    '  float d2 = length(ruv - c2);',
-    '  float d3 = length(ruv - c3);',
-    '',
-    '  // Angular component for swirling',
-    '  float a1 = atan(ruv.y - c1.y, ruv.x - c1.x);',
-    '  float a2 = atan(ruv.y - c2.y, ruv.x - c2.x);',
-    '',
-    '  // Combine into flowing gradient field',
-    '  float g1 = sin(d1 * 3.0 - t * 0.15 + a1) * 0.5 + 0.5;       // a whole turn of angle, so no seam',
-    '  float g2 = cos(d2 * 2.5 + t * 0.12 - a2) * 0.5 + 0.5;',
-    '  float g3 = sin(d3 * 4.0 + t * 0.1 + d1 * 2.0) * 0.5 + 0.5;',
-    '',
-    '  // FBM warp for organic feel',
-    '  float warp = fbm(ruv * 2.0 + t * 0.05) * 0.3;',
-    '',
-    '  float f = g1 * 0.4 + g2 * 0.35 + g3 * 0.25 + warp;',
-    '  f = clamp(f, 0.0, 1.0);',
-    '  f = smoothstep(0.3, 1.0, f);         // most of the field stays near the page colour',
-    '',
-    '  return vec3(f);                        // the field alone; it is coloured after quantizing',
+    '// ── Glowing line SDF ──',
+    'float glowLine(float d, float w, float g) {',
+    '  float core = smoothstep(w, 0.0, abs(d));',
+    '  float bloom = exp(-abs(d) / max(g, 0.0001)) * 0.45;',
+    '  return core + bloom;',
     '}',
     '',
-    '// the cover palette over the quantized field, so every level is a palette colour',
-    'vec3 palette(float f) {',
-    '  // the cover palette: page colour, slate, the cyan signal, amber at the peaks',
-    '  vec3 col0 = vec3(0.016, 0.020, 0.059);',
-    '  vec3 col1 = vec3(0.12, 0.22, 0.34);',
-    '  vec3 col2 = vec3(0.31, 0.75, 0.81);',
-    '  vec3 col3 = vec3(0.90, 0.70, 0.33);',
+    '// ── Glitch horizontal offset ──',
+    'float glitch(float y, float t, float decay) {',
+    '  float amt = smoothstep(0.3, 0.7, decay);',
+    '  float g1 = step(0.96, hash(vec2(floor(y * 60.0), floor(t * 4.0))));',
+    '  float g2 = step(0.93, hash(vec2(floor(y * 30.0), floor(t * 6.0 + 77.0))));',
+    '  float offset = g1 * (hash(vec2(y * 11.0, t * 3.0)) - 0.5) * 0.1;',
+    '  offset += g2 * (hash(vec2(y * 23.0, t * 5.0 + 50.0)) - 0.5) * 0.05;',
+    '  return offset * amt;',
+    '}',
     '',
-    '  vec3 col;',
-    '  if (f < 0.33) {',
-    '    col = mix(col0, col1, f / 0.33);',
-    '  } else if (f < 0.66) {',
-    '    col = mix(col1, col2, (f - 0.33) / 0.33);',
-    '  } else {',
-    '    col = mix(col2, col3, (f - 0.66) / 0.34);',
+    'void main() {',
+    '  vec2 uv = gl_FragCoord.xy / u_res;',
+    '  float ar = u_res.x / u_res.y;',
+    '  float t = u_time;',
+    '',
+    '',
+    '  // yNorm: 0 at top of screen, 1 at bottom',
+    '  // Mouse Y shifts the decay boundary — cursor high = all corrupted, low = all clean',
+    '  float yNorm = 1.0 - uv.y;',
+    '  float decayShift = 0.0;',
+    '  if (u_mouse.x > 0.0) {',
+    '    float mouseY = 1.0 - u_mouse.y / u_res.y;',
+    '    decayShift = (mouseY - 0.5) * 1.6;',
+    '  }',
+    '  float decay = clamp(pow(max(yNorm + decayShift, 0.0), 0.75) * u_decayIntensity, 0.0, 1.0);',
+    '',
+    '  // Glitch offset for this scanline',
+    '  float gOff = glitch(yNorm, t, decay);',
+    '',
+    '  // ── Accumulate waveform lines ──',
+    '  vec3 col = vec3(0.0);',
+    '',
+    '  // Color palette',
+    '  vec3 colClean    = vec3(0.31, 0.75, 0.81);  // cyan, the clean signal',
+    '  vec3 colDistort  = vec3(0.90, 0.70, 0.33);  // amber, the signal degrading',
+    '  vec3 colHot      = vec3(0.91, 0.96, 1.00);  // the hot core of a trace',
+    '  vec3 colNoise    = vec3(0.56, 0.72, 0.86);  // slate, what is left when it goes',
+    '',
+    '  // Each track is a horizontal band with a waveform line',
+    '  float trackH = 1.0 / float(NUM_TRACKS);',
+    '',
+    '  for (int i = 0; i < NUM_TRACKS; i++) {',
+    '    float fi = float(i);',
+    '    float trackCenter = (fi + 0.5) * trackH;',
+    '',
+    '    // This track s decay based on its vertical position',
+    '    float tYNorm = 1.0 - trackCenter;',
+    '    float tDecay = clamp(pow(tYNorm, 0.75) * u_decayIntensity, 0.0, 1.0);',
+    '',
+    '    // Frequency/phase offset per track (variety)',
+    '    float tOff = fi * 0.391;',
+    '',
+    '    // Horizontal position with glitch and mouse shift',
+    '    float x = (uv.x + gOff) * ar + tOff;',
+    '',
+    '    // Compute degraded composite waveform for this track',
+    '    float wave = compositeWave(x, t + fi * 0.17, tDecay);',
+    '',
+    '    // Map waveform to vertical position',
+    '    float ampScale = trackH * 0.38 * (1.0 + tDecay * 0.6);',
+    '    float waveY = trackCenter + wave * ampScale;',
+    '',
+    '    // SDF distance from pixel to waveform line',
+    '    float dist = uv.y - waveY;',
+    '',
+    '    // Line width: thin when clean, thicker when degraded',
+    '    float lw = mix(0.0006, 0.0025, tDecay);',
+    '    // Glow spread: tight when clean, diffuse when degraded',
+    '    float gw = mix(0.003, 0.014, tDecay * tDecay);',
+    '',
+    '    // ── Dash/fragment mask (chaos zone) ──',
+    '    float fragAmt = smoothstep(0.5, 0.85, tDecay);',
+    '    float dashMask = 1.0;',
+    '    float dashFreq = mix(25.0, 90.0, fragAmt);',
+    '    float dashSeed = hash(vec2(floor(x * dashFreq), fi + floor(t * 2.5)));',
+    '    dashMask = mix(1.0, step(0.28, dashSeed), fragAmt);',
+    '',
+    '    // Line intensity',
+    '    float line = glowLine(dist, lw, gw) * dashMask;',
+    '',
+    '    // ── Color for this track ──',
+    '    vec3 tCol = mix(colClean, colDistort, smoothstep(0.15, 0.5, tDecay));',
+    '    tCol = mix(tCol, colHot, smoothstep(0.45, 0.75, tDecay));',
+    '',
+    '    // ── Warm chromatic aberration (chaos zone) ──',
+    '    // Instead of full RGB split, shift between warm-red and warm-gold',
+    '    float chromaStr = smoothstep(0.45, 0.85, tDecay) * 0.008;',
+    '    vec3 lineCol = tCol * line;',
+    '',
+    '    if (chromaStr > 0.0001) {',
+    '      float xA = x + chromaStr * ar * 8.0;',
+    '      float xB = x - chromaStr * ar * 8.0;',
+    '      float waveA = compositeWave(xA, t + fi * 0.17, tDecay);',
+    '      float waveB = compositeWave(xB, t + fi * 0.17, tDecay);',
+    '      float waveYA = trackCenter + waveA * ampScale;',
+    '      float waveYB = trackCenter + waveB * ampScale;',
+    '      float lineA = glowLine(uv.y - waveYA, lw, gw) * dashMask;',
+    '      float lineBv = glowLine(uv.y - waveYB, lw, gw) * dashMask;',
+    '      // Warm-red channel and warm-gold channel',
+    '      vec3 warmA = vec3(1.0, 0.55, 0.25);  // copper-red',
+    '      vec3 warmB = vec3(1.0, 0.85, 0.4);   // warm gold',
+    '      float chromaMix = smoothstep(0.45, 0.85, tDecay);',
+    '      vec3 monoLine = tCol * line;',
+    '      vec3 chromaLine = warmA * lineA * 0.5 + warmB * lineBv * 0.35 + tCol * line * 0.3;',
+    '      lineCol = mix(monoLine, chromaLine, chromaMix);',
+    '    }',
+    '',
+    '    col += lineCol;',
     '  }',
     '',
-    '  return col;',
-    '}',
+    '  // ── Noise floor (bottom 25%) ──',
+    '  float nfAmt = smoothstep(0.65, 1.0, yNorm) * u_decayIntensity;',
+    '  if (nfAmt > 0.001) {',
+    '    float n1 = fbm(gl_FragCoord.xy * 0.012 + vec2(t * 0.4, 0.0));',
+    '    float n2 = vnoise(gl_FragCoord.xy * vec2(0.25, 0.008) + vec2(t * 2.5, 0.0));',
+    '    // Horizontal scan-line banding',
+    '    float band = vnoise(vec2(t * 3.5, gl_FragCoord.y * 0.08)) * 0.5 + 0.5;',
+    '    float nf = n1 * 0.55 + n2 * 0.3 + band * 0.15;',
     '',
-    '// ══════════════════════════════════════════',
-    '// Main',
-    '// ══════════════════════════════════════════',
-    'void main() {',
-    '  vec2 fragCoord = gl_FragCoord.xy;',
-    '  vec2 uv = (fragCoord - u_res * 0.5) / min(u_res.x, u_res.y);',
-    '  float t = u_time;',
-    '  float ditherSc = u_ditherScale;',
-    '  float bitD = u_bitDepth;',
+    '    // Ghost lines — faint echoes of the clean signal',
+    '    float ghostX = uv.x * ar;',
+    '    for (int gi = 0; gi < 3; gi++) {',
+    '      float gfi = float(gi);',
+    '      float gWave = compositeWave(ghostX + gfi * 0.5, t + gfi * 0.3, 0.0);',
+    '      float gCenter = 0.05 + gfi * 0.04;  // near the bottom',
+    '      float gLine = exp(-abs((1.0 - uv.y) - (0.88 + gfi * 0.03) - gWave * 0.015) * 250.0);',
+    '      nf += gLine * 0.12;',
+    '    }',
     '',
-    '  // ── Layer 1: Base gradient field ──',
-    '  vec3 smoothColor = baseGradient(uv, t);',
+    '    // Warm noise with slight color variation',
+    '    vec3 nfCol = colNoise + vec3(-0.04, 0.02, 0.10) * vnoise(gl_FragCoord.xy * 0.05 + t);',
+    '    col += nfCol * nf * nfAmt * 0.7;',
+    '  }',
     '',
-    '  // ── Pixel coordinates for dither patterns ──',
-    '  // Scale by ditherScale — larger = bigger dither cells',
-    '  vec2 ditherCoord = fragCoord / ditherSc;',
+    '  // ── Warm ambient glow increasing with decay ──',
+    '  col += vec3(0.34, 0.24, 0.10) * decay * 0.018;',
     '',
-    '  // ── Layer 2 & 3: Pattern transition regions ──',
-    '  // Different areas of canvas use different dither algorithms',
-    '  // Morphing between them based on FBM noise + time',
-    '  float regionNoise = fbm(uv * 1.5 + t * 0.04);',
-    '  float regionNoise2 = fbm(uv * 2.0 - t * 0.03 + vec2(50.0));',
-    '',
-    '  // Four zones that drift and blend',
-    '  float zoneBayer = smoothstep(0.3, 0.6, regionNoise);',
-    '  float zoneHalftone = smoothstep(0.4, 0.7, regionNoise2);',
-    '  float zoneLine = smoothstep(0.35, 0.65, sin(regionNoise * TAU + t * 0.2) * 0.5 + 0.5);',
-    '  float zoneCross = 1.0 - zoneBayer;',
-    '',
-    '  // Normalize zone weights',
-    '  float totalWeight = zoneBayer + zoneHalftone + zoneLine + zoneCross + 0.001;',
-    '  zoneBayer /= totalWeight;',
-    '  zoneHalftone /= totalWeight;',
-    '  zoneLine /= totalWeight;',
-    '  zoneCross /= totalWeight;',
-    '',
-    '  // ── Layer 4: Bit-depth wave ──',
-    '  // A traveling wavefront that changes quantization levels',
-    '  // Creates visible "resolution bands" sweeping across canvas',
-    '  float waveAngle = t * 0.08;',
-    '  vec2 waveDir = vec2(cos(waveAngle), sin(waveAngle));',
-    '  float wavePos = dot(uv, waveDir);',
-    '',
-    '  // Multiple overlapping waves at different speeds/angles',
-    '  float wave1 = sin(wavePos * 4.0 - t * 0.3) * 0.5 + 0.5;',
-    '  float wave2 = sin(dot(uv, vec2(sin(t * 0.05), cos(t * 0.07))) * 6.0 + t * 0.2) * 0.5 + 0.5;',
-    '  float waveMix = wave1 * 0.6 + wave2 * 0.4;',
-    '',
-    '  // Map wave to quantization levels: low bits (2-4) to high bits (16-32)',
-    '  // bitD parameter scales the whole range',
-    '  float baseLevels = mix(2.0, 32.0, waveMix) * bitD;',
-    '  baseLevels = max(baseLevels, 2.0);',
-    '',
-    '  // ── Layer 5: Chromatic dither separation ──',
-    '  // R, G, B channels use slightly offset dither matrices',
-    '  vec2 offsetR = vec2(0.0, 0.0);',
-    '  vec2 offsetG = vec2(0.0, 0.0);           // one threshold for all channels keeps the palette',
-    '  vec2 offsetB = vec2(0.0, 0.0);',
-    '',
-    '  float threshR = bayer8(ditherCoord + offsetR) * zoneBayer',
-    '                + halftone(ditherCoord + offsetR, 8.0) * zoneHalftone',
-    '                + lineDither(ditherCoord + offsetR, 6.0) * zoneLine',
-    '                + crossHatch(ditherCoord + offsetR, 6.0) * zoneCross;',
-    '',
-    '  float threshG = bayer8(ditherCoord + offsetG) * zoneBayer',
-    '                + halftone(ditherCoord + offsetG, 8.0) * zoneHalftone',
-    '                + lineDither(ditherCoord + offsetG, 6.0) * zoneLine',
-    '                + crossHatch(ditherCoord + offsetG, 6.0) * zoneCross;',
-    '',
-    '  float threshB = bayer8(ditherCoord + offsetB) * zoneBayer',
-    '                + halftone(ditherCoord + offsetB, 8.0) * zoneHalftone',
-    '                + lineDither(ditherCoord + offsetB, 6.0) * zoneLine',
-    '                + crossHatch(ditherCoord + offsetB, 6.0) * zoneCross;',
-    '',
-    '  // ── Apply dithered quantization per channel ──',
-    '  // Slightly different quantization levels per channel for color fringing',
-    '  float levelsR = baseLevels;',
-    '  float levelsG = baseLevels;',
-    '  float levelsB = baseLevels;',
-    '',
-    '  vec3 ditheredColor;',
-    '  ditheredColor.r = ditherQuantize(smoothColor.r, levelsR, threshR);',
-    '  ditheredColor.g = ditherQuantize(smoothColor.g, levelsG, threshG);',
-    '  ditheredColor.b = ditherQuantize(smoothColor.b, levelsB, threshB);',
-    '',
-    '  vec3 finalColor = palette(clamp(ditheredColor.r, 0.0, 1.0));   // a fractional level count can overshoot 1',
-    '',
-    '  // ── Subtle edge emphasis ──',
-    '  // Emphasize transitions between bit-depth bands',
-    '  float bandEdge = abs(fract(waveMix * 4.0) - 0.5) * 2.0;',
-    '  bandEdge = smoothstep(0.85, 1.0, bandEdge);',
-    '  finalColor += vec3(0.03, 0.07, 0.08) * bandEdge;',
+    '  // ── Background: very subtle gradient (slightly warmer at bottom) ──',
+    '  vec3 bg = mix(vec3(0.016, 0.020, 0.059), vec3(0.026, 0.030, 0.072), yNorm);',
+    '  col += bg;',
     '',
     '  // ── Vignette ──',
-    '  float vig = 1.0 - dot(uv * 0.85, uv * 0.85);',
-    '  vig = clamp(vig, 0.0, 1.0);',
-    '  vig = pow(vig, 0.4);',
-    '  finalColor *= vig;',
+    '  vec2 vc = uv - 0.5;',
+    '  float vig = 1.0 - dot(vc * vec2(0.9, 0.55), vc * vec2(0.9, 0.55)) * 1.4;',
+    '  col *= clamp(0.45 + 0.55 * vig, 0.0, 1.0);',
     '',
-    '  // ── Film grain — very subtle ──',
-    '  float grain = (hash(fragCoord + fract(t * 41.0) * 1000.0) - 0.5) * 0.02;',
-    '  finalColor += grain;',
+    '  // ── Film grain ──',
+    '  float grain = (hash(gl_FragCoord.xy + fract(t * 0.07) * 137.0) - 0.5) * 0.022;',
+    '  col += grain;',
     '',
-    '  // ── Keep blacks deep ──',
-    '  finalColor = max(finalColor, vec3(0.0));',
+    '  // ── Tone map: gentle S-curve ──',
+    '  col = clamp(col, 0.0, 1.0);',
+    '  col = col * col * (3.0 - 2.0 * col);',
     '',
-    '  gl_FragColor = vec4(finalColor, 1.0);',
-    '}'
+    '  gl_FragColor = vec4(col, 1.0);',
+    '}',
   ].join('\n');
 
-  // compile one stage; a failure is logged and the backdrop stays dark
   function compile(type, src) {
     var s = gl.createShader(type);
     gl.shaderSource(s, src);
     gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error('Shader compile error:', gl.getShaderInfoLog(s));
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+      console.error('Shader compile error:', gl.getShaderInfoLog(s));
+    }
     return s;
   }
 
@@ -358,11 +340,11 @@
   gl.attachShader(prog, compile(gl.VERTEX_SHADER, vertSrc));
   gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fragSrc));
   gl.linkProgram(prog);
-  // a program that did not link leaves the backdrop off rather than drawing nothing every frame
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.error('Program link error:', gl.getProgramInfoLog(prog)); return; }
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+    console.error('Program link error:', gl.getProgramInfoLog(prog));
+  }
   gl.useProgram(prog);
 
-  // one triangle that covers the viewport
   var buf = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, buf);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
@@ -372,12 +354,39 @@
 
   var uTime = gl.getUniformLocation(prog, 'u_time');
   var uRes = gl.getUniformLocation(prog, 'u_res');
-  var uDitherScale = gl.getUniformLocation(prog, 'u_ditherScale');
-  var uBitDepth = gl.getUniformLocation(prog, 'u_bitDepth');
+  var uSignalSpeed = gl.getUniformLocation(prog, 'u_signalSpeed');
+  var uDecayIntensity = gl.getUniformLocation(prog, 'u_decayIntensity');
+  var uMouse = gl.getUniformLocation(prog, 'u_mouse');
 
-  var dpr = 0.6;          // a texture at low opacity; the coarse pixels suit the dither
-  // the animation's own clock moves by capped steps, so a pause does not make it jump
-  var last = 0, prev = 0, clock = 0, raf = 0;
+  var signalSpeedVal = 0.5;
+  var decayIntensityVal = 1.0;
+
+  var mouseXVal = -1, mouseYVal = -1;
+  canvas.addEventListener('mousemove', function(e) {
+    mouseXVal = e.clientX * dpr;
+    mouseYVal = (canvas.clientHeight - e.clientY) * dpr;
+  });
+  canvas.addEventListener('mouseleave', function() {
+    mouseXVal = -1; mouseYVal = -1;
+  });
+  canvas.addEventListener('touchstart', function(e) {
+    e.preventDefault();
+    var touch = e.touches[0];
+    mouseXVal = touch.clientX * dpr;
+    mouseYVal = (canvas.clientHeight - touch.clientY) * dpr;
+  }, { passive: false });
+  canvas.addEventListener('touchmove', function(e) {
+    e.preventDefault();
+    var touch = e.touches[0];
+    mouseXVal = touch.clientX * dpr;
+    mouseYVal = (canvas.clientHeight - touch.clientY) * dpr;
+  }, { passive: false });
+  canvas.addEventListener('touchend', function() {
+    mouseXVal = -1; mouseYVal = -1;
+  });
+
+  var dpr = 0.6;          // a texture at low opacity; full resolution buys nothing
+  var last = 0;
   var needsResize = true;
   var running = true;
 
@@ -395,33 +404,32 @@
 
   function render(now) {
     if (!running) return;
-    if (!prefersReduced && now - last < 33) { raf = requestAnimationFrame(render); return; }
-    clock += prev ? Math.min((now - prev) / 1000, 0.05) : 0;
-    prev = now; last = now;
+    if (!prefersReduced && now - last < 33) { requestAnimationFrame(render); return; }
+    last = now;
     if (needsResize) resize();
-    gl.uniform1f(uTime, prefersReduced ? 20.0 : clock);
-    gl.uniform1f(uDitherScale, DITHER_SCALE);
-    gl.uniform1f(uBitDepth, BIT_DEPTH);
+    var t = prefersReduced ? 0.0 : now * 0.001;
+    gl.uniform1f(uTime, t);
+    gl.uniform1f(uSignalSpeed, signalSpeedVal);
+    gl.uniform1f(uDecayIntensity, decayIntensityVal);
+    gl.uniform2f(uMouse, mouseXVal, mouseYVal);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
-    if (!prefersReduced) raf = requestAnimationFrame(render);
+    if (!prefersReduced) requestAnimationFrame(render);
   }
 
   window.addEventListener('resize', function () {
     needsResize = true;
-    if (prefersReduced) requestAnimationFrame(render);
   });
 
   var onScreen = true;
   function wake() {
     var want = onScreen && !document.hidden;
-    // one pending frame at a time: a pause cancels it, a resume asks for a fresh one
-    if (want && !running) { running = true; prev = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(render); }
-    else if (!want) { running = false; cancelAnimationFrame(raf); }
+    if (want && !running) { running = true; requestAnimationFrame(render); }
+    else if (!want) running = false;
   }
 
   function start() {
     resize();
-    raf = requestAnimationFrame(render);
+    requestAnimationFrame(render);
     canvas.classList.add('is-on');
     document.addEventListener('visibilitychange', wake);
     if ('IntersectionObserver' in window) {
@@ -431,4 +439,5 @@
   }
   if (document.readyState === 'complete') start();
   else window.addEventListener('load', function () { setTimeout(start, 120); });
+
 })();
