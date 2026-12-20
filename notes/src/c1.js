@@ -1158,7 +1158,7 @@ window.C1 = [
  after:'The least rate $2W$ is the <b>Nyquist rate</b>.'},
 {t:'p', text:'The same condition, written for the sampling interval, gives the longest interval allowed. It is the <b>Nyquist interval</b>.'},
 {t:'eqbox', cap:'Nyquist interval', tex:'\\begin{aligned}T_s&=\\frac{1}{f_s}\\le\\frac{1}{2W}\\\\T_s^{\\max}&=\\frac{1}{2W}\\end{aligned}'},
-{t:'fig', svg:()=>narrow(figCaseAt(2),64), cap:'At $f_s=2W$ the copies touch without overlap. A lower rate causes overlap. A higher rate leaves a gap.', short:'Sampling at the Nyquist rate.'},
+{t:'fig', svg:()=>narrow(figCaseAt(2),64), cap:'At $f_s=2W$ the copies touch without overlap. Below $2W$ exact recovery is no longer guaranteed, and the copies overlap when the spectrum fills the band. A higher rate leaves a gap.', short:'Sampling at the Nyquist rate.'},
 {t:'p', text:'For example, telephone speech is bandlimited to $W=3.4$ kHz. The longest sampling interval is $T_s^{\\max}=1/(2W)=1/(6.8\\text{ kHz})=147\\ \\mu$s.'},
 
 {t:'h3', text:'Aliasing in an image'},

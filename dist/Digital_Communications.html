@@ -35962,7 +35962,7 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
          'Find the quantized value and the natural binary code word of the samples at $t=0$, $t=2.5$ ms and $t=7.5$ ms.'],
   sol:'<b>Given.</b> A squared sinc, Nyquist sampling, $L=256$ over the range of $x(t)$.<br>'
      +'<b>Find.</b> $R_b$, $\\Delta$, and three quantized samples with their code words.<br>'
-     +'<b>Method.</b> Write $x(t)$ with the sinc. A square in time is a convolution in frequency, so the bandwidth doubles. The sample index is $\\lfloor x/\\Delta\\rfloor$, capped at $L-1$.<br>'
+     +'<b>Method.</b> Write $x(t)$ with the sinc. A square in time is a convolution in frequency, so the bandwidth doubles. The cells are right-closed, so the sample index is $\\lceil x/\\Delta\\rceil-1$, kept between $0$ and $L-1$.<br>'
      +'<b>Solution — (a).</b> $\\sin(200\\pi t)/(20\\pi t)=10\\,\\sin(200\\pi t)/(200\\pi t)=10\\operatorname{sinc}(200t)$, so $x(t)=100\\operatorname{sinc}^{2}(200t)$. The factor has the transform $\\tfrac{1}{20}\\Pi(f/200)$, which is zero for $|f|>100$ Hz.'
      +' The convolution of two rectangles of width $200$ Hz is a triangle:'
      +'$$X(f)=\\frac{200-|f|}{400},\\quad|f|\\le200~\\text{Hz}.$$'
@@ -35971,7 +35971,7 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
      +'$$\\begin{aligned}\\Delta&=\\frac{100-0}{256}\\\\&=0.3906\\end{aligned}$$<br>'
      +'<b>Solution — (c).</b> The sampling interval is $T_s=1/400$ s $=2.5$ ms, so $t=nT_s$ gives $x=100\\operatorname{sinc}^{2}(n/2)$. The level of index $k$ is $(k+\\tfrac12)\\Delta$.'
      +'<div class="eq plain sm">$$\\begin{array}{c|ccc}t&0&2.5~\\text{ms}&7.5~\\text{ms}\\\\\\hline x(t)&100&400/\\pi^{2}=40.53&400/(9\\pi^{2})=4.503\\\\x/\\Delta&256\\to255&103.75&11.53\\\\\\text{level}&99.80&40.43&4.492\\\\\\text{word}&11111111&01100111&00001011\\end{array}$$</div>'
-     +'At $t=0$ the index $256$ is outside $0,\\dots,255$, so it is capped at $255$. The values use $\\operatorname{sinc}(1/2)=2/\\pi$ and $\\operatorname{sinc}(3/2)=-2/(3\\pi)$.<br>'
+     +'At $t=0$, $x=100$ is the top edge of the range, so it falls in the last cell, index $\\lceil 256\\rceil-1=255$. The values use $\\operatorname{sinc}(1/2)=2/\\pi$ and $\\operatorname{sinc}(3/2)=-2/(3\\pi)$.<br>'
      +'<b>Check.</b> Every error is at most $\\Delta/2=0.195$: $100-99.80=0.195$, $40.53-40.43=0.098$ and $4.503-4.492=0.011$. The area of $x(t)$ is $X(0)$. Integrating, $100\\int\\operatorname{sinc}^{2}(200t)\\,dt=100/200=0.5$, which is the peak of the triangle, $200/400$.',
   err:'Taking the bandwidth as $100$ Hz, the band of one sinc factor. The square convolves the spectrum with itself, which doubles the band to $200$ Hz.',
   teach:'Examination shape with part (c) changed. A squared sinc has finite energy and zero average power, so its SQNR is not defined. The code words replace that part.',
