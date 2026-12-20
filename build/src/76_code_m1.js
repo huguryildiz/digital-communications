@@ -285,7 +285,7 @@ plt.show()`},
   out:'m =  0.30   level =  0.50   error = -0.20\nm = -1.20   level = -1.50   error =  0.30\nm =  2.70   level =  2.50   error =  0.20\nm = -3.90   level = -3.50   error = -0.40',
   m:`% Mid-rise quantizer: L = 8 levels, step D = 1, so levels are D/2, 3D/2, ...
 L = 8; D = 1; half = L*D/2;
-q_midrise = @(m) max(-half+D/2, min(half-D/2, (floor(m/D)+0.5)*D));
+q_midrise = @(m) max(-half+D/2, min(half-D/2, (ceil(m/D)-0.5)*D));
 
 for m = [0.30 -1.20 2.70 -3.90]
     v = q_midrise(m);
@@ -303,7 +303,7 @@ import matplotlib.pyplot as plt
 L, D = 8, 1
 half = L*D/2
 def q_midrise(m):
-    return max(-half+D/2, min(half-D/2, (np.floor(m/D)+0.5)*D))
+    return max(-half+D/2, min(half-D/2, (np.ceil(m/D)-0.5)*D))
 
 for m in [0.30, -1.20, 2.70, -3.90]:
     v = q_midrise(m)
@@ -324,8 +324,8 @@ plt.show()`},
   out:'m =  0.30   midrise =  0.50   midtread =  0.00\nm = -1.20   midrise = -1.50   midtread = -1.00\nm =  2.70   midrise =  2.50   midtread =  3.00\nm = -3.90   midrise = -3.50   midtread = -3.00',
   m:`% Mid-tread quantizer: a level sits at zero, so a small input reads zero
 L = 8; D = 1; half = L*D/2;
-q_midrise = @(m) max(-half+D/2, min(half-D/2, (floor(m/D)+0.5)*D));
-q_midtread = @(m) max(-half+D, min(half-D, round(m/D)*D));
+q_midrise = @(m) max(-half+D/2, min(half-D/2, (ceil(m/D)-0.5)*D));
+q_midtread = @(m) max(-half+D, min(half-D, (ceil(m/D-0.5)+0)*D));  % a boundary goes to the lower level
 
 for m = [0.30 -1.20 2.70 -3.90]
     fprintf('m = %5.2f   midrise = %5.2f   midtread = %5.2f\\n', ...
@@ -343,9 +343,9 @@ import matplotlib.pyplot as plt
 L, D = 8, 1
 half = L*D/2
 def q_midrise(m):
-    return max(-half+D/2, min(half-D/2, (np.floor(m/D)+0.5)*D))
+    return max(-half+D/2, min(half-D/2, (np.ceil(m/D)-0.5)*D))
 def q_midtread(m):
-    return max(-half+D, min(half-D, round(m/D)*D))
+    return max(-half+D, min(half-D, (np.ceil(m/D-0.5)+0)*D))  # a boundary goes to the lower level
 
 for m in [0.30, -1.20, 2.70, -3.90]:
     print(f'm = {m:5.2f}   midrise = {q_midrise(m):5.2f}   midtread = {q_midtread(m):5.2f}')
@@ -365,7 +365,7 @@ plt.show()`},
   out:'t = 0.00   m =  5.00   level =  4.38   error =  0.62\nt = 1.00   m =  2.70   level =  3.12   error = -0.42\nt = 2.00   m = -2.08   level = -1.88   error = -0.21\nt = 3.00   m = -4.95   level = -4.38   error = -0.57',
   m:`% m(t) = 5 cos(t), quantized by a mid-rise quantizer with L = 8 over [-5, 5]
 L = 8; mmax = 5; D = 2*mmax/L;
-q = @(m) max(-mmax+D/2, min(mmax-D/2, (floor(m/D)+0.5)*D));
+q = @(m) max(-mmax+D/2, min(mmax-D/2, (ceil(m/D)-0.5)*D));
 
 for t = [0 1 2 3]
     m = 5*cos(t);
@@ -385,7 +385,7 @@ import matplotlib.pyplot as plt
 L, mmax = 8, 5
 D = 2*mmax/L
 def q(m):
-    return max(-mmax+D/2, min(mmax-D/2, (np.floor(m/D)+0.5)*D))
+    return max(-mmax+D/2, min(mmax-D/2, (np.ceil(m/D)-0.5)*D))
 
 for t in [0, 1, 2, 3]:
     m = 5*np.cos(t)
@@ -412,7 +412,7 @@ m = mmax*cos(t);
 
 for R = [3 4]
     L = 2^R; D = 2*mmax/L;
-    v = max(-mmax+D/2, min(mmax-D/2, (floor(m/D)+0.5)*D));
+    v = max(-mmax+D/2, min(mmax-D/2, (ceil(m/D)-0.5)*D));
     q = m - v;
     Pm = trapz(t, m.^2) / (2*pi);
     Pq = trapz(t, q.^2) / (2*pi);
@@ -432,7 +432,7 @@ m = mmax*np.cos(t)
 for R in [3, 4]:
     L = 2**R
     D = 2*mmax/L
-    v = np.clip((np.floor(m/D)+0.5)*D, -mmax+D/2, mmax-D/2)
+    v = np.clip((np.ceil(m/D)-0.5)*D, -mmax+D/2, mmax-D/2)
     q = m - v
     Pm = np.trapezoid(m**2, t) / (2*np.pi)
     Pq = np.trapezoid(q**2, t) / (2*np.pi)
@@ -450,14 +450,14 @@ plt.show()`},
   m:`% M ~ U(-1,1), L = 256 levels: integrate the error over the density
 L = 256; mmax = 1; D = 2*mmax/L;
 m = linspace(-mmax, mmax, 2000001);
-v = max(-mmax+D/2, min(mmax-D/2, (floor(m/D)+0.5)*D));
+v = max(-mmax+D/2, min(mmax-D/2, (ceil(m/D)-0.5)*D));
 EQ2 = trapz(m, (m - v).^2 * 0.5);            % density 1/2 on (-1, 1)
 Pm  = 1/3;                                   % E[M^2] for U(-1,1)
 fprintf('E[Q^2] = %.3e\\n', EQ2)
 fprintf('SQNR = %.2f dB\\n', 10*log10(Pm/EQ2))
 
 mm = linspace(-mmax, mmax, 900);
-vv = max(-mmax+D/2, min(mmax-D/2, (floor(mm/D)+0.5)*D));
+vv = max(-mmax+D/2, min(mmax-D/2, (ceil(mm/D)-0.5)*D));
 plot(mm, vv, 'LineWidth', 1.5), grid on
 xlabel('m'), ylabel('Q(m)')`,
   py:`import numpy as np
@@ -467,14 +467,14 @@ import matplotlib.pyplot as plt
 L, mmax = 256, 1
 D = 2*mmax/L
 m = np.linspace(-mmax, mmax, 2_000_001)
-v = np.clip((np.floor(m/D)+0.5)*D, -mmax+D/2, mmax-D/2)
+v = np.clip((np.ceil(m/D)-0.5)*D, -mmax+D/2, mmax-D/2)
 EQ2 = np.trapezoid((m - v)**2 * 0.5, m)      # density 1/2 on (-1, 1)
 Pm = 1/3                                     # E[M^2] for U(-1,1)
 print(f'E[Q^2] = {EQ2:.3e}')
 print(f'SQNR = {10*np.log10(Pm/EQ2):.2f} dB')
 
 mm = np.linspace(-mmax, mmax, 900)
-vv = np.clip((np.floor(mm/D)+0.5)*D, -mmax+D/2, mmax-D/2)
+vv = np.clip((np.ceil(mm/D)-0.5)*D, -mmax+D/2, mmax-D/2)
 plt.plot(mm, vv, linewidth=1.5)
 plt.xlabel(r'$m$')
 plt.ylabel(r'$\\mathbb{Q}(m)$')
@@ -613,11 +613,11 @@ mulaw_inv = @(y) sign(y) .* ((1+mu).^abs(y) - 1) / mu;
 t = linspace(0, 2*pi, 400001);
 for lev = [1.00 0.10 0.01]
     m = lev*cos(t);                          % uniform quantizer, L levels over [-1, 1]
-    vu = max(-1+D/2, min(1-D/2, (floor(m/D)+0.5)*D));
+    vu = max(-1+D/2, min(1-D/2, (ceil(m/D)-0.5)*D));
     Pm = trapz(t, m.^2)/(2*pi);
     Su = 10*log10(Pm / (trapz(t, (m - vu).^2)/(2*pi)));
     y  = mulaw(m);                           % mu-law: compress, quantize, expand
-    vy = max(-1+D/2, min(1-D/2, (floor(y/D)+0.5)*D));
+    vy = max(-1+D/2, min(1-D/2, (ceil(y/D)-0.5)*D));
     mhat = mulaw_inv(vy);
     Sc = 10*log10(Pm / (trapz(t, (m - mhat).^2)/(2*pi)));
     fprintf('level = %.2f   uniform = %5.2f dB   mu-law = %5.2f dB\\n', lev, Su, Sc)
@@ -635,11 +635,11 @@ def mulaw_inv(y): return np.sign(y) * ((1+mu)**np.abs(y) - 1) / mu
 t = np.linspace(0, 2*np.pi, 400001)
 for lev in [1.00, 0.10, 0.01]:
     m = lev*np.cos(t)
-    vu = np.clip((np.floor(m/D)+0.5)*D, -1+D/2, 1-D/2)
+    vu = np.clip((np.ceil(m/D)-0.5)*D, -1+D/2, 1-D/2)
     Pm = np.trapezoid(m**2, t)/(2*np.pi)
     Su = 10*np.log10(Pm / (np.trapezoid((m - vu)**2, t)/(2*np.pi)))
     y = mulaw(m)
-    vy = np.clip((np.floor(y/D)+0.5)*D, -1+D/2, 1-D/2)
+    vy = np.clip((np.ceil(y/D)-0.5)*D, -1+D/2, 1-D/2)
     mhat = mulaw_inv(vy)
     Sc = 10*np.log10(Pm / (np.trapezoid((m - mhat)**2, t)/(2*np.pi)))
     print(f'level = {lev:.2f}   uniform = {Su:5.2f} dB   mu-law = {Sc:5.2f} dB')
@@ -660,7 +660,7 @@ Ts = 0.6; L = 8; D = 8/L;
 
 for n = 0:6
     t = n*Ts; v = m(t);
-    idx = min(7, floor(v/D));                % code word 0..7
+    idx = max(0, min(7, ceil(v/D)-1));       % code word 0..7, cells (k, k+1]
     lvl = idx + 0.5;
     fprintf('t = %.1f   sample = %.2f   level = %.1f   code = %s\\n', ...
              t, v, lvl, dec2bin(idx, 3))
@@ -681,7 +681,7 @@ Ts, L, D = 0.6, 8, 1.0
 for n in range(7):
     t = n*Ts
     v = m(t)
-    idx = min(7, int(np.floor(v/D)))         # code word 0..7
+    idx = max(0, min(7, int(np.ceil(v/D))-1)) # code word 0..7, cells (k, k+1]
     lvl = idx + 0.5
     print(f't = {t:.1f}   sample = {v:.2f}   level = {lvl:.1f}   code = {idx:03b}')
 fs = 1/Ts
@@ -789,7 +789,7 @@ plt.show()`},
 n = 0:399;
 x = 0.8*sin(2*pi*200*n/8000) + 0.2*sin(2*pi*450*n/8000);
 % R-bit mid-rise quantizer on [-vmax, vmax]
-Q = @(v, vmax, R) min(max((floor(v/(2*vmax/2^R)) + 0.5)*(2*vmax/2^R), ...
+Q = @(v, vmax, R) min(max((ceil(v/(2*vmax/2^R)) - 0.5)*(2*vmax/2^R), ...
         -vmax + vmax/2^R), vmax - vmax/2^R);
 
 xp = Q(x, 1.0, 4);                         % PCM over the whole range
@@ -812,7 +812,7 @@ n = np.arange(400)
 x = 0.8*np.sin(2*np.pi*200*n/8000) + 0.2*np.sin(2*np.pi*450*n/8000)
 def Q(v, vmax, R):                         # R-bit mid-rise quantizer on [-vmax, vmax]
     D = 2*vmax/2**R
-    return np.clip((np.floor(v/D) + 0.5)*D, -vmax + D/2, vmax - D/2)
+    return np.clip((np.ceil(v/D) - 0.5)*D, -vmax + D/2, vmax - D/2)
 xp = Q(x, 1.0, 4)                          # PCM over the whole range
 xd = np.zeros(len(x)); prev = 0.0
 for k in range(len(x)):                    # DPCM: quantize e[n] = x[n] - xhat[n-1]

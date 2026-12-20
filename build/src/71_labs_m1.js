@@ -306,19 +306,21 @@ Object.assign(LABS, (function(){
     /* Mid-rise: L regions of width d across [-mmax, mmax], a boundary at 0,
        levels at the midpoints. Mid-tread: levels at k*d with a level at 0,
        |k| <= floor((L-1)/2), boundaries halfway between; with L even one code
-       is left unused, as in figQuantizer. Both clamp to the outermost level;
+       is left unused, as in figQuantizer. Cells are right-closed, (lo, hi], so an
+       input on a boundary takes the lower level. Both clamp to the outermost level;
        `edge` is where the outer region stops keeping |q| <= d/2 (overload). */
     function region(m, Lv, kind, mmax){
       const d = 2*mmax/Lv;
       if(kind==='midrise'){
-        const k = Math.max(0, Math.min(Lv-1, Math.floor((m+mmax)/d)));
+        const k = Math.max(0, Math.min(Lv-1, Math.ceil((m+mmax)/d-1e-9)-1));   /* right-closed cells; 1e-9 absorbs rounding at a boundary */
         const lo = -mmax + k*d;
         return { lo, hi: lo + d, v: lo + d/2, k: k+1, edge: mmax };
       }
       const K = Math.floor((Lv-1)/2);
-      const k = Math.max(-K, Math.min(K, Math.round(m/d)));
+      const k = Math.max(-K, Math.min(K, Math.ceil(m/d-0.5-1e-9)+0));   /* a boundary goes to the lower cell; +0 turns -0 into 0 */
       return { lo: (k-0.5)*d, hi: (k+0.5)*d, v: k*d, k: k+K+1, edge: (K+0.5)*d };
     }
+    const snap = x => Math.abs(x) < 1e-9 ? 0 : x;   /* a boundary at 0 can come out as -2e-16 */
     function draw(root){
       const Lv = st.levels, kind = st.kind, mmax = MMAX, d = 2*mmax/Lv;
       const mClamped = Math.max(-mmax*1.3, Math.min(mmax*1.3, st.m));
@@ -345,7 +347,7 @@ Object.assign(LABS, (function(){
       root.querySelector('.ro').innerHTML = M(`
         <div><dt>Step $\\Delta$</dt><dd>${N(d,4)}</dd></div>
         <div><dt>Region $k$</dt><dd>${overload?'—':reg.k}</dd></div>
-        <div><dt>Cell</dt><dd>${overload?'—':`[${N(reg.lo,2)}, ${N(reg.hi,2)}]`}</dd></div>
+        <div><dt>Cell</dt><dd>${overload?'—':`${reg.lo <= -reg.edge+1e-9 ? '[' : '('}${N(snap(reg.lo),3)}, ${N(snap(reg.hi),3)}]`}</dd></div>
         <div><dt>Level $v_k$</dt><dd>${N(v,4)}</dd></div>
         <div><dt>Error $q$</dt><dd class="${overload?'warnv':''}">${N(err,4)}</dd></div>`);
 

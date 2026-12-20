@@ -418,8 +418,8 @@ function figSqnrWindow(v){
 function figErrBound(v){
   P.hOverride = null;
   const p = v && v.m!=null ? v.m : 0.7;
-  const Q = m => Math.max(-1.5, Math.min(1.5, Math.floor(m)+0.5));
-  const k0 = Math.max(-2, Math.min(1, Math.floor(p))), vk = k0+0.5, q = p-Q(p);
+  const Q = m => Math.max(-1.5, Math.min(1.5, Math.ceil(m)-0.5));      /* right-closed cells (k-1, k] */
+  const k0 = Math.max(-2, Math.min(1, Math.ceil(p)-1)), vk = k0+0.5, q = p-Q(p);
   const dfmt = x => { const n = Math.round(x); return n===0 ? '0' : (n<0?'−':'')+(Math.abs(n)===1?'':Math.abs(n))+'Δ'; };
   /* in lecture mode both panels are taller, so the notes placed in data units
      stay clear of the tick labels and of each other as the labels grow */
@@ -444,7 +444,7 @@ function figErrBound(v){
   b.hline(0.5, {color:C.err, dash:'4 4'}); b.hline(-0.5, {color:C.err, dash:'4 4'});
   b.note(-2.25, 0.6, '+\\Delta/2', {tex:true, fs:14, color:C.err});
   b.note(-2.25, -0.8, '-\\Delta/2', {tex:true, fs:14, color:C.err});
-  for(let k=-2;k<2;k++) b.poly([[k,-0.5],[k+1-1e-6,0.5]], {color:C.err, width:2});
+  for(let k=-2;k<2;k++) b.poly([[k+1e-6,-0.5],[k+1,0.5]], {color:C.err, width:2});   /* q on the cell (k, k+1] */
   b.vline(p, {color:C.muted});
   b.point(p, q, {color:C.err, r:5});
   const nest = (svg, y, h) => svg.replace('<svg ', `<svg x="0" y="${y}" width="600" height="${h}" `);
@@ -1918,7 +1918,7 @@ const SC = [
   {t:'title', text:'The sampling theorem'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figCaseAt(2),
-      caption:'At $f_s=2W$ the copies touch without overlap. A lower rate causes overlap. A higher rate leaves a gap.'}
+      caption:'At $f_s=2W$ the copies touch without overlap. Below $2W$ exact recovery is no longer guaranteed, and the copies overlap when the spectrum fills the band. A higher rate leaves a gap.'}
   ], right:[
     {t:'note', kind:'def', head:'Sampling theorem', html:'If $G(f)=0$ for $|f|\\ge W$ and $f_s\\ge 2W$, the samples $g(nT_s)$ determine $g(t)$ exactly.'},
     {t:'reveal', at:1, items:[
